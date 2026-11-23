@@ -1,0 +1,5815 @@
+{
+  "harvestMeta": {
+    "generatedAtUtc": "2026-11-23T00:54:44.705646+00:00",
+    "channelHandle": "@seedpit",
+    "sourceUrls": [
+      "https://www.youtube.com/@seedpit/videos",
+      "https://www.youtube.com/@seedpit/shorts"
+    ],
+    "counts": {
+      "longFormTotalHarvested": 35,
+      "longFormFullMetadataOk": 32,
+      "longFormBotWalledFlatOnly": 3,
+      "longFormChaptersHarvested": 431,
+      "shortsTotalHarvested": 100,
+      "shortsFullMetadataOk": 40,
+      "newContactSheetsBuiltAndAudited": 15,
+      "newLongFormContactSheets": 10,
+      "newShortsContactSheets": 5
+    },
+    "integrityNote": "100% genuine YouTube HTTP 200 metadata, chapters, HD keyframes (maxres/oar), and L2 storyboard tiles. Zero fabricated numbers or bypassed bot walls (3 long-form videos hit GCE bot-check and transparently retain flat-playlist duration/views/title only)."
+  },
+  "naturalDurationDistributions": {
+    "shorts": {
+      "count": 40,
+      "minSec": 26,
+      "p25Sec": 40,
+      "medianSec": 43.5,
+      "meanSec": 47.5,
+      "p75Sec": 55,
+      "maxSec": 83,
+      "sampleMmSs": [
+        "0:26",
+        "0:30",
+        "0:30",
+        "0:34",
+        "0:34",
+        "0:37",
+        "0:38",
+        "0:39",
+        "0:39",
+        "0:39",
+        "0:40",
+        "0:41"
+      ]
+    },
+    "1_2m": {
+      "count": 0,
+      "minSec": null,
+      "p25Sec": null,
+      "medianSec": null,
+      "meanSec": null,
+      "p75Sec": null,
+      "maxSec": null,
+      "sampleMmSs": []
+    },
+    "2_4m": {
+      "count": 3,
+      "minSec": 156,
+      "p25Sec": 156,
+      "medianSec": 193,
+      "meanSec": 192.3,
+      "p75Sec": 228,
+      "maxSec": 228,
+      "sampleMmSs": [
+        "2:36",
+        "3:13",
+        "3:48"
+      ]
+    },
+    "4_6m": {
+      "count": 3,
+      "minSec": 258,
+      "p25Sec": 258,
+      "medianSec": 309,
+      "meanSec": 300.7,
+      "p75Sec": 335,
+      "maxSec": 335,
+      "sampleMmSs": [
+        "4:18",
+        "5:09",
+        "5:35"
+      ]
+    },
+    "6_9m": {
+      "count": 22,
+      "minSec": 407,
+      "p25Sec": 486,
+      "medianSec": 489.0,
+      "meanSec": 493.0,
+      "p75Sec": 510,
+      "maxSec": 534,
+      "sampleMmSs": [
+        "6:47",
+        "7:20",
+        "8:02",
+        "8:03",
+        "8:05",
+        "8:06",
+        "8:07",
+        "8:07",
+        "8:07",
+        "8:07",
+        "8:08",
+        "8:10"
+      ]
+    },
+    "9_12m_plus": {
+      "count": 6,
+      "minSec": 555,
+      "p25Sec": 565,
+      "medianSec": 594.5,
+      "meanSec": 611.8,
+      "p75Sec": 618,
+      "maxSec": 744,
+      "sampleMmSs": [
+        "9:15",
+        "9:25",
+        "9:43",
+        "10:06",
+        "10:18",
+        "12:24"
+      ]
+    },
+    "ambient_1h_outlier": {
+      "count": 1,
+      "minSec": 3642,
+      "p25Sec": 3642,
+      "medianSec": 3642,
+      "meanSec": 3642,
+      "p75Sec": 3642,
+      "maxSec": 3642,
+      "sampleMmSs": [
+        "60:42"
+      ]
+    },
+    "organicNonRoundProof": {
+      "longFormEndingOnExact00Minute": "0/35",
+      "longFormDivisibleBy10Sec": "3/35",
+      "midRollSweetSpotCount_8m00_to_10m30": 25,
+      "recommendedBallVerseOrganicTargets": {
+        "shorts_fast_gag": [
+          34,
+          39,
+          41,
+          43
+        ],
+        "shorts_story_drama": [
+          46,
+          49,
+          53,
+          56
+        ],
+        "long_mini_3m": [
+          193,
+          228,
+          258
+        ],
+        "long_mid_5m": [
+          309,
+          335
+        ],
+        "long_midroll_sweetspot_8m": [
+          487,
+          491,
+          501,
+          512,
+          527,
+          534
+        ],
+        "long_epic_10m_plus": [
+          555,
+          583,
+          606,
+          618,
+          744
+        ]
+      }
+    },
+    "chapterPacingStats": {
+      "videosAnalyzed": 30,
+      "totalChaptersAnalyzed": 416,
+      "chaptersPerVideo": {
+        "count": 30,
+        "minSec": 5,
+        "p25Sec": 10,
+        "medianSec": 14.0,
+        "meanSec": 13.9,
+        "p75Sec": 17,
+        "maxSec": 22,
+        "sampleMmSs": [
+          "0:05",
+          "0:07",
+          "0:07",
+          "0:08",
+          "0:08",
+          "0:10",
+          "0:10",
+          "0:10",
+          "0:11",
+          "0:12",
+          "0:12",
+          "0:12"
+        ]
+      },
+      "introHookChapterSec": {
+        "count": 30,
+        "minSec": 4,
+        "p25Sec": 10,
+        "medianSec": 18.5,
+        "meanSec": 28.7,
+        "p75Sec": 36,
+        "maxSec": 107,
+        "sampleMmSs": [
+          "0:04",
+          "0:08",
+          "0:08",
+          "0:10",
+          "0:10",
+          "0:10",
+          "0:10",
+          "0:10",
+          "0:12",
+          "0:13",
+          "0:14",
+          "0:15"
+        ]
+      },
+      "middleChapterSec": {
+        "count": 356,
+        "minSec": 5,
+        "p25Sec": 24,
+        "medianSec": 29.0,
+        "meanSec": 33.8,
+        "p75Sec": 40,
+        "maxSec": 136,
+        "sampleMmSs": [
+          "0:05",
+          "0:06",
+          "0:11",
+          "0:11",
+          "0:12",
+          "0:13",
+          "0:13",
+          "0:13",
+          "0:13",
+          "0:15",
+          "0:15",
+          "0:16"
+        ]
+      },
+      "finaleTwistChapterSec": {
+        "count": 30,
+        "minSec": 6,
+        "p25Sec": 30,
+        "medianSec": 36.0,
+        "meanSec": 41.3,
+        "p75Sec": 48,
+        "maxSec": 108,
+        "sampleMmSs": [
+          "0:06",
+          "0:10",
+          "0:13",
+          "0:15",
+          "0:17",
+          "0:26",
+          "0:28",
+          "0:30",
+          "0:30",
+          "0:32",
+          "0:32",
+          "0:32"
+        ]
+      }
+    }
+  },
+  "recurringSceneryMotifs": [
+    {
+      "id": "motif_pip_reaction_cam",
+      "category": "hud_storytelling",
+      "name": "Circular Picture-in-Picture Reaction Cam ('VEX CAM' / 'PIP CAM')",
+      "observedIn": [
+        "oh6C6-n-WXw",
+        "cokgP1ymWXI"
+      ],
+      "visualSpec": "Circular ringed inset (radius ~58px at 1080p, top-right) with dark rim & red/green border showing live micro-expressions of the off-screen character (Vex raging in bushes or Pip smiling outside while Vex is inside).",
+      "targetAgent": [
+        "template_architect",
+        "director_ui_engineer"
+      ]
+    },
+    {
+      "id": "motif_dual_zoom_magnifiers",
+      "category": "cinematography",
+      "name": "Tethered Dual Circular Face-Magnifier Callouts",
+      "observedIn": [
+        "1Y8sKuRRFTM"
+      ],
+      "visualSpec": "When camera zooms out to monumental/planetary/galactic scale (roller coasters, mega traps, cosmic travel), draw two circular zoom lenses (r=72px) connected via crisp 2px white leader lines to tiny Hero & Villain positions so facial comedy stays 100% readable.",
+      "targetAgent": [
+        "template_architect",
+        "scenery_artist"
+      ]
+    },
+    {
+      "id": "motif_architectural_elevator_transition",
+      "category": "scenery_transition",
+      "name": "In-World Brass Elevator Room Transition",
+      "observedIn": [
+        "G0vwFgb2q48"
+      ],
+      "visualSpec": "Instead of hard cuts between heist/vault/mind rooms, render an ornate brass elevator cage with sliding gate and glowing green/red indicator bulb above the doors that physically carries Pip to the next room.",
+      "targetAgent": [
+        "scenery_artist",
+        "template_architect"
+      ]
+    },
+    {
+      "id": "motif_theatrical_lamp_cones",
+      "category": "lighting",
+      "name": "Hanging Industrial/Velvet Lamp Volumetric Light Cones",
+      "observedIn": [
+        "G0vwFgb2q48",
+        "b8jjgYatz0A",
+        "JC5ltudj2eg"
+      ],
+      "visualSpec": "Low-key moody interior backgrounds (brick workshop, velvet theater, control room, deep ocean abyss) lit by hanging red/green pendant lamps or submarine headlights casting soft translucent trapezoid/cone additive light gradients, plus Hero acting as warm radial self-light in pitch-black zones.",
+      "targetAgent": [
+        "scenery_artist"
+      ]
+    },
+    {
+      "id": "motif_geological_cross_section",
+      "category": "scenery_background",
+      "name": "Layered Earth & Subterranean Cutaway Cross-Section",
+      "observedIn": [
+        "6qyl839tXmU",
+        "JC5ltudj2eg",
+        "EMELZHYcehM"
+      ],
+      "visualSpec": "Vertical split or continuous scrolling strata: grassy surface with house -> dark soil packed with micro-props (pink earthworm, bones, pebbles, dino skull) -> grey stalactite cave -> sparkling cyan crystal/diamond cavern -> glowing cracked magma ceiling -> subterranean ocean -> blinding golden crystalline core.",
+      "targetAgent": [
+        "scenery_artist"
+      ]
+    },
+    {
+      "id": "motif_checkered_picnic_zoomout",
+      "category": "scenery_background",
+      "name": "Red-White Checkered Picnic / Kitchen Foreground Zoom-Out",
+      "observedIn": [
+        "oh6C6-n-WXw",
+        "cokgP1ymWXI"
+      ],
+      "visualSpec": "Starts intimately zoomed on a red-and-white checkered tablecloth with wicker basket or plate of cookies; as Hero grows, camera smoothly zooms out revealing picket fence -> farmyard/cow/barn -> cargo train -> city skyline -> planet -> wormhole sky.",
+      "targetAgent": [
+        "scenery_artist",
+        "template_architect"
+      ]
+    },
+    {
+      "id": "motif_villain_as_vehicle",
+      "category": "props_characters",
+      "name": "Villain-Integrated Boss Vehicles (Eyes as Cockpit/Portholes)",
+      "observedIn": [
+        "JC5ltudj2eg",
+        "B4yH488RR6Y",
+        "bgJa-GaYzVM",
+        "6qyl839tXmU"
+      ],
+      "visualSpec": "Vex pilots escalating machines stamped with a bold emblem: claw-submarine (turns into subterranean drill), glass-domed Mecha T-Rex, yellow crane with giant horseshoe magnet, hovering UFO saucer, yellow forklift, and rocket drill pod.",
+      "targetAgent": [
+        "scenery_artist",
+        "template_architect"
+      ]
+    },
+    {
+      "id": "motif_100_bead_biome_ruler",
+      "category": "hud_storytelling",
+      "name": "Color-Coded Multi-Biome Progress Rail & Vertical Depth/Weight Ruler",
+      "observedIn": [
+        "B4yH488RR6Y",
+        "JC5ltudj2eg",
+        "1Y8sKuRRFTM",
+        "oh6C6-n-WXw",
+        "TOPzb5x9BdM"
+      ],
+      "visualSpec": "Persistent dark-glass pill telemetry: horizontal 100-bead 10-color biome bar + 'NEW RECORD' badge (Escape), right-edge vertical logarithmic depth ruler with live ATM/°C (Depth), top-right icon rail + real-world size anchor ('= A BIG DOG' -> '= EIFFEL TOWER'), or roguelite 'BEST' notch marker.",
+      "targetAgent": [
+        "template_architect",
+        "director_ui_engineer"
+      ]
+    },
+    {
+      "id": "motif_workshop_blueprint_debris",
+      "category": "props_storytelling",
+      "name": "Accumulating Debris Pile & Wall Blueprint Posters",
+      "observedIn": [
+        "b8jjgYatz0A",
+        "bgJa-GaYzVM",
+        "6qyl839tXmU",
+        "G0vwFgb2q48"
+      ],
+      "visualSpec": "Environmental continuity across escalating attempts: cracked shells/scraps pile up higher on the workshop floor with every attempt; blue technical blueprint posters & chalkboard 4-step trap diagrams decorate background walls to foreshadow the Villain's scheme.",
+      "targetAgent": [
+        "scenery_artist"
+      ]
+    },
+    {
+      "id": "motif_rain_warm_window_contrast",
+      "category": "lighting",
+      "name": "Rainy Night Cold-Street vs Warm-Window Emotional Contrast",
+      "observedIn": [
+        "KShOvVb6jBE",
+        "Z-NOIh3rEaE"
+      ],
+      "visualSpec": "Deep indigo rainstorm with angled streaks, puddle ripples, ironic sunny poster inside dark bus shelter, contrasted against glowing amber house windows, party disco ball, and visible structural wall cracks that escalate into full house collapse.",
+      "targetAgent": [
+        "scenery_artist"
+      ]
+    },
+    {
+      "id": "motif_heart_polaroid_room",
+      "category": "visual_gag",
+      "name": "Secret Soft-Side / Polaroid Memory Wall Gag",
+      "observedIn": [
+        "cokgP1ymWXI",
+        "G0vwFgb2q48"
+      ],
+      "visualSpec": "In the middle of villain sabotage, reveal a warm heart-lit chamber plastered with Polaroid snapshots of Hero & Villain hanging out as friends — creating instant emotional whiplash before returning to slapstick chaos.",
+      "targetAgent": [
+        "scenery_artist",
+        "template_architect"
+      ]
+    },
+    {
+      "id": "motif_tiny_anticlimax_payoff",
+      "category": "visual_gag",
+      "name": "Cosmic Scale -> Tiny Mundane Finale Punchline",
+      "observedIn": [
+        "Dbqp33f-v4Q",
+        "1Y8sKuRRFTM",
+        "4uoqbeayeLs",
+        "oh6C6-n-WXw",
+        "b8jjgYatz0A"
+      ],
+      "visualSpec": "After surviving Black Holes / Big Bang / 93B light-year rides, the final beat ALWAYS shrinks comedy down to human scale: 1 tiny mosquito (-1 HP), 1 last star-donut, 1 sewing needle, or Vex dizzy on a 1 km/h coin-op spring horse.",
+      "targetAgent": [
+        "template_architect",
+        "director_ui_engineer"
+      ]
+    }
+  ],
+  "storyArcBlueprints": [
+    {
+      "id": "bp_mind_palace_12_rooms",
+      "titleEn": "What's INSIDE Vex's HEAD? Pip Breaks Into 12 Secret Rooms",
+      "titleVi": "Bên Trong Đầu Vex Có Gì? Pip Đột Nhập 12 Căn Phòng Bí Mật",
+      "inspiredByVideoId": "G0vwFgb2q48",
+      "templateId": "T5_Long12StagesHeist",
+      "format": "16:9",
+      "naturalDurationSec": 583,
+      "hookText": "12 ROOMS INSIDE VEX'S BRAIN!",
+      "twistPayoff": "After bypassing Brik's security and discovering Vex's secret Polaroid memory room, Pip reaches Room 12 Control Throne and makes Vex dance for 70 seconds.",
+      "scenerySequence": [
+        "laser_lab",
+        "gravity_chamber",
+        "furnace_boiler",
+        "concrete_vault",
+        "treasure_vault",
+        "neon_cyber_city"
+      ],
+      "transitionStyle": "slide_pan",
+      "hudWidgets": [
+        "room_dots_12",
+        "brass_elevator_indicator",
+        "vex_cam_pip"
+      ],
+      "acts": [
+        {
+          "name": "Prologue: Vex's Brain-Helmet Plan",
+          "durationSec": 62,
+          "scenery": "concrete_vault"
+        },
+        {
+          "name": "Rooms 1-3: Wire Nerves, Wave Grid & Hypno Sleep",
+          "durationSec": 91,
+          "scenery": "laser_lab"
+        },
+        {
+          "name": "Rooms 4-6: Bad Ideas Anvil Factory, Anger Boiler & Bronze Gears",
+          "durationSec": 112,
+          "scenery": "furnace_boiler"
+        },
+        {
+          "name": "Rooms 7-9: Memory Library, Velvet Dream Theater & Spotlight Fear",
+          "durationSec": 118,
+          "scenery": "gravity_chamber"
+        },
+        {
+          "name": "Rooms 10-11: Golden Secret Safe-Boxes & Master Blueprint",
+          "durationSec": 104,
+          "scenery": "treasure_vault"
+        },
+        {
+          "name": "Room 12 & Finale: Pip Hijacks the Control Throne",
+          "durationSec": 96,
+          "scenery": "neon_cyber_city"
+        }
+      ]
+    },
+    {
+      "id": "bp_center_of_earth_odyssey",
+      "titleEn": "Vex Buried Pip at the CENTER of the EARTH! (6,371 km Odyssey)",
+      "titleVi": "Vex Chôn Pip Ở Tâm Trái Đất! Hành Trình 6.371 km Trở Về",
+      "inspiredByVideoId": "6qyl839tXmU",
+      "templateId": "T9_LongStoryAdventureMovie",
+      "format": "16:9",
+      "naturalDurationSec": 503,
+      "hookText": "6,371 KM TO THE CORE!",
+      "twistPayoff": "Pip rockets out of the Earth's core so fast he overshoots to the Moon, slides home down a giant emerald sprout-beanstalk, and leaves Vex potted in a lunar cactus.",
+      "scenerySequence": [
+        "sunny_village",
+        "ancient_temple",
+        "treasure_vault",
+        "volcano_lava",
+        "ocean_harbor",
+        "deep_space_glass"
+      ],
+      "transitionStyle": "iris_wipe",
+      "hudWidgets": [
+        "depth_temp_pill",
+        "vertical_strata_ruler"
+      ],
+      "acts": [
+        {
+          "name": "Act 1: Backyard Blueprint & Miner Drill",
+          "durationSec": 58,
+          "scenery": "sunny_village"
+        },
+        {
+          "name": "Act 2: Dark Cavern & Giant Fossil Skeleton",
+          "durationSec": 96,
+          "scenery": "ancient_temple"
+        },
+        {
+          "name": "Act 3: Sparkling Diamond Cave",
+          "durationSec": 54,
+          "scenery": "treasure_vault"
+        },
+        {
+          "name": "Act 4: Magma Popcorn Gag & Hidden Inner Ocean",
+          "durationSec": 91,
+          "scenery": "volcano_lava"
+        },
+        {
+          "name": "Act 5: 6,371 km Core & Rocket Race Upward",
+          "durationSec": 105,
+          "scenery": "furnace_boiler"
+        },
+        {
+          "name": "Act 6: Moon Overshoot & Sprout-Beanstalk Slide Home",
+          "durationSec": 99,
+          "scenery": "deep_space_glass"
+        }
+      ]
+    },
+    {
+      "id": "bp_100_traps_10_biomes",
+      "titleEn": "Can Pip Beat 100 Levels of Vex's Traps? (10 Biomes, 10 Lives)",
+      "titleVi": "Pip Có Vượt Qua 100 Cửa Bẫy Của Vex? 10 Vùng Đất, 10 Mạng",
+      "inspiredByVideoId": "B4yH488RR6Y",
+      "templateId": "T7_Long100DoorsEscape",
+      "format": "16:9",
+      "naturalDurationSec": 738,
+      "hookText": "100 TRAPS · 10 LIVES!",
+      "twistPayoff": "After conquering 10 color-coded worlds including Brik's giant photocopier ('COPY x2') and Vex's Mecha Dino, Level 100's mega-laser ricochets off Pip's sprout right back at Vex.",
+      "scenerySequence": [
+        "sunny_village",
+        "antarctica_ice",
+        "volcano_lava",
+        "concrete_vault",
+        "laser_lab",
+        "desert_pyramids",
+        "ocean_harbor",
+        "neon_cyber_city",
+        "deep_space_glass",
+        "furnace_boiler"
+      ],
+      "transitionStyle": "slide_pan",
+      "hudWidgets": [
+        "10_hearts_bar",
+        "100_bead_biome_rail",
+        "new_record_badge"
+      ],
+      "acts": [
+        {
+          "name": "Cold Open: 100 Traps, 10 Lives",
+          "durationSec": 11,
+          "scenery": "concrete_vault"
+        },
+        {
+          "name": "Worlds 1-2: Forest Sawblades & Glacier Peaks (Lv 1-20)",
+          "durationSec": 134,
+          "scenery": "antarctica_ice"
+        },
+        {
+          "name": "Worlds 3-4: Lava Caves & Steel Factory (Lv 21-40)",
+          "durationSec": 132,
+          "scenery": "volcano_lava"
+        },
+        {
+          "name": "Worlds 5-6: Vex's Copy Lab & Desert Mecha Tomb (Lv 41-60)",
+          "durationSec": 141,
+          "scenery": "desert_pyramids"
+        },
+        {
+          "name": "Worlds 7-8: Deep Ocean Sub & Magnet Crane City (Lv 61-80)",
+          "durationSec": 146,
+          "scenery": "neon_cyber_city"
+        },
+        {
+          "name": "Worlds 9-10: Space Station & Level 100 Final Trap (Lv 81-100)",
+          "durationSec": 174,
+          "scenery": "deep_space_glass"
+        }
+      ]
+    },
+    {
+      "id": "bp_eats_every_star_treat",
+      "titleEn": "Pip Eats EVERY Cosmic Treat — Every Bite He Gets BIGGER!",
+      "titleVi": "Pip Ăn Mọi Món Ngon Vũ Trụ — Mỗi Miếng To Gấp Đôi!",
+      "inspiredByVideoId": "oh6C6-n-WXw",
+      "templateId": "T6_LongSizeComparison",
+      "format": "16:9",
+      "naturalDurationSec": 491,
+      "hookText": "EVERY BITE = 2X BIGGER!",
+      "twistPayoff": "From a 10g star-donut on a checkered picnic blanket to eating a wormhole of galaxies — Vex sweats in VEX CAM and offers ONE tiny crumb that makes Pip hiccup a rainbow shockwave.",
+      "scenerySequence": [
+        "sunny_village",
+        "ocean_harbor",
+        "neon_cyber_city",
+        "deep_space_glass"
+      ],
+      "transitionStyle": "none",
+      "hudWidgets": [
+        "weight_size_anchor_card",
+        "14_icon_progress_rail",
+        "vex_cam_pip"
+      ],
+      "acts": [
+        {
+          "name": "Hook: Can Vex Make Pip Pop?",
+          "durationSec": 15,
+          "scenery": "sunny_village"
+        },
+        {
+          "name": "Tiers 1-4: Star Donut -> Burger -> Pizza -> Birthday Cake",
+          "durationSec": 84,
+          "scenery": "sunny_village"
+        },
+        {
+          "name": "Tiers 5-8: Giant Jelly -> Mega Chili (Orange Spice Gag) -> Jumbo Feast",
+          "durationSec": 125,
+          "scenery": "sunny_village"
+        },
+        {
+          "name": "Tiers 9-11: Sundae Truck -> Cargo Plane -> Chocolate Train",
+          "durationSec": 108,
+          "scenery": "neon_cyber_city"
+        },
+        {
+          "name": "Tiers 12-14: City Feast -> World Feast -> Wormhole Buffet",
+          "durationSec": 120,
+          "scenery": "deep_space_glass"
+        },
+        {
+          "name": "Finale Twist: Vex's LAST Mini Star-Donut + 3-Choice Poll",
+          "durationSec": 39,
+          "scenery": "deep_space_glass"
+        }
+      ]
+    },
+    {
+      "id": "bp_how_deep_ocean_to_core",
+      "titleEn": "How DEEP Can Pip Go? 15 Abyss Levels to the Core (10 Lives)",
+      "titleVi": "Pip Lặn Sâu Tới Đâu? 15 Tầng Đại Dương Đến Tâm Trái Đất",
+      "inspiredByVideoId": "JC5ltudj2eg",
+      "templateId": "T4_Long10LivesGauntlet",
+      "format": "16:9",
+      "naturalDurationSec": 487,
+      "hookText": "40 M TO 6,371 KM DEEP!",
+      "twistPayoff": "Vex's eye-porthole submarine morphs a giant drill at Challenger Deep; Pip's bright mint body illuminates pitch-black wrecks and magma before launching Vex straight out of a volcanic island.",
+      "scenerySequence": [
+        "ocean_harbor",
+        "night_yard",
+        "treasure_vault",
+        "volcano_lava",
+        "furnace_boiler"
+      ],
+      "transitionStyle": "slide_pan",
+      "hudWidgets": [
+        "10_hearts_bar",
+        "vertical_depth_ruler",
+        "pressure_temp_readout"
+      ],
+      "acts": [
+        {
+          "name": "Intro: Vex's Claw Submarine Captures Pip",
+          "durationSec": 20,
+          "scenery": "ocean_harbor"
+        },
+        {
+          "name": "40 m - 1,000 m: Coral Reef, Bioluminescent Jellyfish & Midnight Zone",
+          "durationSec": 104,
+          "scenery": "ocean_harbor"
+        },
+        {
+          "name": "2,250 m - 10,935 m: Sunken Liner, Black Smokers & Abyssal Trench",
+          "durationSec": 158,
+          "scenery": "night_yard"
+        },
+        {
+          "name": "12 km - 150 km: Subterranean Drill & Diamond Stratum",
+          "durationSec": 52,
+          "scenery": "treasure_vault"
+        },
+        {
+          "name": "1,000 km - 6,371 km: Mantle, Liquid Iron & Golden Inner Core",
+          "durationSec": 109,
+          "scenery": "volcano_lava"
+        },
+        {
+          "name": "Finale: Geyser Rocket Back to Sunny Harbor",
+          "durationSec": 44,
+          "scenery": "ocean_harbor"
+        }
+      ]
+    },
+    {
+      "id": "bp_cosmic_theme_park_20_rides",
+      "titleEn": "Pip Rides EVERY Theme Park Coaster — Carousel to End of Universe!",
+      "titleVi": "Pip Chơi Mọi Tàu Lượn — Từ Đu Quay Đến Tận Cùng Vũ Trụ!",
+      "inspiredByVideoId": "1Y8sKuRRFTM",
+      "templateId": "T4_Long10LivesGauntlet",
+      "format": "16:9",
+      "naturalDurationSec": 534,
+      "hookText": "20 RIDES · 10 LIVES!",
+      "twistPayoff": "Uses dual circular face-magnifier callouts on Saturn's rings & Milky Way tracks; finishes with 'BONUS RIDE: VEX (1 km/h)' where Vex gets dizzy green on a coin-op spring horse.",
+      "scenerySequence": [
+        "sunny_village",
+        "ocean_harbor",
+        "antarctica_ice",
+        "deep_space_glass"
+      ],
+      "transitionStyle": "slide_pan",
+      "hudWidgets": [
+        "10_hearts_bar",
+        "20_bead_bottom_rail",
+        "dual_zoom_magnifiers"
+      ],
+      "acts": [
+        {
+          "name": "Flash-Forward Hook: Coaster at End of Universe",
+          "durationSec": 11,
+          "scenery": "deep_space_glass"
+        },
+        {
+          "name": "Rides 1-6: Carousel, Teacups, Bumper Cars, Pirate Ship, Log Flume",
+          "durationSec": 139,
+          "scenery": "sunny_village"
+        },
+        {
+          "name": "Rides 7-13: Giant Wheel, Drop Tower, Water Slide, 14-Loop Coaster",
+          "durationSec": 167,
+          "scenery": "ocean_harbor"
+        },
+        {
+          "name": "Rides 14-17: Everest Track, Space Station, Moon & Sun Loops",
+          "durationSec": 104,
+          "scenery": "antarctica_ice"
+        },
+        {
+          "name": "Rides 18-20: Saturn Rings, Milky Way & Whole Universe Track",
+          "durationSec": 81,
+          "scenery": "deep_space_glass"
+        },
+        {
+          "name": "Bonus Ride 21: Vex on 1 km/h Coin-Op Spring Horse",
+          "durationSec": 32,
+          "scenery": "sunny_village"
+        }
+      ]
+    },
+    {
+      "id": "bp_armor_vs_63_weapons",
+      "titleEn": "Can Pip's Mega-Armor Survive 63 Weapons? Feather to BIG BANG!",
+      "titleVi": "Giáp Siêu Cứng Của Pip Chịu Được 63 Vũ Khí? Từ Lông Vũ Đến Big Bang!",
+      "inspiredByVideoId": "bgJa-GaYzVM",
+      "templateId": "T10_LongVsBossRush",
+      "format": "16:9",
+      "naturalDurationSec": 486,
+      "hookText": "FEATHER VS BIG BANG!",
+      "twistPayoff": "The Big Bang finally shatters the riveted steel sphere — revealing caption 'IT FINALLY BROKE... BUT PIP IS FINE ^^' as Pip floats smiling in cosmic sparkles.",
+      "scenerySequence": [
+        "concrete_vault",
+        "sunny_village",
+        "desert_pyramids",
+        "deep_space_glass",
+        "gravity_chamber"
+      ],
+      "transitionStyle": "flash_cut",
+      "hudWidgets": [
+        "weapon_counter_63",
+        "armor_integrity_bar",
+        "act_banner"
+      ],
+      "acts": [
+        {
+          "name": "Act 1: The Garage (Feather to Hydraulic Press)",
+          "durationSec": 133,
+          "scenery": "concrete_vault"
+        },
+        {
+          "name": "Act 2: The Construction Site (Crane, Steamroller & Giant Statues)",
+          "durationSec": 127,
+          "scenery": "sunny_village"
+        },
+        {
+          "name": "Act 3: Sunset Military Range (Tank, Jet & Mega Blast)",
+          "durationSec": 82,
+          "scenery": "desert_pyramids"
+        },
+        {
+          "name": "Act 4: Earth Orbit (Vex's UFO Drops the Moon)",
+          "durationSec": 54,
+          "scenery": "deep_space_glass"
+        },
+        {
+          "name": "Act 5: Deep Space & THE BIG BANG Reveal",
+          "durationSec": 90,
+          "scenery": "gravity_chamber"
+        }
+      ]
+    },
+    {
+      "id": "bp_roguelite_40_boss_rush",
+      "titleEn": "Pip vs 40 Cyber-Beasts — He Gets STRONGER Every Time He Falls!",
+      "titleVi": "Pip Đấu 40 Quái Thú — Càng Thua Càng Mạnh Hơn!",
+      "inspiredByVideoId": "TOPzb5x9BdM",
+      "templateId": "T10_LongVsBossRush",
+      "format": "16:9",
+      "naturalDurationSec": 497,
+      "hookText": "EVERY DEFEAT = NEW ARMOR!",
+      "twistPayoff": "Exponentially longer runs (17s -> 84s) upgrade Pip from No Gear to Nova-Forged Cosmic Armor, smashing Boss 40 -> cliffhanger card: 'HE BEAT THEM ALL. VEX IS NEXT.'",
+      "scenerySequence": [
+        "night_yard",
+        "concrete_vault",
+        "volcano_lava",
+        "neon_cyber_city",
+        "deep_space_glass"
+      ],
+      "transitionStyle": "flash_cut",
+      "hudWidgets": [
+        "run_counter_40_bar",
+        "best_record_notch",
+        "power_pip_upgrade_screen"
+      ],
+      "acts": [
+        {
+          "name": "Runs 1-3: Starter -> Bronze -> Gold Gear (Fast Fails)",
+          "durationSec": 72,
+          "scenery": "night_yard"
+        },
+        {
+          "name": "Runs 4-5: Steel -> Titanium Gear (Mid-Tier Push)",
+          "durationSec": 87,
+          "scenery": "concrete_vault"
+        },
+        {
+          "name": "Runs 6-7: Crystal -> Plasma Gear (Elemental Bosses)",
+          "durationSec": 110,
+          "scenery": "neon_cyber_city"
+        },
+        {
+          "name": "Runs 8-9: Obsidian -> Hyper-Core Gear (Almost Wins, Buried at Boss 40)",
+          "durationSec": 144,
+          "scenery": "volcano_lava"
+        },
+        {
+          "name": "Run 10: NOVA GOD ARMOR Sweep & 'VEX IS NEXT' Teaser",
+          "durationSec": 84,
+          "scenery": "deep_space_glass"
+        }
+      ]
+    },
+    {
+      "id": "bp_invincible_4min_duel",
+      "titleEn": "Is Pip INVINCIBLE? 9 Impossible Tests (HP 100 vs 100)",
+      "titleVi": "Pip Có Thực Sự Bất Tử? 9 Thử Thách Hủy Diệt",
+      "inspiredByVideoId": "Dbqp33f-v4Q",
+      "templateId": "T4_Long10LivesGauntlet",
+      "format": "16:9",
+      "naturalDurationSec": 258,
+      "hookText": "CAN ANYTHING HURT PIP?",
+      "twistPayoff": "Pip tanks pin, hammer, press, ocean crush, 1B volts, volcano, meteor, Sun & Black Hole at 100/100 HP — then 1 tiny mosquito bites him to 99 HP while Vex still gets K.O.'d!",
+      "scenerySequence": [
+        "concrete_vault",
+        "ocean_harbor",
+        "volcano_lava",
+        "deep_space_glass"
+      ],
+      "transitionStyle": "flash_cut",
+      "hudWidgets": [
+        "fighting_dual_hp_bars",
+        "vertical_test_x_checklist"
+      ],
+      "acts": [
+        {
+          "name": "Workshop Tests 1-3: Pin, Drop Hammer & Hydraulic Press",
+          "durationSec": 64,
+          "scenery": "concrete_vault"
+        },
+        {
+          "name": "Ocean & Storm Tests 4-5: 11km Anchor & Billion Volts",
+          "durationSec": 54,
+          "scenery": "ocean_harbor"
+        },
+        {
+          "name": "Volcano & Cosmos Tests 6-9: Lava, Meteor, Sun & Black Hole",
+          "durationSec": 95,
+          "scenery": "volcano_lava"
+        },
+        {
+          "name": "The Real Final Test: 1 Tiny Mosquito (HP 99) & K.O.",
+          "durationSec": 45,
+          "scenery": "concrete_vault"
+        }
+      ]
+    },
+    {
+      "id": "bp_shorts_viral_triad",
+      "titleEn": "BallVerse Shorts Viral Triad (Eviction Drama / Sprout Burial / Robot Bouncer)",
+      "titleVi": "Bộ 3 Kịch Bản Shorts Triệu View (Ra Riêng / Chôn Mầm / Robot Brik Gác Cổng)",
+      "inspiredByVideoId": "KShOvVb6jBE",
+      "templateId": "T3_ShortsDrama3Part",
+      "format": "9:16",
+      "naturalDurationSec": 46,
+      "hookText": "NO PIPS ALLOWED AT VEX'S PARTY!",
+      "twistPayoff": "Three proven 34s-56s 9:16 blueprints: (A) Rainy eviction -> cozy cottage next door -> Vex's loud speakers collapse his house ('PART 2?'); (B) Brik the Robot Bouncer scans 4 disguises until Pip disguises as Vex and gets real Vex kicked out; (C) Vex shrinks inside Pip and finds a Polaroid heart-room.",
+      "scenerySequence": [
+        "night_yard",
+        "sunny_village",
+        "concrete_vault"
+      ],
+      "transitionStyle": "iris_wipe",
+      "hudWidgets": [
+        "clean_cinema_or_2line_hook",
+        "shell_counter_subbadge",
+        "pip_reaction_cam"
+      ],
+      "acts": [
+        {
+          "name": "Beat 1 (0-6s): Instant Visual Conflict / Rule Setup",
+          "durationSec": 6,
+          "scenery": "night_yard"
+        },
+        {
+          "name": "Beat 2 (6-20s): 2 Rapid Escalating Attempts / Disguises",
+          "durationSec": 14,
+          "scenery": "night_yard"
+        },
+        {
+          "name": "Beat 3 (20-36s): Peak Absurdity / Emotional Heart Twist",
+          "durationSec": 16,
+          "scenery": "sunny_village"
+        },
+        {
+          "name": "Beat 4 (36-46s): Karma Role-Reversal + Comment/Part-2 Hook",
+          "durationSec": 10,
+          "scenery": "night_yard"
+        }
+      ]
+    }
+  ],
+  "longFormVideos": [
+    {
+      "id": "tUU0EEI77mA",
+      "title": "What's Inside Kevin's VAULT? 🔐 Seed Breaks Through 12 Security Levels",
+      "durationSec": 555,
+      "durationFormatted": "9:15",
+      "viewCount": 1587149,
+      "likeCount": 4497,
+      "uploadDate": "20261114",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 16,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 49,
+          "durationSec": 49,
+          "title": "Kevin steals Seed's sprout"
+        },
+        {
+          "startSec": 49,
+          "endSec": 81,
+          "durationSec": 32,
+          "title": "LEVEL 1: The vault door"
+        },
+        {
+          "startSec": 81,
+          "endSec": 118,
+          "durationSec": 37,
+          "title": "LEVEL 2: Lasers"
+        },
+        {
+          "startSec": 118,
+          "endSec": 143,
+          "durationSec": 25,
+          "title": "LEVEL 3: \"KEVIN ONLY\" 👁️"
+        },
+        {
+          "startSec": 143,
+          "endSec": 180,
+          "durationSec": 37,
+          "title": "LEVEL 4: The conveyor belt ⚙️"
+        },
+        {
+          "startSec": 180,
+          "endSec": 203,
+          "durationSec": 23,
+          "title": "LEVEL 5: Crushing walls"
+        },
+        {
+          "startSec": 203,
+          "endSec": 233,
+          "durationSec": 30,
+          "title": "LEVEL 6: Wrecking balls"
+        },
+        {
+          "startSec": 233,
+          "endSec": 275,
+          "durationSec": 42,
+          "title": "LEVEL 7: The motion detector"
+        },
+        {
+          "startSec": 275,
+          "endSec": 301,
+          "durationSec": 26,
+          "title": "LEVEL 8: The gravity room"
+        },
+        {
+          "startSec": 301,
+          "endSec": 335,
+          "durationSec": 34,
+          "title": "LEVEL 9: The giant fan"
+        },
+        {
+          "startSec": 335,
+          "endSec": 377,
+          "durationSec": 42,
+          "title": "LEVEL 10: Fire jets"
+        },
+        {
+          "startSec": 377,
+          "endSec": 396,
+          "durationSec": 19,
+          "title": "LEVEL 11: The giant ball"
+        },
+        {
+          "startSec": 396,
+          "endSec": 451,
+          "durationSec": 55,
+          "title": "LEVEL 12: The final door"
+        },
+        {
+          "startSec": 451,
+          "endSec": 495,
+          "durationSec": 44,
+          "title": "What's INSIDE Kevin's vault?!"
+        },
+        {
+          "startSec": 495,
+          "endSec": 512,
+          "durationSec": 17,
+          "title": "The sprout…"
+        },
+        {
+          "startSec": 512,
+          "endSec": 555,
+          "durationSec": 43,
+          "title": "Back to the surface"
+        }
+      ],
+      "archetype": "L2_12StagesHeist",
+      "recommendedBallVerseTemplate": "T5_Long12StagesHeist",
+      "sceneriesDetected": [
+        "concrete_vault",
+        "laser_lab",
+        "gravity_chamber",
+        "furnace_boiler"
+      ],
+      "hookPattern": "Cold open (49s): 'Kevin steals Seed's sprout'",
+      "twistPattern": "Finale chapter (43s): 'Back to the surface'"
+    },
+    {
+      "id": "oh6C6-n-WXw",
+      "title": "Seed Eats EVERY Food 🍔 Every Bite He Gets BIGGER | Size Comparison",
+      "durationSec": 490,
+      "durationFormatted": "8:10",
+      "viewCount": 1486779,
+      "likeCount": 5362,
+      "uploadDate": "20261009",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": "/home/antigravity/ballverse-studio/research/frames/harvest_oh6C6-n-WXw_sheet.png",
+      "chapterCount": 16,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 15,
+          "durationSec": 15,
+          "title": "Can Kevin make Seed POP?"
+        },
+        {
+          "startSec": 15,
+          "endSec": 33,
+          "durationSec": 18,
+          "title": "Level 1: 1 cookie"
+        },
+        {
+          "startSec": 33,
+          "endSec": 53,
+          "durationSec": 20,
+          "title": "Level 2: A cheeseburger"
+        },
+        {
+          "startSec": 53,
+          "endSec": 75,
+          "durationSec": 22,
+          "title": "Level 3: A whole pizza"
+        },
+        {
+          "startSec": 75,
+          "endSec": 99,
+          "durationSec": 24,
+          "title": "Level 4: A birthday cake"
+        },
+        {
+          "startSec": 99,
+          "endSec": 129,
+          "durationSec": 30,
+          "title": "Level 5: A bucket of jelly"
+        },
+        {
+          "startSec": 129,
+          "endSec": 161,
+          "durationSec": 32,
+          "title": "Level 6: The heaviest watermelon ever"
+        },
+        {
+          "startSec": 161,
+          "endSec": 195,
+          "durationSec": 34,
+          "title": "Level 7: The hottest pepper in the world"
+        },
+        {
+          "startSec": 195,
+          "endSec": 224,
+          "durationSec": 29,
+          "title": "Level 8: The world's biggest burger"
+        },
+        {
+          "startSec": 224,
+          "endSec": 260,
+          "durationSec": 36,
+          "title": "Level 9: The world's biggest ice cream sundae"
+        },
+        {
+          "startSec": 260,
+          "endSec": 294,
+          "durationSec": 34,
+          "title": "Level 10: A cargo plane full of donuts"
+        },
+        {
+          "startSec": 294,
+          "endSec": 332,
+          "durationSec": 38,
+          "title": "Level 11: A train full of chocolate"
+        },
+        {
+          "startSec": 332,
+          "endSec": 365,
+          "durationSec": 33,
+          "title": "Level 12: Everything New York eats in 1 day"
+        },
+        {
+          "startSec": 365,
+          "endSec": 400,
+          "durationSec": 35,
+          "title": "Level 13: Everything the world eats in 1 day"
+        },
+        {
+          "startSec": 400,
+          "endSec": 452,
+          "durationSec": 52,
+          "title": "Level 14: Every meal ever eaten"
+        },
+        {
+          "startSec": 452,
+          "endSec": 490,
+          "durationSec": 38,
+          "title": "Kevin's LAST cookie…"
+        }
+      ],
+      "archetype": "L3_SizeComparison",
+      "recommendedBallVerseTemplate": "T6_LongSizeComparison",
+      "sceneriesDetected": [
+        "checkered_picnic_tablecloth_zoom",
+        "sunny_village",
+        "farmyard_forklift_barn",
+        "cargo_rail_skyline",
+        "purple_wormhole_sky"
+      ],
+      "hookPattern": "Villain vows to make Hero POP by feeding giant foods (15s cold open) + 'KEVIN CAM' circular PiP villain reaction widget",
+      "twistPattern": "After eating every meal in human history, Villain pulls out ONE tiny last cookie ('WILL HE POP?!') + 3-bubble interactive end-card poll"
+    },
+    {
+      "id": "_qLe4iaMbtk",
+      "title": "Seed vs the ENTIRE Universe 🌌 28 Worlds, 10 Lives | Size Comparison",
+      "durationSec": 565,
+      "durationFormatted": "9:25",
+      "viewCount": 849663,
+      "likeCount": 3260,
+      "uploadDate": "20260919",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 11,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 4,
+          "durationSec": 4,
+          "title": "Can Seed eat the biggest black hole?"
+        },
+        {
+          "startSec": 4,
+          "endSec": 17,
+          "durationSec": 13,
+          "title": "Life 1 — Seed"
+        },
+        {
+          "startSec": 17,
+          "endSec": 45,
+          "durationSec": 28,
+          "title": "Life 2 — Moon Seed"
+        },
+        {
+          "startSec": 45,
+          "endSec": 75,
+          "durationSec": 30,
+          "title": "Life 3 — Mars Seed"
+        },
+        {
+          "startSec": 75,
+          "endSec": 117,
+          "durationSec": 42,
+          "title": "Life 4 — Earth Seed"
+        },
+        {
+          "startSec": 117,
+          "endSec": 165,
+          "durationSec": 48,
+          "title": "Life 5 — Jupiter Seed"
+        },
+        {
+          "startSec": 165,
+          "endSec": 232,
+          "durationSec": 67,
+          "title": "Life 6 — Sun Seed"
+        },
+        {
+          "startSec": 232,
+          "endSec": 305,
+          "durationSec": 73,
+          "title": "Life 7 — Rigel Seed"
+        },
+        {
+          "startSec": 305,
+          "endSec": 389,
+          "durationSec": 84,
+          "title": "Life 8 — Betelgeuse Seed"
+        },
+        {
+          "startSec": 389,
+          "endSec": 471,
+          "durationSec": 82,
+          "title": "Life 9 — Hypergiant Seed"
+        },
+        {
+          "startSec": 471,
+          "endSec": 565,
+          "durationSec": 94,
+          "title": "Life 10 — Black Hole Seed"
+        }
+      ],
+      "archetype": "L1_10LivesGauntlet",
+      "recommendedBallVerseTemplate": "T4_Long10LivesGauntlet",
+      "sceneriesDetected": [
+        "gravity_chamber",
+        "deep_space_glass"
+      ],
+      "hookPattern": "Cold open (4s): 'Can Seed eat the biggest black hole?'",
+      "twistPattern": "Finale chapter (94s): 'Life 10 — Black Hole Seed'"
+    },
+    {
+      "id": "6qyl839tXmU",
+      "title": "Kevin buried Seed at the CENTER of the EARTH 🌍",
+      "durationSec": 501,
+      "durationFormatted": "8:21",
+      "viewCount": 707897,
+      "likeCount": 2524,
+      "uploadDate": "20261111",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": "/home/antigravity/ballverse-studio/research/frames/harvest_6qyl839tXmU_sheet.png",
+      "chapterCount": 15,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 36,
+          "durationSec": 36,
+          "title": "Kevin is back… and he has a PLAN"
+        },
+        {
+          "startSec": 36,
+          "endSec": 58,
+          "durationSec": 22,
+          "title": "The jackhammer ⛏️"
+        },
+        {
+          "startSec": 58,
+          "endSec": 96,
+          "durationSec": 38,
+          "title": "A giant cave… in the dark"
+        },
+        {
+          "startSec": 96,
+          "endSec": 116,
+          "durationSec": 20,
+          "title": "The drill pod: the deepest mine on Earth"
+        },
+        {
+          "startSec": 116,
+          "endSec": 154,
+          "durationSec": 38,
+          "title": "A T-REX?!"
+        },
+        {
+          "startSec": 154,
+          "endSec": 176,
+          "durationSec": 22,
+          "title": "Deeper than ANYONE has ever dug"
+        },
+        {
+          "startSec": 176,
+          "endSec": 206,
+          "durationSec": 30,
+          "title": "The diamond cave"
+        },
+        {
+          "startSec": 206,
+          "endSec": 238,
+          "durationSec": 32,
+          "title": "MAGMA 🌋 (and popcorn 🍿)"
+        },
+        {
+          "startSec": 238,
+          "endSec": 271,
+          "durationSec": 33,
+          "title": "A hidden OCEAN inside the Earth?!"
+        },
+        {
+          "startSec": 271,
+          "endSec": 297,
+          "durationSec": 26,
+          "title": "The CORE of the Earth"
+        },
+        {
+          "startSec": 297,
+          "endSec": 325,
+          "durationSec": 28,
+          "title": "6,371 km: the CENTER of the Earth"
+        },
+        {
+          "startSec": 325,
+          "endSec": 376,
+          "durationSec": 51,
+          "title": "RACE back to the surface!"
+        },
+        {
+          "startSec": 376,
+          "endSec": 407,
+          "durationSec": 31,
+          "title": "To SPACE… and the MOON!"
+        },
+        {
+          "startSec": 407,
+          "endSec": 441,
+          "durationSec": 34,
+          "title": "The MOON"
+        },
+        {
+          "startSec": 441,
+          "endSec": 501,
+          "durationSec": 60,
+          "title": "Seed slides HOME"
+        }
+      ],
+      "archetype": "L5_StoryAdventureMovie",
+      "recommendedBallVerseTemplate": "T9_LongStoryAdventureMovie",
+      "sceneriesDetected": [
+        "sunny_village",
+        "earth_cutaway_blueprint_house",
+        "dark_stalactite_cave",
+        "trex_fossil_cavern",
+        "sparkling_diamond_cave",
+        "volcano_lava",
+        "underground_hidden_ocean",
+        "molten_earth_core",
+        "deep_space_glass",
+        "lunar_surface_beanstalk"
+      ],
+      "hookPattern": "Villain wears yellow miner helmet in front of giant Earth cross-section blueprint mounted on house wall (36s setup)",
+      "twistPattern": "Race back to surface overshoots to the Moon; giant green beanstalk carries Hero home while Villain gets planted as a potted cactus on the Moon"
+    },
+    {
+      "id": "6b7zUZT8pd4",
+      "title": "Kevin tried 25 ways to POP Seed 🎈",
+      "durationSec": 487,
+      "durationFormatted": "8:07",
+      "viewCount": 635000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only_bot_wall",
+      "contactSheetPath": null,
+      "chapterCount": 0,
+      "chapters": [],
+      "archetype": "L5_StoryAdventureMovie",
+      "recommendedBallVerseTemplate": "T9_LongStoryAdventureMovie",
+      "sceneriesDetected": [
+        "sunny_village",
+        "deep_space_glass"
+      ],
+      "hookPattern": "Title question/rule hook: 'Kevin tried 25 ways to POP Seed 🎈'",
+      "twistPattern": "Escalation finale payoff"
+    },
+    {
+      "id": "AvbrHF40t80",
+      "title": "Seed Eats BEYOND the Universe ♾️ From the Planck Length to Absolute Infinity | Size Comparison",
+      "durationSec": 485,
+      "durationFormatted": "8:05",
+      "viewCount": 595916,
+      "likeCount": 3270,
+      "uploadDate": "20260925",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 8,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 78,
+          "durationSec": 78,
+          "title": "Level 1: The Quantum Realm (smaller than an atom)"
+        },
+        {
+          "startSec": 78,
+          "endSec": 147,
+          "durationSec": 69,
+          "title": "Level 2: The whole Universe in 60 seconds"
+        },
+        {
+          "startSec": 147,
+          "endSec": 197,
+          "durationSec": 50,
+          "title": "Level 3: Beyond the Observable Universe"
+        },
+        {
+          "startSec": 197,
+          "endSec": 272,
+          "durationSec": 75,
+          "title": "Level 4: Parallel Universes"
+        },
+        {
+          "startSec": 272,
+          "endSec": 335,
+          "durationSec": 63,
+          "title": "Level 5: Higher Dimensions"
+        },
+        {
+          "startSec": 335,
+          "endSec": 392,
+          "durationSec": 57,
+          "title": "Level 6: The Multiverse"
+        },
+        {
+          "startSec": 392,
+          "endSec": 453,
+          "durationSec": 61,
+          "title": "Level 7: Beyond the Multiverse (all the way to Absolute Infinity)"
+        },
+        {
+          "startSec": 453,
+          "endSec": 485,
+          "durationSec": 32,
+          "title": "The end of EVERYTHING"
+        }
+      ],
+      "archetype": "L3_SizeComparison",
+      "recommendedBallVerseTemplate": "T6_LongSizeComparison",
+      "sceneriesDetected": [
+        "laser_lab",
+        "gravity_chamber",
+        "deep_space_glass"
+      ],
+      "hookPattern": "Cold open (78s): 'Level 1: The Quantum Realm (smaller than an atom)'",
+      "twistPattern": "Finale chapter (32s): 'The end of EVERYTHING'"
+    },
+    {
+      "id": "JC5ltudj2eg",
+      "title": "How DEEP Can Seed Go? 🌊 15 Levels to the Center of the Earth, 10 Lives | Depth Comparison",
+      "durationSec": 487,
+      "durationFormatted": "8:07",
+      "viewCount": 478832,
+      "likeCount": 2028,
+      "uploadDate": "20261001",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": "/home/antigravity/ballverse-studio/research/frames/harvest_JC5ltudj2eg_sheet.png",
+      "chapterCount": 17,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 20,
+          "durationSec": 20,
+          "title": "Kevin catches Seed"
+        },
+        {
+          "startSec": 20,
+          "endSec": 45,
+          "durationSec": 25,
+          "title": "40 m — The coral reef"
+        },
+        {
+          "startSec": 45,
+          "endSec": 72,
+          "durationSec": 27,
+          "title": "200 m — The twilight zone"
+        },
+        {
+          "startSec": 72,
+          "endSec": 93,
+          "durationSec": 21,
+          "title": "332 m — The deepest scuba dive ever"
+        },
+        {
+          "startSec": 93,
+          "endSec": 124,
+          "durationSec": 31,
+          "title": "1,000 m — The midnight zone"
+        },
+        {
+          "startSec": 124,
+          "endSec": 157,
+          "durationSec": 33,
+          "title": "2,250 m — Sperm whale vs giant squid"
+        },
+        {
+          "startSec": 157,
+          "endSec": 189,
+          "durationSec": 32,
+          "title": "3,800 m — The Titanic"
+        },
+        {
+          "startSec": 189,
+          "endSec": 218,
+          "durationSec": 29,
+          "title": "4,960 m — Black smokers"
+        },
+        {
+          "startSec": 218,
+          "endSec": 245,
+          "durationSec": 27,
+          "title": "8,336 m — The deepest fish ever filmed"
+        },
+        {
+          "startSec": 245,
+          "endSec": 282,
+          "durationSec": 37,
+          "title": "10,935 m — The bottom of the ocean (Challenger Deep)"
+        },
+        {
+          "startSec": 282,
+          "endSec": 302,
+          "durationSec": 20,
+          "title": "12,262 m — The deepest hole humans ever dug (Kola)"
+        },
+        {
+          "startSec": 302,
+          "endSec": 334,
+          "durationSec": 32,
+          "title": "150 km — Where diamonds are born"
+        },
+        {
+          "startSec": 334,
+          "endSec": 363,
+          "durationSec": 29,
+          "title": "1,000 km — The lower mantle"
+        },
+        {
+          "startSec": 363,
+          "endSec": 396,
+          "durationSec": 33,
+          "title": "2,890 km — The outer core (liquid iron)"
+        },
+        {
+          "startSec": 396,
+          "endSec": 430,
+          "durationSec": 34,
+          "title": "5,150 km — The inner core"
+        },
+        {
+          "startSec": 430,
+          "endSec": 443,
+          "durationSec": 13,
+          "title": "6,371 km — The center of the Earth"
+        },
+        {
+          "startSec": 443,
+          "endSec": 487,
+          "durationSec": 44,
+          "title": "The way back up"
+        }
+      ],
+      "archetype": "L1_10LivesGauntlet",
+      "recommendedBallVerseTemplate": "T4_Long10LivesGauntlet",
+      "sceneriesDetected": [
+        "ocean_harbor",
+        "coral_reef_sunbeams",
+        "twilight_jellyfish_zone",
+        "abyssal_headlight_titanic",
+        "hydrothermal_black_smokers",
+        "subterranean_drill_shaft",
+        "diamond_crystal_stratum",
+        "volcano_lava",
+        "molten_golden_inner_core"
+      ],
+      "hookPattern": "Villain captures Hero in claw-submarine (Villain eyes ARE the sub portholes) + right-edge vertical Depth Ruler (0 m -> 6,371 km) & 10-heart lives HUD",
+      "twistPattern": "Submarine morphs giant spinning drill cone below Mariana Trench; Hero glows as dynamic light source all the way to 6,371 km core, then rockets back to sunny tropical island"
+    },
+    {
+      "id": "Dbqp33f-v4Q",
+      "title": "Is Seed INVINCIBLE?",
+      "durationSec": 258,
+      "durationFormatted": "4:18",
+      "viewCount": 435599,
+      "likeCount": 1331,
+      "uploadDate": "20261102",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": "/home/antigravity/ballverse-studio/research/frames/harvest_Dbqp33f-v4Q_sheet.png",
+      "chapterCount": 15,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 20,
+          "durationSec": 20,
+          "title": "Seed is INVINCIBLE?"
+        },
+        {
+          "startSec": 20,
+          "endSec": 35,
+          "durationSec": 15,
+          "title": "Test 1: the pin"
+        },
+        {
+          "startSec": 35,
+          "endSec": 46,
+          "durationSec": 11,
+          "title": "Test 2: the drop hammer"
+        },
+        {
+          "startSec": 46,
+          "endSec": 64,
+          "durationSec": 18,
+          "title": "Test 3: the hydraulic press"
+        },
+        {
+          "startSec": 64,
+          "endSec": 80,
+          "durationSec": 16,
+          "title": "Off to sea"
+        },
+        {
+          "startSec": 80,
+          "endSec": 101,
+          "durationSec": 21,
+          "title": "Test 4: 11,000 m deep"
+        },
+        {
+          "startSec": 101,
+          "endSec": 118,
+          "durationSec": 17,
+          "title": "Test 5: a billion volts"
+        },
+        {
+          "startSec": 118,
+          "endSec": 129,
+          "durationSec": 11,
+          "title": "The volcano"
+        },
+        {
+          "startSec": 129,
+          "endSec": 151,
+          "durationSec": 22,
+          "title": "Test 6: the lava lake"
+        },
+        {
+          "startSec": 151,
+          "endSec": 169,
+          "durationSec": 18,
+          "title": "Test 7: the meteorite"
+        },
+        {
+          "startSec": 169,
+          "endSec": 191,
+          "durationSec": 22,
+          "title": "Test 8: the core of the Sun"
+        },
+        {
+          "startSec": 191,
+          "endSec": 213,
+          "durationSec": 22,
+          "title": "Test 9: the black hole"
+        },
+        {
+          "startSec": 213,
+          "endSec": 218,
+          "durationSec": 5,
+          "title": "The way back"
+        },
+        {
+          "startSec": 218,
+          "endSec": 248,
+          "durationSec": 30,
+          "title": "The real final test"
+        },
+        {
+          "startSec": 248,
+          "endSec": 258,
+          "durationSec": 10,
+          "title": "Final score"
+        }
+      ],
+      "archetype": "L6_ArmorBossRush",
+      "recommendedBallVerseTemplate": "T10_LongVsBossRush",
+      "sceneriesDetected": [
+        "wooden_workshop_hazard_press",
+        "ocean_harbor",
+        "stormy_lightning_sea",
+        "volcano_lava",
+        "lunar_meteor_crater",
+        "solar_core_inferno",
+        "deep_space_glass"
+      ],
+      "hookPattern": "Fighting-game dual HP bars (Hero 100 vs Villain 70) + right-edge vertical test checklist stamping red X marks on every failed lethal test",
+      "twistPattern": "Hero survives press, 11km abyss, 1B volts, lava, Sun core & Black Hole at 100/100 HP — then ONE tiny mosquito bite drops HP to 99 while Villain still suffers full K.O."
+    },
+    {
+      "id": "EN5ujtFIxak",
+      "title": "Seed Eats the ENTIRE Universe 🌌 From an Atom to 93 Billion Light-Years | Size Comparison",
+      "durationSec": 534,
+      "durationFormatted": "8:54",
+      "viewCount": 415784,
+      "likeCount": 2021,
+      "uploadDate": "20260921",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 12,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 41,
+          "durationSec": 41,
+          "title": "Microscopic"
+        },
+        {
+          "startSec": 41,
+          "endSec": 82,
+          "durationSec": 41,
+          "title": "Tiny"
+        },
+        {
+          "startSec": 82,
+          "endSec": 114,
+          "durationSec": 32,
+          "title": "Small"
+        },
+        {
+          "startSec": 114,
+          "endSec": 160,
+          "durationSec": 46,
+          "title": "Human"
+        },
+        {
+          "startSec": 160,
+          "endSec": 204,
+          "durationSec": 44,
+          "title": "Giant"
+        },
+        {
+          "startSec": 204,
+          "endSec": 239,
+          "durationSec": 35,
+          "title": "Skyscrapers"
+        },
+        {
+          "startSec": 239,
+          "endSec": 290,
+          "durationSec": 51,
+          "title": "Mountains"
+        },
+        {
+          "startSec": 290,
+          "endSec": 343,
+          "durationSec": 53,
+          "title": "Planets"
+        },
+        {
+          "startSec": 343,
+          "endSec": 397,
+          "durationSec": 54,
+          "title": "Stars"
+        },
+        {
+          "startSec": 397,
+          "endSec": 437,
+          "durationSec": 40,
+          "title": "Deep Space"
+        },
+        {
+          "startSec": 437,
+          "endSec": 474,
+          "durationSec": 37,
+          "title": "Galaxies"
+        },
+        {
+          "startSec": 474,
+          "endSec": 534,
+          "durationSec": 60,
+          "title": "The Universe"
+        }
+      ],
+      "archetype": "L3_SizeComparison",
+      "recommendedBallVerseTemplate": "T6_LongSizeComparison",
+      "sceneriesDetected": [
+        "laser_lab",
+        "deep_space_glass"
+      ],
+      "hookPattern": "Cold open (41s): 'Microscopic'",
+      "twistPattern": "Finale chapter (60s): 'The Universe'"
+    },
+    {
+      "id": "xmyfJE7062c",
+      "title": "Kevin Dropped Seed in EVERY Country 🌍 12 Countries, Seed Always Comes Back",
+      "durationSec": 606,
+      "durationFormatted": "10:06",
+      "viewCount": 391620,
+      "likeCount": 1511,
+      "uploadDate": "20261117",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 14,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 60,
+          "durationSec": 60,
+          "title": "Kevin's evil plan"
+        },
+        {
+          "startSec": 60,
+          "endSec": 103,
+          "durationSec": 43,
+          "title": "France"
+        },
+        {
+          "startSec": 103,
+          "endSec": 136,
+          "durationSec": 33,
+          "title": "United Kingdom"
+        },
+        {
+          "startSec": 136,
+          "endSec": 174,
+          "durationSec": 38,
+          "title": "Italy 🏛️"
+        },
+        {
+          "startSec": 174,
+          "endSec": 214,
+          "durationSec": 40,
+          "title": "Egypt"
+        },
+        {
+          "startSec": 214,
+          "endSec": 257,
+          "durationSec": 43,
+          "title": "USA"
+        },
+        {
+          "startSec": 257,
+          "endSec": 294,
+          "durationSec": 37,
+          "title": "India"
+        },
+        {
+          "startSec": 294,
+          "endSec": 335,
+          "durationSec": 41,
+          "title": "Mexico"
+        },
+        {
+          "startSec": 335,
+          "endSec": 367,
+          "durationSec": 32,
+          "title": "China"
+        },
+        {
+          "startSec": 367,
+          "endSec": 414,
+          "durationSec": 47,
+          "title": "Brazil ⛰️"
+        },
+        {
+          "startSec": 414,
+          "endSec": 452,
+          "durationSec": 38,
+          "title": "Japan"
+        },
+        {
+          "startSec": 452,
+          "endSec": 508,
+          "durationSec": 56,
+          "title": "Australia"
+        },
+        {
+          "startSec": 508,
+          "endSec": 566,
+          "durationSec": 58,
+          "title": "Antarctica"
+        },
+        {
+          "startSec": 566,
+          "endSec": 606,
+          "durationSec": 40,
+          "title": "Seed comes home"
+        }
+      ],
+      "archetype": "L2_12StagesHeist",
+      "recommendedBallVerseTemplate": "T5_Long12StagesHeist",
+      "sceneriesDetected": [
+        "desert_pyramids",
+        "antarctica_ice"
+      ],
+      "hookPattern": "Cold open (60s): 'Kevin's evil plan'",
+      "twistPattern": "Finale chapter (40s): 'Seed comes home'"
+    },
+    {
+      "id": "1Y8sKuRRFTM",
+      "title": "Seed Rides EVERY Theme Park Ride 🎢 From a Carousel to a Coaster Across the Universe, 10 Lives",
+      "durationSec": 534,
+      "durationFormatted": "8:54",
+      "viewCount": 378004,
+      "likeCount": 1371,
+      "uploadDate": "20261015",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": "/home/antigravity/ballverse-studio/research/frames/harvest_1Y8sKuRRFTM_sheet.png",
+      "chapterCount": 22,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "durationSec": 10,
+          "title": "Can Seed survive every ride?"
+        },
+        {
+          "startSec": 10,
+          "endSec": 32,
+          "durationSec": 22,
+          "title": "Ride 1: The Carousel (10 km/h)"
+        },
+        {
+          "startSec": 32,
+          "endSec": 55,
+          "durationSec": 23,
+          "title": "Ride 2: The Teacups (3 spins at once)"
+        },
+        {
+          "startSec": 55,
+          "endSec": 78,
+          "durationSec": 23,
+          "title": "Ride 3: Bumper Cars (161 km/h)"
+        },
+        {
+          "startSec": 78,
+          "endSec": 102,
+          "durationSec": 24,
+          "title": "Ride 4: The Swing Ride (140 m)"
+        },
+        {
+          "startSec": 102,
+          "endSec": 125,
+          "durationSec": 23,
+          "title": "Ride 5: The Pirate Ship (75°)"
+        },
+        {
+          "startSec": 125,
+          "endSec": 149,
+          "durationSec": 24,
+          "title": "Ride 6: The Log Flume (15 m drop)"
+        },
+        {
+          "startSec": 149,
+          "endSec": 174,
+          "durationSec": 25,
+          "title": "Ride 7: The Giant Wheel (250 m)"
+        },
+        {
+          "startSec": 174,
+          "endSec": 197,
+          "durationSec": 23,
+          "title": "Ride 8: The Drop Tower (145 m)"
+        },
+        {
+          "startSec": 197,
+          "endSec": 220,
+          "durationSec": 23,
+          "title": "Ride 9: The Water Slide (76 m)"
+        },
+        {
+          "startSec": 220,
+          "endSec": 244,
+          "durationSec": 24,
+          "title": "Ride 10: The Smiler (14 inversions)"
+        },
+        {
+          "startSec": 244,
+          "endSec": 267,
+          "durationSec": 23,
+          "title": "Ride 11: Top Thrill 2 (128 m)"
+        },
+        {
+          "startSec": 267,
+          "endSec": 291,
+          "durationSec": 24,
+          "title": "Ride 12: Formula Rossa (240 km/h)"
+        },
+        {
+          "startSec": 291,
+          "endSec": 316,
+          "durationSec": 25,
+          "title": "Ride 13: Falcons Flight (250 km/h)"
+        },
+        {
+          "startSec": 316,
+          "endSec": 341,
+          "durationSec": 25,
+          "title": "Ride 14: Kevin's Coaster: Through Everest (8,849 m)"
+        },
+        {
+          "startSec": 341,
+          "endSec": 367,
+          "durationSec": 26,
+          "title": "Ride 15: Kevin's Coaster: The Space Station (400 km)"
+        },
+        {
+          "startSec": 367,
+          "endSec": 393,
+          "durationSec": 26,
+          "title": "Ride 16: Kevin's Coaster: Around the Moon (384,400 km)"
+        },
+        {
+          "startSec": 393,
+          "endSec": 419,
+          "durationSec": 26,
+          "title": "Ride 17: Kevin's Coaster: Around the Sun (150,000,000 km)"
+        },
+        {
+          "startSec": 419,
+          "endSec": 445,
+          "durationSec": 26,
+          "title": "Ride 18: Kevin's Coaster: Saturn's Rings (1,400,000,000 km)"
+        },
+        {
+          "startSec": 445,
+          "endSec": 472,
+          "durationSec": 27,
+          "title": "Ride 19: Kevin's Coaster: The Milky Way (100,000 light-years)"
+        },
+        {
+          "startSec": 472,
+          "endSec": 502,
+          "durationSec": 30,
+          "title": "Ride 20: Kevin's Coaster: The Whole Universe (93 billion light-years)"
+        },
+        {
+          "startSec": 502,
+          "endSec": 534,
+          "durationSec": 32,
+          "title": "Bonus ride: Kevin"
+        }
+      ],
+      "archetype": "L1_10LivesGauntlet",
+      "recommendedBallVerseTemplate": "T4_Long10LivesGauntlet",
+      "sceneriesDetected": [
+        "sunny_village",
+        "theme_park_carousel_midway",
+        "giant_pirate_ship_pendulum",
+        "water_slide_splash_pool",
+        "multi_inversion_rollercoaster",
+        "everest_mountain_track",
+        "deep_space_glass",
+        "saturn_rings_cosmic_coaster"
+      ],
+      "hookPattern": "10s flash-forward to 'THE END OF THE UNIVERSE' coaster + dual circular magnifier zoom-callouts with white leader lines showing faces at cosmic zoom-out",
+      "twistPattern": "After surviving a 93-billion-light-year universal coaster, 'BONUS RIDE: KEVIN (1 km/h)' shows Villain turning dizzy green on a tiny coin-op spring horse kiddie ride"
+    },
+    {
+      "id": "MkUMqt-Nipo",
+      "title": "Seed Goes Trick-or-Treating 🎃 Every House Gives BIGGER Candy | Size Comparison",
+      "durationSec": 512,
+      "durationFormatted": "8:32",
+      "viewCount": 373501,
+      "likeCount": 1762,
+      "uploadDate": "20261011",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 16,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 8,
+          "durationSec": 8,
+          "title": "Trick or treat?"
+        },
+        {
+          "startSec": 8,
+          "endSec": 14,
+          "durationSec": 6,
+          "title": "Seed's Halloween night begins"
+        },
+        {
+          "startSec": 14,
+          "endSec": 31,
+          "durationSec": 17,
+          "title": "1 Candy Corn"
+        },
+        {
+          "startSec": 31,
+          "endSec": 47,
+          "durationSec": 16,
+          "title": "A Lollipop"
+        },
+        {
+          "startSec": 47,
+          "endSec": 64,
+          "durationSec": 17,
+          "title": "A Chocolate Bar"
+        },
+        {
+          "startSec": 64,
+          "endSec": 82,
+          "durationSec": 18,
+          "title": "A Caramel Apple"
+        },
+        {
+          "startSec": 82,
+          "endSec": 104,
+          "durationSec": 22,
+          "title": "A Full Candy Bucket"
+        },
+        {
+          "startSec": 104,
+          "endSec": 144,
+          "durationSec": 40,
+          "title": "The Heaviest Pumpkin Ever (1,279 kg)"
+        },
+        {
+          "startSec": 144,
+          "endSec": 184,
+          "durationSec": 40,
+          "title": "The World's Biggest Chocolate Bar (5,792 kg)"
+        },
+        {
+          "startSec": 184,
+          "endSec": 226,
+          "durationSec": 42,
+          "title": "A Truck Full of Candy Corn"
+        },
+        {
+          "startSec": 226,
+          "endSec": 274,
+          "durationSec": 48,
+          "title": "A Castle Moat Full of Gummies"
+        },
+        {
+          "startSec": 274,
+          "endSec": 324,
+          "durationSec": 50,
+          "title": "ALL the Halloween Candy in the USA"
+        },
+        {
+          "startSec": 324,
+          "endSec": 374,
+          "durationSec": 50,
+          "title": "ALL the Sugar on Earth"
+        },
+        {
+          "startSec": 374,
+          "endSec": 420,
+          "durationSec": 46,
+          "title": "A Candy COMET ☄️"
+        },
+        {
+          "startSec": 420,
+          "endSec": 482,
+          "durationSec": 62,
+          "title": "The Cookie MOON"
+        },
+        {
+          "startSec": 482,
+          "endSec": 512,
+          "durationSec": 30,
+          "title": "Seed becomes the NEW MOON"
+        }
+      ],
+      "archetype": "L3_SizeComparison",
+      "recommendedBallVerseTemplate": "T6_LongSizeComparison",
+      "sceneriesDetected": [
+        "sunny_village",
+        "ancient_temple",
+        "deep_space_glass",
+        "night_yard"
+      ],
+      "hookPattern": "Cold open (8s): 'Trick or treat?'",
+      "twistPattern": "Finale chapter (30s): 'Seed becomes the NEW MOON'"
+    },
+    {
+      "id": "B4yH488RR6Y",
+      "title": "Can Seed Beat 100 Levels of Kevin's Traps? 🪤 10 Lives | Every Level is HARDER",
+      "durationSec": 744,
+      "durationFormatted": "12:24",
+      "viewCount": 362596,
+      "likeCount": 1327,
+      "uploadDate": "20261005",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": "/home/antigravity/ballverse-studio/research/frames/harvest_B4yH488RR6Y_sheet.png",
+      "chapterCount": 12,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "durationSec": 10,
+          "title": "100 levels, 10 lives"
+        },
+        {
+          "startSec": 10,
+          "endSec": 77,
+          "durationSec": 67,
+          "title": "World 1: The Forest (levels 1-10)"
+        },
+        {
+          "startSec": 77,
+          "endSec": 146,
+          "durationSec": 69,
+          "title": "World 2: The Frozen Peaks (levels 11-20)"
+        },
+        {
+          "startSec": 146,
+          "endSec": 211,
+          "durationSec": 65,
+          "title": "World 3: The Lava Caves (levels 21-30)"
+        },
+        {
+          "startSec": 211,
+          "endSec": 279,
+          "durationSec": 68,
+          "title": "World 4: The Factory (levels 31-40)"
+        },
+        {
+          "startSec": 279,
+          "endSec": 358,
+          "durationSec": 79,
+          "title": "World 5: Kevin's Lab (levels 41-50)"
+        },
+        {
+          "startSec": 358,
+          "endSec": 420,
+          "durationSec": 62,
+          "title": "World 6: The Desert Tomb (levels 51-60)"
+        },
+        {
+          "startSec": 420,
+          "endSec": 494,
+          "durationSec": 74,
+          "title": "World 7: The Deep Ocean (levels 61-70)"
+        },
+        {
+          "startSec": 494,
+          "endSec": 566,
+          "durationSec": 72,
+          "title": "World 8: The City (levels 71-80)"
+        },
+        {
+          "startSec": 566,
+          "endSec": 640,
+          "durationSec": 74,
+          "title": "World 9: Outer Space (levels 81-90)"
+        },
+        {
+          "startSec": 640,
+          "endSec": 698,
+          "durationSec": 58,
+          "title": "World 10: Kevin's Lair (levels 91-100)"
+        },
+        {
+          "startSec": 698,
+          "endSec": 744,
+          "durationSec": 46,
+          "title": "Level 100: the final trap"
+        }
+      ],
+      "archetype": "L4_100TrapsEscape",
+      "recommendedBallVerseTemplate": "T7_Long100DoorsEscape",
+      "sceneriesDetected": [
+        "sunny_village",
+        "antarctica_ice",
+        "volcano_lava",
+        "concrete_vault",
+        "laser_lab",
+        "desert_pyramids",
+        "ocean_harbor",
+        "neon_cyber_city",
+        "deep_space_glass",
+        "furnace_boiler"
+      ],
+      "hookPattern": "10s challenge setup + 10-heart bar + 'NEW RECORD' top-right celebration pill + 100-bead 10-color biome progress bar at bottom",
+      "twistPattern": "10 distinct biomes (10 traps each) featuring boss vehicles (Mecha T-Rex in Desert, Crane Magnet in City, 'COPY x2' Photocopier in Lab, Giant Brick Phone in Ice) -> Level 100 final trap + comment CTA"
+    },
+    {
+      "id": "bgJa-GaYzVM",
+      "title": "Can Seed's Armor Survive 63 Weapons? 🛡️ From a Feather to the BIG BANG",
+      "durationSec": 486,
+      "durationFormatted": "8:06",
+      "viewCount": 341604,
+      "likeCount": 1762,
+      "uploadDate": "20260923",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": "/home/antigravity/ballverse-studio/research/frames/harvest_bgJa-GaYzVM_sheet.png",
+      "chapterCount": 14,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 107,
+          "durationSec": 107,
+          "title": "Act 1: The Garage (a feather…)"
+        },
+        {
+          "startSec": 107,
+          "endSec": 133,
+          "durationSec": 26,
+          "title": "The hydraulic press"
+        },
+        {
+          "startSec": 133,
+          "endSec": 183,
+          "durationSec": 50,
+          "title": "Act 2: The Construction Site"
+        },
+        {
+          "startSec": 183,
+          "endSec": 216,
+          "durationSec": 33,
+          "title": "Elephant, T-rex, whale…"
+        },
+        {
+          "startSec": 216,
+          "endSec": 236,
+          "durationSec": 20,
+          "title": "The Statue of Liberty"
+        },
+        {
+          "startSec": 236,
+          "endSec": 260,
+          "durationSec": 24,
+          "title": "The steamroller"
+        },
+        {
+          "startSec": 260,
+          "endSec": 310,
+          "durationSec": 50,
+          "title": "Act 3: The Military Base"
+        },
+        {
+          "startSec": 310,
+          "endSec": 326,
+          "durationSec": 16,
+          "title": "Tank & fighter jet"
+        },
+        {
+          "startSec": 326,
+          "endSec": 342,
+          "durationSec": 16,
+          "title": "The NUKE ☢️"
+        },
+        {
+          "startSec": 342,
+          "endSec": 378,
+          "durationSec": 36,
+          "title": "Act 4: Earth Orbit"
+        },
+        {
+          "startSec": 378,
+          "endSec": 396,
+          "durationSec": 18,
+          "title": "The Moon"
+        },
+        {
+          "startSec": 396,
+          "endSec": 434,
+          "durationSec": 38,
+          "title": "Act 5: Deep Space (Jupiter, the Sun…)"
+        },
+        {
+          "startSec": 434,
+          "endSec": 451,
+          "durationSec": 17,
+          "title": "Black hole & supernova"
+        },
+        {
+          "startSec": 451,
+          "endSec": 486,
+          "durationSec": 35,
+          "title": "THE BIG BANG"
+        }
+      ],
+      "archetype": "L6_ArmorBossRush",
+      "recommendedBallVerseTemplate": "T10_LongVsBossRush",
+      "sceneriesDetected": [
+        "garage_workbench_tools",
+        "construction_site_crane",
+        "desert_military_sunset_mesa",
+        "deep_space_glass",
+        "cosmic_web_big_bang"
+      ],
+      "hookPattern": "Hero bolted inside spherical steel armor with viewport window; Villain escalates across 5 distinct Act locations from a single feather to the Big Bang",
+      "twistPattern": "THE BIG BANG finally shatters the indestructible armor — revealing caption 'IT FINALLY BROKE... BUT SEED IS FINE ^^' as Hero smiles completely unharmed inside"
+    },
+    {
+      "id": "2yHBUUiAEaA",
+      "title": "Kevin SHRANK Seed Below the Planck Length 🔬 19 Levels, 10 Lives | Size Comparison",
+      "durationSec": 506,
+      "durationFormatted": "8:26",
+      "viewCount": 282175,
+      "likeCount": 1601,
+      "uploadDate": "20260929",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 21,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "durationSec": 10,
+          "title": "Kevin's shrink ray"
+        },
+        {
+          "startSec": 10,
+          "endSec": 35,
+          "durationSec": 25,
+          "title": "Level 1 — Sugar & Ants (1 mm)"
+        },
+        {
+          "startSec": 35,
+          "endSec": 59,
+          "durationSec": 24,
+          "title": "Level 2 — Dust Mites (0.3 mm)"
+        },
+        {
+          "startSec": 59,
+          "endSec": 84,
+          "durationSec": 25,
+          "title": "Level 3 — A Human Hair (0.1 mm)"
+        },
+        {
+          "startSec": 84,
+          "endSec": 108,
+          "durationSec": 24,
+          "title": "Level 4 — Pollen (30 µm)"
+        },
+        {
+          "startSec": 108,
+          "endSec": 133,
+          "durationSec": 25,
+          "title": "Level 5 — Inside Your Blood (8 µm)"
+        },
+        {
+          "startSec": 133,
+          "endSec": 157,
+          "durationSec": 24,
+          "title": "Level 6 — Bacteria (2 µm)"
+        },
+        {
+          "startSec": 157,
+          "endSec": 182,
+          "durationSec": 25,
+          "title": "Level 7 — Viruses (150 nm)"
+        },
+        {
+          "startSec": 182,
+          "endSec": 206,
+          "durationSec": 24,
+          "title": "Level 8 — Inside A Cell (20 nm)"
+        },
+        {
+          "startSec": 206,
+          "endSec": 231,
+          "durationSec": 25,
+          "title": "Level 9 — DNA (2 nm)"
+        },
+        {
+          "startSec": 231,
+          "endSec": 255,
+          "durationSec": 24,
+          "title": "Level 10 — Water Molecules (0.3 nm)"
+        },
+        {
+          "startSec": 255,
+          "endSec": 280,
+          "durationSec": 25,
+          "title": "Level 11 — An Atom (0.1 nm)"
+        },
+        {
+          "startSec": 280,
+          "endSec": 304,
+          "durationSec": 24,
+          "title": "Level 12 — A Uranium Nucleus (10⁻¹⁴ m)"
+        },
+        {
+          "startSec": 304,
+          "endSec": 329,
+          "durationSec": 25,
+          "title": "Level 13 — Inside A Proton (10⁻¹⁵ m)"
+        },
+        {
+          "startSec": 329,
+          "endSec": 353,
+          "durationSec": 24,
+          "title": "Level 14 — Quarks (10⁻¹⁸ m)"
+        },
+        {
+          "startSec": 353,
+          "endSec": 378,
+          "durationSec": 25,
+          "title": "Level 15 — An Electron (10⁻²¹ m)"
+        },
+        {
+          "startSec": 378,
+          "endSec": 402,
+          "durationSec": 24,
+          "title": "Level 16 — The Great Desert (10⁻²⁴ m)"
+        },
+        {
+          "startSec": 402,
+          "endSec": 427,
+          "durationSec": 25,
+          "title": "Level 17 — Virtual Particles (10⁻²⁸ m)"
+        },
+        {
+          "startSec": 427,
+          "endSec": 451,
+          "durationSec": 24,
+          "title": "Level 18 — Strings (10⁻³⁴ m)"
+        },
+        {
+          "startSec": 451,
+          "endSec": 476,
+          "durationSec": 25,
+          "title": "Level 19 — The Planck Length (1.6 × 10⁻³⁵ m)"
+        },
+        {
+          "startSec": 476,
+          "endSec": 506,
+          "durationSec": 30,
+          "title": "Below the Planck length…"
+        }
+      ],
+      "archetype": "L1_10LivesGauntlet",
+      "recommendedBallVerseTemplate": "T4_Long10LivesGauntlet",
+      "sceneriesDetected": [
+        "laser_lab",
+        "desert_pyramids"
+      ],
+      "hookPattern": "Cold open (10s): 'Kevin's shrink ray'",
+      "twistPattern": "Finale chapter (30s): 'Below the Planck length…'"
+    },
+    {
+      "id": "uQ-LkBEZHEM",
+      "title": "How FAST Can Seed Go? 🚀 18 Levels from a Snail to the Speed of Light, 10 Lives | Speed Comparison",
+      "durationSec": 618,
+      "durationFormatted": "10:18",
+      "viewCount": 272354,
+      "likeCount": 1554,
+      "uploadDate": "20261003",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 20,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 15,
+          "durationSec": 15,
+          "title": "The challenge"
+        },
+        {
+          "startSec": 15,
+          "endSec": 35,
+          "durationSec": 20,
+          "title": "0.05 km/h — A Snail"
+        },
+        {
+          "startSec": 35,
+          "endSec": 61,
+          "durationSec": 26,
+          "title": "20 km/h — A Skateboard"
+        },
+        {
+          "startSec": 61,
+          "endSec": 88,
+          "durationSec": 27,
+          "title": "45 km/h — A Racing Bike"
+        },
+        {
+          "startSec": 88,
+          "endSec": 119,
+          "durationSec": 31,
+          "title": "112 km/h — A Cheetah"
+        },
+        {
+          "startSec": 119,
+          "endSec": 153,
+          "durationSec": 34,
+          "title": "372 km/h — A Formula 1"
+        },
+        {
+          "startSec": 153,
+          "endSec": 184,
+          "durationSec": 31,
+          "title": "603 km/h — The Fastest Train Ever (Maglev)"
+        },
+        {
+          "startSec": 184,
+          "endSec": 215,
+          "durationSec": 31,
+          "title": "1,228 km/h — Thrust SSC, Faster Than Sound"
+        },
+        {
+          "startSec": 215,
+          "endSec": 247,
+          "durationSec": 32,
+          "title": "2,180 km/h — The Concorde"
+        },
+        {
+          "startSec": 247,
+          "endSec": 278,
+          "durationSec": 31,
+          "title": "3,530 km/h — The SR-71 Blackbird"
+        },
+        {
+          "startSec": 278,
+          "endSec": 310,
+          "durationSec": 32,
+          "title": "7,274 km/h — The X-15 Rocket Plane"
+        },
+        {
+          "startSec": 310,
+          "endSec": 341,
+          "durationSec": 31,
+          "title": "27,600 km/h — An Orbit Around Earth"
+        },
+        {
+          "startSec": 341,
+          "endSec": 372,
+          "durationSec": 31,
+          "title": "39,897 km/h — Apollo 10, the Fastest Humans"
+        },
+        {
+          "startSec": 372,
+          "endSec": 404,
+          "durationSec": 32,
+          "title": "58,536 km/h — New Horizons"
+        },
+        {
+          "startSec": 404,
+          "endSec": 437,
+          "durationSec": 33,
+          "title": "692,000 km/h — The Parker Solar Probe"
+        },
+        {
+          "startSec": 437,
+          "endSec": 469,
+          "durationSec": 32,
+          "title": "215,850,000 km/h — A Laser Sail"
+        },
+        {
+          "startSec": 469,
+          "endSec": 500,
+          "durationSec": 31,
+          "title": "971,330,000 km/h — An Antimatter Rocket"
+        },
+        {
+          "startSec": 500,
+          "endSec": 531,
+          "durationSec": 31,
+          "title": "1,079,252,839 km/h — 99.9999991% of Light"
+        },
+        {
+          "startSec": 531,
+          "endSec": 565,
+          "durationSec": 34,
+          "title": "1,079,252,849 km/h — The Speed of Light"
+        },
+        {
+          "startSec": 565,
+          "endSec": 618,
+          "durationSec": 53,
+          "title": "The finish line"
+        }
+      ],
+      "archetype": "L1_10LivesGauntlet",
+      "recommendedBallVerseTemplate": "T4_Long10LivesGauntlet",
+      "sceneriesDetected": [
+        "sunny_village",
+        "laser_lab",
+        "neon_cyber_city",
+        "deep_space_glass"
+      ],
+      "hookPattern": "Cold open (15s): 'The challenge'",
+      "twistPattern": "Finale chapter (53s): 'The finish line'"
+    },
+    {
+      "id": "wRmKEqR1YaQ",
+      "title": "Seed vs Kevin: Who Eats BEYOND Absolute Infinity First? ♾️ | Size Comparison",
+      "durationSec": 510,
+      "durationFormatted": "8:30",
+      "viewCount": 243566,
+      "likeCount": 2543,
+      "uploadDate": "20260927",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 8,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "durationSec": 10,
+          "title": "You asked for it: the race begins"
+        },
+        {
+          "startSec": 10,
+          "endSec": 85,
+          "durationSec": 75,
+          "title": "Level 8: The Boxes"
+        },
+        {
+          "startSec": 85,
+          "endSec": 163,
+          "durationSec": 78,
+          "title": "Level 9: The Unknown"
+        },
+        {
+          "startSec": 163,
+          "endSec": 238,
+          "durationSec": 75,
+          "title": "Level 10: The Ends"
+        },
+        {
+          "startSec": 238,
+          "endSec": 314,
+          "durationSec": 76,
+          "title": "Level 11: Beyond Logic"
+        },
+        {
+          "startSec": 314,
+          "endSec": 392,
+          "durationSec": 78,
+          "title": "Level 12: The Story"
+        },
+        {
+          "startSec": 392,
+          "endSec": 470,
+          "durationSec": 78,
+          "title": "Level 13: The Fourth Wall"
+        },
+        {
+          "startSec": 470,
+          "endSec": 510,
+          "durationSec": 40,
+          "title": "The final bite"
+        }
+      ],
+      "archetype": "L3_SizeComparison",
+      "recommendedBallVerseTemplate": "T6_LongSizeComparison",
+      "sceneriesDetected": [
+        "gravity_chamber"
+      ],
+      "hookPattern": "Cold open (10s): 'You asked for it: the race begins'",
+      "twistPattern": "Finale chapter (40s): 'The final bite'"
+    },
+    {
+      "id": "G0vwFgb2q48",
+      "title": "What's INSIDE Kevin's HEAD? 🧠 Seed Breaks Into 12 Rooms",
+      "durationSec": 583,
+      "durationFormatted": "9:43",
+      "viewCount": 235437,
+      "likeCount": 895,
+      "uploadDate": "20261120",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": "/home/antigravity/ballverse-studio/research/frames/harvest_G0vwFgb2q48_sheet.png",
+      "chapterCount": 14,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 64,
+          "durationSec": 64,
+          "title": "Kevin's secret plan"
+        },
+        {
+          "startSec": 64,
+          "endSec": 97,
+          "durationSec": 33,
+          "title": "Room 1 — The Nerves"
+        },
+        {
+          "startSec": 97,
+          "endSec": 124,
+          "durationSec": 27,
+          "title": "Room 2 — Brain Waves"
+        },
+        {
+          "startSec": 124,
+          "endSec": 155,
+          "durationSec": 31,
+          "title": "Room 3 — The Sleep Room"
+        },
+        {
+          "startSec": 155,
+          "endSec": 214,
+          "durationSec": 59,
+          "title": "Room 4 — The Bad Ideas Factory"
+        },
+        {
+          "startSec": 214,
+          "endSec": 237,
+          "durationSec": 23,
+          "title": "Room 5 — The Anger Boiler"
+        },
+        {
+          "startSec": 237,
+          "endSec": 267,
+          "durationSec": 30,
+          "title": "Room 6 — The Thinking Gears"
+        },
+        {
+          "startSec": 267,
+          "endSec": 325,
+          "durationSec": 58,
+          "title": "Room 7 — The Memories"
+        },
+        {
+          "startSec": 325,
+          "endSec": 357,
+          "durationSec": 32,
+          "title": "Room 8 — The Dream Theater"
+        },
+        {
+          "startSec": 357,
+          "endSec": 385,
+          "durationSec": 28,
+          "title": "Room 9 — The Fear Room"
+        },
+        {
+          "startSec": 385,
+          "endSec": 445,
+          "durationSec": 60,
+          "title": "Room 10 — The Secrets"
+        },
+        {
+          "startSec": 445,
+          "endSec": 489,
+          "durationSec": 44,
+          "title": "Room 11 — The Master Plan"
+        },
+        {
+          "startSec": 489,
+          "endSec": 511,
+          "durationSec": 22,
+          "title": "Room 12 — The Control Room"
+        },
+        {
+          "startSec": 511,
+          "endSec": 583,
+          "durationSec": 72,
+          "title": "Seed takes control"
+        }
+      ],
+      "archetype": "L2_12StagesHeist",
+      "recommendedBallVerseTemplate": "T5_Long12StagesHeist",
+      "sceneriesDetected": [
+        "laser_lab",
+        "oscilloscope_crt_grid",
+        "gravity_chamber",
+        "furnace_boiler",
+        "steampunk_bronze_gears",
+        "mahogany_memory_library",
+        "velvet_curtain_dream_theater",
+        "spotlight_fear_projector",
+        "treasure_vault",
+        "chalkboard_blueprint_room",
+        "crimson_control_throne"
+      ],
+      "hookPattern": "64s narrative prologue with Villain's brain-helmet chair; Hero rides a brass-and-gold elevator between 12 thematic psychological rooms with hanging red lamp cones",
+      "twistPattern": "Room 7 (Memories) & Room 10 (Secrets) expand to ~60s emotional/lore beats; in Room 12 Hero hijacks the brain control console for a 72s comedy puppet-master finale"
+    },
+    {
+      "id": "cWgL3tWSr7I",
+      "title": "Seed vs the ENTIRE Universe 2 🌌 30 NEW Worlds, 10 Lives | Size Comparison",
+      "durationSec": 483,
+      "durationFormatted": "8:03",
+      "viewCount": 234961,
+      "likeCount": 1313,
+      "uploadDate": "20261007",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 10,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 17,
+          "durationSec": 17,
+          "title": "Life 1 — Seed"
+        },
+        {
+          "startSec": 17,
+          "endSec": 41,
+          "durationSec": 24,
+          "title": "Life 2 — Enceladus Seed"
+        },
+        {
+          "startSec": 41,
+          "endSec": 66,
+          "durationSec": 25,
+          "title": "Life 3 — Sirius B Seed"
+        },
+        {
+          "startSec": 66,
+          "endSec": 99,
+          "durationSec": 33,
+          "title": "Life 4 — Lava Seed (the diamond planet)"
+        },
+        {
+          "startSec": 99,
+          "endSec": 136,
+          "durationSec": 37,
+          "title": "Life 5 — TRAPPIST Seed"
+        },
+        {
+          "startSec": 136,
+          "endSec": 176,
+          "durationSec": 40,
+          "title": "Life 6 — Alpha Centauri Seed"
+        },
+        {
+          "startSec": 176,
+          "endSec": 228,
+          "durationSec": 52,
+          "title": "Life 7 — R136a1 Seed"
+        },
+        {
+          "startSec": 228,
+          "endSec": 293,
+          "durationSec": 65,
+          "title": "Life 8 — WOH G64 Seed"
+        },
+        {
+          "startSec": 293,
+          "endSec": 375,
+          "durationSec": 82,
+          "title": "Life 9 — Milky Way Seed"
+        },
+        {
+          "startSec": 375,
+          "endSec": 483,
+          "durationSec": 108,
+          "title": "Life 10 — Laniakea Seed"
+        }
+      ],
+      "archetype": "L1_10LivesGauntlet",
+      "recommendedBallVerseTemplate": "T4_Long10LivesGauntlet",
+      "sceneriesDetected": [
+        "treasure_vault",
+        "volcano_lava",
+        "deep_space_glass"
+      ],
+      "hookPattern": "Cold open (17s): 'Life 1 — Seed'",
+      "twistPattern": "Finale chapter (108s): 'Life 10 — Laniakea Seed'"
+    },
+    {
+      "id": "4uoqbeayeLs",
+      "title": "How HEAVY Can Seed Lift? 🏋️ 20 Levels from a Feather to a Black Hole, 10 Lives | Weight Comparison",
+      "durationSec": 527,
+      "durationFormatted": "8:47",
+      "viewCount": 230095,
+      "likeCount": 1117,
+      "uploadDate": "20261013",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 22,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "durationSec": 10,
+          "title": "How heavy can Seed lift?"
+        },
+        {
+          "startSec": 10,
+          "endSec": 30,
+          "durationSec": 20,
+          "title": "Level 1: A Feather (less than 1 g)"
+        },
+        {
+          "startSec": 30,
+          "endSec": 50,
+          "durationSec": 20,
+          "title": "Level 2: An Apple (200 g)"
+        },
+        {
+          "startSec": 50,
+          "endSec": 71,
+          "durationSec": 21,
+          "title": "Level 3: A Bowling Ball (7.26 kg)"
+        },
+        {
+          "startSec": 71,
+          "endSec": 95,
+          "durationSec": 24,
+          "title": "Level 4: A Grand Piano (480 kg)"
+        },
+        {
+          "startSec": 95,
+          "endSec": 117,
+          "durationSec": 22,
+          "title": "Level 5: The World Record Deadlift (501 kg)"
+        },
+        {
+          "startSec": 117,
+          "endSec": 139,
+          "durationSec": 22,
+          "title": "Level 6: A Car (1,500 kg)"
+        },
+        {
+          "startSec": 139,
+          "endSec": 163,
+          "durationSec": 24,
+          "title": "Level 7: An African Elephant (6,000 kg)"
+        },
+        {
+          "startSec": 163,
+          "endSec": 185,
+          "durationSec": 22,
+          "title": "Level 8: A T. rex (9,000 kg)"
+        },
+        {
+          "startSec": 185,
+          "endSec": 209,
+          "durationSec": 24,
+          "title": "Level 9: A Blue Whale (150,000 kg)"
+        },
+        {
+          "startSec": 209,
+          "endSec": 232,
+          "durationSec": 23,
+          "title": "Level 10: A Boeing 747 (180,000 kg)"
+        },
+        {
+          "startSec": 232,
+          "endSec": 255,
+          "durationSec": 23,
+          "title": "Level 11: The Eiffel Tower (10,100,000 kg)"
+        },
+        {
+          "startSec": 255,
+          "endSec": 279,
+          "durationSec": 24,
+          "title": "Level 12: The Titanic (52,310,000 kg)"
+        },
+        {
+          "startSec": 279,
+          "endSec": 303,
+          "durationSec": 24,
+          "title": "Level 13: The Empire State Building (331,000,000 kg)"
+        },
+        {
+          "startSec": 303,
+          "endSec": 327,
+          "durationSec": 24,
+          "title": "Level 14: The Great Pyramid (6 billion kg)"
+        },
+        {
+          "startSec": 327,
+          "endSec": 352,
+          "durationSec": 25,
+          "title": "Level 15: A Teaspoon of Neutron Star (1 trillion kg)"
+        },
+        {
+          "startSec": 352,
+          "endSec": 378,
+          "durationSec": 26,
+          "title": "Level 16: Mount Everest (161 trillion kg)"
+        },
+        {
+          "startSec": 378,
+          "endSec": 405,
+          "durationSec": 27,
+          "title": "Level 17: The Moon (73.4 sextillion kg)"
+        },
+        {
+          "startSec": 405,
+          "endSec": 434,
+          "durationSec": 29,
+          "title": "Level 18: The Earth (5.97 septillion kg)"
+        },
+        {
+          "startSec": 434,
+          "endSec": 460,
+          "durationSec": 26,
+          "title": "Level 19: The Sun (1.99 nonillion kg)"
+        },
+        {
+          "startSec": 460,
+          "endSec": 490,
+          "durationSec": 30,
+          "title": "Level 20: A Black Hole (Sagittarius A*) (7.96 undecillion kg)"
+        },
+        {
+          "startSec": 490,
+          "endSec": 527,
+          "durationSec": 37,
+          "title": "Level 21: Kevin"
+        }
+      ],
+      "archetype": "L1_10LivesGauntlet",
+      "recommendedBallVerseTemplate": "T4_Long10LivesGauntlet",
+      "sceneriesDetected": [
+        "sunny_village",
+        "gravity_chamber",
+        "desert_pyramids",
+        "ocean_harbor",
+        "antarctica_ice",
+        "deep_space_glass"
+      ],
+      "hookPattern": "Cold open (10s): 'How heavy can Seed lift?'",
+      "twistPattern": "Finale chapter (37s): 'Level 21: Kevin'"
+    },
+    {
+      "id": "-5LuVndltks",
+      "title": "Seed Eats 20 CRAZY Recipes 🍪 Every Recipe Does MORE Damage",
+      "durationSec": 488,
+      "durationFormatted": "8:08",
+      "viewCount": 205977,
+      "likeCount": 1018,
+      "uploadDate": "20261021",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 20,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 12,
+          "durationSec": 12,
+          "title": "1 A Cookie"
+        },
+        {
+          "startSec": 12,
+          "endSec": 34,
+          "durationSec": 22,
+          "title": "2 Spicy Chili Croissant 🌶️"
+        },
+        {
+          "startSec": 34,
+          "endSec": 57,
+          "durationSec": 23,
+          "title": "3 Ice Cream Sundae"
+        },
+        {
+          "startSec": 57,
+          "endSec": 79,
+          "durationSec": 22,
+          "title": "4 Soda + Mints"
+        },
+        {
+          "startSec": 79,
+          "endSec": 107,
+          "durationSec": 28,
+          "title": "5 Popcorn Kernels"
+        },
+        {
+          "startSec": 107,
+          "endSec": 132,
+          "durationSec": 25,
+          "title": "6 Honey Cake"
+        },
+        {
+          "startSec": 132,
+          "endSec": 153,
+          "durationSec": 21,
+          "title": "7 Giant Jelly"
+        },
+        {
+          "startSec": 153,
+          "endSec": 175,
+          "durationSec": 22,
+          "title": "8 Triple Espresso"
+        },
+        {
+          "startSec": 175,
+          "endSec": 195,
+          "durationSec": 20,
+          "title": "9 Sour Candy"
+        },
+        {
+          "startSec": 195,
+          "endSec": 226,
+          "durationSec": 31,
+          "title": "10 Bubble Gum"
+        },
+        {
+          "startSec": 226,
+          "endSec": 250,
+          "durationSec": 24,
+          "title": "11 Cheesy Pizza"
+        },
+        {
+          "startSec": 250,
+          "endSec": 273,
+          "durationSec": 23,
+          "title": "12 Garlic Bread"
+        },
+        {
+          "startSec": 273,
+          "endSec": 297,
+          "durationSec": 24,
+          "title": "13 Wasabi Macaron"
+        },
+        {
+          "startSec": 297,
+          "endSec": 321,
+          "durationSec": 24,
+          "title": "14 Cotton Candy"
+        },
+        {
+          "startSec": 321,
+          "endSec": 353,
+          "durationSec": 32,
+          "title": "15 Hot Chocolate"
+        },
+        {
+          "startSec": 353,
+          "endSec": 379,
+          "durationSec": 26,
+          "title": "16 Bread Dough"
+        },
+        {
+          "startSec": 379,
+          "endSec": 404,
+          "durationSec": 25,
+          "title": "17 Rocket Popsicle"
+        },
+        {
+          "startSec": 404,
+          "endSec": 429,
+          "durationSec": 25,
+          "title": "18 Black Pepper"
+        },
+        {
+          "startSec": 429,
+          "endSec": 456,
+          "durationSec": 27,
+          "title": "19 Wedding Cake"
+        },
+        {
+          "startSec": 456,
+          "endSec": 488,
+          "durationSec": 32,
+          "title": "20 The Giant Cookie"
+        }
+      ],
+      "archetype": "L3_SizeComparison",
+      "recommendedBallVerseTemplate": "T6_LongSizeComparison",
+      "sceneriesDetected": [
+        "sunny_village",
+        "furnace_boiler",
+        "antarctica_ice",
+        "deep_space_glass"
+      ],
+      "hookPattern": "Cold open (12s): '1 A Cookie'",
+      "twistPattern": "Finale chapter (32s): '20 The Giant Cookie'"
+    },
+    {
+      "id": "TOPzb5x9BdM",
+      "title": "Seed vs 40 Minecraft Mobs 🐉 He Gets STRONGER Every Time He Dies",
+      "durationSec": 497,
+      "durationFormatted": "8:17",
+      "viewCount": 173716,
+      "likeCount": 925,
+      "uploadDate": "20260917",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": "/home/antigravity/ballverse-studio/research/frames/harvest_TOPzb5x9BdM_sheet.png",
+      "chapterCount": 10,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 17,
+          "durationSec": 17,
+          "title": "Run 1 - No Armor"
+        },
+        {
+          "startSec": 17,
+          "endSec": 43,
+          "durationSec": 26,
+          "title": "Run 2 - Leather Armor"
+        },
+        {
+          "startSec": 43,
+          "endSec": 72,
+          "durationSec": 29,
+          "title": "Run 3 - Golden Armor"
+        },
+        {
+          "startSec": 72,
+          "endSec": 113,
+          "durationSec": 41,
+          "title": "Run 4 - Chainmail Armor"
+        },
+        {
+          "startSec": 113,
+          "endSec": 159,
+          "durationSec": 46,
+          "title": "Run 5 - Iron Armor"
+        },
+        {
+          "startSec": 159,
+          "endSec": 211,
+          "durationSec": 52,
+          "title": "Run 6 - Diamond Armor"
+        },
+        {
+          "startSec": 211,
+          "endSec": 269,
+          "durationSec": 58,
+          "title": "Run 7 - Enchanted Diamond"
+        },
+        {
+          "startSec": 269,
+          "endSec": 334,
+          "durationSec": 65,
+          "title": "Run 8 - Netherite Armor"
+        },
+        {
+          "startSec": 334,
+          "endSec": 413,
+          "durationSec": 79,
+          "title": "Run 9 - Enchanted Netherite"
+        },
+        {
+          "startSec": 413,
+          "endSec": 497,
+          "durationSec": 84,
+          "title": "Run 10 - GOD ARMOR vs the Ender Dragon"
+        }
+      ],
+      "archetype": "L6_ArmorBossRush",
+      "recommendedBallVerseTemplate": "T10_LongVsBossRush",
+      "sceneriesDetected": [
+        "dark_matte_roguelite_arena",
+        "grass_block_horizon",
+        "crimson_nether_arena",
+        "obsidian_boss_void"
+      ],
+      "hookPattern": "Roguelite death-makes-you-stronger loop: Run 1 starts weak (17s) -> dramatic 'BURIED BY...' crimson card -> between-run armor upgrade & power pip bar",
+      "twistPattern": "Exponentially lengthening runs (17s -> 84s) culminate in Run 10 God Armor sweeping all 40 bosses -> cliffhanger card 'HE BEAT THEM ALL. KEVIN IS NEXT.'"
+    },
+    {
+      "id": "2DX_EH1bPW8",
+      "title": "Kevin's $1 vs $1,000,000 HAUNTED HOUSE 🎃",
+      "durationSec": 487,
+      "durationFormatted": "8:07",
+      "viewCount": 170000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only_bot_wall",
+      "contactSheetPath": null,
+      "chapterCount": 0,
+      "chapters": [],
+      "archetype": "L5_StoryAdventureMovie",
+      "recommendedBallVerseTemplate": "T9_LongStoryAdventureMovie",
+      "sceneriesDetected": [
+        "sunny_village",
+        "treasure_vault",
+        "night_yard"
+      ],
+      "hookPattern": "Title question/rule hook: 'Kevin's $1 vs $1,000,000 HAUNTED HOUSE 🎃'",
+      "twistPattern": "Escalation finale payoff"
+    },
+    {
+      "id": "zTDthpU8Fp4",
+      "title": "Seed & Kevin's Haunted House 🎃 1 Hour of Cozy Spooky Halloween Music",
+      "durationSec": 3642,
+      "durationFormatted": "60:42",
+      "viewCount": 165610,
+      "likeCount": 908,
+      "uploadDate": "20261014",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 15,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 249,
+          "durationSec": 249,
+          "title": "Welcome to Kevin's Haunted House"
+        },
+        {
+          "startSec": 249,
+          "endSec": 508,
+          "durationSec": 259,
+          "title": "Pumpkin Patch Lullaby"
+        },
+        {
+          "startSec": 508,
+          "endSec": 745,
+          "durationSec": 237,
+          "title": "Kevin's Midnight Snack"
+        },
+        {
+          "startSec": 745,
+          "endSec": 982,
+          "durationSec": 237,
+          "title": "Seed Can't Sleep"
+        },
+        {
+          "startSec": 982,
+          "endSec": 1219,
+          "durationSec": 237,
+          "title": "Trick or Treat, Little Seed"
+        },
+        {
+          "startSec": 1219,
+          "endSec": 1468,
+          "durationSec": 249,
+          "title": "The Moon Is Watching"
+        },
+        {
+          "startSec": 1468,
+          "endSec": 1692,
+          "durationSec": 224,
+          "title": "Ghosts in the Attic"
+        },
+        {
+          "startSec": 1692,
+          "endSec": 1941,
+          "durationSec": 249,
+          "title": "Bubble Bubble, Little Cauldron"
+        },
+        {
+          "startSec": 1941,
+          "endSec": 2190,
+          "durationSec": 249,
+          "title": "Don't Be Scared, Seed"
+        },
+        {
+          "startSec": 2190,
+          "endSec": 2413,
+          "durationSec": 223,
+          "title": "Skeleton Tea Party"
+        },
+        {
+          "startSec": 2413,
+          "endSec": 2662,
+          "durationSec": 249,
+          "title": "Candles in the Library"
+        },
+        {
+          "startSec": 2662,
+          "endSec": 2911,
+          "durationSec": 249,
+          "title": "Kevin Lost His Flashlight"
+        },
+        {
+          "startSec": 2911,
+          "endSec": 3160,
+          "durationSec": 249,
+          "title": "Fireplace Stories"
+        },
+        {
+          "startSec": 3160,
+          "endSec": 3384,
+          "durationSec": 224,
+          "title": "Sleepy Spiders"
+        },
+        {
+          "startSec": 3384,
+          "endSec": 3642,
+          "durationSec": 258,
+          "title": "Goodnight, Haunted House"
+        }
+      ],
+      "archetype": "L9_AmbientLoop",
+      "recommendedBallVerseTemplate": "T9_LongStoryAdventureMovie",
+      "sceneriesDetected": [
+        "sunny_village",
+        "laser_lab",
+        "furnace_boiler",
+        "deep_space_glass",
+        "night_yard"
+      ],
+      "hookPattern": "Cold open (249s): 'Welcome to Kevin's Haunted House'",
+      "twistPattern": "Finale chapter (258s): 'Goodnight, Haunted House'"
+    },
+    {
+      "id": "CabrOyCu4FM",
+      "title": "Seed Eats Food from EVERY ERA ⏳ Every Bite He Gets BIGGER | Size Comparison",
+      "durationSec": 482,
+      "durationFormatted": "8:02",
+      "viewCount": 161212,
+      "likeCount": 806,
+      "uploadDate": "20261019",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 18,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 13,
+          "durationSec": 13,
+          "title": "Seed's time machine adventure"
+        },
+        {
+          "startSec": 13,
+          "endSec": 39,
+          "durationSec": 26,
+          "title": "10,000 BC · Wild Berries"
+        },
+        {
+          "startSec": 39,
+          "endSec": 66,
+          "durationSec": 27,
+          "title": "6,000 BC · Wild Honey"
+        },
+        {
+          "startSec": 66,
+          "endSec": 93,
+          "durationSec": 27,
+          "title": "2,000 BC · The Oldest Noodles"
+        },
+        {
+          "startSec": 93,
+          "endSec": 121,
+          "durationSec": 28,
+          "title": "1,500 BC · Honey Cakes"
+        },
+        {
+          "startSec": 121,
+          "endSec": 148,
+          "durationSec": 27,
+          "title": "160 BC · Roman Cheesecake"
+        },
+        {
+          "startSec": 148,
+          "endSec": 176,
+          "durationSec": 28,
+          "title": "1300 · Gingerbread"
+        },
+        {
+          "startSec": 176,
+          "endSec": 204,
+          "durationSec": 28,
+          "title": "1500 · Hot Chocolate"
+        },
+        {
+          "startSec": 204,
+          "endSec": 233,
+          "durationSec": 29,
+          "title": "1690s · Italian Ice Cream"
+        },
+        {
+          "startSec": 233,
+          "endSec": 260,
+          "durationSec": 27,
+          "title": "1853 · Potato Chips"
+        },
+        {
+          "startSec": 260,
+          "endSec": 289,
+          "durationSec": 29,
+          "title": "1904 · Cotton Candy"
+        },
+        {
+          "startSec": 289,
+          "endSec": 317,
+          "durationSec": 28,
+          "title": "1905 · The First Popsicle"
+        },
+        {
+          "startSec": 317,
+          "endSec": 345,
+          "durationSec": 28,
+          "title": "1938 · The First Chocolate Chip Cookie"
+        },
+        {
+          "startSec": 345,
+          "endSec": 374,
+          "durationSec": 29,
+          "title": "1950s · A Pool of Milkshake"
+        },
+        {
+          "startSec": 374,
+          "endSec": 404,
+          "durationSec": 30,
+          "title": "2023 · A Stadium of Pizza"
+        },
+        {
+          "startSec": 404,
+          "endSec": 436,
+          "durationSec": 32,
+          "title": "3000 · A City-Sized Cookie"
+        },
+        {
+          "startSec": 436,
+          "endSec": 454,
+          "durationSec": 18,
+          "title": "Kevin's LAST cookie…"
+        },
+        {
+          "startSec": 454,
+          "endSec": 482,
+          "durationSec": 28,
+          "title": "Where did Kevin land?"
+        }
+      ],
+      "archetype": "L3_SizeComparison",
+      "recommendedBallVerseTemplate": "T6_LongSizeComparison",
+      "sceneriesDetected": [
+        "sunny_village",
+        "furnace_boiler",
+        "desert_pyramids",
+        "ancient_temple",
+        "antarctica_ice",
+        "neon_cyber_city"
+      ],
+      "hookPattern": "Cold open (13s): 'Seed's time machine adventure'",
+      "twistPattern": "Finale chapter (28s): 'Where did Kevin land?'"
+    },
+    {
+      "id": "lZ2DLWmcJn8",
+      "title": "Kevin vs Seed: 10 ROUNDS 🏆 (Kevin cheats in EVERY round!)",
+      "durationSec": 487,
+      "durationFormatted": "8:07",
+      "viewCount": 161000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only_bot_wall",
+      "contactSheetPath": null,
+      "chapterCount": 0,
+      "chapters": [],
+      "archetype": "L5_StoryAdventureMovie",
+      "recommendedBallVerseTemplate": "T9_LongStoryAdventureMovie",
+      "sceneriesDetected": [
+        "sunny_village",
+        "deep_space_glass"
+      ],
+      "hookPattern": "Title question/rule hook: 'Kevin vs Seed: 10 ROUNDS 🏆 (Kevin cheats in EVERY round!)'",
+      "twistPattern": "Escalation finale payoff"
+    },
+    {
+      "id": "FkZObbGsftg",
+      "title": "Kevin Made Seed SNEEZE… He Sucked Up the ENTIRE Universe 🤧 | Size Comparison",
+      "durationSec": 501,
+      "durationFormatted": "8:21",
+      "viewCount": 160182,
+      "likeCount": 736,
+      "uploadDate": "20261023",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 15,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 78,
+          "durationSec": 78,
+          "title": "Kevin's tickle machine"
+        },
+        {
+          "startSec": 78,
+          "endSec": 115,
+          "durationSec": 37,
+          "title": "Kevin's HOUSE"
+        },
+        {
+          "startSec": 115,
+          "endSec": 131,
+          "durationSec": 16,
+          "title": "A Blue Whale"
+        },
+        {
+          "startSec": 131,
+          "endSec": 171,
+          "durationSec": 40,
+          "title": "The Statue of Liberty"
+        },
+        {
+          "startSec": 171,
+          "endSec": 222,
+          "durationSec": 51,
+          "title": "The Eiffel Tower"
+        },
+        {
+          "startSec": 222,
+          "endSec": 239,
+          "durationSec": 17,
+          "title": "Mount Everest 🏔️"
+        },
+        {
+          "startSec": 239,
+          "endSec": 275,
+          "durationSec": 36,
+          "title": "The Moon"
+        },
+        {
+          "startSec": 275,
+          "endSec": 311,
+          "durationSec": 36,
+          "title": "THE EARTH"
+        },
+        {
+          "startSec": 311,
+          "endSec": 329,
+          "durationSec": 18,
+          "title": "Jupiter"
+        },
+        {
+          "startSec": 329,
+          "endSec": 358,
+          "durationSec": 29,
+          "title": "A Black Hole 🕳️"
+        },
+        {
+          "startSec": 358,
+          "endSec": 396,
+          "durationSec": 38,
+          "title": "The Solar System"
+        },
+        {
+          "startSec": 396,
+          "endSec": 444,
+          "durationSec": 48,
+          "title": "THE MILKY WAY"
+        },
+        {
+          "startSec": 444,
+          "endSec": 472,
+          "durationSec": 28,
+          "title": "THE ENTIRE UNIVERSE"
+        },
+        {
+          "startSec": 472,
+          "endSec": 484,
+          "durationSec": 12,
+          "title": "THE MULTIVERSE… and the VOID"
+        },
+        {
+          "startSec": 484,
+          "endSec": 501,
+          "durationSec": 17,
+          "title": "ATCHOO!"
+        }
+      ],
+      "archetype": "L3_SizeComparison",
+      "recommendedBallVerseTemplate": "T6_LongSizeComparison",
+      "sceneriesDetected": [
+        "sunny_village",
+        "gravity_chamber",
+        "ocean_harbor",
+        "antarctica_ice",
+        "deep_space_glass"
+      ],
+      "hookPattern": "Cold open (78s): 'Kevin's tickle machine'",
+      "twistPattern": "Finale chapter (17s): 'ATCHOO!'"
+    },
+    {
+      "id": "jcOgq1ih808",
+      "title": "Seed Eats EVERY Sea Creature 🦈 Every Bite He Gets BIGGER | Size Comparison",
+      "durationSec": 516,
+      "durationFormatted": "8:36",
+      "viewCount": 138589,
+      "likeCount": 677,
+      "uploadDate": "20261017",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 17,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 14,
+          "durationSec": 14,
+          "title": "Will Seed burst?"
+        },
+        {
+          "startSec": 14,
+          "endSec": 29,
+          "durationSec": 15,
+          "title": "Level 1: A krill (2 g)"
+        },
+        {
+          "startSec": 29,
+          "endSec": 48,
+          "durationSec": 19,
+          "title": "Level 2: A pufferfish (2 kg)"
+        },
+        {
+          "startSec": 48,
+          "endSec": 69,
+          "durationSec": 21,
+          "title": "Level 3: The heaviest lobster ever (20 kg)"
+        },
+        {
+          "startSec": 69,
+          "endSec": 92,
+          "durationSec": 23,
+          "title": "Level 4: The biggest octopus ever measured (71 kg)"
+        },
+        {
+          "startSec": 92,
+          "endSec": 117,
+          "durationSec": 25,
+          "title": "Level 5: A giant jellyfish (200 kg)"
+        },
+        {
+          "startSec": 117,
+          "endSec": 144,
+          "durationSec": 27,
+          "title": "Level 6: A dolphin (450 kg)"
+        },
+        {
+          "startSec": 144,
+          "endSec": 171,
+          "durationSec": 27,
+          "title": "Level 7: The biggest turtle ever found (916 kg)"
+        },
+        {
+          "startSec": 171,
+          "endSec": 202,
+          "durationSec": 31,
+          "title": "Level 8: A great white shark (1,800 kg)"
+        },
+        {
+          "startSec": 202,
+          "endSec": 233,
+          "durationSec": 31,
+          "title": "Level 9: An orca (10 tonnes)"
+        },
+        {
+          "startSec": 233,
+          "endSec": 266,
+          "durationSec": 33,
+          "title": "Level 10: The biggest fish in the world (21.5 tonnes)"
+        },
+        {
+          "startSec": 266,
+          "endSec": 303,
+          "durationSec": 37,
+          "title": "Level 11: A sperm whale (41 tonnes)"
+        },
+        {
+          "startSec": 303,
+          "endSec": 341,
+          "durationSec": 38,
+          "title": "Level 12: A megalodon (61.5 tonnes)"
+        },
+        {
+          "startSec": 341,
+          "endSec": 382,
+          "durationSec": 41,
+          "title": "Level 13: The biggest animal EVER (190 tonnes)"
+        },
+        {
+          "startSec": 382,
+          "endSec": 428,
+          "durationSec": 46,
+          "title": "Level 14: EVERY fish in the ocean (2 billion tonnes)"
+        },
+        {
+          "startSec": 428,
+          "endSec": 468,
+          "durationSec": 40,
+          "title": "Level 15: THE WHOLE OCEAN"
+        },
+        {
+          "startSec": 468,
+          "endSec": 516,
+          "durationSec": 48,
+          "title": "Kevin's LAST cookie… will he burst?"
+        }
+      ],
+      "archetype": "L3_SizeComparison",
+      "recommendedBallVerseTemplate": "T6_LongSizeComparison",
+      "sceneriesDetected": [
+        "sunny_village",
+        "ocean_harbor"
+      ],
+      "hookPattern": "Cold open (14s): 'Will Seed burst?'",
+      "twistPattern": "Finale chapter (48s): 'Kevin's LAST cookie… will he burst?'"
+    },
+    {
+      "id": "rpEP62lkXYE",
+      "title": "10 Most Satisfying 2D Simulations | 7 Minutes of Pure Satisfaction",
+      "durationSec": 407,
+      "durationFormatted": "6:47",
+      "viewCount": 127139,
+      "likeCount": 544,
+      "uploadDate": "20260911",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 0,
+      "chapters": [],
+      "archetype": "L8_PhysicsCompilation",
+      "recommendedBallVerseTemplate": "T8_LongEvolutionTournament",
+      "sceneriesDetected": [
+        "sunny_village",
+        "deep_space_glass"
+      ],
+      "hookPattern": "Title question/rule hook: '10 Most Satisfying 2D Simulations | 7 Minutes of Pure Satisfaction'",
+      "twistPattern": "Escalation finale payoff"
+    },
+    {
+      "id": "7qU0ncLlnuk",
+      "title": "12 Satisfying Physics Simulations You Can't Stop Watching (Every Hit Plays a Note)",
+      "durationSec": 309,
+      "durationFormatted": "5:09",
+      "viewCount": 93578,
+      "likeCount": 320,
+      "uploadDate": "20260907",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 12,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 29,
+          "durationSec": 29,
+          "title": "Can he outrun 385 dominoes?"
+        },
+        {
+          "startSec": 29,
+          "endSec": 55,
+          "durationSec": 26,
+          "title": "Every miss makes one more Kevin"
+        },
+        {
+          "startSec": 55,
+          "endSec": 68,
+          "durationSec": 13,
+          "title": "The neck is 12 px wider than him"
+        },
+        {
+          "startSec": 68,
+          "endSec": 92,
+          "durationSec": 24,
+          "title": "Kevin grows every time he misses"
+        },
+        {
+          "startSec": 92,
+          "endSec": 126,
+          "durationSec": 34,
+          "title": "Every hit kills a color"
+        },
+        {
+          "startSec": 126,
+          "endSec": 149,
+          "durationSec": 23,
+          "title": "20 seconds in the microwave"
+        },
+        {
+          "startSec": 149,
+          "endSec": 179,
+          "durationSec": 30,
+          "title": "Same spiral, second run"
+        },
+        {
+          "startSec": 179,
+          "endSec": 196,
+          "durationSec": 17,
+          "title": "The hourglass, second attempt"
+        },
+        {
+          "startSec": 196,
+          "endSec": 220,
+          "durationSec": 24,
+          "title": "He got faster, Kevin still grows"
+        },
+        {
+          "startSec": 220,
+          "endSec": 254,
+          "durationSec": 34,
+          "title": "60 colors, one ball"
+        },
+        {
+          "startSec": 254,
+          "endSec": 277,
+          "durationSec": 23,
+          "title": "The microwave, second run"
+        },
+        {
+          "startSec": 277,
+          "endSec": 309,
+          "durationSec": 32,
+          "title": "Kevin chases him, the dominoes chase Kevin"
+        }
+      ],
+      "archetype": "L8_PhysicsCompilation",
+      "recommendedBallVerseTemplate": "T8_LongEvolutionTournament",
+      "sceneriesDetected": [
+        "laser_lab"
+      ],
+      "hookPattern": "Cold open (29s): 'Can he outrun 385 dominoes?'",
+      "twistPattern": "Finale chapter (32s): 'Kevin chases him, the dominoes chase Kevin'"
+    },
+    {
+      "id": "4KH3S4yGiZQ",
+      "title": "Satisfying Ball Evolution | 12 Tiers of Rainbow Balls",
+      "durationSec": 335,
+      "durationFormatted": "5:35",
+      "viewCount": 67661,
+      "likeCount": 258,
+      "uploadDate": "20260915",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": "/home/antigravity/ballverse-studio/research/frames/harvest_4KH3S4yGiZQ_sheet.png",
+      "chapterCount": 7,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 29,
+          "durationSec": 29,
+          "title": "Tier 1 - the first balls"
+        },
+        {
+          "startSec": 29,
+          "endSec": 50,
+          "durationSec": 21,
+          "title": "Tier 7 reached"
+        },
+        {
+          "startSec": 50,
+          "endSec": 78,
+          "durationSec": 28,
+          "title": "Tier 8 reached"
+        },
+        {
+          "startSec": 78,
+          "endSec": 130,
+          "durationSec": 52,
+          "title": "Tier 9 reached"
+        },
+        {
+          "startSec": 130,
+          "endSec": 193,
+          "durationSec": 63,
+          "title": "Tier 10 reached"
+        },
+        {
+          "startSec": 193,
+          "endSec": 329,
+          "durationSec": 136,
+          "title": "Tier 11 reached"
+        },
+        {
+          "startSec": 329,
+          "endSec": 335,
+          "durationSec": 6,
+          "title": "Tier 12 - the winner"
+        }
+      ],
+      "archetype": "L7_EvolutionTournament",
+      "recommendedBallVerseTemplate": "T8_LongEvolutionTournament",
+      "sceneriesDetected": [
+        "dark_neon_arcade_split_layout",
+        "cyan_glass_physics_tank"
+      ],
+      "hookPattern": "Clean 3-column dark arcade layout: left 12-tier rainbow legend + center glowing Suika merge tank + right live MERGES / HIGHEST TIER / BALLS counters",
+      "twistPattern": "Long hypnotic buildup through Tiers 9-11 (63s -> 136s tension) resolves in a sudden 6-second Tier 12 rainbow climax win"
+    },
+    {
+      "id": "tttXTUAYqL4",
+      "title": "Every Crush Multiplies the Balls — Can Seed Survive ×6?",
+      "durationSec": 193,
+      "durationFormatted": "3:13",
+      "viewCount": 28674,
+      "likeCount": 129,
+      "uploadDate": "20260913",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 5,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 23,
+          "durationSec": 23,
+          "title": "Level 1 — ×2"
+        },
+        {
+          "startSec": 23,
+          "endSec": 66,
+          "durationSec": 43,
+          "title": "Level 2 — ×3"
+        },
+        {
+          "startSec": 66,
+          "endSec": 116,
+          "durationSec": 50,
+          "title": "Level 3 — ×4"
+        },
+        {
+          "startSec": 116,
+          "endSec": 158,
+          "durationSec": 42,
+          "title": "Level 4 — ×5"
+        },
+        {
+          "startSec": 158,
+          "endSec": 193,
+          "durationSec": 35,
+          "title": "Level 5 — ×6"
+        }
+      ],
+      "archetype": "L8_PhysicsCompilation",
+      "recommendedBallVerseTemplate": "T8_LongEvolutionTournament",
+      "sceneriesDetected": [
+        "sunny_village",
+        "deep_space_glass"
+      ],
+      "hookPattern": "Cold open (23s): 'Level 1 — ×2'",
+      "twistPattern": "Finale chapter (35s): 'Level 5 — ×6'"
+    },
+    {
+      "id": "grBrSp_QtSI",
+      "title": "Can Seed survive 10 deadly worlds? 203 went in, 1 came out",
+      "durationSec": 440,
+      "durationFormatted": "7:20",
+      "viewCount": 24145,
+      "likeCount": 156,
+      "uploadDate": "20260902",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 12,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 8,
+          "durationSec": 8,
+          "title": "Seed vs 10 worlds"
+        },
+        {
+          "startSec": 8,
+          "endSec": 47,
+          "durationSec": 39,
+          "title": "World 1 - The fire pit"
+        },
+        {
+          "startSec": 47,
+          "endSec": 94,
+          "durationSec": 47,
+          "title": "World 2 - The ice pit"
+        },
+        {
+          "startSec": 94,
+          "endSec": 132,
+          "durationSec": 38,
+          "title": "World 3 - The poison pit"
+        },
+        {
+          "startSec": 132,
+          "endSec": 179,
+          "durationSec": 47,
+          "title": "World 4 - The flood"
+        },
+        {
+          "startSec": 179,
+          "endSec": 210,
+          "durationSec": 31,
+          "title": "World 5 - The dark"
+        },
+        {
+          "startSec": 210,
+          "endSec": 240,
+          "durationSec": 30,
+          "title": "World 6 - The storm"
+        },
+        {
+          "startSec": 240,
+          "endSec": 277,
+          "durationSec": 37,
+          "title": "World 7 - Spikes grow back"
+        },
+        {
+          "startSec": 277,
+          "endSec": 323,
+          "durationSec": 46,
+          "title": "World 8 - Magma"
+        },
+        {
+          "startSec": 323,
+          "endSec": 371,
+          "durationSec": 48,
+          "title": "World 9 - The blizzard"
+        },
+        {
+          "startSec": 371,
+          "endSec": 427,
+          "durationSec": 56,
+          "title": "World 10 - All elements"
+        },
+        {
+          "startSec": 427,
+          "endSec": 440,
+          "durationSec": 13,
+          "title": "The survivor"
+        }
+      ],
+      "archetype": "L8_PhysicsCompilation",
+      "recommendedBallVerseTemplate": "T8_LongEvolutionTournament",
+      "sceneriesDetected": [
+        "furnace_boiler",
+        "ocean_harbor",
+        "antarctica_ice",
+        "volcano_lava",
+        "night_yard"
+      ],
+      "hookPattern": "Cold open (8s): 'Seed vs 10 worlds'",
+      "twistPattern": "Finale chapter (13s): 'The survivor'"
+    },
+    {
+      "id": "HgFoZv7UBgo",
+      "title": "Soft Bodies, Big Impacts — 10 Satisfying Physics Experiments",
+      "durationSec": 228,
+      "durationFormatted": "3:48",
+      "viewCount": 23767,
+      "likeCount": 126,
+      "uploadDate": "20260909",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 10,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 25,
+          "durationSec": 25,
+          "title": "Squeeze and Recover"
+        },
+        {
+          "startSec": 25,
+          "endSec": 41,
+          "durationSec": 16,
+          "title": "The Squishy Dice"
+        },
+        {
+          "startSec": 41,
+          "endSec": 60,
+          "durationSec": 19,
+          "title": "Through the Ring"
+        },
+        {
+          "startSec": 60,
+          "endSec": 82,
+          "durationSec": 22,
+          "title": "Cloth Finds the Shape"
+        },
+        {
+          "startSec": 82,
+          "endSec": 102,
+          "durationSec": 20,
+          "title": "Wind Meets Fabric"
+        },
+        {
+          "startSec": 102,
+          "endSec": 119,
+          "durationSec": 17,
+          "title": "Slide or Stick"
+        },
+        {
+          "startSec": 119,
+          "endSec": 146,
+          "durationSec": 27,
+          "title": "Spring Loaded"
+        },
+        {
+          "startSec": 146,
+          "endSec": 176,
+          "durationSec": 30,
+          "title": "Catch the Chain"
+        },
+        {
+          "startSec": 176,
+          "endSec": 202,
+          "durationSec": 26,
+          "title": "The Marble Hopper"
+        },
+        {
+          "startSec": 202,
+          "endSec": 228,
+          "durationSec": 26,
+          "title": "The Wrecking Ball"
+        }
+      ],
+      "archetype": "L8_PhysicsCompilation",
+      "recommendedBallVerseTemplate": "T8_LongEvolutionTournament",
+      "sceneriesDetected": [
+        "antarctica_ice"
+      ],
+      "hookPattern": "Cold open (25s): 'Squeeze and Recover'",
+      "twistPattern": "Finale chapter (26s): 'The Wrecking Ball'"
+    },
+    {
+      "id": "iJBKrG0KUUE",
+      "title": "7 satisfying Seed simulations: 385 dominoes, 395 Kevins, an hourglass and a microwave",
+      "durationSec": 156,
+      "durationFormatted": "2:36",
+      "viewCount": 13693,
+      "likeCount": 57,
+      "uploadDate": "20260905",
+      "metadataStatus": "full_with_chapters",
+      "contactSheetPath": null,
+      "chapterCount": 7,
+      "chapters": [
+        {
+          "startSec": 0,
+          "endSec": 28,
+          "durationSec": 28,
+          "title": "Can Seed outrun 385 dominoes?"
+        },
+        {
+          "startSec": 28,
+          "endSec": 52,
+          "durationSec": 24,
+          "title": "Kevin is back, and he splits every time he misses"
+        },
+        {
+          "startSec": 52,
+          "endSec": 74,
+          "durationSec": 22,
+          "title": "Kevin grows every time he misses"
+        },
+        {
+          "startSec": 74,
+          "endSec": 87,
+          "durationSec": 13,
+          "title": "The hourglass (attempt 1)"
+        },
+        {
+          "startSec": 87,
+          "endSec": 119,
+          "durationSec": 32,
+          "title": "Every hit kills a color"
+        },
+        {
+          "startSec": 119,
+          "endSec": 141,
+          "durationSec": 22,
+          "title": "The microwave"
+        },
+        {
+          "startSec": 141,
+          "endSec": 156,
+          "durationSec": 15,
+          "title": "The hourglass (attempt 2)"
+        }
+      ],
+      "archetype": "L8_PhysicsCompilation",
+      "recommendedBallVerseTemplate": "T8_LongEvolutionTournament",
+      "sceneriesDetected": [
+        "laser_lab"
+      ],
+      "hookPattern": "Cold open (28s): 'Can Seed outrun 385 dominoes?'",
+      "twistPattern": "Finale chapter (15s): 'The hourglass (attempt 2)'"
+    }
+  ],
+  "shortsVideos": [
+    {
+      "id": "KShOvVb6jBE",
+      "title": "Seed MOVED OUT 📦 PART 1",
+      "durationSec": 49,
+      "viewCount": 73855967,
+      "likeCount": 522322,
+      "uploadDate": "20261112",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": "/home/antigravity/ballverse-studio/research/frames/harvest_KShOvVb6jBE_sheet.png",
+      "archetype": "S1_Drama3Part",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Silent 3-act emotional drama: evicted in rain with 1 cardboard box -> 2 comic rejections (doghouse, rainy bus stop with ironic sunny poster) -> cozy cottage next door while Villain's overly loud party cracks & collapses his own house",
+      "hookPattern": "Zero top-banner text; instant rainstorm lighting contrast (warm indoor party vs cold wet street) + dramatic 'PART 2?' cliffhanger end card"
+    },
+    {
+      "id": "KD93twH0Y_c",
+      "title": "Now KEVIN is LOCKED OUT 📦 PART 3 (FINAL)",
+      "durationSec": 42,
+      "viewCount": 40163735,
+      "likeCount": 316421,
+      "uploadDate": "20261114",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S1_Drama3Part",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Serialized 3-part emotional drama arc with cliffhanger / karma reversal",
+      "hookPattern": "Kevin stole Seed's little house… but Seed has an idea 😏🏡"
+    },
+    {
+      "id": "GnRSt5W9cUc",
+      "title": "Can Kevin CUT Seed? 🔪 every cut makes MORE",
+      "durationSec": 53,
+      "viewCount": 36261067,
+      "likeCount": 241106,
+      "uploadDate": "20261102",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every cut makes MORE",
+      "hookPattern": "Kevin grabbed a tiny knife… CHOP. And now there are TWO Seeds 😳 So he tried a sword. A chainsaw. A LASER. A bl"
+    },
+    {
+      "id": "EMELZHYcehM",
+      "title": "Can Kevin BURY Seed? 🌱",
+      "durationSec": 34,
+      "viewCount": 34102269,
+      "likeCount": 157213,
+      "uploadDate": "20261110",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": "/home/antigravity/ballverse-studio/research/frames/harvest_EMELZHYcehM_sheet.png",
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "Subterranean cross-section rule: every burial grows Hero into a bigger plant (dirt -> flower -> concrete -> apple tree -> under house -> giant beanstalk lifting Villain's house into clouds)",
+      "hookPattern": "2-line outlined top title 'Can Kevin BURY Seed? 🌱' + rich underground soil cross-section with earthworm/bone/dino-skull micro-props + cactus karma flip"
+    },
+    {
+      "id": "Z-NOIh3rEaE",
+      "title": "NO SEEDS ALLOWED at Kevin's PARTY 🎉",
+      "durationSec": 43,
+      "viewCount": 29466819,
+      "likeCount": 154628,
+      "uploadDate": "20261108",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": "/home/antigravity/ballverse-studio/research/frames/harvest_Z-NOIh3rEaE_sheet.png",
+      "archetype": "S3_NoAllowedSneakIn",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "4 escalating disguises rejected by sunglasses Robot Bouncer with chest LCD scanner -> 5th disguise copies Villain himself, tricking bouncer into ejecting real Villain",
+      "hookPattern": "Night party doorway with red carpet, balloons, 'NO SEEDS ALLOWED' sign -> final sign flips to 'NO KEVINS ALLOWED'"
+    },
+    {
+      "id": "sn4A-77T35Q",
+      "title": "Kevin says Seed is TOO SMALL 🎡",
+      "durationSec": 39,
+      "viewCount": 24248500,
+      "likeCount": 121746,
+      "uploadDate": "20261119",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S3_NoAllowedSneakIn",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Kevin opened his own Ferris wheel… but he says Seed is too small for it 😤"
+    },
+    {
+      "id": "HewVWLHcRWg",
+      "title": "Can Kevin FEED Seed to the BIRDS? 🐦",
+      "durationSec": 55,
+      "viewCount": 19593257,
+      "likeCount": 120612,
+      "uploadDate": "20261118",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "5-tier escalating attempts by Villain that backfire via Hero's immunity/multiplication",
+      "hookPattern": "Kevin has a new plan to get rid of Seed: feed him to a bird 🐦😈"
+    },
+    {
+      "id": "2BdQhZSc1NI",
+      "title": "Can Kevin COOK Seed? 🍿",
+      "durationSec": 53,
+      "viewCount": 18606375,
+      "likeCount": 109178,
+      "uploadDate": "20261107",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "5-tier escalating attempts by Villain that backfire via Hero's immunity/multiplication",
+      "hookPattern": "Kevin threw Seed in a frying pan… POP. Now there are TWO Seeds 😳"
+    },
+    {
+      "id": "cokgP1ymWXI",
+      "title": "Kevin went INSIDE Seed… and found THIS 😳",
+      "durationSec": 56,
+      "viewCount": 17923065,
+      "likeCount": 94608,
+      "uploadDate": "20261102",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": "/home/antigravity/ballverse-studio/research/frames/harvest_cokgP1ymWXI_sheet.png",
+      "archetype": "S4_InsideCharacterTwist",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Villain shrinks in mini mech-pod to sabotage Hero from inside, flies down throat to heart chamber -> discovers walls covered in Polaroids of Hero loving Villain -> gets squished in cookie mountain",
+      "hookPattern": "Cozy checkered kitchen table + circular top-right 'HERO CAM' PiP throughout interior journey + emotional heart-wall Polaroid twist"
+    },
+    {
+      "id": "Kpfj83SuYiE",
+      "title": "Can Kevin MOW Seed? 🌱",
+      "durationSec": 34,
+      "viewCount": 16802660,
+      "likeCount": 77806,
+      "uploadDate": "20261114",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "5-tier escalating attempts by Villain that backfire via Hero's immunity/multiplication",
+      "hookPattern": "Kevin runs Seed over with his lawn mower… and Seed grows right back. TWICE 🌱🌱"
+    },
+    {
+      "id": "AU178rc8yRQ",
+      "title": "NO SEEDS ALLOWED in Kevin's CASTLE 🏰",
+      "durationSec": 45,
+      "viewCount": 16190155,
+      "likeCount": 84990,
+      "uploadDate": "20261116",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S3_NoAllowedSneakIn",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "4-5 escalating sneak-in/disguise gags ending in rule reversal against Villain",
+      "hookPattern": "Kevin built a giant castle… and put up ONE rule: NO SEEDS ALLOWED 🚫🏰"
+    },
+    {
+      "id": "TJdmIad0zOQ",
+      "title": "Can Kevin POP Seed? 🎈 every pump is STRONGER",
+      "durationSec": 39,
+      "viewCount": 15855396,
+      "likeCount": 77186,
+      "uploadDate": "20261025",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every pump is STRONGER",
+      "hookPattern": "Kevin tried to POP Seed… and every pump was STRONGER than the last 🎈😈"
+    },
+    {
+      "id": "0K6RnewYN8Y",
+      "title": "Can Kevin SQUASH Seed? 🪰",
+      "durationSec": 41,
+      "viewCount": 14259122,
+      "likeCount": 73994,
+      "uploadDate": "20261111",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "5-tier escalating attempts by Villain that backfire via Hero's immunity/multiplication",
+      "hookPattern": "Kevin tried to SQUASH Seed with a giant fly swatter… but Seed went right THROUGH the holes 😳"
+    },
+    {
+      "id": "wPJs3hbUKYE",
+      "title": "Seed MOVED OUT 📦 PART 2",
+      "durationSec": 47,
+      "viewCount": 13003497,
+      "likeCount": 79158,
+      "uploadDate": "20261113",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S1_Drama3Part",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Serialized 3-part emotional drama arc with cliffhanger / karma reversal",
+      "hookPattern": "Kevin wants Seed's new little house… and he will try EVERYTHING to get in 😈🏡"
+    },
+    {
+      "id": "WGJjMeds3kI",
+      "title": "Kevin had a NIGHTMARE about Seed 😱",
+      "durationSec": 71,
+      "viewCount": 11935264,
+      "likeCount": 85690,
+      "uploadDate": "20261104",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S4_InsideCharacterTwist",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Kevin finally won. All the cookies. A crown. No more Seed… and then he woke up 😱"
+    },
+    {
+      "id": "7uLeSidAr9A",
+      "title": "Everything Seed touches turns to COOKIE 🍪",
+      "durationSec": 66,
+      "viewCount": 10573699,
+      "likeCount": 71752,
+      "uploadDate": "20261105",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Kevin wanted to turn all of Seed's cookies into stone... but he hit the wrong lever. 🍪"
+    },
+    {
+      "id": "JVqDz1kfKBI",
+      "title": "Can Kevin BLOW UP Seed? 🧨",
+      "durationSec": 41,
+      "viewCount": 9959312,
+      "likeCount": 52143,
+      "uploadDate": "20261111",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "5-tier escalating attempts by Villain that backfire via Hero's immunity/multiplication",
+      "hookPattern": "Kevin sat Seed on a crate of TNT and lit the fuse… 🧨"
+    },
+    {
+      "id": "qyZEqMfA59Q",
+      "title": "Kevin tried to DRINK Seed… with a STRAW 🥤",
+      "durationSec": 26,
+      "viewCount": 8985556,
+      "likeCount": 37935,
+      "uploadDate": "20261116",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Kevin slurped Seed up with a straw… GLOUP 😈"
+    },
+    {
+      "id": "l9imL0dqYmM",
+      "title": "Kevin said TAKE ONLY ONE 🍬",
+      "durationSec": 40,
+      "viewCount": 8712420,
+      "likeCount": 46663,
+      "uploadDate": "20261030",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Halloween night… Kevin put out a bowl of candy with a sign: PLEASE TAKE 1 🍬 But Seed can't stop at one! 😂 A li"
+    },
+    {
+      "id": "s0lGExoWXjI",
+      "title": "Kevin built a NEW Seed… ☀️ PART 2",
+      "durationSec": 64,
+      "viewCount": 8686545,
+      "likeCount": 62911,
+      "uploadDate": "20261026",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S1_Drama3Part",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Serialized 3-part emotional drama arc with cliffhanger / karma reversal",
+      "hookPattern": "Kevin launched Seed into the Sun… then rebuilt him in his secret lab 😳"
+    },
+    {
+      "id": "0dPEgLU9mSI",
+      "title": "Kevin sent Seed to JAIL 🚔 PART 1",
+      "durationSec": 59,
+      "viewCount": 8210774,
+      "likeCount": 52769,
+      "uploadDate": "20261116",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S1_Drama3Part",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Serialized 3-part emotional drama arc with cliffhanger / karma reversal",
+      "hookPattern": "Kevin stole ALL the cookies in town… and hid the bag in Seed's house 😈🍪"
+    },
+    {
+      "id": "G-6kKT4D7LI",
+      "title": "NO SEEDS ALLOWED on Kevin's ROCKET 🚀",
+      "durationSec": 52,
+      "viewCount": 7059709,
+      "likeCount": 42017,
+      "uploadDate": "20261118",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S3_NoAllowedSneakIn",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "4-5 escalating sneak-in/disguise gags ending in rule reversal against Villain",
+      "hookPattern": "Kevin has had ENOUGH of Seed. He's leaving Earth 🚀 and the sign on his rocket is very clear: NO SEEDS 🚫"
+    },
+    {
+      "id": "_h2llFmllkk",
+      "title": "Kevin vs Seed: STARING CONTEST 👀 the last round lasts FOREVER",
+      "durationSec": 55,
+      "viewCount": 6794561,
+      "likeCount": 51819,
+      "uploadDate": "20261115",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "First one to BLINK loses 👀"
+    },
+    {
+      "id": "n-JWe_Bqp5M",
+      "title": "Kevin's little SISTER is Seed's BODYGUARD 🎀",
+      "durationSec": 30,
+      "viewCount": 6766982,
+      "likeCount": 40155,
+      "uploadDate": "20261119",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Kevin finally has Seed under his GIANT hammer… but his tiny little sister is standing in the way. And she is N"
+    },
+    {
+      "id": "OzZRUUiCTKA",
+      "title": "Kevin summoned the GODS… Seed one-shots them too 💪 PART 2",
+      "durationSec": 60,
+      "viewCount": 6512742,
+      "likeCount": 47825,
+      "uploadDate": "20261103",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S1_Drama3Part",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Serialized 3-part emotional drama arc with cliffhanger / karma reversal",
+      "hookPattern": "The sky tore open and a GOD climbed out 👁️ Seed flicked it with his head. Then Kevin found a giant gong… and c"
+    },
+    {
+      "id": "0PxTRqcJzuw",
+      "title": "Kevin RUINED Seed's BIRTHDAY 🎂 PART 1",
+      "durationSec": 41,
+      "viewCount": 5577106,
+      "likeCount": 35788,
+      "uploadDate": "20261119",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S1_Drama3Part",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Serialized 3-part emotional drama arc with cliffhanger / karma reversal",
+      "hookPattern": "It's Seed's birthday… and Kevin blows out HIS candles 😈🎂"
+    },
+    {
+      "id": "G8zA6BQqnMQ",
+      "title": "Kevin went back in TIME to stop Seed ⏳",
+      "durationSec": 77,
+      "viewCount": 5556635,
+      "likeCount": 42645,
+      "uploadDate": "20261103",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Kevin can't take it anymore. He built a TIME MACHINE to stop the one moment that ruined his life: the day Seed"
+    },
+    {
+      "id": "b8jjgYatz0A",
+      "title": "Can Kevin CRACK Seed? 🥚 every shell hides ANOTHER Seed",
+      "durationSec": 46,
+      "viewCount": 5440303,
+      "likeCount": 34703,
+      "uploadDate": "20261110",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": "/home/antigravity/ballverse-studio/research/frames/harvest_b8jjgYatz0A_sheet.png",
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "Matryoshka shell escalation (SHELL 1 -> 6): hammer -> drill -> hydraulic press (magma shell) -> RGB laser cannon (diamond shell) -> 1000 T weight -> tiny delicate sewing needle",
+      "hookPattern": "Brick workshop with green hanging lamp cone, pegboard tools, blueprint poster, growing shard pile + compact 'SHELL N' sub-badge under title + anti-climax needle twist"
+    },
+    {
+      "id": "Dxqb4uJ9048",
+      "title": "Kevin threw away Seed's TEDDY 🧸",
+      "durationSec": 42,
+      "viewCount": 5114740,
+      "likeCount": 31030,
+      "uploadDate": "20261112",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Seed was sleeping with his old teddy bear… until Kevin stole it and threw it in the garbage truck 😱🧸"
+    },
+    {
+      "id": "JOn_HQcz16o",
+      "title": "Kevin swapped Seed's cookies for VEGETABLES 🥦",
+      "durationSec": 39,
+      "viewCount": 5095650,
+      "likeCount": 29985,
+      "uploadDate": "20261107",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Kevin threw ALL of Seed's cookies in the trash and filled the cookie jar with vegetables 😈 He was sure Seed wo"
+    },
+    {
+      "id": "d98YRW89NEU",
+      "title": "Seed went INSIDE Kevin… and found his DARK side 🖤",
+      "durationSec": 42,
+      "viewCount": 4816893,
+      "likeCount": 27466,
+      "uploadDate": "20261105",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S4_InsideCharacterTwist",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Kevin stole Seed's LAST cookie… so Seed shrank himself and went INSIDE Kevin to get it back 😳"
+    },
+    {
+      "id": "rcay314L42I",
+      "title": "Can Kevin MELT Seed? 🔥",
+      "durationSec": null,
+      "viewCount": 4600000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "5-tier escalating attempts by Villain that backfire via Hero's immunity/multiplication",
+      "hookPattern": "Title hook: Can Kevin MELT Seed? 🔥"
+    },
+    {
+      "id": "WHxe6tOuONY",
+      "title": "Kevin gave Seed a FAKE controller 🎮",
+      "durationSec": null,
+      "viewCount": 4500000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Kevin gave Seed a FAKE controller 🎮"
+    },
+    {
+      "id": "hdRjTRcWvBA",
+      "title": "Kevin is too SCARED to open Seed's GIFT 🎁",
+      "durationSec": null,
+      "viewCount": 4300000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Kevin is too SCARED to open Seed's GIFT 🎁"
+    },
+    {
+      "id": "POPMxwz0YcQ",
+      "title": "Now SEED is GONE… 💔 PART 3 (FINAL)",
+      "durationSec": null,
+      "viewCount": 4200000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S1_Drama3Part",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Serialized 3-part emotional drama arc with cliffhanger / karma reversal",
+      "hookPattern": "Title hook: Now SEED is GONE… 💔 PART 3 (FINAL)"
+    },
+    {
+      "id": "ApVJrZMeDFM",
+      "title": "Kevin MAILED Seed far away 📦 he always comes BACK",
+      "durationSec": null,
+      "viewCount": 3900000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Kevin MAILED Seed far away 📦 he always comes BACK"
+    },
+    {
+      "id": "RngQSg0zq7Q",
+      "title": "Seed and Kevin SWAPPED bodies 🔄",
+      "durationSec": null,
+      "viewCount": 3500000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Seed and Kevin SWAPPED bodies 🔄"
+    },
+    {
+      "id": "Ev3XQMp5cBs",
+      "title": "Kevin hid a CAMERA in Seed's house… what Seed does at NIGHT 😳",
+      "durationSec": 58,
+      "viewCount": 3426646,
+      "likeCount": 28381,
+      "uploadDate": "20261106",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Kevin hid a tiny camera in Seed's house to spy on him every night 📹😈"
+    },
+    {
+      "id": "ZkxQwnC8R6A",
+      "title": "Kevin sent the WORST monsters… Seed one-shots them ALL 💪 PART 1",
+      "durationSec": null,
+      "viewCount": 3400000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S1_Drama3Part",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Serialized 3-part emotional drama arc with cliffhanger / karma reversal",
+      "hookPattern": "Title hook: Kevin sent the WORST monsters… Seed one-shots them ALL 💪 PART 1"
+    },
+    {
+      "id": "pvfkYeo7EoM",
+      "title": "Can Kevin FLUSH Seed? 🚽",
+      "durationSec": null,
+      "viewCount": 3300000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "5-tier escalating attempts by Villain that backfire via Hero's immunity/multiplication",
+      "hookPattern": "Title hook: Can Kevin FLUSH Seed? 🚽"
+    },
+    {
+      "id": "l8EafNXSKgQ",
+      "title": "Kevin trapped Seed in a VIDEO GAME 🎮",
+      "durationSec": null,
+      "viewCount": 3100000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Kevin trapped Seed in a VIDEO GAME 🎮"
+    },
+    {
+      "id": "_HswZtc2uL8",
+      "title": "Kevin turned Seed into EVERY shape 🔺",
+      "durationSec": null,
+      "viewCount": 3000000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "EVERY shape 🔺",
+      "hookPattern": "Title hook: Kevin turned Seed into EVERY shape 🔺"
+    },
+    {
+      "id": "aTo3Qc4W378",
+      "title": "Kevin the GENIE 🧞 every wish is BIGGER",
+      "durationSec": 37,
+      "viewCount": 2893276,
+      "likeCount": 15377,
+      "uploadDate": "20261026",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every wish is BIGGER",
+      "hookPattern": "Kevin built a magic lamp to trap Seed… then got sucked into it himself 🤦"
+    },
+    {
+      "id": "SGCM3y4Gj4A",
+      "title": "Can Kevin BREAK Seed's HEART? 💔",
+      "durationSec": null,
+      "viewCount": 2800000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "5-tier escalating attempts by Villain that backfire via Hero's immunity/multiplication",
+      "hookPattern": "Title hook: Can Kevin BREAK Seed's HEART? 💔"
+    },
+    {
+      "id": "KHUOPZk3igA",
+      "title": "Kevin is GONE… 💔 PART 1",
+      "durationSec": null,
+      "viewCount": 2800000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S1_Drama3Part",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Serialized 3-part emotional drama arc with cliffhanger / karma reversal",
+      "hookPattern": "Title hook: Kevin is GONE… 💔 PART 1"
+    },
+    {
+      "id": "LOFX-idKv58",
+      "title": "Seed tried to ESCAPE with a SPOON 🥄 PART 2",
+      "durationSec": null,
+      "viewCount": 2700000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S1_Drama3Part",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Serialized 3-part emotional drama arc with cliffhanger / karma reversal",
+      "hookPattern": "Title hook: Seed tried to ESCAPE with a SPOON 🥄 PART 2"
+    },
+    {
+      "id": "6enbLQhhtF0",
+      "title": "Can Kevin SINK Seed? ⚓ every weight is HEAVIER",
+      "durationSec": null,
+      "viewCount": 2700000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every weight is HEAVIER",
+      "hookPattern": "Title hook: Can Kevin SINK Seed? ⚓ every weight is HEAVIER"
+    },
+    {
+      "id": "atZi_pxZfRA",
+      "title": "Kevin finally got rid of Seed… ☀️ PART 1",
+      "durationSec": null,
+      "viewCount": 2700000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S1_Drama3Part",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Serialized 3-part emotional drama arc with cliffhanger / karma reversal",
+      "hookPattern": "Title hook: Kevin finally got rid of Seed… ☀️ PART 1"
+    },
+    {
+      "id": "A42mvZWBYhs",
+      "title": "Kevin CRIED for the first time 😭 PART 3",
+      "durationSec": null,
+      "viewCount": 2600000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S1_Drama3Part",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Serialized 3-part emotional drama arc with cliffhanger / karma reversal",
+      "hookPattern": "Title hook: Kevin CRIED for the first time 😭 PART 3"
+    },
+    {
+      "id": "3m6e16Phjoo",
+      "title": "THANK YOU for 300K! 🎆 Next stop: 1 MILLION",
+      "durationSec": null,
+      "viewCount": 2400000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S6_MilestoneSpecial",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: THANK YOU for 300K! 🎆 Next stop: 1 MILLION"
+    },
+    {
+      "id": "7IcPgbzl7OA",
+      "title": "Seed vs Seed 💪 PART 3 (FINAL)",
+      "durationSec": 83,
+      "viewCount": 2338953,
+      "likeCount": 22405,
+      "uploadDate": "20261104",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S1_Drama3Part",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Serialized 3-part emotional drama arc with cliffhanger / karma reversal",
+      "hookPattern": "Seed vs the OTHER Seed 💪 The final fight. Every headbutt is bigger than the last: the desert, the planet, the "
+    },
+    {
+      "id": "Kn4qnhSOy80",
+      "title": "Kevin found a MAGIC ERASER ✏️",
+      "durationSec": null,
+      "viewCount": 2300000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Kevin found a MAGIC ERASER ✏️"
+    },
+    {
+      "id": "PZpXBr71akU",
+      "title": "Kevin gave Seed COFFEE ☕ every cup is STRONGER",
+      "durationSec": null,
+      "viewCount": 2200000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every cup is STRONGER",
+      "hookPattern": "Title hook: Kevin gave Seed COFFEE ☕ every cup is STRONGER"
+    },
+    {
+      "id": "EYYXdRJE63s",
+      "title": "Kevin baked a cookie BIGGER than the UNIVERSE 🍪🌌",
+      "durationSec": null,
+      "viewCount": 2000000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Kevin baked a cookie BIGGER than the UNIVERSE 🍪🌌"
+    },
+    {
+      "id": "YpWGa7w4i54",
+      "title": "Kevin MUMMIFIED Seed 🧻 every layer is THICKER",
+      "durationSec": null,
+      "viewCount": 2000000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every layer is THICKER",
+      "hookPattern": "Title hook: Kevin MUMMIFIED Seed 🧻 every layer is THICKER"
+    },
+    {
+      "id": "KwatnqgD2gE",
+      "title": "Kevin is SICK 🤒 every remedy Seed brings is HOTTER",
+      "durationSec": null,
+      "viewCount": 2000000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every remedy Seed brings is HOTTER",
+      "hookPattern": "Title hook: Kevin is SICK 🤒 every remedy Seed brings is HOTTER"
+    },
+    {
+      "id": "4tycNhSXWHM",
+      "title": "Can Kevin GRAB Seed? 🕹️ every claw is BIGGER",
+      "durationSec": 42,
+      "viewCount": 1773534,
+      "likeCount": 9375,
+      "uploadDate": "20261101",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every claw is BIGGER",
+      "hookPattern": "Seed is the prize at the top of the claw machine… and Kevin REALLY wants him 😈 The tiny claw drops him, so Kev"
+    },
+    {
+      "id": "-lGT7GqLj7Q",
+      "title": "Kevin SOLD Seed 💰 PART 1",
+      "durationSec": null,
+      "viewCount": 1700000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S1_Drama3Part",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Serialized 3-part emotional drama arc with cliffhanger / karma reversal",
+      "hookPattern": "Title hook: Kevin SOLD Seed 💰 PART 1"
+    },
+    {
+      "id": "_jt8LU8Xblg",
+      "title": "Can Kevin SHAKE Seed? 🥤",
+      "durationSec": null,
+      "viewCount": 1700000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "5-tier escalating attempts by Villain that backfire via Hero's immunity/multiplication",
+      "hookPattern": "Title hook: Can Kevin SHAKE Seed? 🥤"
+    },
+    {
+      "id": "MVTaxcaG0b0",
+      "title": "Seed ate a FROG… now he's EVIL 😈🐸 PART 2",
+      "durationSec": null,
+      "viewCount": 1600000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S1_Drama3Part",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Serialized 3-part emotional drama arc with cliffhanger / karma reversal",
+      "hookPattern": "Title hook: Seed ate a FROG… now he's EVIL 😈🐸 PART 2"
+    },
+    {
+      "id": "GXhQquLQ9vs",
+      "title": "THANK YOU for 200K! ❄️ (Kevin is NOT happy)",
+      "durationSec": null,
+      "viewCount": 1600000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S6_MilestoneSpecial",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: THANK YOU for 200K! ❄️ (Kevin is NOT happy)"
+    },
+    {
+      "id": "6Pv5gsz3jow",
+      "title": "Seed got 400,000 LETTERS 📬 THANK YOU!",
+      "durationSec": null,
+      "viewCount": 1500000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S6_MilestoneSpecial",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Seed got 400,000 LETTERS 📬 THANK YOU!"
+    },
+    {
+      "id": "hO0WGHFgSro",
+      "title": "If the last leaf falls… Seed is GONE 🍂",
+      "durationSec": null,
+      "viewCount": 1500000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: If the last leaf falls… Seed is GONE 🍂"
+    },
+    {
+      "id": "nIivZI2tesU",
+      "title": "Kevin put a REWARD on Seed 💰 every reward is BIGGER",
+      "durationSec": null,
+      "viewCount": 1500000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every reward is BIGGER",
+      "hookPattern": "Title hook: Kevin put a REWARD on Seed 💰 every reward is BIGGER"
+    },
+    {
+      "id": "yjYyv9x51HY",
+      "title": "Kevin vs Seed: TUG OF WAR 🪢 every machine is BIGGER",
+      "durationSec": null,
+      "viewCount": 1500000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every machine is BIGGER",
+      "hookPattern": "Title hook: Kevin vs Seed: TUG OF WAR 🪢 every machine is BIGGER"
+    },
+    {
+      "id": "glDRGcsLDk4",
+      "title": "Kevin pressed CTRL+X on Seed… then CTRL+V ×1,000,000 📋",
+      "durationSec": 44,
+      "viewCount": 1431607,
+      "likeCount": 9081,
+      "uploadDate": "20261104",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Kevin found a giant keyboard and cut Seed out of the garden with CTRL+X… then he laughed a little too hard and"
+    },
+    {
+      "id": "V6yLE9Bes1c",
+      "title": "Kevin is GONE… 💔 PART 2",
+      "durationSec": null,
+      "viewCount": 1400000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S1_Drama3Part",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Serialized 3-part emotional drama arc with cliffhanger / karma reversal",
+      "hookPattern": "Title hook: Kevin is GONE… 💔 PART 2"
+    },
+    {
+      "id": "Xvjh1szwONc",
+      "title": "Kevin LOCKED Seed out in the RAIN 🌧️",
+      "durationSec": null,
+      "viewCount": 1300000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Kevin LOCKED Seed out in the RAIN 🌧️"
+    },
+    {
+      "id": "EE_a47sWN7k",
+      "title": "Kevin read Seed's SECRET DIARY 📖 every page is WORSE",
+      "durationSec": null,
+      "viewCount": 1300000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every page is WORSE",
+      "hookPattern": "Title hook: Kevin read Seed's SECRET DIARY 📖 every page is WORSE"
+    },
+    {
+      "id": "aqpbUzA-8DI",
+      "title": "Kevin tried to STOP us from reaching 100K… 🍪 THANK YOU!",
+      "durationSec": null,
+      "viewCount": 1300000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S6_MilestoneSpecial",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Kevin tried to STOP us from reaching 100K… 🍪 THANK YOU!"
+    },
+    {
+      "id": "vgYb3GihInE",
+      "title": "999 Seeds LOVE Kevin… ☀️ PART 3 (FINAL)",
+      "durationSec": null,
+      "viewCount": 1300000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S1_Drama3Part",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Serialized 3-part emotional drama arc with cliffhanger / karma reversal",
+      "hookPattern": "Title hook: 999 Seeds LOVE Kevin… ☀️ PART 3 (FINAL)"
+    },
+    {
+      "id": "jByl9mjnvnQ",
+      "title": "Kevin STOLE Seed's POWERS ⚡",
+      "durationSec": 43,
+      "viewCount": 1175805,
+      "likeCount": 7459,
+      "uploadDate": "20261109",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Kevin built a machine to STEAL Seed's powers ⚡"
+    },
+    {
+      "id": "bg-jJ8x-jWs",
+      "title": "Now KEVIN goes to JAIL 🚔 PART 3 (FINAL)",
+      "durationSec": null,
+      "viewCount": 1100000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S1_Drama3Part",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Serialized 3-part emotional drama arc with cliffhanger / karma reversal",
+      "hookPattern": "Title hook: Now KEVIN goes to JAIL 🚔 PART 3 (FINAL)"
+    },
+    {
+      "id": "HWVzyHxe9lY",
+      "title": "Kevin said DO NOT PRESS 🔴",
+      "durationSec": null,
+      "viewCount": 1100000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Kevin said DO NOT PRESS 🔴"
+    },
+    {
+      "id": "EEAKiJnHdBY",
+      "title": "Can Seed survive the STINKIEST smell? 🤢 every smell is WORSE",
+      "durationSec": null,
+      "viewCount": 1100000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every smell is WORSE",
+      "hookPattern": "Title hook: Can Seed survive the STINKIEST smell? 🤢 every smell is WORSE"
+    },
+    {
+      "id": "liR6WUmvjH4",
+      "title": "Kevin HID the cookie jar 🍪 every hiding place is FARTHER",
+      "durationSec": null,
+      "viewCount": 1100000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every hiding place is FARTHER",
+      "hookPattern": "Title hook: Kevin HID the cookie jar 🍪 every hiding place is FARTHER"
+    },
+    {
+      "id": "Jj1W8l656xY",
+      "title": "Can Kevin make Seed GLOW? 💡 every light is BRIGHTER",
+      "durationSec": null,
+      "viewCount": 1100000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every light is BRIGHTER",
+      "hookPattern": "Title hook: Can Kevin make Seed GLOW? 💡 every light is BRIGHTER"
+    },
+    {
+      "id": "1Lm-50cy0B8",
+      "title": "Can Kevin WHACK Seed? 🔨",
+      "durationSec": null,
+      "viewCount": 1000000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "5-tier escalating attempts by Villain that backfire via Hero's immunity/multiplication",
+      "hookPattern": "Title hook: Can Kevin WHACK Seed? 🔨"
+    },
+    {
+      "id": "bI8K5uR19p8",
+      "title": "Can Kevin make Seed DIZZY? 🌀 every spin is FASTER",
+      "durationSec": null,
+      "viewCount": 1000000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every spin is FASTER",
+      "hookPattern": "Title hook: Can Kevin make Seed DIZZY? 🌀 every spin is FASTER"
+    },
+    {
+      "id": "sgwZiR4UWj8",
+      "title": "Kevin vs Seed: ROCK PAPER SCISSORS ✂️ every round is BIGGER",
+      "durationSec": 38,
+      "viewCount": 984192,
+      "likeCount": 6352,
+      "uploadDate": "20261027",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every round is BIGGER",
+      "hookPattern": "Kevin challenged Seed to Rock Paper Scissors… and cheated EVERY round 😈"
+    },
+    {
+      "id": "SglKrpudTZc",
+      "title": "Kevin pushed Seed OUT of the video 📱",
+      "durationSec": null,
+      "viewCount": 957000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Kevin pushed Seed OUT of the video 📱"
+    },
+    {
+      "id": "IuuS74P-Qd0",
+      "title": "Can Kevin FREEZE Seed? 🧊 every freezer is COLDER",
+      "durationSec": null,
+      "viewCount": 830000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every freezer is COLDER",
+      "hookPattern": "Title hook: Can Kevin FREEZE Seed? 🧊 every freezer is COLDER"
+    },
+    {
+      "id": "Sk0KJVQymIA",
+      "title": "Kevin FORGOT he hates Seed 🤕",
+      "durationSec": null,
+      "viewCount": 816000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Kevin FORGOT he hates Seed 🤕"
+    },
+    {
+      "id": "fmssdp8FClM",
+      "title": "Kevin built ROBO-SEED 🤖 every version is BIGGER",
+      "durationSec": null,
+      "viewCount": 809000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every version is BIGGER",
+      "hookPattern": "Title hook: Kevin built ROBO-SEED 🤖 every version is BIGGER"
+    },
+    {
+      "id": "ocqnJL3R3HA",
+      "title": "Seed came back as a GHOST 👻",
+      "durationSec": null,
+      "viewCount": 802000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Seed came back as a GHOST 👻"
+    },
+    {
+      "id": "rfuimkMxGFY",
+      "title": "Kevin threw Seed into a BLACK HOLE 🕳️",
+      "durationSec": null,
+      "viewCount": 778000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Kevin threw Seed into a BLACK HOLE 🕳️"
+    },
+    {
+      "id": "29y3UNr6Vus",
+      "title": "Seed said his FIRST WORD 🗣️",
+      "durationSec": 46,
+      "viewCount": 772864,
+      "likeCount": 5990,
+      "uploadDate": "20261030",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Kevin wants Seed to say \"KEVIN IS THE BOSS\"… but Seed only knows one sound: \"o\" 😅 A GIANT megaphone, a letter "
+    },
+    {
+      "id": "DzRiEC3vTp4",
+      "title": "Seed's new best friend is a ROCK 🪨",
+      "durationSec": null,
+      "viewCount": 769000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Seed's new best friend is a ROCK 🪨"
+    },
+    {
+      "id": "38KZ1iUyGfU",
+      "title": "Can Kevin throw Seed to MARS? 🚀 every try is BIGGER",
+      "durationSec": null,
+      "viewCount": 738000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every try is BIGGER",
+      "hookPattern": "Title hook: Can Kevin throw Seed to MARS? 🚀 every try is BIGGER"
+    },
+    {
+      "id": "9r7mOGOXdvE",
+      "title": "What's inside Seed's TUMMY? 😮 every layer is OLDER",
+      "durationSec": null,
+      "viewCount": 722000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S4_InsideCharacterTwist",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "every layer is OLDER",
+      "hookPattern": "Title hook: What's inside Seed's TUMMY? 😮 every layer is OLDER"
+    },
+    {
+      "id": "5M6cimU1GlM",
+      "title": "Can Kevin make Seed FALL ASLEEP? 🐑 every sheep DOUBLES",
+      "durationSec": null,
+      "viewCount": 673000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every sheep DOUBLES",
+      "hookPattern": "Title hook: Can Kevin make Seed FALL ASLEEP? 🐑 every sheep DOUBLES"
+    },
+    {
+      "id": "Nmi56-Jq57w",
+      "title": "Can Seed drink the BIGGEST soda? 🥤 every bottle is BIGGER",
+      "durationSec": null,
+      "viewCount": 619000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every bottle is BIGGER",
+      "hookPattern": "Title hook: Can Seed drink the BIGGEST soda? 🥤 every bottle is BIGGER"
+    },
+    {
+      "id": "HhWfZdrX2vQ",
+      "title": "Kevin sprayed Seed with WATER 💦 every drop = a NEW Seed",
+      "durationSec": null,
+      "viewCount": 613000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every drop = a NEW Seed",
+      "hookPattern": "Title hook: Kevin sprayed Seed with WATER 💦 every drop = a NEW Seed"
+    },
+    {
+      "id": "agEXecOy-LM",
+      "title": "Kevin's MAGNIFYING GLASS 🔍 everything it sees gets GIANT",
+      "durationSec": 30,
+      "viewCount": 602435,
+      "likeCount": 3641,
+      "uploadDate": "20261028",
+      "metadataStatus": "full_metadata",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Kevin found a magic magnifying glass 🔍 Everything under it becomes GIANT 😈"
+    },
+    {
+      "id": "h50FUbRXyiQ",
+      "title": "Seed found Kevin's SPELL BOOK 🪄 every spell is WORSE",
+      "durationSec": null,
+      "viewCount": 553000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S2_MultiplierEscalation",
+      "recommendedBallVerseTemplate": "T2_ShortsMultiplier",
+      "ruleMechanic": "every spell is WORSE",
+      "hookPattern": "Title hook: Seed found Kevin's SPELL BOOK 🪄 every spell is WORSE"
+    },
+    {
+      "id": "kqgOqwsYQPI",
+      "title": "Kevin gave Seed the SMALLEST slice 🍕",
+      "durationSec": null,
+      "viewCount": 515000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Kevin gave Seed the SMALLEST slice 🍕"
+    },
+    {
+      "id": "Xf-NPcDiYSk",
+      "title": "NO SEEDS ALLOWED in Kevin's TREEHOUSE 🌳",
+      "durationSec": null,
+      "viewCount": 512000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S3_NoAllowedSneakIn",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "4-5 escalating sneak-in/disguise gags ending in rule reversal against Villain",
+      "hookPattern": "Title hook: NO SEEDS ALLOWED in Kevin's TREEHOUSE 🌳"
+    },
+    {
+      "id": "61dNIAM4LO0",
+      "title": "Kevin went INSIDE Seed's DREAM 💤",
+      "durationSec": null,
+      "viewCount": 490000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S4_InsideCharacterTwist",
+      "recommendedBallVerseTemplate": "T3_ShortsDrama3Part",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Kevin went INSIDE Seed's DREAM 💤"
+    },
+    {
+      "id": "ddztjSTVxAw",
+      "title": "Kevin turned the FLOOR into LAVA 🌋",
+      "durationSec": null,
+      "viewCount": 410000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Kevin turned the FLOOR into LAVA 🌋"
+    },
+    {
+      "id": "YNlytXwwpjU",
+      "title": "Can ANY sword break Kevin's SHIELD? 🛡️ the answer is NOT a sword",
+      "durationSec": null,
+      "viewCount": 405000,
+      "likeCount": null,
+      "uploadDate": null,
+      "metadataStatus": "flat_playlist_only",
+      "contactSheetPath": null,
+      "archetype": "S5_PhysicsRuleGag",
+      "recommendedBallVerseTemplate": "T1_ShortsPhysicsNote",
+      "ruleMechanic": "Single-premise comic rule escalation culminating in sudden karma twist",
+      "hookPattern": "Title hook: Can ANY sword break Kevin's SHIELD? 🛡️ the answer is NOT a sword"
+    }
+  ]
+}

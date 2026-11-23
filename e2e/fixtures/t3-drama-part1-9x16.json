@@ -1,0 +1,183 @@
+{
+  "schemaVersion": "1.0",
+  "id": "e2e_t3_drama_part1_9x16",
+  "title": "Vex Kicks Pip Out Into The Rain! (Part 1)",
+  "slug": "e2e_t3_drama_part1_9x16",
+  "templateId": "T3_ShortsDrama3Part",
+  "format": "9:16",
+  "fps": 60,
+  "durationSec": 2.5,
+  "seed": 301,
+  "hookText": "VEX STOLE PIP'S COZY HOME!",
+  "ctaText": "PART 2 TOMORROW! 👇",
+  "partBadge": "PART 1",
+  "characters": {
+    "hero": {
+      "id": "pip",
+      "name": "Pip",
+      "role": "hero",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#D8FFF8",
+        "bodyMid": "#4AE8C6",
+        "bodyOuter": "#169E8E",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.075,
+        "innerRimColor": "#FFFFFF",
+        "innerRimWidthRatio": 0.032,
+        "glowBlurRatio": 0
+      },
+      "face": {
+        "eyeStyle": "dot",
+        "eyeColor": "#11151C",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#0B0C10",
+        "cheekBlushColor": "#FF8FA3"
+      },
+      "accessory": {
+        "type": "sprout",
+        "primaryColor": "#A3F73B",
+        "secondaryColor": "#52B788",
+        "scale": 1.0,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 780,
+        "timbre": "triangle",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "house",
+      "trail": {
+        "enabled": true,
+        "color": "#4AE8C6",
+        "maxLength": 10,
+        "fadeAlpha": 0.4
+      }
+    },
+    "villain": {
+      "id": "vex",
+      "name": "Vex",
+      "role": "villain",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#421D63",
+        "bodyMid": "#1E0B36",
+        "bodyOuter": "#0D041A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.06,
+        "glowColor": "#FF006E",
+        "glowBlurRatio": 0.38,
+        "glowRimStrokeColor": "#FF2A7A"
+      },
+      "face": {
+        "eyeStyle": "sclera_iris",
+        "eyeColor": "#FF2A7A",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "mini_horns",
+        "primaryColor": "#FF2A7A",
+        "secondaryColor": "#9D0208",
+        "scale": 1.0,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 165,
+        "timbre": "sawtooth",
+        "vocalizationGain": 0.85
+      },
+      "favoriteProp": "padlock",
+      "trail": {
+        "enabled": true,
+        "color": "#FF2A7A",
+        "maxLength": 10,
+        "fadeAlpha": 0.4
+      }
+    }
+  },
+  "audio": {
+    "masterVolume": 0.9,
+    "noteVolume": 0.65,
+    "sfxVolume": 0.85,
+    "bgmVolume": 0.45,
+    "scale": "minor",
+    "instrument": "kalimba",
+    "bgmEnabled": true,
+    "bgmTrack": "scheming"
+  },
+  "thumbnail": {
+    "layout": "vault_confrontation",
+    "headline": "LOCKED OUT!",
+    "heroExpression": "crying",
+    "villainExpression": "evil",
+    "accentProp": "house"
+  },
+  "youtubeMeta": {
+    "titleSuggestions": [
+      "Vex Kicks Pip Out Into The Rain! (Part 1)",
+      "Poor Pip Lost His Home! (Part 1)"
+    ],
+    "description": "Part 1 of the 3-part BallVerse drama series: Vex evicts Pip from his cozy house into a pouring rainstorm!",
+    "hashtags": [
+      "#BallVerse",
+      "#Shorts",
+      "#StoryTime",
+      "#Part1",
+      "#Animation"
+    ],
+    "pinnedComment": "Should Pip forgive Vex in Part 2? Comment below!"
+  },
+  "params": {
+    "partNumber": 1,
+    "isFinalPart": false,
+    "scenes": [
+      {
+        "startSec": 0.0,
+        "endSec": 0.85,
+        "environment": "cozy_house",
+        "weather": "clear",
+        "heroExpression": "happy",
+        "villainExpression": "evil",
+        "heroPos": { "x": 0.35, "y": 0.62 },
+        "villainPos": { "x": 0.72, "y": 0.58 },
+        "emoteIcon": "star_donut",
+        "caption": "PIP'S COZY HOME",
+        "bgmMood": "playful",
+        "sfx": "pop"
+      },
+      {
+        "startSec": 0.85,
+        "endSec": 1.7,
+        "environment": "cozy_house",
+        "weather": "clear",
+        "heroExpression": "surprised",
+        "villainExpression": "angry",
+        "heroPos": { "x": 0.22, "y": 0.64 },
+        "villainPos": { "x": 0.55, "y": 0.60 },
+        "emoteIcon": "anger",
+        "caption": "GET OUT!",
+        "bgmMood": "scheming",
+        "sfx": "whoosh"
+      },
+      {
+        "startSec": 1.7,
+        "endSec": 2.5,
+        "environment": "rainy_street",
+        "weather": "rain",
+        "heroExpression": "crying",
+        "villainExpression": "smug",
+        "heroPos": { "x": 0.48, "y": 0.68 },
+        "villainPos": { "x": 0.78, "y": 0.45 },
+        "emoteIcon": "broken_heart",
+        "caption": "LOCKED OUTSIDE...",
+        "bgmMood": "intense",
+        "sfx": "heart_break"
+      }
+    ],
+    "particleDensity": 1.0,
+    "speedMultiplier": 1.0
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "channelHandle": "@seedpit",
+  "channelId": "UCTnl4K8C1l-lKqwjSmRVRAg",
+  "mode": "incremental",
+  "crawledAt": "2026-11-23T05:24:23.070Z",
+  "rssCheck": {
+    "checked": true,
+    "ok": true,
+    "statusCode": 200,
+    "entryCount": 15,
+    "latestVideoIds": [
+      "ddztjSTVxAw",
+      "Xvjh1szwONc",
+      "-lGT7GqLj7Q",
+      "A42mvZWBYhs",
+      "WHxe6tOuONY",
+      "Xf-NPcDiYSk",
+      "G0vwFgb2q48",
+      "MVTaxcaG0b0",
+      "61dNIAM4LO0",
+      "6Pv5gsz3jow",
+      "kqgOqwsYQPI",
+      "0PxTRqcJzuw",
+      "sn4A-77T35Q",
+      "n-JWe_Bqp5M",
+      "bg-jJ8x-jWs"
+    ]
+  },
+  "longForm": {
+    "flatIndexCount": 35,
+    "recoveredCount": 35,
+    "targetIdsRecovered": {
+      "2DX_EH1bPW8": {
+        "ok": true,
+        "duration": 486,
+        "chapters": 10,
+        "descLength": 769
+      },
+      "6b7zUZT8pd4": {
+        "ok": true,
+        "duration": 487,
+        "chapters": 6,
+        "descLength": 775
+      },
+      "lZ2DLWmcJn8": {
+        "ok": true,
+        "duration": 487,
+        "chapters": 12,
+        "descLength": 708
+      }
+    },
+    "withChaptersCount": 34,
+    "withCommentsCount": 12
+  },
+  "shorts": {
+    "flatIndexCount": 263,
+    "deepCrawledCount": 115,
+    "withCommentsCount": 36,
+    "priorityIdsCovered": [
+      "ddztjSTVxAw",
+      "KShOvVb6jBE",
+      "wPJs3hbUKYE",
+      "KD93twH0Y_c",
+      "EMELZHYcehM",
+      "HewVWLHcRWg",
+      "AU178rc8yRQ",
+      "b8jjgYatz0A",
+      "Z-NOIh3rEaE",
+      "cokgP1ymWXI",
+      "GnRSt5W9cUc"
+    ],
+    "priorityIdsMissing": []
+  },
+  "blueprints": {
+    "longFormCount": 35,
+    "shortsCount": 60,
+    "gagCatalogCount": 24,
+    "longShortsPairCount": 17,
+    "totalParsedBeats": 827
+  },
+  "transientErrors": [],
+  "notes": [
+    "Metadata-only crawl using yt-dlp --dump-json --skip-download --js-runtimes node (zero media downloads, zero auth bypass).",
+    "Bulky streaming fields (formats, automatic_captions, subtitles, thumbnails, http_headers, heatmap) stripped to keep archive files compact (< 1 MB).",
+    "Runtime module src/engine/data/seedpitBlueprints.ts passed strict zero-leak IP sanitization gate (Pip/Vex/Brik/Nova only)."
+  ]
+}

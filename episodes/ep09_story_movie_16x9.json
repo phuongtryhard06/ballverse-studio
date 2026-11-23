@@ -1,0 +1,1388 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ep09_story_movie_16x9",
+  "title": "Vex khoan chôn Pip sâu 6.371 km xuống lõi Trái Đất qua địa tầ... — Pip vs Vex",
+  "slug": "ep09_story_movie_16x9",
+  "templateId": "T9_LongStoryAdventureMovie",
+  "format": "16:9",
+  "fps": 60,
+  "durationSec": 245,
+  "seed": 848222,
+  "hookText": "CHÔN SÂU 6.371 KM XUỐNG TÂM TRÁI ĐẤT!",
+  "ctaText": "BÌNH LUẬN Ý TƯỞNG TẬP TIẾP THEO & ĐĂNG KÝ KÊNH!",
+  "partBadge": null,
+  "characters": {
+    "hero": {
+      "id": "pip_hero",
+      "name": "Pip",
+      "role": "hero",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#D8FFF8",
+        "bodyMid": "#4AE8C6",
+        "bodyOuter": "#169E8E",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.075,
+        "innerRimColor": "#FFFFFF",
+        "innerRimWidthRatio": 0.045,
+        "glowBlurRatio": 0
+      },
+      "face": {
+        "eyeStyle": "dot",
+        "eyeColor": "#11151C",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#11151C",
+        "cheekBlushColor": "#FF8FA3"
+      },
+      "accessory": {
+        "type": "sprout",
+        "primaryColor": "#A3F73B",
+        "secondaryColor": "#52B788",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 780,
+        "timbre": "triangle",
+        "vocalizationGain": 0.75
+      },
+      "favoriteProp": "star_donut",
+      "trail": {
+        "enabled": true,
+        "color": "#4AE8C6",
+        "maxLength": 12,
+        "fadeAlpha": 0.45
+      }
+    },
+    "villain": {
+      "id": "vex_villain",
+      "name": "Vex",
+      "role": "villain",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#421D63",
+        "bodyMid": "#1E0B36",
+        "bodyOuter": "#0D041A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.06,
+        "glowColor": "#FF006E",
+        "glowBlurRatio": 0.38,
+        "glowRimStrokeColor": "#FF2A7A"
+      },
+      "face": {
+        "eyeStyle": "sclera_iris",
+        "eyeColor": "#FF2A7A",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "mini_horns",
+        "primaryColor": "#FF2A7A",
+        "secondaryColor": "#FF9E00",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 165,
+        "timbre": "sawtooth",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "vault_door",
+      "trail": {
+        "enabled": true,
+        "color": "#FF2A7A",
+        "maxLength": 14,
+        "fadeAlpha": 0.5
+      }
+    },
+    "meme": {
+      "id": "brik_meme",
+      "name": "Brik",
+      "role": "meme",
+      "shape": "rounded_box",
+      "palette": {
+        "bodyInner": "#8D99AE",
+        "bodyMid": "#4A5568",
+        "bodyOuter": "#2B303A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.08,
+        "innerRimColor": "#EDF2F4",
+        "innerRimWidthRatio": 0.045,
+        "glowColor": "#00F5D4",
+        "glowBlurRatio": 0.14,
+        "glowRimStrokeColor": "#00F5D4"
+      },
+      "face": {
+        "eyeStyle": "pixel_lcd",
+        "eyeColor": "#00F5D4",
+        "scleraColor": "#0F172A",
+        "browColor": "#00F5D4",
+        "mouthColor": "#00F5D4"
+      },
+      "accessory": {
+        "type": "antenna",
+        "primaryColor": "#4A5568",
+        "secondaryColor": "#00F5D4",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 440,
+        "timbre": "fm_bell",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "padlock",
+      "trail": {
+        "enabled": false,
+        "color": "#00F5D4",
+        "maxLength": 8,
+        "fadeAlpha": 0.35
+      }
+    },
+    "hybrid": {
+      "id": "nova_hybrid",
+      "name": "Nova",
+      "role": "hybrid",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#FFF176",
+        "bodyMid": "#FF2A7A",
+        "bodyOuter": "#3A0CA3",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.07,
+        "innerRimColor": "#FFD166",
+        "innerRimWidthRatio": 0.045,
+        "glowColor": "#FF2A7A",
+        "glowBlurRatio": 0.45,
+        "glowRimStrokeColor": "#FFD166"
+      },
+      "face": {
+        "eyeStyle": "starry",
+        "eyeColor": "#FFE66D",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "crown",
+        "primaryColor": "#FFD166",
+        "secondaryColor": "#FF2A7A",
+        "scale": 1.05,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 520,
+        "timbre": "fm_bell",
+        "vocalizationGain": 0.85
+      },
+      "favoriteProp": "mini_sun",
+      "trail": {
+        "enabled": true,
+        "color": "#FFD166",
+        "maxLength": 18,
+        "fadeAlpha": 0.55
+      }
+    }
+  },
+  "audio": {
+    "masterVolume": 0.92,
+    "noteVolume": 0.82,
+    "sfxVolume": 0.88,
+    "bgmVolume": 0.46,
+    "scale": "lydian",
+    "instrument": "kalimba",
+    "bgmEnabled": true,
+    "bgmMood": "playful"
+  },
+  "thumbnail": {
+    "layout": "world_action",
+    "headline": "10 VÙNG ĐẤT!",
+    "heroExpression": "surprised",
+    "villainExpression": "angry",
+    "accentProp": "earth_globe"
+  },
+  "simulation": {
+    "speedMultiplier": 1,
+    "particleDensity": 0.85,
+    "screenShakeIntensity": 1,
+    "hitStopEnabled": true
+  },
+  "youtubeMeta": {
+    "titleSuggestions": [
+      "Vex khoan chôn Pip sâu 6.371 km xuống lõi Trái Đất qua địa tầ... — Pip vs Vex",
+      "Pip Đối Đầu Vex: Vex khoan chôn Pip sâu 6.371 km xuống lõi Trái Đất qua địa tầ...!",
+      "Liệu Pip Có Vượt Qua 10 Thử Thách Không?!"
+    ],
+    "description": "Pip và đồng đội bước vào hành trình \"Vex khoan chôn Pip sâu 6.371 km xuống lõi Trái Đất qua địa tầ...\" trước loạt bẫy cực gắt từ Vex!\n\nMục lục phân cảnh:\n0:00 Hồi 1: Xưởng Gạch & Máy Khoan Khổng Lồ\n0:14 Hồi 2: Địa Tầng Sâu & Hóa Thạch Khủng Long\n0:39 Hồi 3: Địa Tầng Sâu & Hóa Thạch Khủng Long\n1:00 Hồi 4: Hang Kim Cương Xanh Phát Sáng\n1:23 Hồi 5: Trần Dung Nham & Bỏng Ngô Nóng Bỏng\n1:49 Hồi 6: Trần Dung Nham & Bỏng Ngô Nóng Bỏng\n2:18 Hồi 7: Đại Dương Ngầm Bí Ẩn Dưới Lòng Đất\n2:39 Hồi 8: Lõi Tinh Thể 6.371 km & Đua Tên Lửa\n3:01 Hồi 9: Lõi Tinh Thể 6.371 km & Đua Tên Lửa\n3:30 Hồi 10: Vọt Lố Mặt Trăng & Cây Đậu Thần Về Nhà",
+    "hashtags": [
+      "#BallVerse",
+      "#HoatHinh2D",
+      "#Animation",
+      "#PhimHoatHinh",
+      "#Cartoon",
+      "#pip"
+    ],
+    "pinnedComment": "Bạn thích phân cảnh nào nhất trong \"Vex khoan chôn Pip sâu 6.371 km xuống lõi Trái Đất qua địa tầ...\"? Bình luận thử thách tiếp theo cho Pip & Vex nhé!"
+  },
+  "params": {
+    "movieTitle": "Vex khoan chôn Pip sâu 6.371 km xuống lõi Trái Đất qua địa tầ...",
+    "logline": "Phim hoạt hình 10 hồi (mở màn kịch tính, tấu hài CCTV, cú lật kèo & twist Vọt Lố Mặt Trăng — Cây Đậu Thần & Chậu Xương Rồng) của Pip vs Vex.",
+    "promptSummary": "Vex khoan chôn Pip sâu 6.371 km xuống lõi Trái Đất qua địa tầ...",
+    "showCinematicBars": true,
+    "acts": [
+      {
+        "actNumber": 1,
+        "title": "Hồi 1: Xưởng Gạch & Máy Khoan Khổng Lồ",
+        "locationLabel": "Làng quê nắng đẹp mây trôi",
+        "scenery": "sunny_village",
+        "weather": "clear",
+        "transitionIn": "none",
+        "durationSec": 14,
+        "bgmMood": "playful",
+        "narrationSubtitle": "Vex vạch sơ đồ chôn Pip xuống lòng đất! (Làng quê nắng đẹp mây trôi)",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Vex khiêu khích Pip!",
+            "action": "travel",
+            "heroPos": {
+              "x": 0.2,
+              "y": 0.66
+            },
+            "villainPos": {
+              "x": 0.8,
+              "y": 0.54
+            },
+            "memePos": {
+              "x": 0.13,
+              "y": 0.68
+            },
+            "heroExpression": "happy",
+            "villainExpression": "evil",
+            "heroEmote": "star_donut",
+            "villainEmote": "idea",
+            "prop": "wooden_crate",
+            "sfx": "whoosh",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Vex kích hoạt bẫy tại Làng quê nắng đẹp mây trôi!",
+            "action": "sneak",
+            "heroPos": {
+              "x": 0.43,
+              "y": 0.61
+            },
+            "villainPos": {
+              "x": 0.69,
+              "y": 0.55
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.66
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "anger",
+            "prop": "wooden_crate",
+            "sfx": "alarm",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.07,
+            "screenShake": 4
+          },
+          {
+            "offsetRatio": 0.58,
+            "caption": "Pip phản công siêu thông minh!",
+            "action": "trap_dodge",
+            "heroPos": {
+              "x": 0.58,
+              "y": 0.57
+            },
+            "villainPos": {
+              "x": 0.79,
+              "y": 0.63
+            },
+            "memePos": {
+              "x": 0.42,
+              "y": 0.65
+            },
+            "heroExpression": "smug",
+            "villainExpression": "panic",
+            "heroEmote": "idea",
+            "villainEmote": "sweat",
+            "prop": "hammer",
+            "sfx": "metal_clang",
+            "voice": "angry_growl",
+            "cameraZoom": 1.12,
+            "screenShake": 6
+          },
+          {
+            "offsetRatio": 0.82,
+            "caption": "Vượt Làng quê nắng đẹp mây trôi thành công — Vex cay cú!",
+            "action": "chase",
+            "heroPos": {
+              "x": 0.52,
+              "y": 0.62
+            },
+            "villainPos": {
+              "x": 0.86,
+              "y": 0.68
+            },
+            "memePos": {
+              "x": 0.34,
+              "y": 0.64
+            },
+            "heroExpression": "happy",
+            "villainExpression": "angry",
+            "heroEmote": "star_donut",
+            "villainEmote": "anger",
+            "prop": "wooden_crate",
+            "sfx": "pop",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          }
+        ]
+      },
+      {
+        "actNumber": 2,
+        "title": "Hồi 2: Địa Tầng Sâu & Hóa Thạch Khủng Long",
+        "locationLabel": "Đền đá cổ bậc thang",
+        "scenery": "ancient_temple",
+        "weather": "clear",
+        "transitionIn": "iris_wipe",
+        "durationSec": 25,
+        "bgmMood": "scheming",
+        "narrationSubtitle": "Pip trượt qua xương T-Rex khổng lồ! (Đền đá cổ bậc thang)",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip đặt chân tới Đền đá cổ bậc thang",
+            "action": "sneak",
+            "heroPos": {
+              "x": 0.24000000000000002,
+              "y": 0.66
+            },
+            "villainPos": {
+              "x": 0.8,
+              "y": 0.54
+            },
+            "memePos": {
+              "x": 0.13,
+              "y": 0.68
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "evil",
+            "heroEmote": "question",
+            "villainEmote": "idea",
+            "prop": "parachute",
+            "sfx": "whoosh",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Vex kích hoạt bẫy tại Đền đá cổ bậc thang!",
+            "action": "trap_dodge",
+            "heroPos": {
+              "x": 0.43,
+              "y": 0.61
+            },
+            "villainPos": {
+              "x": 0.69,
+              "y": 0.55
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.66
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "anger",
+            "prop": "parachute",
+            "sfx": "alarm",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.1,
+            "screenShake": 5
+          },
+          {
+            "offsetRatio": 0.58,
+            "caption": "Pip phản công siêu thông minh!",
+            "action": "disguise",
+            "heroPos": {
+              "x": 0.58,
+              "y": 0.57
+            },
+            "villainPos": {
+              "x": 0.79,
+              "y": 0.63
+            },
+            "memePos": {
+              "x": 0.42,
+              "y": 0.65
+            },
+            "heroExpression": "smug",
+            "villainExpression": "panic",
+            "heroEmote": "idea",
+            "villainEmote": "sweat",
+            "prop": "hammer",
+            "sfx": "metal_clang",
+            "voice": "angry_growl",
+            "cameraZoom": 1.15,
+            "screenShake": 8
+          },
+          {
+            "offsetRatio": 0.82,
+            "caption": "Vượt Đền đá cổ bậc thang thành công — Vex cay cú!",
+            "action": "travel",
+            "heroPos": {
+              "x": 0.52,
+              "y": 0.62
+            },
+            "villainPos": {
+              "x": 0.86,
+              "y": 0.68
+            },
+            "memePos": {
+              "x": 0.34,
+              "y": 0.64
+            },
+            "heroExpression": "happy",
+            "villainExpression": "angry",
+            "heroEmote": "star_donut",
+            "villainEmote": "anger",
+            "prop": "parachute",
+            "sfx": "pop",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          }
+        ]
+      },
+      {
+        "actNumber": 3,
+        "title": "Hồi 3: Địa Tầng Sâu & Hóa Thạch Khủng Long",
+        "locationLabel": "Làng quê nắng đẹp mây trôi",
+        "scenery": "sunny_village",
+        "weather": "clear",
+        "transitionIn": "slide_pan",
+        "durationSec": 21,
+        "bgmMood": "scheming",
+        "narrationSubtitle": "Pip trượt qua xương T-Rex khổng lồ! (Làng quê nắng đẹp mây trôi)",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip đặt chân tới Làng quê nắng đẹp mây trôi",
+            "action": "sneak",
+            "heroPos": {
+              "x": 0.2,
+              "y": 0.66
+            },
+            "villainPos": {
+              "x": 0.8,
+              "y": 0.54
+            },
+            "memePos": {
+              "x": 0.13,
+              "y": 0.68
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "evil",
+            "heroEmote": "question",
+            "villainEmote": "idea",
+            "prop": "parachute",
+            "sfx": "whoosh",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Vex kích hoạt bẫy tại Làng quê nắng đẹp mây trôi!",
+            "action": "trap_dodge",
+            "heroPos": {
+              "x": 0.43,
+              "y": 0.61
+            },
+            "villainPos": {
+              "x": 0.69,
+              "y": 0.55
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.66
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "anger",
+            "prop": "parachute",
+            "sfx": "alarm",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.1,
+            "screenShake": 5
+          },
+          {
+            "offsetRatio": 0.58,
+            "caption": "Pip phản công siêu thông minh!",
+            "action": "disguise",
+            "heroPos": {
+              "x": 0.58,
+              "y": 0.57
+            },
+            "villainPos": {
+              "x": 0.79,
+              "y": 0.63
+            },
+            "memePos": {
+              "x": 0.42,
+              "y": 0.65
+            },
+            "heroExpression": "smug",
+            "villainExpression": "panic",
+            "heroEmote": "idea",
+            "villainEmote": "sweat",
+            "prop": "hammer",
+            "sfx": "metal_clang",
+            "voice": "angry_growl",
+            "cameraZoom": 1.15,
+            "screenShake": 8
+          },
+          {
+            "offsetRatio": 0.82,
+            "caption": "Vượt Làng quê nắng đẹp mây trôi thành công — Vex cay cú!",
+            "action": "travel",
+            "heroPos": {
+              "x": 0.52,
+              "y": 0.62
+            },
+            "villainPos": {
+              "x": 0.86,
+              "y": 0.68
+            },
+            "memePos": {
+              "x": 0.34,
+              "y": 0.64
+            },
+            "heroExpression": "happy",
+            "villainExpression": "angry",
+            "heroEmote": "star_donut",
+            "villainEmote": "anger",
+            "prop": "parachute",
+            "sfx": "pop",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          }
+        ]
+      },
+      {
+        "actNumber": 4,
+        "title": "Hồi 4: Hang Kim Cương Xanh Phát Sáng",
+        "locationLabel": "Kho báu núi vàng & đá quý",
+        "scenery": "treasure_vault",
+        "weather": "clear",
+        "transitionIn": "flash_cut",
+        "durationSec": 23,
+        "bgmMood": "scheming",
+        "narrationSubtitle": "Hang pha lê rực rỡ phản chiếu ánh sáng! (Kho báu núi vàng & đá quý)",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip đặt chân tới Kho báu núi vàng & đá quý",
+            "action": "sneak",
+            "heroPos": {
+              "x": 0.24000000000000002,
+              "y": 0.66
+            },
+            "villainPos": {
+              "x": 0.8,
+              "y": 0.54
+            },
+            "memePos": {
+              "x": 0.13,
+              "y": 0.68
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "evil",
+            "heroEmote": "question",
+            "villainEmote": "idea",
+            "prop": "star_donut",
+            "sfx": "whoosh",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Vex kích hoạt bẫy tại Kho báu núi vàng & đá quý!",
+            "action": "trap_dodge",
+            "heroPos": {
+              "x": 0.43,
+              "y": 0.61
+            },
+            "villainPos": {
+              "x": 0.69,
+              "y": 0.55
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.66
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "anger",
+            "prop": "star_donut",
+            "sfx": "alarm",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.1,
+            "screenShake": 5
+          },
+          {
+            "offsetRatio": 0.58,
+            "caption": "Pip phản công siêu thông minh!",
+            "action": "disguise",
+            "heroPos": {
+              "x": 0.58,
+              "y": 0.57
+            },
+            "villainPos": {
+              "x": 0.79,
+              "y": 0.63
+            },
+            "memePos": {
+              "x": 0.42,
+              "y": 0.65
+            },
+            "heroExpression": "smug",
+            "villainExpression": "panic",
+            "heroEmote": "idea",
+            "villainEmote": "sweat",
+            "prop": "hammer",
+            "sfx": "metal_clang",
+            "voice": "angry_growl",
+            "cameraZoom": 1.15,
+            "screenShake": 8
+          },
+          {
+            "offsetRatio": 0.82,
+            "caption": "Vượt Kho báu núi vàng & đá quý thành công — Vex cay cú!",
+            "action": "travel",
+            "heroPos": {
+              "x": 0.52,
+              "y": 0.62
+            },
+            "villainPos": {
+              "x": 0.86,
+              "y": 0.68
+            },
+            "memePos": {
+              "x": 0.34,
+              "y": 0.64
+            },
+            "heroExpression": "happy",
+            "villainExpression": "angry",
+            "heroEmote": "star_donut",
+            "villainEmote": "anger",
+            "prop": "star_donut",
+            "sfx": "pop",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          }
+        ]
+      },
+      {
+        "actNumber": 5,
+        "title": "Hồi 5: Trần Dung Nham & Bỏng Ngô Nóng Bỏng",
+        "locationLabel": "Núi lửa dung nham rực cháy",
+        "scenery": "volcano_lava",
+        "weather": "storm",
+        "transitionIn": "curtain_drop",
+        "durationSec": 26,
+        "bgmMood": "scheming",
+        "narrationSubtitle": "Nhiệt độ 3.000°C làm nổ bắp rang bơ! (Núi lửa dung nham rực cháy)",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip đặt chân tới Núi lửa dung nham rực cháy",
+            "action": "sneak",
+            "heroPos": {
+              "x": 0.2,
+              "y": 0.66
+            },
+            "villainPos": {
+              "x": 0.8,
+              "y": 0.54
+            },
+            "memePos": {
+              "x": 0.13,
+              "y": 0.68
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "evil",
+            "heroEmote": "question",
+            "villainEmote": "idea",
+            "prop": "mini_sun",
+            "sfx": "whoosh",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Vex kích hoạt bẫy tại Núi lửa dung nham rực cháy!",
+            "action": "trap_dodge",
+            "heroPos": {
+              "x": 0.43,
+              "y": 0.61
+            },
+            "villainPos": {
+              "x": 0.69,
+              "y": 0.55
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.66
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "anger",
+            "prop": "mini_sun",
+            "sfx": "alarm",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.1,
+            "screenShake": 5
+          },
+          {
+            "offsetRatio": 0.58,
+            "caption": "Pip phản công siêu thông minh!",
+            "action": "disguise",
+            "heroPos": {
+              "x": 0.58,
+              "y": 0.57
+            },
+            "villainPos": {
+              "x": 0.79,
+              "y": 0.63
+            },
+            "memePos": {
+              "x": 0.42,
+              "y": 0.65
+            },
+            "heroExpression": "smug",
+            "villainExpression": "panic",
+            "heroEmote": "idea",
+            "villainEmote": "sweat",
+            "prop": "hammer",
+            "sfx": "metal_clang",
+            "voice": "angry_growl",
+            "cameraZoom": 1.15,
+            "screenShake": 8
+          },
+          {
+            "offsetRatio": 0.82,
+            "caption": "Vượt Núi lửa dung nham rực cháy thành công — Vex cay cú!",
+            "action": "travel",
+            "heroPos": {
+              "x": 0.52,
+              "y": 0.62
+            },
+            "villainPos": {
+              "x": 0.86,
+              "y": 0.68
+            },
+            "memePos": {
+              "x": 0.34,
+              "y": 0.64
+            },
+            "heroExpression": "happy",
+            "villainExpression": "angry",
+            "heroEmote": "star_donut",
+            "villainEmote": "anger",
+            "prop": "mini_sun",
+            "sfx": "pop",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          }
+        ]
+      },
+      {
+        "actNumber": 6,
+        "title": "Hồi 6: Trần Dung Nham & Bỏng Ngô Nóng Bỏng",
+        "locationLabel": "Làng quê nắng đẹp mây trôi",
+        "scenery": "sunny_village",
+        "weather": "clear",
+        "transitionIn": "iris_wipe",
+        "durationSec": 29,
+        "bgmMood": "playful",
+        "narrationSubtitle": "Nhiệt độ 3.000°C làm nổ bắp rang bơ! (Làng quê nắng đẹp mây trôi)",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip đặt chân tới Làng quê nắng đẹp mây trôi",
+            "action": "disguise",
+            "heroPos": {
+              "x": 0.24000000000000002,
+              "y": 0.66
+            },
+            "villainPos": {
+              "x": 0.8,
+              "y": 0.54
+            },
+            "memePos": {
+              "x": 0.13,
+              "y": 0.68
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "smug",
+            "heroEmote": "question",
+            "villainEmote": "idea",
+            "prop": "mini_sun",
+            "sfx": "whoosh",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Bẫy của Vex sắp sập xuống!",
+            "action": "argument",
+            "heroPos": {
+              "x": 0.43,
+              "y": 0.61
+            },
+            "villainPos": {
+              "x": 0.69,
+              "y": 0.55
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.66
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "money",
+            "prop": "mini_sun",
+            "sfx": "alarm",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.15,
+            "screenShake": 7
+          },
+          {
+            "offsetRatio": 0.58,
+            "caption": "CÚ LỪA! Vex sốc nặng trên màn hình CCTV!",
+            "action": "teamwork",
+            "heroPos": {
+              "x": 0.58,
+              "y": 0.57
+            },
+            "villainPos": {
+              "x": 0.79,
+              "y": 0.63
+            },
+            "memePos": {
+              "x": 0.42,
+              "y": 0.65
+            },
+            "heroExpression": "eating",
+            "villainExpression": "panic",
+            "heroEmote": "idea",
+            "villainEmote": "sweat",
+            "prop": "security_camera",
+            "sfx": "boing",
+            "voice": "angry_growl",
+            "cameraZoom": 1.2,
+            "screenShake": 10
+          },
+          {
+            "offsetRatio": 0.82,
+            "caption": "Vượt Làng quê nắng đẹp mây trôi thành công — Vex cay cú!",
+            "action": "celebrate",
+            "heroPos": {
+              "x": 0.52,
+              "y": 0.62
+            },
+            "villainPos": {
+              "x": 0.86,
+              "y": 0.68
+            },
+            "memePos": {
+              "x": 0.34,
+              "y": 0.64
+            },
+            "heroExpression": "happy",
+            "villainExpression": "panic",
+            "heroEmote": "star_donut",
+            "villainEmote": "anger",
+            "prop": "mini_sun",
+            "sfx": "pop",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          }
+        ]
+      },
+      {
+        "actNumber": 7,
+        "title": "Hồi 7: Đại Dương Ngầm Bí Ẩn Dưới Lòng Đất",
+        "locationLabel": "Bến cảng đại dương phản chiếu",
+        "scenery": "ocean_harbor",
+        "weather": "rain",
+        "transitionIn": "slide_pan",
+        "durationSec": 21,
+        "bgmMood": "scheming",
+        "narrationSubtitle": "Pip lướt sóng giữa biển ngầm phát sáng! (Bến cảng đại dương phản chiếu)",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip đặt chân tới Bến cảng đại dương phản chiếu",
+            "action": "sneak",
+            "heroPos": {
+              "x": 0.2,
+              "y": 0.66
+            },
+            "villainPos": {
+              "x": 0.8,
+              "y": 0.54
+            },
+            "memePos": {
+              "x": 0.13,
+              "y": 0.68
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "evil",
+            "heroEmote": "question",
+            "villainEmote": "idea",
+            "prop": "earth_globe",
+            "sfx": "whoosh",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Vex kích hoạt bẫy tại Bến cảng đại dương phản chiếu!",
+            "action": "trap_dodge",
+            "heroPos": {
+              "x": 0.43,
+              "y": 0.61
+            },
+            "villainPos": {
+              "x": 0.69,
+              "y": 0.55
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.66
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "anger",
+            "prop": "earth_globe",
+            "sfx": "alarm",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.1,
+            "screenShake": 5
+          },
+          {
+            "offsetRatio": 0.58,
+            "caption": "Pip phản công siêu thông minh!",
+            "action": "disguise",
+            "heroPos": {
+              "x": 0.58,
+              "y": 0.57
+            },
+            "villainPos": {
+              "x": 0.79,
+              "y": 0.63
+            },
+            "memePos": {
+              "x": 0.42,
+              "y": 0.65
+            },
+            "heroExpression": "smug",
+            "villainExpression": "panic",
+            "heroEmote": "idea",
+            "villainEmote": "sweat",
+            "prop": "hammer",
+            "sfx": "metal_clang",
+            "voice": "angry_growl",
+            "cameraZoom": 1.15,
+            "screenShake": 8
+          },
+          {
+            "offsetRatio": 0.82,
+            "caption": "Vượt Bến cảng đại dương phản chiếu thành công — Vex cay cú!",
+            "action": "travel",
+            "heroPos": {
+              "x": 0.52,
+              "y": 0.62
+            },
+            "villainPos": {
+              "x": 0.86,
+              "y": 0.68
+            },
+            "memePos": {
+              "x": 0.34,
+              "y": 0.64
+            },
+            "heroExpression": "happy",
+            "villainExpression": "angry",
+            "heroEmote": "star_donut",
+            "villainEmote": "anger",
+            "prop": "earth_globe",
+            "sfx": "pop",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          }
+        ]
+      },
+      {
+        "actNumber": 8,
+        "title": "Hồi 8: Lõi Tinh Thể 6.371 km & Đua Tên Lửa",
+        "locationLabel": "Lò lửa & ống áp suất",
+        "scenery": "furnace_boiler",
+        "weather": "storm",
+        "transitionIn": "flash_cut",
+        "durationSec": 22,
+        "bgmMood": "scheming",
+        "narrationSubtitle": "Mạch phun lõi vàng phóng Pip vút lên! (Lò lửa & ống áp suất)",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip đặt chân tới Lò lửa & ống áp suất",
+            "action": "sneak",
+            "heroPos": {
+              "x": 0.24000000000000002,
+              "y": 0.66
+            },
+            "villainPos": {
+              "x": 0.8,
+              "y": 0.54
+            },
+            "memePos": {
+              "x": 0.13,
+              "y": 0.68
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "evil",
+            "heroEmote": "question",
+            "villainEmote": "idea",
+            "prop": "missile",
+            "sfx": "whoosh",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Vex kích hoạt bẫy tại Lò lửa & ống áp suất!",
+            "action": "trap_dodge",
+            "heroPos": {
+              "x": 0.43,
+              "y": 0.61
+            },
+            "villainPos": {
+              "x": 0.69,
+              "y": 0.55
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.66
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "anger",
+            "prop": "missile",
+            "sfx": "alarm",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.1,
+            "screenShake": 5
+          },
+          {
+            "offsetRatio": 0.58,
+            "caption": "Pip phản công siêu thông minh!",
+            "action": "disguise",
+            "heroPos": {
+              "x": 0.58,
+              "y": 0.57
+            },
+            "villainPos": {
+              "x": 0.79,
+              "y": 0.63
+            },
+            "memePos": {
+              "x": 0.42,
+              "y": 0.65
+            },
+            "heroExpression": "smug",
+            "villainExpression": "panic",
+            "heroEmote": "idea",
+            "villainEmote": "sweat",
+            "prop": "hammer",
+            "sfx": "metal_clang",
+            "voice": "angry_growl",
+            "cameraZoom": 1.15,
+            "screenShake": 8
+          },
+          {
+            "offsetRatio": 0.82,
+            "caption": "Vượt Lò lửa & ống áp suất thành công — Vex cay cú!",
+            "action": "travel",
+            "heroPos": {
+              "x": 0.52,
+              "y": 0.62
+            },
+            "villainPos": {
+              "x": 0.86,
+              "y": 0.68
+            },
+            "memePos": {
+              "x": 0.34,
+              "y": 0.64
+            },
+            "heroExpression": "happy",
+            "villainExpression": "angry",
+            "heroEmote": "star_donut",
+            "villainEmote": "anger",
+            "prop": "missile",
+            "sfx": "pop",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          }
+        ]
+      },
+      {
+        "actNumber": 9,
+        "title": "Hồi 9: Lõi Tinh Thể 6.371 km & Đua Tên Lửa",
+        "locationLabel": "Làng quê nắng đẹp mây trôi",
+        "scenery": "sunny_village",
+        "weather": "clear",
+        "transitionIn": "curtain_drop",
+        "durationSec": 29,
+        "bgmMood": "intense",
+        "narrationSubtitle": "Mạch phun lõi vàng phóng Pip vút lên! (Làng quê nắng đẹp mây trôi)",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip đặt chân tới Làng quê nắng đẹp mây trôi",
+            "action": "chase",
+            "heroPos": {
+              "x": 0.2,
+              "y": 0.66
+            },
+            "villainPos": {
+              "x": 0.8,
+              "y": 0.54
+            },
+            "memePos": {
+              "x": 0.13,
+              "y": 0.68
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "sweat",
+            "villainEmote": "idea",
+            "prop": "missile",
+            "sfx": "whoosh",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Vex bật chế độ SIÊU NGUY HIỂM!",
+            "action": "climax_clash",
+            "heroPos": {
+              "x": 0.43,
+              "y": 0.61
+            },
+            "villainPos": {
+              "x": 0.69,
+              "y": 0.55
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.66
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "anger",
+            "prop": "missile",
+            "sfx": "laser_zap",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.19,
+            "screenShake": 10
+          },
+          {
+            "offsetRatio": 0.58,
+            "caption": "Pip phản công siêu thông minh!",
+            "action": "teamwork",
+            "heroPos": {
+              "x": 0.58,
+              "y": 0.57
+            },
+            "villainPos": {
+              "x": 0.79,
+              "y": 0.63
+            },
+            "memePos": {
+              "x": 0.42,
+              "y": 0.65
+            },
+            "heroExpression": "smug",
+            "villainExpression": "panic",
+            "heroEmote": "idea",
+            "villainEmote": "sweat",
+            "prop": "hammer",
+            "sfx": "metal_clang",
+            "voice": "angry_growl",
+            "cameraZoom": 1.24,
+            "screenShake": 13
+          },
+          {
+            "offsetRatio": 0.82,
+            "caption": "Pip thoát hiểm sát nút — tiến vào trận cuối!",
+            "action": "trap_dodge",
+            "heroPos": {
+              "x": 0.52,
+              "y": 0.62
+            },
+            "villainPos": {
+              "x": 0.86,
+              "y": 0.68
+            },
+            "memePos": {
+              "x": 0.34,
+              "y": 0.64
+            },
+            "heroExpression": "happy",
+            "villainExpression": "angry",
+            "heroEmote": "star_donut",
+            "villainEmote": "anger",
+            "prop": "missile",
+            "sfx": "pop",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          }
+        ]
+      },
+      {
+        "actNumber": 10,
+        "title": "Hồi 10: Vọt Lố Mặt Trăng & Cây Đậu Thần Về Nhà",
+        "locationLabel": "Vũ trụ tinh vân & sàn kính",
+        "scenery": "deep_space_glass",
+        "weather": "confetti",
+        "transitionIn": "iris_wipe",
+        "durationSec": 35,
+        "bgmMood": "karma",
+        "narrationSubtitle": "Cú phản lực từ tâm Trái Đất bắn Pip vọt lố tận Mặt Trăng! Pip mọc cây đậu thần trượt êm ru về nhà và tưới Vex thành chậu xương rồng cọc cằn!",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip đặt chân tới Vũ trụ tinh vân & sàn kính",
+            "action": "sneak",
+            "heroPos": {
+              "x": 0.24000000000000002,
+              "y": 0.66
+            },
+            "villainPos": {
+              "x": 0.8,
+              "y": 0.54
+            },
+            "memePos": {
+              "x": 0.13,
+              "y": 0.68
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "evil",
+            "heroEmote": "question",
+            "villainEmote": "idea",
+            "prop": "earth_globe",
+            "sfx": "whoosh",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Vex kích hoạt bẫy tại Vũ trụ tinh vân & sàn kính!",
+            "action": "climax_clash",
+            "heroPos": {
+              "x": 0.43,
+              "y": 0.61
+            },
+            "villainPos": {
+              "x": 0.69,
+              "y": 0.55
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.66
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "anger",
+            "prop": "mini_sun",
+            "sfx": "laser_zap",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.21,
+            "screenShake": 13
+          },
+          {
+            "offsetRatio": 0.58,
+            "caption": "Pip & Brik tung đòn quyết định!",
+            "action": "climax_clash",
+            "heroPos": {
+              "x": 0.58,
+              "y": 0.57
+            },
+            "villainPos": {
+              "x": 0.79,
+              "y": 0.63
+            },
+            "memePos": {
+              "x": 0.42,
+              "y": 0.65
+            },
+            "heroExpression": "smug",
+            "villainExpression": "panic",
+            "heroEmote": "idea",
+            "villainEmote": "sweat",
+            "prop": "star_donut",
+            "sfx": "explosion",
+            "voice": "angry_growl",
+            "cameraZoom": 1.26,
+            "screenShake": 16
+          },
+          {
+            "offsetRatio": 0.82,
+            "caption": "PIP VỌT LÊN MẶT TRĂNG TRƯỢT CÂY ĐẬU THẦN VỀ NHÀ — VEX HÓA XƯƠNG RỒNG!",
+            "action": "celebrate",
+            "heroPos": {
+              "x": 0.52,
+              "y": 0.62
+            },
+            "villainPos": {
+              "x": 0.86,
+              "y": 0.68
+            },
+            "memePos": {
+              "x": 0.34,
+              "y": 0.64
+            },
+            "heroExpression": "eating",
+            "villainExpression": "dizzy",
+            "heroEmote": "heart",
+            "villainEmote": "skull",
+            "prop": "earth_globe",
+            "sfx": "victory_jingle",
+            "voice": "happy_chirp",
+            "cameraZoom": 1.12
+          }
+        ]
+      }
+    ],
+    "endingCardText": "PIP VỀ NHÀ AN TOÀN — ĐĂNG KÝ ĐỂ XEM HÀNH TRÌNH MỚI!"
+  }
+}

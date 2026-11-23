@@ -1,0 +1,733 @@
+{
+  "audited_utc": "2026-11-22",
+  "channel": "@seedpit (SEEDPIT Official)",
+  "totals": {
+    "shorts_count": 261,
+    "long_videos_count": 35,
+    "total_videos": 296
+  },
+  "shorts_views": {
+    "count_with_views": 261,
+    "total_views": 777165000,
+    "mean_views": 2977643.7,
+    "median_views": 911000,
+    "min_views": 30000,
+    "max_views": 73000000,
+    "p90_views": 7500000,
+    "over_1m_count": 121,
+    "over_10m_count": 20
+  },
+  "long_views": {
+    "count_with_views": 35,
+    "total_views": 11944000,
+    "mean_views": 341257.1,
+    "median_views": 233000,
+    "min_views": 13000,
+    "max_views": 1500000,
+    "p90_views": 625000,
+    "over_1m_count": 2,
+    "over_10m_count": 0
+  },
+  "long_durations_sec": {
+    "count": 35,
+    "min": 157,
+    "median": 491,
+    "mean": 561.5,
+    "max": 3643,
+    "sweet_spot_8_to_12m_count": 25
+  },
+  "shorts_format_breakdown": {
+    "S1_Drama_3Part": {
+      "count": 25,
+      "total_views": 185120000,
+      "median_views": 2600000,
+      "mean_views": 7404800,
+      "max_views": 73000000,
+      "top_examples": [
+        {
+          "id": "KShOvVb6jBE",
+          "title": "Seed MOVED OUT 📦 PART 1",
+          "view_count": 73000000,
+          "duration": null
+        },
+        {
+          "id": "KD93twH0Y_c",
+          "title": "Now KEVIN is LOCKED OUT 📦 PART 3 (FINAL)",
+          "view_count": 39000000,
+          "duration": null
+        },
+        {
+          "id": "wPJs3hbUKYE",
+          "title": "Seed MOVED OUT 📦 PART 2",
+          "view_count": 12000000,
+          "duration": null
+        },
+        {
+          "id": "s0lGExoWXjI",
+          "title": "Kevin built a NEW Seed… ☀️ PART 2",
+          "view_count": 8500000,
+          "duration": null
+        },
+        {
+          "id": "0dPEgLU9mSI",
+          "title": "Kevin sent Seed to JAIL 🚔 PART 1",
+          "view_count": 6900000,
+          "duration": null
+        }
+      ]
+    },
+    "S2_Multiplier_Escalation": {
+      "count": 66,
+      "total_views": 256534000,
+      "median_views": 1050000.0,
+      "mean_views": 3886878.8,
+      "max_views": 35000000,
+      "top_examples": [
+        {
+          "id": "GnRSt5W9cUc",
+          "title": "Can Kevin CUT Seed? 🔪 every cut makes MORE",
+          "view_count": 35000000,
+          "duration": null
+        },
+        {
+          "id": "EMELZHYcehM",
+          "title": "Can Kevin BURY Seed? 🌱",
+          "view_count": 33000000,
+          "duration": null
+        },
+        {
+          "id": "HewVWLHcRWg",
+          "title": "Can Kevin FEED Seed to the BIRDS? 🐦",
+          "view_count": 18000000,
+          "duration": null
+        },
+        {
+          "id": "2BdQhZSc1NI",
+          "title": "Can Kevin COOK Seed? 🍿",
+          "view_count": 18000000,
+          "duration": null
+        },
+        {
+          "id": "Kpfj83SuYiE",
+          "title": "Can Kevin MOW Seed? 🌱",
+          "view_count": 16000000,
+          "duration": null
+        }
+      ]
+    },
+    "S3_Physics_Evolution": {
+      "count": 51,
+      "total_views": 49176000,
+      "median_views": 265000,
+      "mean_views": 964235.3,
+      "max_views": 6700000,
+      "top_examples": [
+        {
+          "id": "_h2llFmllkk",
+          "title": "Kevin vs Seed: STARING CONTEST 👀 the last round lasts FOREVER",
+          "view_count": 6700000,
+          "duration": null
+        },
+        {
+          "id": "qez3jM4aeWE",
+          "title": "Every bounce, Seed DOUBLES 🌱 can he fill the whole EARTH?",
+          "view_count": 6500000,
+          "duration": null
+        },
+        {
+          "id": "3pckRhUnZt4",
+          "title": "Can ANY pickaxe break BEDROCK? ⛏️ the last one is made of NOKIA",
+          "view_count": 5300000,
+          "duration": null
+        },
+        {
+          "id": "ijQ39uqTmT8",
+          "title": "Will Seed EVOLVE? #2 😈 Kevin STEALS his biggest ones | 2 same = 1 bigger",
+          "view_count": 4900000,
+          "duration": null
+        },
+        {
+          "id": "93AbJDKHBUE",
+          "title": "Kevin keeps dropping BIGGER balls 😈 can 15 glass floors save Seed?",
+          "view_count": 3500000,
+          "duration": null
+        }
+      ]
+    },
+    "S_Other_Legacy": {
+      "count": 119,
+      "total_views": 286335000,
+      "median_views": 783000,
+      "mean_views": 2406176.5,
+      "max_views": 28000000,
+      "top_examples": [
+        {
+          "id": "Z-NOIh3rEaE",
+          "title": "NO SEEDS ALLOWED at Kevin's PARTY 🎉",
+          "view_count": 28000000,
+          "duration": null
+        },
+        {
+          "id": "sn4A-77T35Q",
+          "title": "Kevin says Seed is TOO SMALL 🎡",
+          "view_count": 23000000,
+          "duration": null
+        },
+        {
+          "id": "cokgP1ymWXI",
+          "title": "Kevin went INSIDE Seed… and found THIS 😳",
+          "view_count": 17000000,
+          "duration": null
+        },
+        {
+          "id": "AU178rc8yRQ",
+          "title": "NO SEEDS ALLOWED in Kevin's CASTLE 🏰",
+          "view_count": 15000000,
+          "duration": null
+        },
+        {
+          "id": "WGJjMeds3kI",
+          "title": "Kevin had a NIGHTMARE about Seed 😱",
+          "view_count": 11000000,
+          "duration": null
+        }
+      ]
+    }
+  },
+  "long_format_breakdown": {
+    "L1_10Lives_Gauntlet": {
+      "count": 11,
+      "total_views": 3454000,
+      "median_views": 281000,
+      "mean_views": 314000,
+      "max_views": 844000,
+      "top_examples": [
+        {
+          "id": "_qLe4iaMbtk",
+          "title": "Seed vs the ENTIRE Universe 🌌 28 Worlds, 10 Lives | Size Comparison",
+          "view_count": 844000,
+          "duration": 566
+        },
+        {
+          "id": "JC5ltudj2eg",
+          "title": "How DEEP Can Seed Go? 🌊 15 Levels to the Center of the Earth, 10 Lives | Depth Comparison",
+          "view_count": 477000,
+          "duration": 487
+        },
+        {
+          "id": "1Y8sKuRRFTM",
+          "title": "Seed Rides EVERY Theme Park Ride 🎢 From a Carousel to a Coaster Across the Universe, 10 Lives",
+          "view_count": 373000,
+          "duration": 535
+        },
+        {
+          "id": "B4yH488RR6Y",
+          "title": "Can Seed Beat 100 Levels of Kevin's Traps? 🪤 10 Lives | Every Level is HARDER",
+          "view_count": 355000,
+          "duration": 744
+        },
+        {
+          "id": "bgJa-GaYzVM",
+          "title": "Can Seed's Armor Survive 63 Weapons? 🛡️ From a Feather to the BIG BANG",
+          "view_count": 341000,
+          "duration": 487
+        }
+      ]
+    },
+    "L2_12Stages_Heist": {
+      "count": 4,
+      "total_views": 2293000,
+      "median_views": 295000.0,
+      "mean_views": 573250,
+      "max_views": 1500000,
+      "top_examples": [
+        {
+          "id": "tUU0EEI77mA",
+          "title": "What's Inside Kevin's VAULT? 🔐 Seed Breaks Through 12 Security Levels",
+          "view_count": 1500000,
+          "duration": 556
+        },
+        {
+          "id": "xmyfJE7062c",
+          "title": "Kevin Dropped Seed in EVERY Country 🌍 12 Countries, Seed Always Comes Back",
+          "view_count": 377000,
+          "duration": 606
+        },
+        {
+          "id": "G0vwFgb2q48",
+          "title": "What's INSIDE Kevin's HEAD? 🧠 Seed Breaks Into 12 Rooms",
+          "view_count": 213000,
+          "duration": 583
+        },
+        {
+          "id": "-5LuVndltks",
+          "title": "Seed Eats 20 CRAZY Recipes 🍪 Every Recipe Does MORE Damage",
+          "view_count": 203000,
+          "duration": 488
+        }
+      ]
+    },
+    "L3_Size_Comparison": {
+      "count": 8,
+      "total_views": 3474000,
+      "median_views": 306500.0,
+      "mean_views": 434250,
+      "max_views": 1400000,
+      "top_examples": [
+        {
+          "id": "oh6C6-n-WXw",
+          "title": "Seed Eats EVERY Food 🍔 Every Bite He Gets BIGGER | Size Comparison",
+          "view_count": 1400000,
+          "duration": 491
+        },
+        {
+          "id": "AvbrHF40t80",
+          "title": "Seed Eats BEYOND the Universe ♾️ From the Planck Length to Absolute Infinity | Size Comparison",
+          "view_count": 593000,
+          "duration": 485
+        },
+        {
+          "id": "EN5ujtFIxak",
+          "title": "Seed Eats the ENTIRE Universe 🌌 From an Atom to 93 Billion Light-Years | Size Comparison",
+          "view_count": 414000,
+          "duration": 535
+        },
+        {
+          "id": "MkUMqt-Nipo",
+          "title": "Seed Goes Trick-or-Treating 🎃 Every House Gives BIGGER Candy | Size Comparison",
+          "view_count": 371000,
+          "duration": 513
+        },
+        {
+          "id": "wRmKEqR1YaQ",
+          "title": "Seed vs Kevin: Who Eats BEYOND Absolute Infinity First? ♾️ | Size Comparison",
+          "view_count": 242000,
+          "duration": 510
+        }
+      ]
+    },
+    "L_Legacy_Physics_Compilation": {
+      "count": 5,
+      "total_views": 323000,
+      "median_views": 67000,
+      "mean_views": 64600,
+      "max_views": 127000,
+      "top_examples": [
+        {
+          "id": "rpEP62lkXYE",
+          "title": "10 Most Satisfying 2D Simulations | 7 Minutes of Pure Satisfaction",
+          "view_count": 127000,
+          "duration": 407
+        },
+        {
+          "id": "7qU0ncLlnuk",
+          "title": "12 Satisfying Physics Simulations You Can't Stop Watching (Every Hit Plays a Note)",
+          "view_count": 93000,
+          "duration": 310
+        },
+        {
+          "id": "4KH3S4yGiZQ",
+          "title": "Satisfying Ball Evolution | 12 Tiers of Rainbow Balls",
+          "view_count": 67000,
+          "duration": 335
+        },
+        {
+          "id": "HgFoZv7UBgo",
+          "title": "Soft Bodies, Big Impacts — 10 Satisfying Physics Experiments",
+          "view_count": 23000,
+          "duration": 229
+        },
+        {
+          "id": "iJBKrG0KUUE",
+          "title": "7 satisfying Seed simulations: 385 dominoes, 395 Kevins, an hourglass and a microwave",
+          "view_count": 13000,
+          "duration": 157
+        }
+      ]
+    },
+    "L_Other": {
+      "count": 7,
+      "total_views": 2400000,
+      "median_views": 173000,
+      "mean_views": 342857.1,
+      "max_views": 684000,
+      "top_examples": [
+        {
+          "id": "6qyl839tXmU",
+          "title": "Kevin buried Seed at the CENTER of the EARTH 🌍",
+          "view_count": 684000,
+          "duration": 501
+        },
+        {
+          "id": "6b7zUZT8pd4",
+          "title": "Kevin tried 25 ways to POP Seed 🎈",
+          "view_count": 625000,
+          "duration": 487
+        },
+        {
+          "id": "Dbqp33f-v4Q",
+          "title": "Is Seed INVINCIBLE?",
+          "view_count": 430000,
+          "duration": 258
+        },
+        {
+          "id": "TOPzb5x9BdM",
+          "title": "Seed vs 40 Minecraft Mobs 🐉 He Gets STRONGER Every Time He Dies",
+          "view_count": 173000,
+          "duration": 498
+        },
+        {
+          "id": "2DX_EH1bPW8",
+          "title": "Kevin's $1 vs $1,000,000 HAUNTED HOUSE 🎃",
+          "view_count": 167000,
+          "duration": 487
+        }
+      ]
+    }
+  },
+  "title_patterns": {
+    "mentions_seed": 238,
+    "mentions_kevin": 152,
+    "mentions_nokia": 5,
+    "has_part_123": 23,
+    "has_can_question": 108,
+    "has_every_rule": 129,
+    "has_10_lives": 8,
+    "has_12_stages": 3,
+    "has_size_comparison": 12,
+    "has_caps_emphasis_word": 235,
+    "has_emoji": 274,
+    "has_question_mark": 184
+  },
+  "upload_cadence_observed": {
+    "videos_recent": [
+      {
+        "id": "G0vwFgb2q48",
+        "date": "Nov 20, 2026",
+        "views": 213000,
+        "title": "What's INSIDE Kevin's HEAD? 🧠 Seed Breaks Into 12 Rooms"
+      },
+      {
+        "id": "xmyfJE7062c",
+        "date": "Nov 17, 2026",
+        "views": 377000,
+        "title": "Kevin Dropped Seed in EVERY Country 🌍 12 Countries, Seed Always Comes Back"
+      },
+      {
+        "id": "tUU0EEI77mA",
+        "date": "Nov 14, 2026",
+        "views": 1500000,
+        "title": "What's Inside Kevin's VAULT? 🔐 Seed Breaks Through 12 Security Levels"
+      },
+      {
+        "id": "6qyl839tXmU",
+        "date": "Nov 11, 2026",
+        "views": 684000,
+        "title": "Kevin buried Seed at the CENTER of the EARTH 🌍"
+      },
+      {
+        "id": "Dbqp33f-v4Q",
+        "date": "Nov 2, 2026",
+        "views": 430000,
+        "title": "Is Seed INVINCIBLE?"
+      },
+      {
+        "id": "2DX_EH1bPW8",
+        "date": "Oct 31, 2026",
+        "views": 167000,
+        "title": "Kevin's $1 vs $1,000,000 HAUNTED HOUSE 🎃"
+      },
+      {
+        "id": "6b7zUZT8pd4",
+        "date": "Oct 27, 2026",
+        "views": 625000,
+        "title": "Kevin tried 25 ways to POP Seed 🎈"
+      },
+      {
+        "id": "lZ2DLWmcJn8",
+        "date": "Oct 25, 2026",
+        "views": 158000,
+        "title": "Kevin vs Seed: 10 ROUNDS 🏆 (Kevin cheats in EVERY round!)"
+      }
+    ],
+    "shorts_recent": [
+      {
+        "id": "-lGT7GqLj7Q",
+        "date": "Nov 22, 2026",
+        "views": 1200000,
+        "title": "Kevin SOLD Seed 💰 PART 1"
+      },
+      {
+        "id": "A42mvZWBYhs",
+        "date": "Nov 21, 2026",
+        "views": 1900000,
+        "title": "Kevin CRIED for the first time 😭 PART 3"
+      },
+      {
+        "id": "WHxe6tOuONY",
+        "date": "Nov 21, 2026",
+        "views": 3500000,
+        "title": "Kevin gave Seed a FAKE controller 🎮"
+      },
+      {
+        "id": "Xf-NPcDiYSk",
+        "date": "Nov 21, 2026",
+        "views": 415000,
+        "title": "NO SEEDS ALLOWED in Kevin's TREEHOUSE 🌳"
+      },
+      {
+        "id": "MVTaxcaG0b0",
+        "date": "Nov 20, 2026",
+        "views": 1500000,
+        "title": "Seed ate a FROG… now he's EVIL 😈🐸 PART 2"
+      },
+      {
+        "id": "61dNIAM4LO0",
+        "date": "Nov 20, 2026",
+        "views": 431000,
+        "title": "Kevin went INSIDE Seed's DREAM 💤"
+      },
+      {
+        "id": "6Pv5gsz3jow",
+        "date": "Nov 20, 2026",
+        "views": 1400000,
+        "title": "Seed got 400,000 LETTERS 📬 THANK YOU!"
+      },
+      {
+        "id": "kqgOqwsYQPI",
+        "date": "Nov 20, 2026",
+        "views": 462000,
+        "title": "Kevin gave Seed the SMALLEST slice 🍕"
+      }
+    ]
+  },
+  "top_15_shorts": [
+    {
+      "rank": 1,
+      "id": "KShOvVb6jBE",
+      "title": "Seed MOVED OUT 📦 PART 1",
+      "view_count": 73000000,
+      "bucket": "S1_Drama_3Part"
+    },
+    {
+      "rank": 2,
+      "id": "KD93twH0Y_c",
+      "title": "Now KEVIN is LOCKED OUT 📦 PART 3 (FINAL)",
+      "view_count": 39000000,
+      "bucket": "S1_Drama_3Part"
+    },
+    {
+      "rank": 3,
+      "id": "GnRSt5W9cUc",
+      "title": "Can Kevin CUT Seed? 🔪 every cut makes MORE",
+      "view_count": 35000000,
+      "bucket": "S2_Multiplier_Escalation"
+    },
+    {
+      "rank": 4,
+      "id": "EMELZHYcehM",
+      "title": "Can Kevin BURY Seed? 🌱",
+      "view_count": 33000000,
+      "bucket": "S2_Multiplier_Escalation"
+    },
+    {
+      "rank": 5,
+      "id": "Z-NOIh3rEaE",
+      "title": "NO SEEDS ALLOWED at Kevin's PARTY 🎉",
+      "view_count": 28000000,
+      "bucket": "S_Other_Legacy"
+    },
+    {
+      "rank": 6,
+      "id": "sn4A-77T35Q",
+      "title": "Kevin says Seed is TOO SMALL 🎡",
+      "view_count": 23000000,
+      "bucket": "S_Other_Legacy"
+    },
+    {
+      "rank": 7,
+      "id": "HewVWLHcRWg",
+      "title": "Can Kevin FEED Seed to the BIRDS? 🐦",
+      "view_count": 18000000,
+      "bucket": "S2_Multiplier_Escalation"
+    },
+    {
+      "rank": 8,
+      "id": "2BdQhZSc1NI",
+      "title": "Can Kevin COOK Seed? 🍿",
+      "view_count": 18000000,
+      "bucket": "S2_Multiplier_Escalation"
+    },
+    {
+      "rank": 9,
+      "id": "cokgP1ymWXI",
+      "title": "Kevin went INSIDE Seed… and found THIS 😳",
+      "view_count": 17000000,
+      "bucket": "S_Other_Legacy"
+    },
+    {
+      "rank": 10,
+      "id": "Kpfj83SuYiE",
+      "title": "Can Kevin MOW Seed? 🌱",
+      "view_count": 16000000,
+      "bucket": "S2_Multiplier_Escalation"
+    },
+    {
+      "rank": 11,
+      "id": "AU178rc8yRQ",
+      "title": "NO SEEDS ALLOWED in Kevin's CASTLE 🏰",
+      "view_count": 15000000,
+      "bucket": "S_Other_Legacy"
+    },
+    {
+      "rank": 12,
+      "id": "TJdmIad0zOQ",
+      "title": "Can Kevin POP Seed? 🎈 every pump is STRONGER",
+      "view_count": 15000000,
+      "bucket": "S2_Multiplier_Escalation"
+    },
+    {
+      "rank": 13,
+      "id": "0K6RnewYN8Y",
+      "title": "Can Kevin SQUASH Seed? 🪰",
+      "view_count": 13000000,
+      "bucket": "S2_Multiplier_Escalation"
+    },
+    {
+      "rank": 14,
+      "id": "wPJs3hbUKYE",
+      "title": "Seed MOVED OUT 📦 PART 2",
+      "view_count": 12000000,
+      "bucket": "S1_Drama_3Part"
+    },
+    {
+      "rank": 15,
+      "id": "gr2j7jf2Lw0",
+      "title": "Can Kevin make Seed BLUSH? 😳 every surprise is SWEETER",
+      "view_count": 12000000,
+      "bucket": "S2_Multiplier_Escalation"
+    }
+  ],
+  "top_15_long_videos": [
+    {
+      "rank": 1,
+      "id": "tUU0EEI77mA",
+      "title": "What's Inside Kevin's VAULT? 🔐 Seed Breaks Through 12 Security Levels",
+      "view_count": 1500000,
+      "duration": 556,
+      "bucket": "L2_12Stages_Heist"
+    },
+    {
+      "rank": 2,
+      "id": "oh6C6-n-WXw",
+      "title": "Seed Eats EVERY Food 🍔 Every Bite He Gets BIGGER | Size Comparison",
+      "view_count": 1400000,
+      "duration": 491,
+      "bucket": "L3_Size_Comparison"
+    },
+    {
+      "rank": 3,
+      "id": "_qLe4iaMbtk",
+      "title": "Seed vs the ENTIRE Universe 🌌 28 Worlds, 10 Lives | Size Comparison",
+      "view_count": 844000,
+      "duration": 566,
+      "bucket": "L1_10Lives_Gauntlet"
+    },
+    {
+      "rank": 4,
+      "id": "6qyl839tXmU",
+      "title": "Kevin buried Seed at the CENTER of the EARTH 🌍",
+      "view_count": 684000,
+      "duration": 501,
+      "bucket": "L_Other"
+    },
+    {
+      "rank": 5,
+      "id": "6b7zUZT8pd4",
+      "title": "Kevin tried 25 ways to POP Seed 🎈",
+      "view_count": 625000,
+      "duration": 487,
+      "bucket": "L_Other"
+    },
+    {
+      "rank": 6,
+      "id": "AvbrHF40t80",
+      "title": "Seed Eats BEYOND the Universe ♾️ From the Planck Length to Absolute Infinity | Size Comparison",
+      "view_count": 593000,
+      "duration": 485,
+      "bucket": "L3_Size_Comparison"
+    },
+    {
+      "rank": 7,
+      "id": "JC5ltudj2eg",
+      "title": "How DEEP Can Seed Go? 🌊 15 Levels to the Center of the Earth, 10 Lives | Depth Comparison",
+      "view_count": 477000,
+      "duration": 487,
+      "bucket": "L1_10Lives_Gauntlet"
+    },
+    {
+      "rank": 8,
+      "id": "Dbqp33f-v4Q",
+      "title": "Is Seed INVINCIBLE?",
+      "view_count": 430000,
+      "duration": 258,
+      "bucket": "L_Other"
+    },
+    {
+      "rank": 9,
+      "id": "EN5ujtFIxak",
+      "title": "Seed Eats the ENTIRE Universe 🌌 From an Atom to 93 Billion Light-Years | Size Comparison",
+      "view_count": 414000,
+      "duration": 535,
+      "bucket": "L3_Size_Comparison"
+    },
+    {
+      "rank": 10,
+      "id": "xmyfJE7062c",
+      "title": "Kevin Dropped Seed in EVERY Country 🌍 12 Countries, Seed Always Comes Back",
+      "view_count": 377000,
+      "duration": 606,
+      "bucket": "L2_12Stages_Heist"
+    },
+    {
+      "rank": 11,
+      "id": "1Y8sKuRRFTM",
+      "title": "Seed Rides EVERY Theme Park Ride 🎢 From a Carousel to a Coaster Across the Universe, 10 Lives",
+      "view_count": 373000,
+      "duration": 535,
+      "bucket": "L1_10Lives_Gauntlet"
+    },
+    {
+      "rank": 12,
+      "id": "MkUMqt-Nipo",
+      "title": "Seed Goes Trick-or-Treating 🎃 Every House Gives BIGGER Candy | Size Comparison",
+      "view_count": 371000,
+      "duration": 513,
+      "bucket": "L3_Size_Comparison"
+    },
+    {
+      "rank": 13,
+      "id": "B4yH488RR6Y",
+      "title": "Can Seed Beat 100 Levels of Kevin's Traps? 🪤 10 Lives | Every Level is HARDER",
+      "view_count": 355000,
+      "duration": 744,
+      "bucket": "L1_10Lives_Gauntlet"
+    },
+    {
+      "rank": 14,
+      "id": "bgJa-GaYzVM",
+      "title": "Can Seed's Armor Survive 63 Weapons? 🛡️ From a Feather to the BIG BANG",
+      "view_count": 341000,
+      "duration": 487,
+      "bucket": "L1_10Lives_Gauntlet"
+    },
+    {
+      "rank": 15,
+      "id": "2yHBUUiAEaA",
+      "title": "Kevin SHRANK Seed Below the Planck Length 🔬 19 Levels, 10 Lives | Size Comparison",
+      "view_count": 281000,
+      "duration": 507,
+      "bucket": "L1_10Lives_Gauntlet"
+    }
+  ]
+}

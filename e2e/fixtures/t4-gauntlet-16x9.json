@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "1.0",
+  "id": "e2e_t4_gauntlet_16x9",
+  "title": "Pip Has 10 Lives To Survive Planetary Gravity!",
+  "slug": "e2e_t4_gauntlet_16x9",
+  "templateId": "T4_Long10LivesGauntlet",
+  "format": "16:9",
+  "fps": 60,
+  "durationSec": 3.0,
+  "seed": 404,
+  "hookText": "10 LIVES VS PLANET GRAVITY!",
+  "ctaText": "SUBSCRIBE FOR MORE GAUNTLETS!",
+  "partBadge": null,
+  "characters": {
+    "hero": {
+      "id": "pip",
+      "name": "Pip",
+      "role": "hero",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#D8FFF8",
+        "bodyMid": "#4AE8C6",
+        "bodyOuter": "#169E8E",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.075,
+        "innerRimColor": "#FFFFFF",
+        "innerRimWidthRatio": 0.032,
+        "glowBlurRatio": 0
+      },
+      "face": {
+        "eyeStyle": "dot",
+        "eyeColor": "#11151C",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#0B0C10",
+        "cheekBlushColor": "#FF8FA3"
+      },
+      "accessory": {
+        "type": "sprout",
+        "primaryColor": "#A3F73B",
+        "secondaryColor": "#52B788",
+        "scale": 1.0,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 780,
+        "timbre": "triangle",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "parachute",
+      "trail": {
+        "enabled": true,
+        "color": "#4AE8C6",
+        "maxLength": 12,
+        "fadeAlpha": 0.45
+      }
+    },
+    "villain": {
+      "id": "vex",
+      "name": "Vex",
+      "role": "villain",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#421D63",
+        "bodyMid": "#1E0B36",
+        "bodyOuter": "#0D041A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.06,
+        "glowColor": "#FF006E",
+        "glowBlurRatio": 0.38,
+        "glowRimStrokeColor": "#FF2A7A"
+      },
+      "face": {
+        "eyeStyle": "sclera_iris",
+        "eyeColor": "#FF2A7A",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "mini_horns",
+        "primaryColor": "#FF2A7A",
+        "secondaryColor": "#9D0208",
+        "scale": 1.0,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 165,
+        "timbre": "sawtooth",
+        "vocalizationGain": 0.85
+      },
+      "favoriteProp": "laser_beam",
+      "trail": {
+        "enabled": true,
+        "color": "#FF2A7A",
+        "maxLength": 12,
+        "fadeAlpha": 0.45
+      }
+    }
+  },
+  "audio": {
+    "masterVolume": 0.9,
+    "noteVolume": 0.75,
+    "sfxVolume": 0.9,
+    "bgmVolume": 0.45,
+    "scale": "pentatonic_major",
+    "instrument": "marimba",
+    "bgmEnabled": true,
+    "bgmTrack": "intense"
+  },
+  "thumbnail": {
+    "layout": "world_action",
+    "headline": "10 LIVES!",
+    "heroExpression": "surprised",
+    "villainExpression": "evil",
+    "accentProp": "earth_globe"
+  },
+  "youtubeMeta": {
+    "titleSuggestions": [
+      "Pip Has 10 Lives To Survive Planetary Gravity!",
+      "10 Lives Gauntlet: Moon To Jupiter Boss!"
+    ],
+    "description": "Pip takes on Vex's 10-Lives planetary gravity survival gauntlet from Moon low-G to Jupiter Boss traps!",
+    "hashtags": [
+      "#BallVerse",
+      "#10Lives",
+      "#Animation",
+      "#Physics",
+      "#Gauntlet"
+    ],
+    "pinnedComment": "Which planet trap would knock out your last life?"
+  },
+  "params": {
+    "theme": "planets_gravity",
+    "initialLives": 10,
+    "stageCount": 3,
+    "coldOpenSec": 0,
+    "levels": [
+      {
+        "index": 1,
+        "name": "Moon Bounce",
+        "subtitle": "1.62 m/s²",
+        "gravity": 162,
+        "hazardProp": "wooden_crate",
+        "losesLife": false,
+        "gagText": "EASY!"
+      },
+      {
+        "index": 2,
+        "name": "Mars Laser Trap",
+        "subtitle": "3.71 m/s²",
+        "gravity": 371,
+        "hazardProp": "laser_beam",
+        "losesLife": true,
+        "gagText": "-1 LIFE!"
+      },
+      {
+        "index": 3,
+        "name": "Jupiter Boss",
+        "subtitle": "24.79 m/s²",
+        "gravity": 1480,
+        "hazardProp": "bomb",
+        "losesLife": false,
+        "gagText": "CLUTCH!"
+      }
+    ],
+    "speedMultiplier": 1.0,
+    "particleDensity": 1.0
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0",
+  "id": "../../evil/pwn",
+  "title": "Traversal Episode ID Negative Fixture",
+  "slug": "../../evil/pwn",
+  "templateId": "T1_ShortsPhysicsNote",
+  "format": "9:16",
+  "fps": 60,
+  "durationSec": 2.5,
+  "seed": 905,
+  "hookText": "PATH TRAVERSAL TEST",
+  "characters": {
+    "hero": {
+      "id": "pip",
+      "name": "Pip",
+      "role": "hero",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#D8FFF8",
+        "bodyMid": "#4AE8C6",
+        "bodyOuter": "#169E8E",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.075,
+        "glowBlurRatio": 0
+      },
+      "face": {
+        "eyeStyle": "dot",
+        "eyeColor": "#11151C",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#0B0C10"
+      },
+      "accessory": {
+        "type": "sprout",
+        "primaryColor": "#A3F73B",
+        "scale": 1.0,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 780,
+        "timbre": "triangle",
+        "vocalizationGain": 0.8
+      },
+      "trail": {
+        "enabled": true,
+        "color": "#4AE8C6",
+        "maxLength": 10,
+        "fadeAlpha": 0.4
+      }
+    },
+    "villain": {
+      "id": "vex",
+      "name": "Vex",
+      "role": "villain",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#421D63",
+        "bodyMid": "#1E0B36",
+        "bodyOuter": "#0D041A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.06,
+        "glowColor": "#FF006E",
+        "glowBlurRatio": 0.38,
+        "glowRimStrokeColor": "#FF2A7A"
+      },
+      "face": {
+        "eyeStyle": "sclera_iris",
+        "eyeColor": "#FF2A7A",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "mini_horns",
+        "primaryColor": "#FF2A7A",
+        "scale": 1.0,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 165,
+        "timbre": "sawtooth",
+        "vocalizationGain": 0.85
+      },
+      "trail": {
+        "enabled": true,
+        "color": "#FF2A7A",
+        "maxLength": 10,
+        "fadeAlpha": 0.4
+      }
+    }
+  },
+  "audio": {
+    "masterVolume": 0.9,
+    "noteVolume": 0.8,
+    "sfxVolume": 0.8,
+    "bgmVolume": 0.4,
+    "scale": "pentatonic_major",
+    "instrument": "marimba",
+    "bgmEnabled": true
+  },
+  "thumbnail": {
+    "layout": "world_action",
+    "headline": "BAD SLUG",
+    "heroExpression": "surprised",
+    "villainExpression": "evil"
+  },
+  "params": {
+    "variant": "grow_on_miss",
+    "growthRate": 0.115,
+    "cageSides": 8
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ep02_multiplier_9x16",
+  "title": "Can Vex Slice Pip? Every Cut Makes MORE!",
+  "slug": "ep02_multiplier_9x16",
+  "templateId": "T2_ShortsMultiplier",
+  "format": "9:16",
+  "fps": 60,
+  "durationSec": 20,
+  "seed": 202,
+  "hookText": "EVERY HIT MULTIPLIES PIP x2!",
+  "ctaText": "WHAT SHOULD VEX TRY NEXT?",
+  "partBadge": null,
+  "characters": {
+    "hero": {
+      "id": "pip_hero",
+      "name": "Pip",
+      "role": "hero",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#D8FFF8",
+        "bodyMid": "#4AE8C6",
+        "bodyOuter": "#169E8E",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.075,
+        "innerRimColor": "#FFFFFF",
+        "innerRimWidthRatio": 0.045,
+        "glowBlurRatio": 0
+      },
+      "face": {
+        "eyeStyle": "dot",
+        "eyeColor": "#11151C",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#11151C",
+        "cheekBlushColor": "#FF8FA3"
+      },
+      "accessory": {
+        "type": "sprout",
+        "primaryColor": "#A3F73B",
+        "secondaryColor": "#52B788",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 780,
+        "timbre": "triangle",
+        "vocalizationGain": 0.75
+      },
+      "favoriteProp": "star_donut",
+      "trail": {
+        "enabled": true,
+        "color": "#4AE8C6",
+        "maxLength": 12,
+        "fadeAlpha": 0.45
+      }
+    },
+    "villain": {
+      "id": "vex_villain",
+      "name": "Vex",
+      "role": "villain",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#421D63",
+        "bodyMid": "#1E0B36",
+        "bodyOuter": "#0D041A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.06,
+        "glowColor": "#FF006E",
+        "glowBlurRatio": 0.38,
+        "glowRimStrokeColor": "#FF2A7A"
+      },
+      "face": {
+        "eyeStyle": "sclera_iris",
+        "eyeColor": "#FF2A7A",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "mini_horns",
+        "primaryColor": "#FF2A7A",
+        "secondaryColor": "#FF9E00",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 165,
+        "timbre": "sawtooth",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "vault_door",
+      "trail": {
+        "enabled": true,
+        "color": "#FF2A7A",
+        "maxLength": 14,
+        "fadeAlpha": 0.5
+      }
+    },
+    "meme": {
+      "id": "brik_meme",
+      "name": "Brik",
+      "role": "meme",
+      "shape": "rounded_box",
+      "palette": {
+        "bodyInner": "#8D99AE",
+        "bodyMid": "#4A5568",
+        "bodyOuter": "#2B303A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.08,
+        "innerRimColor": "#EDF2F4",
+        "innerRimWidthRatio": 0.045,
+        "glowColor": "#00F5D4",
+        "glowBlurRatio": 0.14,
+        "glowRimStrokeColor": "#00F5D4"
+      },
+      "face": {
+        "eyeStyle": "pixel_lcd",
+        "eyeColor": "#00F5D4",
+        "scleraColor": "#0F172A",
+        "browColor": "#00F5D4",
+        "mouthColor": "#00F5D4"
+      },
+      "accessory": {
+        "type": "antenna",
+        "primaryColor": "#4A5568",
+        "secondaryColor": "#00F5D4",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 440,
+        "timbre": "fm_bell",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "padlock",
+      "trail": {
+        "enabled": false,
+        "color": "#00F5D4",
+        "maxLength": 8,
+        "fadeAlpha": 0.35
+      }
+    },
+    "hybrid": {
+      "id": "nova_hybrid",
+      "name": "Nova",
+      "role": "hybrid",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#FFF176",
+        "bodyMid": "#FF2A7A",
+        "bodyOuter": "#3A0CA3",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.07,
+        "innerRimColor": "#FFD166",
+        "innerRimWidthRatio": 0.045,
+        "glowColor": "#FF2A7A",
+        "glowBlurRatio": 0.45,
+        "glowRimStrokeColor": "#FFD166"
+      },
+      "face": {
+        "eyeStyle": "starry",
+        "eyeColor": "#FFE66D",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "crown",
+        "primaryColor": "#FFD166",
+        "secondaryColor": "#FF2A7A",
+        "scale": 1.05,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 520,
+        "timbre": "fm_bell",
+        "vocalizationGain": 0.85
+      },
+      "favoriteProp": "mini_sun",
+      "trail": {
+        "enabled": true,
+        "color": "#FFD166",
+        "maxLength": 18,
+        "fadeAlpha": 0.55
+      }
+    }
+  },
+  "audio": {
+    "masterVolume": 0.92,
+    "noteVolume": 0.8,
+    "sfxVolume": 0.9,
+    "bgmVolume": 0.45,
+    "scale": "pentatonic_minor",
+    "instrument": "soft_synth",
+    "bgmEnabled": true,
+    "bgmMood": "scheming"
+  },
+  "thumbnail": {
+    "layout": "split_panic",
+    "headline": "1,000,000 PIPS!",
+    "heroExpression": "happy",
+    "villainExpression": "panic",
+    "accentProp": "mini_sun"
+  },
+  "params": {
+    "ruleLabel": "EVERY HIT = x2 MORE PIPS",
+    "multiplyFactor": 2,
+    "weapons": [
+      "knife",
+      "hammer",
+      "trap",
+      "bomb",
+      "missile",
+      "laser_beam",
+      "mini_sun"
+    ],
+    "targetCounter": 1000000,
+    "maxActiveBodies": 180
+  }
+}

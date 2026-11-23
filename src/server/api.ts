@@ -1,0 +1,693 @@
+import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import http, { type IncomingMessage, type ServerResponse } from 'node:http';
+import path from 'node:path';
+import { AiBridgeError, buildAiEpisodePrompt, generateEpisodeViaAi } from '../engine/AIBridge';
+import { listDropInAudioAssets } from '../engine/AudioAssetsNode';
+import { ExportCancelledError, exportEpisode, type ExportProgress, type ExportStage } from '../engine/Exporter';
+import {
+  compileLongFormPromptWithSummary,
+  type DirectorCompileRequest,
+  type DurationRange,
+} from '../engine/PromptDirector';
+import { SCENERY_THEMES } from '../engine/SceneryEngine';
+import { getBuiltinPresets, type BuiltinPresetEntry } from '../engine/templates';
+import { renderThumbnailPngBuffer, THUMBNAIL_HEIGHT, THUMBNAIL_WIDTH } from '../engine/ThumbnailGen';
+import type { EpisodeConfig, SceneryTheme, TemplateId, VideoFormat } from '../engine/types';
+import { isTraversalString, sanitizeSlug, validateEpisodeConfig, VALID_FORMATS, VALID_TEMPLATE_IDS } from '../engine/validation';
+
+const ALL_VALID_TEMPLATE_IDS: ReadonlySet<TemplateId> = new Set<TemplateId>([
+  ...VALID_TEMPLATE_IDS,
+  'T7_Long100DoorsEscape',
+  'T8_LongEvolutionTournament',
+  'T9_LongStoryAdventureMovie',
+  'T10_LongVsBossRush',
+]);
+
+const VALID_SCENERY_THEMES: ReadonlySet<SceneryTheme> = new Set<SceneryTheme>(SCENERY_THEMES);
+
+interface RenderJobState {
+  jobId: string;
+  episodeName: string;
+  outputDir: string;
+  status: 'queued' | 'running' | 'completed' | 'failed' | 'cancelled';
+  stage: ExportStage | 'queued' | 'failed' | 'cancelled';
+  currentFrame: number;
+  totalFrames: number;
+  percent: number;
+  etaSec: number;
+  outputs?: {
+    videoUrl?: string;
+    thumbnailUrl?: string;
+    metadataUrl?: string;
+    chaptersUrl?: string;
+  };
+  error?: string;
+  abortController: AbortController;
+  sseClients: Set<ServerResponse>;
+}
+
+const PROJECT_ROOT = process.cwd();
+const OUTPUT_ROOT = path.resolve(PROJECT_ROOT, 'output');
+const ASSETS_ROOT = path.resolve(PROJECT_ROOT, 'assets');
+const EPISODES_ROOT = path.resolve(PROJECT_ROOT, 'episodes');
+
+const jobs = new Map<string, RenderJobState>();
+let activeJobId: string | null = null;
+
+function checkBinaryAvailable(cmd: string): boolean {
+  try {
+    execFileSync(cmd, ['-version'], { stdio: 'ignore', timeout: 3000 });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function sendJson(res: ServerResponse, statusCode: number, payload: unknown): void {
+  const body = JSON.stringify(payload);
+  res.writeHead(statusCode, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+  });
+  res.end(body);
+}
+
+async function readJsonBody(req: IncomingMessage, maxBytes = 4 * 1024 * 1024): Promise<unknown> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    let total = 0;
+    req.on('data', (chunk: Buffer) => {
+      total += chunk.length;
+      if (total > maxBytes) {
+        reject(new Error('Request body too large'));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => {
+      const raw = Buffer.concat(chunks).toString('utf8').trim();
+      if (!raw) {
+        resolve({});
+        return;
+      }
+      try {
+        resolve(JSON.parse(raw));
+      } catch {
+        reject(new SyntaxError('Invalid JSON request body'));
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+function serializeJob(job: RenderJobState) {
+  return {
+    jobId: job.jobId,
+    episodeName: job.episodeName,
+    outputDir: job.outputDir,
+    status: job.status,
+    stage: job.stage,
+    currentFrame: job.currentFrame,
+    totalFrames: job.totalFrames,
+    percent: job.percent,
+    etaSec: job.etaSec,
+    outputs: job.outputs,
+    error: job.error,
+  };
+}
+
+function broadcastSse(job: RenderJobState, eventName: string, data: unknown): void {
+  const frame = `event: ${eventName}\ndata: ${JSON.stringify(data)}\n\n`;
+  for (const client of job.sseClients) {
+    try {
+      client.write(frame);
+    } catch {
+      job.sseClients.delete(client);
+    }
+  }
+}
+
+function closeSseClients(job: RenderJobState): void {
+  for (const client of job.sseClients) {
+    try {
+      client.end();
+    } catch {
+      // ignore
+    }
+  }
+  job.sseClients.clear();
+}
+
+function loadAllPresets(): BuiltinPresetEntry[] {
+  const presets = [...getBuiltinPresets()];
+  if (fs.existsSync(EPISODES_ROOT)) {
+    const files = fs
+      .readdirSync(EPISODES_ROOT)
+      .filter((f) => f.endsWith('.json'))
+      .sort();
+    for (const file of files) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(path.join(EPISODES_ROOT, file), 'utf8')) as unknown;
+        const check = validateEpisodeConfig(parsed);
+        if (check.valid) {
+          const cfg = parsed as EpisodeConfig;
+          presets.push({
+            id: cfg.id,
+            name: `[File] ${cfg.title}`,
+            templateId: cfg.templateId,
+            format: cfg.format,
+            source: 'file',
+            config: cfg,
+          });
+        }
+      } catch {
+        // skip invalid files in episodes/
+      }
+    }
+  }
+  return presets;
+}
+
+const MIME_BY_FILE: Record<string, string> = {
+  'video.mp4': 'video/mp4',
+  'thumbnail.png': 'image/png',
+  'metadata.json': 'application/json; charset=utf-8',
+  'chapters.txt': 'text/plain; charset=utf-8',
+};
+
+export function createApiServer(): http.Server {
+  const ffmpegAvailable = checkBinaryAvailable('ffmpeg');
+  const ffprobeAvailable = checkBinaryAvailable('ffprobe');
+
+  return http.createServer(async (req, res) => {
+    try {
+      if (req.method === 'OPTIONS') {
+        res.writeHead(204, {
+          'Access-Control-Allow-Origin': '*',
+          'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+          'Access-Control-Allow-Headers': 'Content-Type',
+        });
+        res.end();
+        return;
+      }
+
+      const rawUrl = req.url ?? '/';
+      // Detect raw path traversal sequences BEFORE URL normalization collapses `..`!
+      if (rawUrl.includes('..') || rawUrl.includes('%2e%2e') || rawUrl.includes('%2E%2E') || rawUrl.includes('\\')) {
+        sendJson(res, 403, { error: 'Path traversal forbidden' });
+        return;
+      }
+
+      const url = new URL(rawUrl, 'http://127.0.0.1');
+      const pathname = url.pathname;
+
+      // 1. GET /api/health
+      if (req.method === 'GET' && pathname === '/api/health') {
+        sendJson(res, 200, {
+          ok: true,
+          ffmpegAvailable,
+          ffprobeAvailable,
+          version: '1.0.0',
+        });
+        return;
+      }
+
+      // 2. GET /api/presets
+      if (req.method === 'GET' && pathname === '/api/presets') {
+        sendJson(res, 200, { presets: loadAllPresets() });
+        return;
+      }
+
+      // 3. GET /api/assets/audio
+      if (req.method === 'GET' && pathname === '/api/assets/audio') {
+        sendJson(res, 200, listDropInAudioAssets(ASSETS_ROOT));
+        return;
+      }
+
+      // 4. POST /api/validate
+      if (req.method === 'POST' && pathname === '/api/validate') {
+        const body = (await readJsonBody(req)) as Record<string, unknown>;
+        const target = 'config' in body && body.config !== undefined ? body.config : body;
+        const result = validateEpisodeConfig(target);
+        sendJson(res, result.valid ? 200 : 400, result);
+        return;
+      }
+
+      // 5. POST /api/thumbnail
+      if (req.method === 'POST' && pathname === '/api/thumbnail') {
+        const body = (await readJsonBody(req)) as Record<string, unknown>;
+        const target = 'config' in body && body.config !== undefined ? body.config : body;
+        const result = validateEpisodeConfig(target);
+        if (!result.valid) {
+          sendJson(res, 400, result);
+          return;
+        }
+        const pngBytes = await renderThumbnailPngBuffer(target as EpisodeConfig);
+        if (url.searchParams.get('encoding') === 'json') {
+          const b64 = Buffer.from(pngBytes).toString('base64');
+          sendJson(res, 200, {
+            dataUrl: `data:image/png;base64,${b64}`,
+            width: THUMBNAIL_WIDTH,
+            height: THUMBNAIL_HEIGHT,
+            bytes: pngBytes.byteLength,
+          });
+          return;
+        }
+        res.writeHead(200, {
+          'Content-Type': 'image/png',
+          'Content-Length': String(pngBytes.byteLength),
+          'Cache-Control': 'no-store',
+          'Access-Control-Allow-Origin': '*',
+        });
+        res.end(Buffer.from(pngBytes));
+        return;
+      }
+
+      // 6. POST /api/render
+      if (req.method === 'POST' && pathname === '/api/render') {
+        if (activeJobId) {
+          const active = jobs.get(activeJobId);
+          if (active && (active.status === 'queued' || active.status === 'running')) {
+            sendJson(res, 409, {
+              error: 'Another render job is already in progress',
+              activeJobId,
+            });
+            return;
+          }
+          activeJobId = null;
+        }
+
+        const body = (await readJsonBody(req)) as Record<string, unknown>;
+        const rawConfig = 'config' in body && body.config !== undefined ? body.config : body;
+        const check = validateEpisodeConfig(rawConfig);
+        if (!check.valid || !check.summary) {
+          sendJson(res, 400, check);
+          return;
+        }
+
+        const cfg = rawConfig as EpisodeConfig;
+        const requestedName =
+          typeof body.outputName === 'string' && body.outputName.trim().length > 0
+            ? body.outputName.trim()
+            : cfg.slug ?? cfg.id;
+        if (isTraversalString(requestedName)) {
+          sendJson(res, 400, {
+            valid: false,
+            errors: [{ path: '$.outputName', message: 'unsafe outputName rejected' }],
+          });
+          return;
+        }
+
+        const episodeName = sanitizeSlug(requestedName, 'episode');
+        const outputDir = path.resolve(OUTPUT_ROOT, episodeName);
+        const jobId = crypto.randomUUID();
+        const abortController = new AbortController();
+
+        const job: RenderJobState = {
+          jobId,
+          episodeName,
+          outputDir,
+          status: 'running',
+          stage: 'initializing',
+          currentFrame: 0,
+          totalFrames: check.summary.totalFrames,
+          percent: 0,
+          etaSec: 0,
+          abortController,
+          sseClients: new Set(),
+        };
+        jobs.set(jobId, job);
+        activeJobId = jobId;
+
+        sendJson(res, 202, {
+          jobId,
+          episodeName,
+          outputDir,
+          totalFrames: job.totalFrames,
+        });
+
+        // Kick off background headless export cleanly
+        let lastStage: string = 'initializing';
+        void exportEpisode(cfg, {
+          outputRootDir: OUTPUT_ROOT,
+          episodeName,
+          assetsDir: ASSETS_ROOT,
+          signal: abortController.signal,
+          onProgress: (p: ExportProgress) => {
+            job.stage = p.stage;
+            job.currentFrame = p.currentFrame;
+            job.totalFrames = p.totalFrames;
+            job.percent = p.percent;
+            job.etaSec = p.etaSec;
+            if (p.stage !== lastStage) {
+              lastStage = p.stage;
+              broadcastSse(job, 'stage', serializeJob(job));
+            }
+            broadcastSse(job, 'progress', serializeJob(job));
+          },
+        })
+          .then((result) => {
+            job.status = 'completed';
+            job.stage = 'completed';
+            job.currentFrame = result.totalFrames;
+            job.percent = 100;
+            job.etaSec = 0;
+            job.outputs = {
+              videoUrl: `/api/output/${encodeURIComponent(result.episodeName)}/video.mp4`,
+              thumbnailUrl: `/api/output/${encodeURIComponent(result.episodeName)}/thumbnail.png`,
+              metadataUrl: `/api/output/${encodeURIComponent(result.episodeName)}/metadata.json`,
+              ...(result.chaptersPath
+                ? { chaptersUrl: `/api/output/${encodeURIComponent(result.episodeName)}/chapters.txt` }
+                : {}),
+            };
+            if (activeJobId === jobId) activeJobId = null;
+            broadcastSse(job, 'completed', serializeJob(job));
+            closeSseClients(job);
+          })
+          .catch((err) => {
+            if (activeJobId === jobId) activeJobId = null;
+            if (err instanceof ExportCancelledError || abortController.signal.aborted) {
+              job.status = 'cancelled';
+              job.stage = 'cancelled';
+              broadcastSse(job, 'cancelled', serializeJob(job));
+            } else {
+              job.status = 'failed';
+              job.stage = 'failed';
+              job.error = err instanceof Error ? err.message : String(err);
+              broadcastSse(job, 'failed', serializeJob(job));
+            }
+            closeSseClients(job);
+          });
+        return;
+      }
+
+      // 7, 8, 9. /api/render/:jobId(/events|/cancel)
+      const renderMatch = pathname.match(/^\/api\/render\/([^/]+)(?:\/(events|cancel))?$/);
+      if (renderMatch) {
+        const jobId = decodeURIComponent(renderMatch[1]!);
+        const sub = renderMatch[2];
+        const job = jobs.get(jobId);
+        if (!job) {
+          sendJson(res, 404, { error: `Render job "${jobId}" not found` });
+          return;
+        }
+
+        if (req.method === 'GET' && !sub) {
+          sendJson(res, 200, serializeJob(job));
+          return;
+        }
+
+        if (req.method === 'GET' && sub === 'events') {
+          res.writeHead(200, {
+            'Content-Type': 'text/event-stream',
+            'Cache-Control': 'no-cache, no-transform',
+            Connection: 'keep-alive',
+            'Access-Control-Allow-Origin': '*',
+          });
+          // Send immediate snapshot; if already terminal, emit terminal event & close
+          if (job.status === 'completed' || job.status === 'failed' || job.status === 'cancelled') {
+            res.write(`event: ${job.status}\ndata: ${JSON.stringify(serializeJob(job))}\n\n`);
+            res.end();
+            return;
+          }
+          res.write(`event: progress\ndata: ${JSON.stringify(serializeJob(job))}\n\n`);
+          job.sseClients.add(res);
+          req.on('close', () => {
+            job.sseClients.delete(res);
+          });
+          return;
+        }
+
+        if (req.method === 'POST' && sub === 'cancel') {
+          job.abortController.abort();
+          job.status = 'cancelled';
+          job.stage = 'cancelled';
+          if (activeJobId === jobId) activeJobId = null;
+          broadcastSse(job, 'cancelled', serializeJob(job));
+          closeSseClients(job);
+          sendJson(res, 200, { jobId, status: 'cancelled' });
+          return;
+        }
+      }
+
+      // 10. POST /api/ai/prompt
+      if (req.method === 'POST' && pathname === '/api/ai/prompt') {
+        const body = (await readJsonBody(req)) as Record<string, unknown>;
+        const templateId = body.templateId as TemplateId;
+        const format = (body.format ?? '9:16') as VideoFormat;
+        const topic = typeof body.topic === 'string' && body.topic.trim().length > 0 ? body.topic.trim() : 'Epic Viral Challenge';
+        const durationSec = typeof body.durationSec === 'number' && body.durationSec > 0 ? body.durationSec : 24;
+        const fps: 30 | 60 = body.fps === 30 ? 30 : 60;
+
+        if (!ALL_VALID_TEMPLATE_IDS.has(templateId)) {
+          sendJson(res, 400, { error: 'Invalid templateId' });
+          return;
+        }
+        if (!VALID_FORMATS.has(format)) {
+          sendJson(res, 400, { error: 'Invalid format' });
+          return;
+        }
+
+        const prompt = buildAiEpisodePrompt({
+          templateId,
+          topic,
+          format,
+          durationSec,
+          fps,
+          language: body.language === 'vi' || body.language === 'en' ? body.language : undefined,
+          characters: body.characters as { hero?: Partial<EpisodeConfig['characters']['hero']>; villain?: Partial<EpisodeConfig['characters']['villain']> } | undefined,
+        });
+        sendJson(res, 200, { prompt, templateId });
+        return;
+      }
+
+      // 11. POST /api/ai/generate
+      if (req.method === 'POST' && pathname === '/api/ai/generate') {
+        const body = (await readJsonBody(req)) as Record<string, unknown>;
+        const provider = body.provider;
+        const apiKey = typeof body.apiKey === 'string' ? body.apiKey.trim() : '';
+        const templateId = body.templateId as TemplateId;
+        const format = (body.format ?? '9:16') as VideoFormat;
+        const topic = typeof body.topic === 'string' && body.topic.trim().length > 0 ? body.topic.trim() : 'Epic Challenge';
+        const durationSec = typeof body.durationSec === 'number' && body.durationSec > 0 ? body.durationSec : 24;
+        const fps: 30 | 60 = body.fps === 30 ? 30 : 60;
+
+        if (provider !== 'gemini' && provider !== 'openai') {
+          sendJson(res, 400, { error: 'provider must be "gemini" or "openai"' });
+          return;
+        }
+        if (!apiKey) {
+          sendJson(res, 400, { error: 'apiKey is required' });
+          return;
+        }
+        if (!ALL_VALID_TEMPLATE_IDS.has(templateId) || !VALID_FORMATS.has(format)) {
+          sendJson(res, 400, { error: 'Invalid templateId or format' });
+          return;
+        }
+
+        try {
+          const config = await generateEpisodeViaAi({
+            provider,
+            apiKey,
+            model: typeof body.model === 'string' ? body.model : undefined,
+            baseUrl: typeof body.baseUrl === 'string' ? body.baseUrl : undefined,
+            templateId,
+            topic,
+            format,
+            durationSec,
+            fps,
+            language: body.language === 'vi' || body.language === 'en' ? body.language : undefined,
+            characters: body.characters as { hero?: Partial<EpisodeConfig['characters']['hero']>; villain?: Partial<EpisodeConfig['characters']['villain']> } | undefined,
+          });
+          sendJson(res, 200, { config, valid: true });
+        } catch (err) {
+          if (err instanceof AiBridgeError) {
+            sendJson(res, err.statusCode, { error: err.message });
+          } else {
+            sendJson(res, 502, { error: 'AI generation failed' });
+          }
+        }
+        return;
+      }
+
+      // 11b. POST /api/director/compile (Zero-API-Key Multi-Minute Prompt-to-Episode Compiler)
+      if (req.method === 'POST' && pathname === '/api/director/compile') {
+        const body = (await readJsonBody(req)) as Record<string, unknown>;
+        const rawPrompt = typeof body.prompt === 'string' ? body.prompt.trim() : '';
+        if (rawPrompt.length === 0) {
+          sendJson(res, 400, {
+            error: 'prompt must be a non-empty string',
+            errors: [{ path: '$.prompt', message: 'must be a non-empty string' }],
+          });
+          return;
+        }
+
+        let durationRange: DurationRange | undefined;
+        if (body.durationRange !== undefined && body.durationRange !== null) {
+          const dr = body.durationRange as Record<string, unknown>;
+          if (
+            typeof dr !== 'object' ||
+            typeof dr.minSec !== 'number' ||
+            typeof dr.maxSec !== 'number' ||
+            !Number.isFinite(dr.minSec) ||
+            !Number.isFinite(dr.maxSec) ||
+            dr.minSec < 15 ||
+            dr.maxSec > 900 ||
+            dr.minSec > dr.maxSec
+          ) {
+            sendJson(res, 400, {
+              error: 'durationRange must have finite minSec/maxSec with 15 <= minSec <= maxSec <= 900',
+              errors: [{ path: '$.durationRange', message: 'must have 15 <= minSec <= maxSec <= 900' }],
+            });
+            return;
+          }
+          durationRange = { minSec: dr.minSec, maxSec: dr.maxSec };
+        }
+
+        const durationSec = body.durationSec === undefined ? (durationRange ? undefined : 180) : body.durationSec;
+        if (
+          durationSec !== undefined &&
+          (typeof durationSec !== 'number' ||
+            !Number.isFinite(durationSec) ||
+            durationSec < 15 ||
+            durationSec > 900)
+        ) {
+          sendJson(res, 400, {
+            error: 'durationSec must be a finite number in [15, 900]',
+            errors: [{ path: '$.durationSec', message: 'must be a finite number between 15 and 900' }],
+          });
+          return;
+        }
+
+        const format = (body.format ?? '16:9') as VideoFormat;
+        if (!VALID_FORMATS.has(format)) {
+          sendJson(res, 400, {
+            error: 'format must be "9:16" or "16:9"',
+            errors: [{ path: '$.format', message: 'must be "9:16" or "16:9"' }],
+          });
+          return;
+        }
+
+        const fps = body.fps === undefined ? 60 : body.fps;
+        if (fps !== 30 && fps !== 60) {
+          sendJson(res, 400, {
+            error: 'fps must be 30 or 60',
+            errors: [{ path: '$.fps', message: 'must be 30 or 60' }],
+          });
+          return;
+        }
+
+        const templateId = (body.templateId ?? 'auto') as TemplateId | 'auto';
+        if (templateId !== 'auto' && !ALL_VALID_TEMPLATE_IDS.has(templateId)) {
+          sendJson(res, 400, {
+            error: 'Invalid templateId',
+            errors: [{ path: '$.templateId', message: 'must be "auto" or a valid templateId T1-T10' }],
+          });
+          return;
+        }
+
+        const sceneryPreference = (body.sceneryPreference ?? 'auto') as SceneryTheme | 'auto';
+        if (sceneryPreference !== 'auto' && !VALID_SCENERY_THEMES.has(sceneryPreference)) {
+          sendJson(res, 400, {
+            error: 'Invalid sceneryPreference',
+            errors: [{ path: '$.sceneryPreference', message: 'must be "auto" or a valid SceneryTheme' }],
+          });
+          return;
+        }
+
+        if (body.language !== undefined && body.language !== 'vi' && body.language !== 'en') {
+          sendJson(res, 400, {
+            error: 'language must be "vi" or "en"',
+            errors: [{ path: '$.language', message: 'must be "vi" or "en"' }],
+          });
+          return;
+        }
+
+        if (body.seed !== undefined && (typeof body.seed !== 'number' || !Number.isFinite(body.seed))) {
+          sendJson(res, 400, {
+            error: 'seed must be a finite number',
+            errors: [{ path: '$.seed', message: 'must be a finite number' }],
+          });
+          return;
+        }
+
+        const directorReq: DirectorCompileRequest = {
+          prompt: rawPrompt,
+          durationSec,
+          durationRange,
+          format,
+          fps,
+          templateId,
+          sceneryPreference,
+          language: body.language,
+          seed: body.seed,
+          characters: body.characters as DirectorCompileRequest['characters'],
+        };
+
+        const result = compileLongFormPromptWithSummary(directorReq);
+        sendJson(res, 200, {
+          config: result.config,
+          summary: result.summary,
+        });
+        return;
+      }
+
+      // 12. GET /api/output/:episodeName/:fileName
+      const outputMatch = pathname.match(/^\/api\/output\/([^/]+)\/([^/]+)$/);
+      if (req.method === 'GET' && outputMatch) {
+        const epName = decodeURIComponent(outputMatch[1]!);
+        const fileName = decodeURIComponent(outputMatch[2]!);
+        if (isTraversalString(epName) || isTraversalString(fileName) || !(fileName in MIME_BY_FILE)) {
+          sendJson(res, 403, { error: 'Forbidden output path or unsupported file name' });
+          return;
+        }
+        const resolved = path.resolve(OUTPUT_ROOT, epName, fileName);
+        if (!resolved.startsWith(OUTPUT_ROOT + path.sep)) {
+          sendJson(res, 403, { error: 'Path traversal forbidden' });
+          return;
+        }
+        if (!fs.existsSync(resolved) || !fs.statSync(resolved).isFile()) {
+          sendJson(res, 404, { error: 'Output artifact not found' });
+          return;
+        }
+        const stat = fs.statSync(resolved);
+        res.writeHead(200, {
+          'Content-Type': MIME_BY_FILE[fileName]!,
+          'Content-Length': String(stat.size),
+          'Cache-Control': 'no-store',
+          'Access-Control-Allow-Origin': '*',
+        });
+        fs.createReadStream(resolved).pipe(res);
+        return;
+      }
+
+      sendJson(res, 404, { error: `Route not found: ${req.method} ${pathname}` });
+    } catch (err) {
+      if (err instanceof SyntaxError) {
+        sendJson(res, 400, { valid: false, errors: [{ path: '$', message: err.message }] });
+        return;
+      }
+      sendJson(res, 500, { error: err instanceof Error ? err.message : 'Internal server error' });
+    }
+  });
+}
+
+// Run directly when executed as standalone API server
+const isDirectEntry =
+  typeof process !== 'undefined' &&
+  process.argv[1] &&
+  path.resolve(process.argv[1]).endsWith(path.join('server', 'api.ts'));
+
+if (isDirectEntry) {
+  const port = Number(process.env.BALLVERSE_API_PORT ?? process.env.API_PORT ?? process.env.PORT ?? 3001);
+  const server = createApiServer();
+  server.listen(port, '127.0.0.1', () => {
+    console.log(`[BallVerse API] Listening on http://127.0.0.1:${port}`);
+  });
+}

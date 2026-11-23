@@ -1,0 +1,264 @@
+{
+  "KD93twH0Y_c": {
+    "kind": "short",
+    "format_bucket": "S1_Drama3Part",
+    "duration_sec": 42.0,
+    "storyboard_step_sec": 1.0,
+    "storyboard_frames_analyzed": 43,
+    "mean_l1_delta": 0.1064,
+    "median_l1_delta": 0.0797,
+    "max_l1_delta": 0.4586,
+    "major_scene_cut_count": 5,
+    "minor_visual_beat_count": 21,
+    "avg_sec_per_major_cut": 8.4,
+    "avg_sec_per_visual_beat": 2.0,
+    "median_cut_interval_sec": 3.0,
+    "top_cut_timestamps_sec": [
+      4.0,
+      3.0,
+      42.0,
+      36.0,
+      35.0
+    ],
+    "chapter_intervals": []
+  },
+  "GnRSt5W9cUc": {
+    "kind": "short",
+    "format_bucket": "S2_Multiplier",
+    "duration_sec": 53.0,
+    "storyboard_step_sec": 1.0,
+    "storyboard_frames_analyzed": 54,
+    "mean_l1_delta": 0.1242,
+    "median_l1_delta": 0.101,
+    "max_l1_delta": 0.2678,
+    "major_scene_cut_count": 17,
+    "minor_visual_beat_count": 41,
+    "avg_sec_per_major_cut": 3.12,
+    "avg_sec_per_visual_beat": 1.29,
+    "median_cut_interval_sec": 1.0,
+    "top_cut_timestamps_sec": [
+      26.0,
+      21.0,
+      22.0,
+      36.0,
+      27.0,
+      28.0,
+      29.0,
+      41.0,
+      42.0,
+      50.0,
+      46.0,
+      16.0
+    ],
+    "chapter_intervals": []
+  },
+  "M2tgdgm_h3c": {
+    "kind": "short",
+    "format_bucket": "S3_PhysicsBall",
+    "duration_sec": 23.0,
+    "storyboard_step_sec": 1.0,
+    "storyboard_frames_analyzed": 24,
+    "mean_l1_delta": 0.0499,
+    "median_l1_delta": 0.0491,
+    "max_l1_delta": 0.0713,
+    "major_scene_cut_count": 0,
+    "minor_visual_beat_count": 0,
+    "avg_sec_per_major_cut": 23.0,
+    "avg_sec_per_visual_beat": 23.0,
+    "median_cut_interval_sec": null,
+    "top_cut_timestamps_sec": [],
+    "chapter_intervals": []
+  },
+  "tUU0EEI77mA": {
+    "kind": "long",
+    "format_bucket": "L2_12StagesHeist",
+    "duration_sec": 555.0,
+    "storyboard_step_sec": 5.0,
+    "storyboard_frames_analyzed": 112,
+    "mean_l1_delta": 0.1023,
+    "median_l1_delta": 0.0876,
+    "max_l1_delta": 0.4286,
+    "major_scene_cut_count": 36,
+    "minor_visual_beat_count": 67,
+    "avg_sec_per_major_cut": 15.42,
+    "avg_sec_per_visual_beat": 8.28,
+    "median_cut_interval_sec": 10.0,
+    "top_cut_timestamps_sec": [
+      555.0,
+      125.0,
+      550.0,
+      475.0,
+      150.0,
+      455.0,
+      485.0,
+      460.0,
+      245.0,
+      470.0,
+      500.0,
+      305.0
+    ],
+    "chapter_intervals": [
+      {
+        "title": "Kevin steals Seed's sprout",
+        "start_sec": 0.0,
+        "duration_sec": 49.0
+      },
+      {
+        "title": "LEVEL 1: The vault door",
+        "start_sec": 49.0,
+        "duration_sec": 32.0
+      },
+      {
+        "title": "LEVEL 2: Lasers",
+        "start_sec": 81.0,
+        "duration_sec": 37.0
+      },
+      {
+        "title": "LEVEL 3: \"KEVIN ONLY\" 👁️",
+        "start_sec": 118.0,
+        "duration_sec": 25.0
+      },
+      {
+        "title": "LEVEL 4: The conveyor belt ⚙️",
+        "start_sec": 143.0,
+        "duration_sec": 37.0
+      },
+      {
+        "title": "LEVEL 5: Crushing walls",
+        "start_sec": 180.0,
+        "duration_sec": 23.0
+      },
+      {
+        "title": "LEVEL 6: Wrecking balls",
+        "start_sec": 203.0,
+        "duration_sec": 30.0
+      },
+      {
+        "title": "LEVEL 7: The motion detector",
+        "start_sec": 233.0,
+        "duration_sec": 42.0
+      },
+      {
+        "title": "LEVEL 8: The gravity room",
+        "start_sec": 275.0,
+        "duration_sec": 26.0
+      },
+      {
+        "title": "LEVEL 9: The giant fan",
+        "start_sec": 301.0,
+        "duration_sec": 34.0
+      },
+      {
+        "title": "LEVEL 10: Fire jets",
+        "start_sec": 335.0,
+        "duration_sec": 42.0
+      },
+      {
+        "title": "LEVEL 11: The giant ball",
+        "start_sec": 377.0,
+        "duration_sec": 19.0
+      },
+      {
+        "title": "LEVEL 12: The final door",
+        "start_sec": 396.0,
+        "duration_sec": 55.0
+      },
+      {
+        "title": "What's INSIDE Kevin's vault?!",
+        "start_sec": 451.0,
+        "duration_sec": 44.0
+      },
+      {
+        "title": "The sprout…",
+        "start_sec": 495.0,
+        "duration_sec": 17.0
+      },
+      {
+        "title": "Back to the surface",
+        "start_sec": 512.0,
+        "duration_sec": 43.0
+      }
+    ]
+  },
+  "cWgL3tWSr7I": {
+    "kind": "long",
+    "format_bucket": "L1_10LivesGauntlet",
+    "duration_sec": 483.0,
+    "storyboard_step_sec": 5.0,
+    "storyboard_frames_analyzed": 97,
+    "mean_l1_delta": 0.1781,
+    "median_l1_delta": 0.1707,
+    "max_l1_delta": 0.765,
+    "major_scene_cut_count": 64,
+    "minor_visual_beat_count": 93,
+    "avg_sec_per_major_cut": 7.55,
+    "avg_sec_per_visual_beat": 5.19,
+    "median_cut_interval_sec": 5.0,
+    "top_cut_timestamps_sec": [
+      375.0,
+      380.0,
+      5.0,
+      120.0,
+      35.0,
+      15.0,
+      185.0,
+      395.0,
+      220.0,
+      10.0,
+      180.0,
+      155.0
+    ],
+    "chapter_intervals": [
+      {
+        "title": "Life 1 — Seed",
+        "start_sec": 0.0,
+        "duration_sec": 17.0
+      },
+      {
+        "title": "Life 2 — Enceladus Seed",
+        "start_sec": 17.0,
+        "duration_sec": 24.0
+      },
+      {
+        "title": "Life 3 — Sirius B Seed",
+        "start_sec": 41.0,
+        "duration_sec": 25.0
+      },
+      {
+        "title": "Life 4 — Lava Seed (the diamond planet)",
+        "start_sec": 66.0,
+        "duration_sec": 33.0
+      },
+      {
+        "title": "Life 5 — TRAPPIST Seed",
+        "start_sec": 99.0,
+        "duration_sec": 37.0
+      },
+      {
+        "title": "Life 6 — Alpha Centauri Seed",
+        "start_sec": 136.0,
+        "duration_sec": 40.0
+      },
+      {
+        "title": "Life 7 — R136a1 Seed",
+        "start_sec": 176.0,
+        "duration_sec": 52.0
+      },
+      {
+        "title": "Life 8 — WOH G64 Seed",
+        "start_sec": 228.0,
+        "duration_sec": 65.0
+      },
+      {
+        "title": "Life 9 — Milky Way Seed",
+        "start_sec": 293.0,
+        "duration_sec": 82.0
+      },
+      {
+        "title": "Life 10 — Laniakea Seed",
+        "start_sec": 375.0,
+        "duration_sec": 108.0
+      }
+    ]
+  }
+}

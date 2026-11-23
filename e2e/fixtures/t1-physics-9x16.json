@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.0",
+  "id": "e2e_t1_physics_9x16",
+  "title": "Every Miss Makes Pip +11.5% Bigger!",
+  "slug": "e2e_t1_physics_9x16",
+  "templateId": "T1_ShortsPhysicsNote",
+  "format": "9:16",
+  "fps": 60,
+  "durationSec": 2.5,
+  "seed": 101,
+  "hookText": "EVERY MISS = +11.5% BIGGER!",
+  "ctaText": "WILL THE CAGE SHATTER?",
+  "partBadge": null,
+  "characters": {
+    "hero": {
+      "id": "pip",
+      "name": "Pip",
+      "role": "hero",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#D8FFF8",
+        "bodyMid": "#4AE8C6",
+        "bodyOuter": "#169E8E",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.075,
+        "innerRimColor": "#FFFFFF",
+        "innerRimWidthRatio": 0.032,
+        "glowBlurRatio": 0
+      },
+      "face": {
+        "eyeStyle": "dot",
+        "eyeColor": "#11151C",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#0B0C10",
+        "cheekBlushColor": "#FF8FA3"
+      },
+      "accessory": {
+        "type": "sprout",
+        "primaryColor": "#A3F73B",
+        "secondaryColor": "#52B788",
+        "scale": 1.0,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 780,
+        "timbre": "triangle",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "star_donut",
+      "trail": {
+        "enabled": true,
+        "color": "#4AE8C6",
+        "maxLength": 12,
+        "fadeAlpha": 0.45
+      }
+    },
+    "villain": {
+      "id": "vex",
+      "name": "Vex",
+      "role": "villain",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#421D63",
+        "bodyMid": "#1E0B36",
+        "bodyOuter": "#0D041A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.06,
+        "glowColor": "#FF006E",
+        "glowBlurRatio": 0.38,
+        "glowRimStrokeColor": "#FF2A7A"
+      },
+      "face": {
+        "eyeStyle": "sclera_iris",
+        "eyeColor": "#FF2A7A",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "mini_horns",
+        "primaryColor": "#FF2A7A",
+        "secondaryColor": "#9D0208",
+        "scale": 1.0,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 165,
+        "timbre": "sawtooth",
+        "vocalizationGain": 0.85
+      },
+      "favoriteProp": "vault_door",
+      "trail": {
+        "enabled": true,
+        "color": "#FF2A7A",
+        "maxLength": 12,
+        "fadeAlpha": 0.45
+      }
+    }
+  },
+  "audio": {
+    "masterVolume": 0.9,
+    "noteVolume": 0.85,
+    "sfxVolume": 0.85,
+    "bgmVolume": 0.4,
+    "scale": "pentatonic_major",
+    "instrument": "marimba",
+    "bgmEnabled": true,
+    "bgmTrack": "playful"
+  },
+  "thumbnail": {
+    "layout": "world_action",
+    "headline": "+11.5% GIANT!",
+    "heroExpression": "happy",
+    "villainExpression": "panic",
+    "accentProp": "star_donut"
+  },
+  "youtubeMeta": {
+    "titleSuggestions": [
+      "Every Miss Makes Pip +11.5% Bigger!",
+      "Pip Breaks Vex's Rotating Music Cage!"
+    ],
+    "description": "Pip bounces inside Vex's rotating musical octagon cage, growing +11.5% bigger on every miss until the walls shatter!",
+    "hashtags": [
+      "#BallVerse",
+      "#Shorts",
+      "#2DAnimation",
+      "#Physics",
+      "#Satisfying"
+    ],
+    "pinnedComment": "Did you expect Pip to shatter Vex's cage that fast?"
+  },
+  "params": {
+    "variant": "grow_on_miss",
+    "growthRate": 0.115,
+    "multiplyFactor": 2,
+    "cageSides": 8,
+    "cageRotationSpeed": 0.9,
+    "gravity": 980,
+    "shatterAtProgress": 0.84,
+    "maxActiveBodies": 120,
+    "counterLabel": "DODGES",
+    "speedMultiplier": 1.0,
+    "particleDensity": 1.0
+  }
+}

@@ -1,0 +1,542 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ep08_tournament_royale_16x9",
+  "title": "Đấu trường tiến hóa 12 tier & sinh tồn Battle Royale trên cầu... — Pip vs Vex",
+  "slug": "ep08_tournament_royale_16x9",
+  "templateId": "T8_LongEvolutionTournament",
+  "format": "16:9",
+  "fps": 60,
+  "durationSec": 224,
+  "seed": 819321,
+  "hookText": "LẶN SÂU TỪ 40 M TỚI 6.371 KM!",
+  "ctaText": "BÌNH LUẬN Ý TƯỞNG TẬP TIẾP THEO & ĐĂNG KÝ KÊNH!",
+  "partBadge": null,
+  "characters": {
+    "hero": {
+      "id": "pip_hero",
+      "name": "Pip",
+      "role": "hero",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#D8FFF8",
+        "bodyMid": "#4AE8C6",
+        "bodyOuter": "#169E8E",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.075,
+        "innerRimColor": "#FFFFFF",
+        "innerRimWidthRatio": 0.045,
+        "glowBlurRatio": 0
+      },
+      "face": {
+        "eyeStyle": "dot",
+        "eyeColor": "#11151C",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#11151C",
+        "cheekBlushColor": "#FF8FA3"
+      },
+      "accessory": {
+        "type": "sprout",
+        "primaryColor": "#A3F73B",
+        "secondaryColor": "#52B788",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 780,
+        "timbre": "triangle",
+        "vocalizationGain": 0.75
+      },
+      "favoriteProp": "star_donut",
+      "trail": {
+        "enabled": true,
+        "color": "#4AE8C6",
+        "maxLength": 12,
+        "fadeAlpha": 0.45
+      }
+    },
+    "villain": {
+      "id": "vex_villain",
+      "name": "Vex",
+      "role": "villain",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#421D63",
+        "bodyMid": "#1E0B36",
+        "bodyOuter": "#0D041A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.06,
+        "glowColor": "#FF006E",
+        "glowBlurRatio": 0.38,
+        "glowRimStrokeColor": "#FF2A7A"
+      },
+      "face": {
+        "eyeStyle": "sclera_iris",
+        "eyeColor": "#FF2A7A",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "mini_horns",
+        "primaryColor": "#FF2A7A",
+        "secondaryColor": "#FF9E00",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 165,
+        "timbre": "sawtooth",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "vault_door",
+      "trail": {
+        "enabled": true,
+        "color": "#FF2A7A",
+        "maxLength": 14,
+        "fadeAlpha": 0.5
+      }
+    },
+    "meme": {
+      "id": "brik_meme",
+      "name": "Brik",
+      "role": "meme",
+      "shape": "rounded_box",
+      "palette": {
+        "bodyInner": "#8D99AE",
+        "bodyMid": "#4A5568",
+        "bodyOuter": "#2B303A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.08,
+        "innerRimColor": "#EDF2F4",
+        "innerRimWidthRatio": 0.045,
+        "glowColor": "#00F5D4",
+        "glowBlurRatio": 0.14,
+        "glowRimStrokeColor": "#00F5D4"
+      },
+      "face": {
+        "eyeStyle": "pixel_lcd",
+        "eyeColor": "#00F5D4",
+        "scleraColor": "#0F172A",
+        "browColor": "#00F5D4",
+        "mouthColor": "#00F5D4"
+      },
+      "accessory": {
+        "type": "antenna",
+        "primaryColor": "#4A5568",
+        "secondaryColor": "#00F5D4",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 440,
+        "timbre": "fm_bell",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "padlock",
+      "trail": {
+        "enabled": false,
+        "color": "#00F5D4",
+        "maxLength": 8,
+        "fadeAlpha": 0.35
+      }
+    },
+    "hybrid": {
+      "id": "nova_hybrid",
+      "name": "Nova",
+      "role": "hybrid",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#FFF176",
+        "bodyMid": "#FF2A7A",
+        "bodyOuter": "#3A0CA3",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.07,
+        "innerRimColor": "#FFD166",
+        "innerRimWidthRatio": 0.045,
+        "glowColor": "#FF2A7A",
+        "glowBlurRatio": 0.45,
+        "glowRimStrokeColor": "#FFD166"
+      },
+      "face": {
+        "eyeStyle": "starry",
+        "eyeColor": "#FFE66D",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "crown",
+        "primaryColor": "#FFD166",
+        "secondaryColor": "#FF2A7A",
+        "scale": 1.05,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 520,
+        "timbre": "fm_bell",
+        "vocalizationGain": 0.85
+      },
+      "favoriteProp": "mini_sun",
+      "trail": {
+        "enabled": true,
+        "color": "#FFD166",
+        "maxLength": 18,
+        "fadeAlpha": 0.55
+      }
+    }
+  },
+  "audio": {
+    "masterVolume": 0.92,
+    "noteVolume": 0.82,
+    "sfxVolume": 0.88,
+    "bgmVolume": 0.46,
+    "scale": "major",
+    "instrument": "marimba",
+    "bgmEnabled": true,
+    "bgmMood": "playful"
+  },
+  "thumbnail": {
+    "layout": "split_panic",
+    "headline": "ĐẤU TRƯỜNG SINH TỒN!",
+    "heroExpression": "surprised",
+    "villainExpression": "evil",
+    "accentProp": "bomb"
+  },
+  "simulation": {
+    "speedMultiplier": 1,
+    "particleDensity": 1,
+    "screenShakeIntensity": 1,
+    "hitStopEnabled": true
+  },
+  "youtubeMeta": {
+    "titleSuggestions": [
+      "Đấu trường tiến hóa 12 tier & sinh tồn Battle Royale trên cầu... — Pip vs Vex",
+      "Pip Đối Đầu Vex: Đấu trường tiến hóa 12 tier & sinh tồn Battle Royale trên cầu...!",
+      "Liệu Pip Có Vượt Qua 9 Thử Thách Không?!"
+    ],
+    "description": "Pip và đồng đội bước vào hành trình \"Đấu trường tiến hóa 12 tier & sinh tồn Battle Royale trên cầu...\" trước loạt bẫy cực gắt từ Vex!\n\nMục lục phân cảnh:\n0:00 0 m: Tàu Ngầm Mắt Kính Vex Tóm Pip\n0:14 40 m: Rạn San Hô & Cá Mập Tuần Tra\n0:39 200 m: Vùng Chạng Vạng Sứa Phát Quang\n1:04 3.800 m: Xác Tàu Đắm Đêm Đen Kịt\n1:30 10.935 m: Vực Mariana — Biến Hình Mũi Khoan!\n1:58 10.935 m: Vực Mariana — Biến Hình Mũi Khoan!\n2:19 150 km: Tầng Kim Cương Áp Suất Khổng Lồ\n2:44 2.900 km: Manti Sắt Lỏng & Dung Nham\n3:13 6.371 km: Lõi Vàng & Vòi Phun Phóng Lên Bờ!",
+    "hashtags": [
+      "#BallVerse",
+      "#HoatHinh2D",
+      "#Animation",
+      "#PhimHoatHinh",
+      "#Cartoon",
+      "#pip"
+    ],
+    "pinnedComment": "Bạn thích phân cảnh nào nhất trong \"Đấu trường tiến hóa 12 tier & sinh tồn Battle Royale trên cầu...\"? Bình luận thử thách tiếp theo cho Pip & Vex nhé!"
+  },
+  "params": {
+    "tournamentTitle": "Đấu trường tiến hóa 12 tier & sinh tồn Battle Royale trên cầu...",
+    "contestantCount": 22,
+    "contestants": [
+      {
+        "id": "pip_hero",
+        "name": "Pip",
+        "bodyInner": "#D8FFF8",
+        "bodyMid": "#4AE8C6",
+        "bodyOuter": "#169E8E",
+        "accessory": "sprout",
+        "powerStat": 88,
+        "speedStat": 94,
+        "isHero": true
+      },
+      {
+        "id": "vex_villain",
+        "name": "Vex",
+        "bodyInner": "#421D63",
+        "bodyMid": "#1E0B36",
+        "bodyOuter": "#0D041A",
+        "accessory": "mini_horns",
+        "powerStat": 92,
+        "speedStat": 86,
+        "isVillain": true
+      },
+      {
+        "id": "rival_2",
+        "name": "Zuzu",
+        "bodyInner": "#E0F2FE",
+        "bodyMid": "#38BDF8",
+        "bodyOuter": "#0369A1",
+        "accessory": "cap",
+        "powerStat": 89,
+        "speedStat": 58
+      },
+      {
+        "id": "rival_3",
+        "name": "Kiro",
+        "bodyInner": "#FEF3C7",
+        "bodyMid": "#F59E0B",
+        "bodyOuter": "#B45309",
+        "accessory": "bow",
+        "powerStat": 86,
+        "speedStat": 55
+      },
+      {
+        "id": "rival_4",
+        "name": "Poko",
+        "bodyInner": "#DCFCE7",
+        "bodyMid": "#22C55E",
+        "bodyOuter": "#15803D",
+        "accessory": "sprout",
+        "powerStat": 57,
+        "speedStat": 87
+      },
+      {
+        "id": "rival_5",
+        "name": "Bloop",
+        "bodyInner": "#FCE7F3",
+        "bodyMid": "#EC4899",
+        "bodyOuter": "#9D174D",
+        "accessory": "cap",
+        "powerStat": 73,
+        "speedStat": 77
+      },
+      {
+        "id": "rival_6",
+        "name": "Mizu",
+        "bodyInner": "#EDE9FE",
+        "bodyMid": "#8B5CF6",
+        "bodyOuter": "#5B21B6",
+        "accessory": "antenna",
+        "powerStat": 85,
+        "speedStat": 86
+      },
+      {
+        "id": "rival_7",
+        "name": "Taro",
+        "bodyInner": "#FFEDD5",
+        "bodyMid": "#F97316",
+        "bodyOuter": "#C2410C",
+        "accessory": "none",
+        "powerStat": 77,
+        "speedStat": 80
+      },
+      {
+        "id": "rival_8",
+        "name": "Fizu",
+        "bodyInner": "#E0F2FE",
+        "bodyMid": "#38BDF8",
+        "bodyOuter": "#0369A1",
+        "accessory": "none",
+        "powerStat": 79,
+        "speedStat": 87
+      },
+      {
+        "id": "rival_9",
+        "name": "Lumo",
+        "bodyInner": "#FEF3C7",
+        "bodyMid": "#F59E0B",
+        "bodyOuter": "#B45309",
+        "accessory": "sprout",
+        "powerStat": 68,
+        "speedStat": 79
+      },
+      {
+        "id": "rival_10",
+        "name": "Neko",
+        "bodyInner": "#DCFCE7",
+        "bodyMid": "#22C55E",
+        "bodyOuter": "#15803D",
+        "accessory": "bow",
+        "powerStat": 67,
+        "speedStat": 69
+      },
+      {
+        "id": "rival_11",
+        "name": "Sora",
+        "bodyInner": "#FCE7F3",
+        "bodyMid": "#EC4899",
+        "bodyOuter": "#9D174D",
+        "accessory": "sprout",
+        "powerStat": 86,
+        "speedStat": 65
+      },
+      {
+        "id": "rival_12",
+        "name": "Kiki",
+        "bodyInner": "#EDE9FE",
+        "bodyMid": "#8B5CF6",
+        "bodyOuter": "#5B21B6",
+        "accessory": "antenna",
+        "powerStat": 63,
+        "speedStat": 63
+      },
+      {
+        "id": "rival_13",
+        "name": "Roku",
+        "bodyInner": "#FFEDD5",
+        "bodyMid": "#F97316",
+        "bodyOuter": "#C2410C",
+        "accessory": "antenna",
+        "powerStat": 72,
+        "speedStat": 62
+      },
+      {
+        "id": "rival_14",
+        "name": "Piko",
+        "bodyInner": "#E0F2FE",
+        "bodyMid": "#38BDF8",
+        "bodyOuter": "#0369A1",
+        "accessory": "bow",
+        "powerStat": 60,
+        "speedStat": 81
+      },
+      {
+        "id": "rival_15",
+        "name": "Momo",
+        "bodyInner": "#FEF3C7",
+        "bodyMid": "#F59E0B",
+        "bodyOuter": "#B45309",
+        "accessory": "cap",
+        "powerStat": 67,
+        "speedStat": 75
+      },
+      {
+        "id": "rival_16",
+        "name": "Jiro",
+        "bodyInner": "#DCFCE7",
+        "bodyMid": "#22C55E",
+        "bodyOuter": "#15803D",
+        "accessory": "none",
+        "powerStat": 58,
+        "speedStat": 62
+      },
+      {
+        "id": "rival_17",
+        "name": "Yuzu",
+        "bodyInner": "#FCE7F3",
+        "bodyMid": "#EC4899",
+        "bodyOuter": "#9D174D",
+        "accessory": "bow",
+        "powerStat": 88,
+        "speedStat": 78
+      },
+      {
+        "id": "rival_18",
+        "name": "Vivi",
+        "bodyInner": "#EDE9FE",
+        "bodyMid": "#8B5CF6",
+        "bodyOuter": "#5B21B6",
+        "accessory": "cap",
+        "powerStat": 86,
+        "speedStat": 61
+      },
+      {
+        "id": "rival_19",
+        "name": "Dodo",
+        "bodyInner": "#FFEDD5",
+        "bodyMid": "#F97316",
+        "bodyOuter": "#C2410C",
+        "accessory": "halo",
+        "powerStat": 66,
+        "speedStat": 69
+      },
+      {
+        "id": "rival_20",
+        "name": "Bubu",
+        "bodyInner": "#E0F2FE",
+        "bodyMid": "#38BDF8",
+        "bodyOuter": "#0369A1",
+        "accessory": "bow",
+        "powerStat": 60,
+        "speedStat": 56
+      },
+      {
+        "id": "rival_21",
+        "name": "Tiki",
+        "bodyInner": "#FEF3C7",
+        "bodyMid": "#F59E0B",
+        "bodyOuter": "#B45309",
+        "accessory": "bow",
+        "powerStat": 84,
+        "speedStat": 75
+      }
+    ],
+    "rounds": [
+      {
+        "roundNumber": 1,
+        "title": "0 m: Tàu Ngầm Mắt Kính Vex Tóm Pip",
+        "arenaMode": "shrinking_ring",
+        "scenery": "ocean_harbor",
+        "eliminationsCount": 2,
+        "durationSec": 14,
+        "bgmMood": "playful"
+      },
+      {
+        "roundNumber": 2,
+        "title": "40 m: Rạn San Hô & Cá Mập Tuần Tra",
+        "arenaMode": "glass_bridge",
+        "scenery": "night_yard",
+        "eliminationsCount": 2,
+        "durationSec": 25,
+        "bgmMood": "playful"
+      },
+      {
+        "roundNumber": 3,
+        "title": "200 m: Vùng Chạng Vạng Sứa Phát Quang",
+        "arenaMode": "meteor_rain",
+        "scenery": "gravity_chamber",
+        "eliminationsCount": 2,
+        "durationSec": 25,
+        "bgmMood": "playful"
+      },
+      {
+        "roundNumber": 4,
+        "title": "3.800 m: Xác Tàu Đắm Đêm Đen Kịt",
+        "arenaMode": "floor_is_lava",
+        "scenery": "night_yard",
+        "eliminationsCount": 2,
+        "durationSec": 26,
+        "bgmMood": "playful"
+      },
+      {
+        "roundNumber": 5,
+        "title": "10.935 m: Vực Mariana — Biến Hình Mũi Khoan!",
+        "arenaMode": "laser_sweep",
+        "scenery": "ancient_temple",
+        "eliminationsCount": 3,
+        "durationSec": 28,
+        "bgmMood": "playful"
+      },
+      {
+        "roundNumber": 6,
+        "title": "10.935 m: Vực Mariana — Biến Hình Mũi Khoan!",
+        "arenaMode": "shrinking_ring",
+        "scenery": "ocean_harbor",
+        "eliminationsCount": 3,
+        "durationSec": 21,
+        "bgmMood": "intense"
+      },
+      {
+        "roundNumber": 7,
+        "title": "150 km: Tầng Kim Cương Áp Suất Khổng Lồ",
+        "arenaMode": "glass_bridge",
+        "scenery": "treasure_vault",
+        "eliminationsCount": 3,
+        "durationSec": 25,
+        "bgmMood": "intense"
+      },
+      {
+        "roundNumber": 8,
+        "title": "2.900 km: Manti Sắt Lỏng & Dung Nham",
+        "arenaMode": "meteor_rain",
+        "scenery": "volcano_lava",
+        "eliminationsCount": 3,
+        "durationSec": 29,
+        "bgmMood": "intense"
+      },
+      {
+        "roundNumber": 9,
+        "title": "6.371 km: Lõi Vàng & Vòi Phun Phóng Lên Bờ!",
+        "arenaMode": "final_duel",
+        "scenery": "furnace_boiler",
+        "eliminationsCount": 1,
+        "durationSec": 31,
+        "bgmMood": "karma"
+      }
+    ],
+    "winnerId": "pip_hero",
+    "trophyCaption": "PIP VỌT LÊN MẶT TRĂNG TRƯỢT CÂY ĐẬU THẦN VỀ NHÀ — VEX HÓA XƯƠNG RỒNG!"
+  }
+}

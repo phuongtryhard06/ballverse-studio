@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "1.0",
+  "id": "e2e_t5_heist_16x9",
+  "title": "Pip Breaks Into Vex's Secret Security Vault!",
+  "slug": "e2e_t5_heist_16x9",
+  "templateId": "T5_Long12StagesHeist",
+  "format": "16:9",
+  "fps": 60,
+  "durationSec": 3.0,
+  "seed": 505,
+  "hookText": "CAN PIP CRACK VEX'S VAULT?",
+  "ctaText": "WATCH VEX PANIC ON CCTV!",
+  "partBadge": null,
+  "characters": {
+    "hero": {
+      "id": "pip",
+      "name": "Pip",
+      "role": "hero",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#D8FFF8",
+        "bodyMid": "#4AE8C6",
+        "bodyOuter": "#169E8E",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.075,
+        "innerRimColor": "#FFFFFF",
+        "innerRimWidthRatio": 0.032,
+        "glowBlurRatio": 0
+      },
+      "face": {
+        "eyeStyle": "dot",
+        "eyeColor": "#11151C",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#0B0C10",
+        "cheekBlushColor": "#FF8FA3"
+      },
+      "accessory": {
+        "type": "sprout",
+        "primaryColor": "#A3F73B",
+        "secondaryColor": "#52B788",
+        "scale": 1.0,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 780,
+        "timbre": "triangle",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "star_donut",
+      "trail": {
+        "enabled": true,
+        "color": "#4AE8C6",
+        "maxLength": 12,
+        "fadeAlpha": 0.45
+      }
+    },
+    "villain": {
+      "id": "vex",
+      "name": "Vex",
+      "role": "villain",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#421D63",
+        "bodyMid": "#1E0B36",
+        "bodyOuter": "#0D041A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.06,
+        "glowColor": "#FF006E",
+        "glowBlurRatio": 0.38,
+        "glowRimStrokeColor": "#FF2A7A"
+      },
+      "face": {
+        "eyeStyle": "sclera_iris",
+        "eyeColor": "#FF2A7A",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "mini_horns",
+        "primaryColor": "#FF2A7A",
+        "secondaryColor": "#9D0208",
+        "scale": 1.0,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 165,
+        "timbre": "sawtooth",
+        "vocalizationGain": 0.85
+      },
+      "favoriteProp": "vault_door",
+      "trail": {
+        "enabled": true,
+        "color": "#FF2A7A",
+        "maxLength": 12,
+        "fadeAlpha": 0.45
+      }
+    },
+    "meme": {
+      "id": "brik",
+      "name": "Brik",
+      "role": "meme",
+      "shape": "rounded_box",
+      "palette": {
+        "bodyInner": "#8D99AE",
+        "bodyMid": "#4A5568",
+        "bodyOuter": "#2B303A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.08,
+        "innerRimColor": "#EDF2F4",
+        "innerRimWidthRatio": 0.028,
+        "glowBlurRatio": 0
+      },
+      "face": {
+        "eyeStyle": "pixel_lcd",
+        "eyeColor": "#00F5D4",
+        "scleraColor": "#0B132B",
+        "browColor": "#00F5D4",
+        "mouthColor": "#00F5D4"
+      },
+      "accessory": {
+        "type": "antenna",
+        "primaryColor": "#00F5D4",
+        "secondaryColor": "#8D99AE",
+        "scale": 1.0,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 440,
+        "timbre": "fm_bell",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "wooden_crate",
+      "trail": {
+        "enabled": false,
+        "color": "#00F5D4",
+        "maxLength": 8,
+        "fadeAlpha": 0.35
+      }
+    }
+  },
+  "audio": {
+    "masterVolume": 0.9,
+    "noteVolume": 0.7,
+    "sfxVolume": 0.9,
+    "bgmVolume": 0.45,
+    "scale": "pentatonic_minor",
+    "instrument": "soft_synth",
+    "bgmEnabled": true,
+    "bgmTrack": "scheming"
+  },
+  "thumbnail": {
+    "layout": "vault_confrontation",
+    "headline": "SECRET VAULT!",
+    "heroExpression": "smug",
+    "villainExpression": "panic",
+    "accentProp": "vault_door"
+  },
+  "youtubeMeta": {
+    "titleSuggestions": [
+      "Pip Breaks Into Vex's Secret Security Vault!",
+      "Vex Panics On CCTV As Pip Cracks Every Stage!"
+    ],
+    "description": "Pip infiltrates Vex's multi-stage security vault with Split-Screen CCTV reactions until the secret Star-Donut stash is revealed!",
+    "hashtags": [
+      "#BallVerse",
+      "#VaultHeist",
+      "#SplitScreen",
+      "#2DAnimation",
+      "#Cartoon"
+    ],
+    "pinnedComment": "Did you guess what Vex was hiding inside the final vault?"
+  },
+  "params": {
+    "theme": "security_levels",
+    "stageCount": 3,
+    "enableSplitScreen": true,
+    "stages": [
+      {
+        "index": 1,
+        "name": "Level 1: Laser Corridor",
+        "obstacleProp": "laser_beam",
+        "solutionSummary": "Pip bounces under the beam",
+        "heroExpression": "happy",
+        "villainExpression": "smug"
+      },
+      {
+        "index": 2,
+        "name": "Level 2: Titanium Padlock",
+        "obstacleProp": "padlock",
+        "solutionSummary": "Brik clangs the padlock open",
+        "heroExpression": "surprised",
+        "villainExpression": "panic"
+      },
+      {
+        "index": 3,
+        "name": "Level 3: Secret Star Vault",
+        "obstacleProp": "vault_door",
+        "solutionSummary": "Pip discovers Vex's secret Star-Donut vault",
+        "heroExpression": "eating",
+        "villainExpression": "crying"
+      }
+    ],
+    "secretReveal": {
+      "title": "SECRET STAR-DONUT STASH!",
+      "prop": "star_donut",
+      "caption": "VEX HID DONUTS!"
+    },
+    "speedMultiplier": 1.0,
+    "particleDensity": 1.0
+  }
+}

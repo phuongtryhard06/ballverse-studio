@@ -1,0 +1,232 @@
+{
+  "schemaVersion": "1.0",
+  "id": "e2e_t6_size_16x9",
+  "title": "Pip Eats Everything From Sugar Crystal To Infinity!",
+  "slug": "e2e_t6_size_16x9",
+  "templateId": "T6_LongSizeComparison",
+  "format": "16:9",
+  "fps": 60,
+  "durationSec": 3.0,
+  "seed": 606,
+  "hookText": "MICRO CRYSTAL TO INFINITY!",
+  "ctaText": "WHAT SHOULD PIP EAT NEXT?",
+  "partBadge": null,
+  "characters": {
+    "hero": {
+      "id": "pip",
+      "name": "Pip",
+      "role": "hero",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#D8FFF8",
+        "bodyMid": "#4AE8C6",
+        "bodyOuter": "#169E8E",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.075,
+        "innerRimColor": "#FFFFFF",
+        "innerRimWidthRatio": 0.032,
+        "glowBlurRatio": 0
+      },
+      "face": {
+        "eyeStyle": "dot",
+        "eyeColor": "#11151C",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#0B0C10",
+        "cheekBlushColor": "#FF8FA3"
+      },
+      "accessory": {
+        "type": "sprout",
+        "primaryColor": "#A3F73B",
+        "secondaryColor": "#52B788",
+        "scale": 1.0,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 780,
+        "timbre": "triangle",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "star_donut",
+      "trail": {
+        "enabled": true,
+        "color": "#4AE8C6",
+        "maxLength": 10,
+        "fadeAlpha": 0.4
+      }
+    },
+    "villain": {
+      "id": "vex",
+      "name": "Vex",
+      "role": "villain",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#421D63",
+        "bodyMid": "#1E0B36",
+        "bodyOuter": "#0D041A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.06,
+        "glowColor": "#FF006E",
+        "glowBlurRatio": 0.38,
+        "glowRimStrokeColor": "#FF2A7A"
+      },
+      "face": {
+        "eyeStyle": "sclera_iris",
+        "eyeColor": "#FF2A7A",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "mini_horns",
+        "primaryColor": "#FF2A7A",
+        "secondaryColor": "#9D0208",
+        "scale": 1.0,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 165,
+        "timbre": "sawtooth",
+        "vocalizationGain": 0.85
+      },
+      "favoriteProp": "earth_globe",
+      "trail": {
+        "enabled": true,
+        "color": "#FF2A7A",
+        "maxLength": 10,
+        "fadeAlpha": 0.4
+      }
+    },
+    "meme": {
+      "id": "brik",
+      "name": "Brik",
+      "role": "meme",
+      "shape": "rounded_box",
+      "palette": {
+        "bodyInner": "#8D99AE",
+        "bodyMid": "#4A5568",
+        "bodyOuter": "#2B303A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.08,
+        "innerRimColor": "#EDF2F4",
+        "innerRimWidthRatio": 0.028,
+        "glowBlurRatio": 0
+      },
+      "face": {
+        "eyeStyle": "pixel_lcd",
+        "eyeColor": "#00F5D4",
+        "scleraColor": "#0B132B",
+        "browColor": "#00F5D4",
+        "mouthColor": "#00F5D4"
+      },
+      "accessory": {
+        "type": "antenna",
+        "primaryColor": "#00F5D4",
+        "secondaryColor": "#8D99AE",
+        "scale": 1.0,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 440,
+        "timbre": "fm_bell",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "wooden_crate",
+      "trail": {
+        "enabled": false,
+        "color": "#00F5D4",
+        "maxLength": 8,
+        "fadeAlpha": 0.35
+      }
+    }
+  },
+  "audio": {
+    "masterVolume": 0.9,
+    "noteVolume": 0.75,
+    "sfxVolume": 0.85,
+    "bgmVolume": 0.45,
+    "scale": "lydian",
+    "instrument": "kalimba",
+    "bgmEnabled": true,
+    "bgmTrack": "playful"
+  },
+  "thumbnail": {
+    "layout": "world_action",
+    "headline": "TO INFINITY!",
+    "heroExpression": "eating",
+    "villainExpression": "surprised",
+    "accentProp": "earth_globe"
+  },
+  "youtubeMeta": {
+    "titleSuggestions": [
+      "Pip Eats Everything From Sugar Crystal To Infinity!",
+      "Cosmic Size Comparison: Micro To Vex-Only Universe!"
+    ],
+    "description": "Logarithmic scale comparison journey as Pip munches from microscopic sugar crystals all the way to Absolute Infinity!",
+    "hashtags": [
+      "#BallVerse",
+      "#SizeComparison",
+      "#Universe",
+      "#2DAnimation",
+      "#Cosmic"
+    ],
+    "pinnedComment": "Even Pip couldn't bite through Brik! What was your favorite scale?"
+  },
+  "params": {
+    "includeVillainUniverse": true,
+    "stageCount": 3,
+    "items": [
+      {
+        "name": "Sugar Crystal",
+        "chapter": "Micro World",
+        "log10Meters": -4.0,
+        "displaySize": "0.1 mm",
+        "color": "#E0FBFC",
+        "gag": "none"
+      },
+      {
+        "name": "Spicy Star-Donut",
+        "chapter": "Everyday Snacks",
+        "log10Meters": -1.0,
+        "displaySize": "10 cm",
+        "color": "#FF6B35",
+        "gag": "spicy_fire"
+      },
+      {
+        "name": "Brik Brick",
+        "chapter": "Everyday Snacks",
+        "log10Meters": 0.0,
+        "displaySize": "1 m",
+        "color": "#4A5568",
+        "gag": "hard_tooth_break"
+      },
+      {
+        "name": "Earth Globe",
+        "chapter": "Planetary Scale",
+        "log10Meters": 7.1,
+        "displaySize": "12,742 km",
+        "color": "#2EC4B6",
+        "gag": "villain_steal"
+      },
+      {
+        "name": "Vex-Only Universe",
+        "chapter": "Cosmic Infinity",
+        "log10Meters": 26.9,
+        "displaySize": "93B ly",
+        "color": "#3A0CA3",
+        "gag": "villain_steal"
+      },
+      {
+        "name": "Absolute Infinity",
+        "chapter": "Cosmic Infinity",
+        "log10Meters": 35.0,
+        "displaySize": "∞",
+        "isInfinity": true,
+        "color": "#FFD166",
+        "gag": "none"
+      }
+    ],
+    "speedMultiplier": 1.0,
+    "particleDensity": 1.0
+  }
+}

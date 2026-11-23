@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "1.0",
+  "id": "broken_malformed_syntax",
+  "title": "Malformed JSON Fixture",
+  "templateId": "T1_ShortsPhysicsNote",
+  "durationSec": 2.5,
+  "brokenTrailingComma": [1, 2, ]

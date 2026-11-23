@@ -1,0 +1,346 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ep07_100doors_tower_16x9",
+  "title": "Vượt 100 cửa bẫy qua 10 vùng đất từ rừng cưa xích, đỉnh băng... — Pip vs Vex",
+  "slug": "ep07_100doors_tower_16x9",
+  "templateId": "T7_Long100DoorsEscape",
+  "format": "16:9",
+  "fps": 60,
+  "durationSec": 216,
+  "seed": 520715,
+  "hookText": "100 CỬA BẪY · 10 VÙNG ĐẤT SINH TỬ!",
+  "ctaText": "BÌNH LUẬN Ý TƯỞNG TẬP TIẾP THEO & ĐĂNG KÝ KÊNH!",
+  "partBadge": null,
+  "characters": {
+    "hero": {
+      "id": "pip_hero",
+      "name": "Pip",
+      "role": "hero",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#D8FFF8",
+        "bodyMid": "#4AE8C6",
+        "bodyOuter": "#169E8E",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.075,
+        "innerRimColor": "#FFFFFF",
+        "innerRimWidthRatio": 0.045,
+        "glowBlurRatio": 0
+      },
+      "face": {
+        "eyeStyle": "dot",
+        "eyeColor": "#11151C",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#11151C",
+        "cheekBlushColor": "#FF8FA3"
+      },
+      "accessory": {
+        "type": "sprout",
+        "primaryColor": "#A3F73B",
+        "secondaryColor": "#52B788",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 780,
+        "timbre": "triangle",
+        "vocalizationGain": 0.75
+      },
+      "favoriteProp": "star_donut",
+      "trail": {
+        "enabled": true,
+        "color": "#4AE8C6",
+        "maxLength": 12,
+        "fadeAlpha": 0.45
+      }
+    },
+    "villain": {
+      "id": "vex_villain",
+      "name": "Vex",
+      "role": "villain",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#421D63",
+        "bodyMid": "#1E0B36",
+        "bodyOuter": "#0D041A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.06,
+        "glowColor": "#FF006E",
+        "glowBlurRatio": 0.38,
+        "glowRimStrokeColor": "#FF2A7A"
+      },
+      "face": {
+        "eyeStyle": "sclera_iris",
+        "eyeColor": "#FF2A7A",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "mini_horns",
+        "primaryColor": "#FF2A7A",
+        "secondaryColor": "#FF9E00",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 165,
+        "timbre": "sawtooth",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "vault_door",
+      "trail": {
+        "enabled": true,
+        "color": "#FF2A7A",
+        "maxLength": 14,
+        "fadeAlpha": 0.5
+      }
+    },
+    "meme": {
+      "id": "brik_meme",
+      "name": "Brik",
+      "role": "meme",
+      "shape": "rounded_box",
+      "palette": {
+        "bodyInner": "#8D99AE",
+        "bodyMid": "#4A5568",
+        "bodyOuter": "#2B303A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.08,
+        "innerRimColor": "#EDF2F4",
+        "innerRimWidthRatio": 0.045,
+        "glowColor": "#00F5D4",
+        "glowBlurRatio": 0.14,
+        "glowRimStrokeColor": "#00F5D4"
+      },
+      "face": {
+        "eyeStyle": "pixel_lcd",
+        "eyeColor": "#00F5D4",
+        "scleraColor": "#0F172A",
+        "browColor": "#00F5D4",
+        "mouthColor": "#00F5D4"
+      },
+      "accessory": {
+        "type": "antenna",
+        "primaryColor": "#4A5568",
+        "secondaryColor": "#00F5D4",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 440,
+        "timbre": "fm_bell",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "padlock",
+      "trail": {
+        "enabled": false,
+        "color": "#00F5D4",
+        "maxLength": 8,
+        "fadeAlpha": 0.35
+      }
+    },
+    "hybrid": {
+      "id": "nova_hybrid",
+      "name": "Nova",
+      "role": "hybrid",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#FFF176",
+        "bodyMid": "#FF2A7A",
+        "bodyOuter": "#3A0CA3",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.07,
+        "innerRimColor": "#FFD166",
+        "innerRimWidthRatio": 0.045,
+        "glowColor": "#FF2A7A",
+        "glowBlurRatio": 0.45,
+        "glowRimStrokeColor": "#FFD166"
+      },
+      "face": {
+        "eyeStyle": "starry",
+        "eyeColor": "#FFE66D",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "crown",
+        "primaryColor": "#FFD166",
+        "secondaryColor": "#FF2A7A",
+        "scale": 1.05,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 520,
+        "timbre": "fm_bell",
+        "vocalizationGain": 0.85
+      },
+      "favoriteProp": "mini_sun",
+      "trail": {
+        "enabled": true,
+        "color": "#FFD166",
+        "maxLength": 18,
+        "fadeAlpha": 0.55
+      }
+    }
+  },
+  "audio": {
+    "masterVolume": 0.92,
+    "noteVolume": 0.82,
+    "sfxVolume": 0.88,
+    "bgmVolume": 0.46,
+    "scale": "pentatonic_minor",
+    "instrument": "soft_synth",
+    "bgmEnabled": true,
+    "bgmMood": "scheming"
+  },
+  "thumbnail": {
+    "layout": "vault_confrontation",
+    "headline": "100 CỬA BẪY!",
+    "heroExpression": "surprised",
+    "villainExpression": "angry",
+    "accentProp": "vault_door"
+  },
+  "simulation": {
+    "speedMultiplier": 1,
+    "particleDensity": 1,
+    "screenShakeIntensity": 1,
+    "hitStopEnabled": true
+  },
+  "youtubeMeta": {
+    "titleSuggestions": [
+      "Vượt 100 cửa bẫy qua 10 vùng đất từ rừng cưa xích, đỉnh băng... — Pip vs Vex",
+      "Pip Đối Đầu Vex: Vượt 100 cửa bẫy qua 10 vùng đất từ rừng cưa xích, đỉnh băng...!",
+      "Liệu Pip Có Vượt Qua 9 Thử Thách Không?!"
+    ],
+    "description": "Pip và đồng đội bước vào hành trình \"Vượt 100 cửa bẫy qua 10 vùng đất từ rừng cưa xích, đỉnh băng...\" trước loạt bẫy cực gắt từ Vex!\n\nMục lục phân cảnh:\n0:00 Cửa 1: Mở Màn: 100 Cửa Bẫy & 10 Mạng Sống\n0:16 Cửa 13: Vùng 1: Rừng Cưa Xích Tốc Độ (Lv 1–10)\n0:37 Cửa 26: Vùng 3: Hang Dung Nham Rực Cháy (Lv 21–30)\n1:03 Cửa 38: Vùng 4: Nhà Máy Máy Ép Thép (Lv 31–40)\n1:26 Cửa 51: Vùng 5: Phòng Thí Nghiệm COPY x2 (Lv 41–50)\n1:54 Cửa 63: Vùng 6: Lăng Mộ Sa Mạc Mecha-Dino (Lv 51–60)\n2:16 Cửa 75: Vùng 8: Thành Phố Cần Cẩu Nam Châm (Lv 71–80)\n2:42 Cửa 88: Vùng 9: Trạm Không Gian Không Trọng Lực (Lv 81–90)\n3:07 Cửa 100: Cửa 100: Tia Laser Bật Ngược & Kho Báu!",
+    "hashtags": [
+      "#BallVerse",
+      "#HoatHinh2D",
+      "#Animation",
+      "#PhimHoatHinh",
+      "#Cartoon",
+      "#pip"
+    ],
+    "pinnedComment": "Bạn thích phân cảnh nào nhất trong \"Vượt 100 cửa bẫy qua 10 vùng đất từ rừng cưa xích, đỉnh băng...\"? Bình luận thử thách tiếp theo cho Pip & Vex nhé!"
+  },
+  "params": {
+    "facilityTitle": "Vượt 100 cửa bẫy qua 10 vùng đất từ rừng cưa xích, đỉnh băng...",
+    "totalDoorsLabel": 100,
+    "towerCutawayEnabled": true,
+    "rooms": [
+      {
+        "roomNumber": 1,
+        "title": "Cửa 1: Mở Màn: 100 Cửa Bẫy & 10 Mạng Sống",
+        "scenery": "concrete_vault",
+        "trapType": "lasers",
+        "solutionHint": "Vex kích hoạt tòa tháp 100 cửa 10 màu!",
+        "heroExpression": "happy",
+        "villainReaction": "smug",
+        "hasSplitScreen": false,
+        "durationSec": 16,
+        "bgmMood": "scheming"
+      },
+      {
+        "roomNumber": 13,
+        "title": "Cửa 13: Vùng 1: Rừng Cưa Xích Tốc Độ (Lv 1–10)",
+        "scenery": "sunny_village",
+        "trapType": "crusher",
+        "solutionHint": "Pip bật nhảy siêu nhịp qua lưỡi cưa!",
+        "heroExpression": "surprised",
+        "villainReaction": "angry",
+        "hasSplitScreen": true,
+        "durationSec": 21,
+        "bgmMood": "scheming"
+      },
+      {
+        "roomNumber": 26,
+        "title": "Cửa 26: Vùng 3: Hang Dung Nham Rực Cháy (Lv 21–30)",
+        "scenery": "volcano_lava",
+        "trapType": "wrecking_balls",
+        "solutionHint": "Canh nhịp cột lửa phun cực chuẩn!",
+        "heroExpression": "happy",
+        "villainReaction": "angry",
+        "hasSplitScreen": false,
+        "durationSec": 26,
+        "bgmMood": "scheming"
+      },
+      {
+        "roomNumber": 38,
+        "title": "Cửa 38: Vùng 4: Nhà Máy Máy Ép Thép (Lv 31–40)",
+        "scenery": "furnace_boiler",
+        "trapType": "fire_jets",
+        "solutionHint": "Brik chống đỡ máy ép thủy lực!",
+        "heroExpression": "happy",
+        "villainReaction": "angry",
+        "hasSplitScreen": true,
+        "durationSec": 23,
+        "bgmMood": "scheming"
+      },
+      {
+        "roomNumber": 51,
+        "title": "Cửa 51: Vùng 5: Phòng Thí Nghiệm COPY x2 (Lv 41–50)",
+        "scenery": "laser_lab",
+        "trapType": "gravity_flip",
+        "solutionHint": "Máy photocopy nhân bản Brik rối loạn!",
+        "heroExpression": "surprised",
+        "villainReaction": "angry",
+        "hasSplitScreen": false,
+        "durationSec": 28,
+        "bgmMood": "scheming"
+      },
+      {
+        "roomNumber": 63,
+        "title": "Cửa 63: Vùng 6: Lăng Mộ Sa Mạc Mecha-Dino (Lv 51–60)",
+        "scenery": "desert_pyramids",
+        "trapType": "moving_saws",
+        "solutionHint": "NEW RECORD! Né hàm khủng long thép!",
+        "heroExpression": "happy",
+        "villainReaction": "angry",
+        "hasSplitScreen": true,
+        "durationSec": 22,
+        "bgmMood": "scheming"
+      },
+      {
+        "roomNumber": 75,
+        "title": "Cửa 75: Vùng 8: Thành Phố Cần Cẩu Nam Châm (Lv 71–80)",
+        "scenery": "neon_cyber_city",
+        "trapType": "motion_sensor",
+        "solutionHint": "Lộn ngược trần nhà đảo trọng lực!",
+        "heroExpression": "happy",
+        "villainReaction": "panic",
+        "hasSplitScreen": false,
+        "durationSec": 26,
+        "bgmMood": "intense"
+      },
+      {
+        "roomNumber": 88,
+        "title": "Cửa 88: Vùng 9: Trạm Không Gian Không Trọng Lực (Lv 81–90)",
+        "scenery": "deep_space_glass",
+        "trapType": "giant_boulder",
+        "solutionHint": "Nhảy qua mưa thiên thạch & tia quét!",
+        "heroExpression": "surprised",
+        "villainReaction": "panic",
+        "hasSplitScreen": true,
+        "durationSec": 25,
+        "bgmMood": "intense"
+      },
+      {
+        "roomNumber": 100,
+        "title": "Cửa 100: Cửa 100: Tia Laser Bật Ngược & Kho Báu!",
+        "scenery": "treasure_vault",
+        "trapType": "vault_lock",
+        "solutionHint": "BRIK BÁO LỖI 2 VEX — ĐÁ VEX RA NGOÀI, ĐỔI BIỂN \"CẤM VEX\"!",
+        "heroExpression": "eating",
+        "villainReaction": "panic",
+        "hasSplitScreen": true,
+        "durationSec": 29,
+        "bgmMood": "karma"
+      }
+    ],
+    "finalVaultRewardProp": "security_camera",
+    "finalRevealCaption": "BRIK BÁO LỖI 2 VEX — ĐÁ VEX RA NGOÀI, ĐỔI BIỂN \"CẤM VEX\"!"
+  }
+}

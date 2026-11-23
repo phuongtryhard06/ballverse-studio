@@ -1,0 +1,23 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+.DS_Store
+.env
+.env.*
+.agents/
+
+# Local rendered videos/images (regenerate anytime via npm run render)
+output/
+
+# Heavy scraped contact sheets & raw multi-MB dumps (regenerate via npm run crawl:seedpit)
+research/frames/
+research/samples/
+research/harvest/raw_*.json
+research/harvest/raw_*.jsonl
+research/harvest/full_*.json
