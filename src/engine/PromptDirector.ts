@@ -1,3 +1,17 @@
+import {
+  ALL_STORY_BLUEPRINTS,
+  LONG_FORM_STORY_BLUEPRINTS,
+  LONG_SHORTS_PAIRS,
+  SHORTS_STORY_BLUEPRINTS,
+  findMatchingBlueprints,
+  getBlueprintById,
+  pickCompanionShortBlueprint,
+  type BeatStageAction,
+  type BlueprintProvenanceMetrics,
+  type CrawledStoryBlueprint,
+  type StoryArchetype,
+  type StoryBeatSpec,
+} from './data/seedpitBlueprints';
 import { cloneCast, DEFAULT_CAST } from './presets/characters';
 import { createSeededRandom, hashSeed } from './prng';
 import { SCENERY_THEME_CATALOG, SCENERY_THEMES } from './SceneryEngine';
@@ -14,12 +28,14 @@ import type {
   PromptDirectorRequest,
   SceneTransitionKind,
   SceneryTheme,
+  SceneryVariant,
   SeededRandom,
   T10BossSpec,
   T10Params,
   T1Params,
   T2EscalationTier,
   T2Params,
+  T3DramaBeat,
   T3DramaScene,
   T3Params,
   T4GauntletLevel,
@@ -46,6 +62,19 @@ import type {
   WeatherType,
 } from './types';
 import { formatTimestamp, sanitizeSlug } from './validation';
+
+export {
+  ALL_STORY_BLUEPRINTS,
+  LONG_FORM_STORY_BLUEPRINTS,
+  LONG_SHORTS_PAIRS,
+  SHORTS_STORY_BLUEPRINTS,
+  findMatchingBlueprints,
+  getBlueprintById,
+  pickCompanionShortBlueprint,
+  type BeatStageAction,
+  type CrawledStoryBlueprint,
+  type StoryBeatSpec,
+};
 
 export interface DurationRange {
   minSec: number;
@@ -188,307 +217,179 @@ export interface HarvestedStoryBlueprint {
   titleEn: string;
   scenerySequence: readonly SceneryTheme[];
   beatSeeds: readonly BlueprintBeatSeed[];
+  archetype?: StoryArchetype;
+  loglineVi?: string;
+  loglineEn?: string;
+  ruleMechanic?: string;
+  storyBeats?: readonly StoryBeatSpec[];
+  companionIds?: readonly string[];
+  sourceProvenance?: BlueprintProvenanceMetrics;
+  ctaPromptEn?: string;
+  ctaPromptVi?: string;
 }
 
-export const HARVESTED_STORY_BLUEPRINTS: readonly HarvestedStoryBlueprint[] = [
-  {
-    id: 'bp_mind_palace_12_rooms',
-    templateId: 'T5_Long12StagesHeist',
-    defaultFormat: '16:9',
-    naturalDurationSec: 583,
-    pacingCurve: 'emotional_breather',
-    twistId: 'polaroid_heart_whiplash',
-    matchPatterns: [
-      /\b(trong dau|inside.*head|mind palace|12 phong|12 rooms|thang may|elevator|ky uc|memories|polaroid|ghe dieu khien)\b/,
-    ],
-    hookVi: '12 PHÒNG BÍ MẬT TRONG ĐẦU VEX!',
-    hookEn: "12 ROOMS INSIDE VEX'S BRAIN!",
-    titleVi: 'Bên Trong Đầu Vex Có Gì? Đột Nhập 12 Căn Phòng Bí Mật',
-    titleEn: "What's INSIDE Vex's HEAD? Breaking Into 12 Secret Rooms",
-    scenerySequence: ['concrete_vault', 'laser_lab', 'furnace_boiler', 'gravity_chamber', 'treasure_vault', 'neon_cyber_city'],
-    beatSeeds: [
-      { titleVi: 'Mũ Thần Giao Cách Cảm & Cổng Vào', titleEn: 'Brain-Helmet Entry & Brass Elevator', captionVi: 'Pip lẻn vào thang máy đồng bí mật!', captionEn: 'Pip sneaks into the brass brain-elevator!', scenery: 'concrete_vault', prop: 'vault_door' },
-      { titleVi: 'Phòng 1: Mạng Lưới Dây Thần Kinh', titleEn: 'Room 1: Wire Nerve Maze', captionVi: 'Bật nhảy qua tia điện xanh lá!', captionEn: 'Bouncing past neon oscilloscope waves!', scenery: 'laser_lab', prop: 'laser_beam' },
-      { titleVi: 'Phòng 2: Vòng Xoáy Thôi Miên', titleEn: 'Room 2: Hypno Pendulum Chamber', captionVi: 'Pip né quả lắc đồng siêu mượt!', captionEn: 'Pip dodges the swinging bronze pendulum!', scenery: 'gravity_chamber', prop: 'alarm_light' },
-      { titleVi: 'Phòng 3: Xưởng Ý Tưởng Xấu', titleEn: 'Room 3: Bad Ideas Anvil Factory', captionVi: 'Brik đỡ đòn đe sắt rơi rầm rầm!', captionEn: 'Brik tanks the falling iron anvils!', scenery: 'concrete_vault', prop: 'hammer' },
-      { titleVi: 'Phòng 4: Lò Hơi Cơn Giận', titleEn: 'Room 4: Anger Steam Boiler', captionVi: 'Áp suất nổ tung khi Vex tức giận!', captionEn: 'Pressure pipes blow as Vex fumes!', scenery: 'furnace_boiler', prop: 'mini_sun' },
-      { titleVi: 'Phòng 5: Cỗ Máy Bánh Răng Đồng', titleEn: 'Room 5: Steampunk Bronze Gears', captionVi: 'Nhảy điệu nghệ trên bánh răng xoay!', captionEn: 'Rhythm-hopping giant bronze gears!', scenery: 'laser_lab', prop: 'trap' },
-      { titleVi: 'Phòng 6: Thư Viện Ký Ức Polaroid', titleEn: 'Room 6: Polaroid Memory Library', captionVi: 'Lộ bức ảnh kỷ niệm Vex chụp cùng Pip!', captionEn: 'Secret Polaroids of Vex & Pip revealed!', scenery: 'night_yard', prop: 'heart' },
-      { titleVi: 'Phòng 7: Nhà Hát Giấc Mơ Nhung Đỏ', titleEn: 'Room 7: Velvet Dream Theater', captionVi: 'Sân khấu lâu đài bìa cứng cực hài!', captionEn: 'Cardboard castle stage dream gag!', scenery: 'sunny_village', prop: 'birthday_cake' },
-      { titleVi: 'Phòng 8: Ánh Đèn Sợ Hãi', titleEn: 'Room 8: Spotlight Fear Vault', captionVi: 'Pip trốn thùng gỗ lừa đèn quét!', captionEn: 'Pip hides in a crate from spotlights!', scenery: 'gravity_chamber', prop: 'wooden_crate' },
-      { titleVi: 'Phòng 9: Kho Két Sắt Bí Mật', titleEn: 'Room 9: Golden Secret Safe-Boxes', captionVi: '16 tủ vàng giấu toàn Star-Donut!', captionEn: '16 golden safes packed with Star-Donuts!', scenery: 'treasure_vault', prop: 'star_donut' },
-      { titleVi: 'Phòng 10: Bảng Phấn Kế Hoạch Tối Mật', titleEn: 'Room 10: Master Trap Blueprint', captionVi: 'Pip vẽ thêm râu lên sơ đồ của Vex!', captionEn: 'Pip doodles on Vex’s master chalkboard!', scenery: 'laser_lab', prop: 'security_camera' },
-      { titleVi: 'Phòng 12: Chiếm Ghế Điều Khiển Vex!', titleEn: 'Room 12: Hijacking the Control Throne!', captionVi: 'Pip bấm nút bắt Vex nhảy disco 70 giây!', captionEn: 'Pip takes the throne and makes Vex dance!', scenery: 'neon_cyber_city', prop: 'heart' },
-    ],
-  },
-  {
-    id: 'bp_center_of_earth_odyssey',
-    templateId: 'T9_LongStoryAdventureMovie',
-    defaultFormat: '16:9',
-    naturalDurationSec: 503,
-    pacingCurve: 'standard',
-    twistId: 'moon_overshoot_cactus',
-    matchPatterns: [
-      /\b(tam trai dat|loi trai dat|center of the earth|earth core|6371|6,371|chon.*dat|buried|cay dau than|beanstalk|hang kim cuong|diamond cave|dia tang|bong ngo dung nham)\b/,
-    ],
-    hookVi: 'CHÔN SÂU 6.371 KM XUỐNG TÂM TRÁI ĐẤT!',
-    hookEn: '6,371 KM TO EARTH CORE!',
-    titleVi: 'Chôn Sâu Ở Tâm Trái Đất — Hành Trình 6.371 km Lên Mặt Trăng',
-    titleEn: 'Buried at the CENTER of the EARTH — 6,371 km Odyssey',
-    scenerySequence: ['sunny_village', 'ancient_temple', 'treasure_vault', 'volcano_lava', 'ocean_harbor', 'furnace_boiler', 'deep_space_glass'],
-    beatSeeds: [
-      { titleVi: 'Xưởng Gạch & Máy Khoan Khổng Lồ', titleEn: 'Backyard Blueprint & Mega Drill', captionVi: 'Vex vạch sơ đồ chôn Pip xuống lòng đất!', captionEn: 'Vex draws a blueprint to bury Pip deep!', scenery: 'sunny_village', prop: 'wooden_crate' },
-      { titleVi: 'Địa Tầng Sâu & Hóa Thạch Khủng Long', titleEn: 'Dark Cavern & Giant Fossil Skeleton', captionVi: 'Pip trượt qua xương T-Rex khổng lồ!', captionEn: 'Pip slides through a giant T-Rex fossil!', scenery: 'ancient_temple', prop: 'parachute' },
-      { titleVi: 'Hang Kim Cương Xanh Phát Sáng', titleEn: 'Sparkling Diamond Crystal Cave', captionVi: 'Hang pha lê rực rỡ phản chiếu ánh sáng!', captionEn: 'Dazzling crystal gems light the abyss!', scenery: 'treasure_vault', prop: 'star_donut' },
-      { titleVi: 'Trần Dung Nham & Bỏng Ngô Nóng Bỏng', titleEn: 'Magma Ceiling & Lava Popcorn Gag', captionVi: 'Nhiệt độ 3.000°C làm nổ bắp rang bơ!', captionEn: '3,000°C magma pops a hilarious popcorn feast!', scenery: 'volcano_lava', prop: 'mini_sun' },
-      { titleVi: 'Đại Dương Ngầm Bí Ẩn Dưới Lòng Đất', titleEn: 'Hidden Subterranean Inner Ocean', captionVi: 'Pip lướt sóng giữa biển ngầm phát sáng!', captionEn: 'Pip surfs the glowing subterranean sea!', scenery: 'ocean_harbor', prop: 'earth_globe' },
-      { titleVi: 'Lõi Tinh Thể 6.371 km & Đua Tên Lửa', titleEn: '6,371 km Golden Core & Rocket Race', captionVi: 'Mạch phun lõi vàng phóng Pip vút lên!', captionEn: 'Golden core geyser blasts Pip skyward!', scenery: 'furnace_boiler', prop: 'missile' },
-      { titleVi: 'Vọt Lố Mặt Trăng & Cây Đậu Thần Về Nhà', titleEn: 'Moon Overshoot & Emerald Beanstalk Home', captionVi: 'Trượt dây đậu thần về nhà — Vex hóa xương rồng!', captionEn: 'Beanstalk slide home — Vex potted as cactus!', scenery: 'deep_space_glass', prop: 'earth_globe' },
-    ],
-  },
-  {
-    id: 'bp_100_traps_10_biomes',
-    templateId: 'T7_Long100DoorsEscape',
-    defaultFormat: '16:9',
-    naturalDurationSec: 738,
-    pacingCurve: 'standard',
-    twistId: 'brik_disguise_sign_flip',
-    matchPatterns: [
-      /\b(100 bay|100 traps|100 cua|100 doors|10 vung dat|10 biomes|mecha dino|copy x2|thap bao mat|12 tang)\b/,
-    ],
-    hookVi: '100 CỬA BẪY · 10 VÙNG ĐẤT SINH TỬ!',
-    hookEn: '100 TRAPS · 10 BIOMES · 10 LIVES!',
-    titleVi: 'Vượt 100 Cửa Bẫy Qua 10 Vùng Đất — Tháp Siêu Bảo Mật Của Vex',
-    titleEn: "100 Levels of Vex's Traps Across 10 Biomes!",
-    scenerySequence: ['concrete_vault', 'sunny_village', 'antarctica_ice', 'volcano_lava', 'laser_lab', 'desert_pyramids', 'ocean_harbor', 'neon_cyber_city', 'deep_space_glass', 'treasure_vault'],
-    beatSeeds: [
-      { titleVi: 'Mở Màn: 100 Cửa Bẫy & 10 Mạng Sống', titleEn: 'Cold Open: 100 Traps, 10 Lives', captionVi: 'Vex kích hoạt tòa tháp 100 cửa 10 màu!', captionEn: 'Vex activates the 10-biome 100-trap tower!', scenery: 'concrete_vault', prop: 'alarm_light' },
-      { titleVi: 'Vùng 1: Rừng Cưa Xích Tốc Độ (Lv 1–10)', titleEn: 'World 1: Forest Sawblades (Lv 1–10)', captionVi: 'Pip bật nhảy siêu nhịp qua lưỡi cưa!', captionEn: 'Pip rhythm-hops over spinning forest saws!', scenery: 'sunny_village', prop: 'trap' },
-      { titleVi: 'Vùng 2: Đỉnh Băng Tuyết Lở (Lv 11–20)', titleEn: 'World 2: Glacier Avalanche Peaks (Lv 11–20)', captionVi: 'Trượt tuyết vượt quả cầu băng khổng lồ!', captionEn: 'Gliding past giant glacial wrecking balls!', scenery: 'antarctica_ice', prop: 'parachute' },
-      { titleVi: 'Vùng 3: Hang Dung Nham Rực Cháy (Lv 21–30)', titleEn: 'World 3: Molten Lava Caves (Lv 21–30)', captionVi: 'Canh nhịp cột lửa phun cực chuẩn!', captionEn: 'Perfectly timing blazing magma jets!', scenery: 'volcano_lava', prop: 'mini_sun' },
-      { titleVi: 'Vùng 4: Nhà Máy Máy Ép Thép (Lv 31–40)', titleEn: 'World 4: Steel Crusher Factory (Lv 31–40)', captionVi: 'Brik chống đỡ máy ép thủy lực!', captionEn: 'Brik wedges the 1000-ton hydraulic crusher!', scenery: 'furnace_boiler', prop: 'hammer' },
-      { titleVi: 'Vùng 5: Phòng Thí Nghiệm COPY x2 (Lv 41–50)', titleEn: "World 5: Vex's COPY x2 Lab (Lv 41–50)", captionVi: 'Máy photocopy nhân bản Brik rối loạn!', captionEn: 'Photocopier multiplies Brik into total chaos!', scenery: 'laser_lab', prop: 'laser_beam' },
-      { titleVi: 'Vùng 6: Lăng Mộ Sa Mạc Mecha-Dino (Lv 51–60)', titleEn: 'World 6: Desert Mecha-Dino Tomb (Lv 51–60)', captionVi: 'NEW RECORD! Né hàm khủng long thép!', captionEn: 'NEW RECORD! Dodging Vex’s Mecha T-Rex!', scenery: 'desert_pyramids', prop: 'bomb' },
-      { titleVi: 'Vùng 7: Rãnh Đại Dương Tàu Ngầm (Lv 61–70)', titleEn: 'World 7: Abyssal Sub Trench (Lv 61–70)', captionVi: 'Bơi né càng gắp tàu ngầm mắt Vex!', captionEn: 'Slipping past Vex’s claw submarine!', scenery: 'ocean_harbor', prop: 'wooden_crate' },
-      { titleVi: 'Vùng 8: Thành Phố Cần Cẩu Nam Châm (Lv 71–80)', titleEn: 'World 8: Magnet Crane Cyber City (Lv 71–80)', captionVi: 'Lộn ngược trần nhà đảo trọng lực!', captionEn: 'Ceiling-running under giant U-magnets!', scenery: 'neon_cyber_city', prop: 'security_camera' },
-      { titleVi: 'Vùng 9: Trạm Không Gian Không Trọng Lực (Lv 81–90)', titleEn: 'World 9: Zero-G Space Station (Lv 81–90)', captionVi: 'Nhảy qua mưa thiên thạch & tia quét!', captionEn: 'Zero-G dashes through orbital lasers!', scenery: 'deep_space_glass', prop: 'missile' },
-      { titleVi: 'Cửa 100: Tia Laser Bật Ngược & Kho Báu!', titleEn: 'Level 100: Final Laser Ricochet & Vault!', captionVi: 'Tia laser bật ngược trúng Vex — Pip thắng!', captionEn: 'Level 100 laser ricochets right back at Vex!', scenery: 'treasure_vault', prop: 'vault_door' },
-    ],
-  },
-  {
-    id: 'bp_eats_every_star_treat',
-    templateId: 'T6_LongSizeComparison',
-    defaultFormat: '16:9',
-    naturalDurationSec: 491,
-    pacingCurve: 'standard',
-    twistId: 'cosmic_tiny_anticlimax',
-    matchPatterns: [
-      /\b(an moi|an ca|eat every|eat everything|mon ngon|food|picnic|ho giun|wormhole|kich thuoc|size comparison|vo cuc|infinity)\b/,
-    ],
-    hookVi: 'MỖI MIẾNG ĂN TO GẤP ĐÔI TỚI VÔ CỰC!',
-    hookEn: 'EVERY BITE = 2X BIGGER TO INFINITY!',
-    titleVi: 'Pip Ăn Mọi Món Ngon Vũ Trụ — Từ Chiếc Bánh Đến Vô Cực!',
-    titleEn: 'Pip Eats EVERY Cosmic Treat — Picnic to Absolute Infinity!',
-    scenerySequence: ['sunny_village', 'ocean_harbor', 'neon_cyber_city', 'deep_space_glass'],
-    beatSeeds: [
-      { titleVi: 'Khăn Picnic Kẻ Ô: Star-Donut 10g', titleEn: 'Checkered Picnic: 10g Star-Donut', captionVi: 'Vex định nhồi cho Pip nổ tung!', captionEn: 'Vex plots to feed Pip till he pops!', scenery: 'sunny_village', prop: 'star_donut' },
-      { titleVi: 'Bữa Tiệc Ớt Siêu Cay (Gag Khạc Lửa)', titleEn: 'Mega Chili Pepper (Orange Spice Gag)', captionVi: 'Pip phun cầu vồng lửa đốt trụi râu Vex!', captionEn: 'Spicy blast roasts Vex in VEX CAM!', scenery: 'volcano_lava', prop: 'birthday_cake' },
-      { titleVi: 'Xe Tải Kem & Tàu Hỏa Sô-Cô-La', titleEn: 'Sundae Truck & Chocolate Express Train', captionVi: 'Camera zoom-out khắp nông trại & đường ray!', captionEn: 'Camera zooms out across farm and train tracks!', scenery: 'neon_cyber_city', prop: 'wooden_crate' },
-      { titleVi: 'Cổng Không Gian & Đại Tiệc Thiên Hà', titleEn: 'Wormhole Buffet & Galaxy Feast', captionVi: 'Pip nuốt gọn cả hành tinh & dải ngân hà!', captionEn: 'Pip gulps whole planets and galaxies!', scenery: 'deep_space_glass', prop: 'earth_globe' },
-      { titleVi: 'Cú Twist: 1 Vụn Bánh Cuối Cùng!', titleEn: 'Finale Twist: 1 Tiny Final Crumb!', captionVi: '1 vụn bánh nhỏ làm Pip nấc cụt sóng cầu vồng!', captionEn: 'One tiny crumb triggers a rainbow hiccup shockwave!', scenery: 'treasure_vault', prop: 'star_donut' },
-    ],
-  },
-  {
-    id: 'bp_how_deep_ocean_to_core',
-    templateId: 'T4_Long10LivesGauntlet',
-    defaultFormat: '16:9',
-    naturalDurationSec: 487,
-    pacingCurve: 'standard',
-    twistId: 'moon_overshoot_cactus',
-    matchPatterns: [
-      /\b(lan sau|dai duong|how deep|ocean.*core|abyss|tau ngam|submarine|mariana|challenger deep|san ho|xac tau|10935|10,935)\b/,
-    ],
-    hookVi: 'LẶN SÂU TỪ 40 M TỚI 6.371 KM!',
-    hookEn: '40 M TO 6,371 KM ABYSS!',
-    titleVi: 'Lặn Sâu Tới Đâu? Từ Rạn San Hô 40m Đến Lõi Trái Đất 6.371 km',
-    titleEn: 'How DEEP Can Pip Go? 40 m Reef to 6,371 km Core (10 Lives)',
-    scenerySequence: ['ocean_harbor', 'night_yard', 'ancient_temple', 'treasure_vault', 'volcano_lava', 'furnace_boiler'],
-    beatSeeds: [
-      { titleVi: '0 m: Tàu Ngầm Mắt Kính Vex Tóm Pip', titleEn: '0 m: Vex’s Eye-Porthole Sub Captures Pip', captionVi: 'Vex khóa càng gắp kéo Pip xuống biển!', captionEn: 'Vex’s claw sub drags Pip beneath the waves!', scenery: 'ocean_harbor', prop: 'security_camera', statLabel: '1 ATM · 24°C' },
-      { titleVi: '40 m: Rạn San Hô & Cá Mập Tuần Tra', titleEn: '40 m: Coral Reef & Patrol Sharks', captionVi: 'Ánh sáng xanh ngọc và san hô rực rỡ!', captionEn: 'Bright cyan reef with dodging sharks!', scenery: 'ocean_harbor', prop: 'trap', statLabel: '5 ATM · 18°C' },
-      { titleVi: '200 m: Vùng Chạng Vạng Sứa Phát Quang', titleEn: '200 m: Twilight Bioluminescent Jellyfish', captionVi: 'Đèn phát sáng tím lung linh dưới biển sâu!', captionEn: 'Purple twilight zone with glowing jellyfish!', scenery: 'gravity_chamber', prop: 'laser_beam', statLabel: '21 ATM · 8°C' },
-      { titleVi: '3.800 m: Xác Tàu Đắm Đêm Đen Kịt', titleEn: '3,800 m: Pitch-Black Sunken Liner', captionVi: 'Pip tự phát sáng rọi đường qua xác tàu!', captionEn: 'Pip’s mint glow illuminates the sunken liner!', scenery: 'night_yard', prop: 'wooden_crate', statLabel: '381 ATM · 2°C' },
-      { titleVi: '10.935 m: Vực Mariana — Biến Hình Mũi Khoan!', titleEn: '10,935 m: Challenger Deep Drill Morph!', captionVi: 'Tàu ngầm hóa mũi khoan xuyên đáy đại dương!', captionEn: 'Submarine morphs a giant drill at the trench!', scenery: 'ancient_temple', prop: 'hammer', statLabel: '1,100 ATM · 1°C' },
-      { titleVi: '150 km: Tầng Kim Cương Áp Suất Khổng Lồ', titleEn: '150 km: Crushing Diamond Stratum', captionVi: 'Áp suất nghiền nát nhưng Pip vẫn nhảy bon bon!', captionEn: 'Diamond crystals glitter under insane pressure!', scenery: 'treasure_vault', prop: 'padlock', statLabel: '50,000 ATM · 1,200°C' },
-      { titleVi: '2.900 km: Manti Sắt Lỏng & Dung Nham', titleEn: '2,900 km: Liquid Iron Outer Mantle', captionVi: 'Tàu Vex quá nhiệt bốc khói nghi ngút!', captionEn: 'Vex’s hull overheats in molten iron currents!', scenery: 'volcano_lava', prop: 'mini_sun', statLabel: '1.4M ATM · 4,100°C' },
-      { titleVi: '6.371 km: Lõi Vàng & Vòi Phun Phóng Lên Bờ!', titleEn: '6,371 km: Golden Core Geyser Rocket!', captionVi: 'Vòi phun núi lửa hất Vex bay thẳng ra đảo!', captionEn: 'Volcanic geyser rockets Pip back to sunny harbor!', scenery: 'furnace_boiler', prop: 'missile', statLabel: '3.6M ATM · 5,500°C' },
-    ],
-  },
-  {
-    id: 'bp_cosmic_theme_park_20_rides',
-    templateId: 'T4_Long10LivesGauntlet',
-    defaultFormat: '16:9',
-    naturalDurationSec: 534,
-    pacingCurve: 'standard',
-    twistId: 'villain_bonus_level',
-    matchPatterns: [
-      /\b(cong vien|theme park|tau luon|roller coaster|rollercoaster|du quay|20 tro|20 rides|sao tho|saturn|ngua nhun)\b/,
-    ],
-    hookVi: '20 TÀU LƯỢN TỪ ĐU QUAY ĐẾN VŨ TRỤ!',
-    hookEn: '20 RIDES TO END OF UNIVERSE!',
-    titleVi: 'Chơi Mọi Tàu Lượn Công Viên — Từ Đu Quay Đến Tận Cùng Vũ Trụ!',
-    titleEn: 'Riding EVERY Theme Park Ride — Carousel to Whole Universe!',
-    scenerySequence: ['deep_space_glass', 'sunny_village', 'ocean_harbor', 'antarctica_ice', 'neon_cyber_city', 'sunny_village'],
-    beatSeeds: [
-      { titleVi: 'Flash-Forward: Tàu Lượn Tận Cùng Vũ Trụ', titleEn: 'Flash-Forward: End-of-Universe Coaster', captionVi: '20 trò siêu tốc với 10 mạng sinh tử!', captionEn: '20 escalating rides with 10 lives!', scenery: 'deep_space_glass', prop: 'earth_globe', statLabel: 'LIGHTSPEED' },
-      { titleVi: 'Trò 1–4: Đu Quay, Tách Trà & Xe Đụng', titleEn: 'Rides 1–4: Carousel, Teacups & Bumper Cars', captionVi: 'Khởi động nhẹ nhàng tại công viên nắng đẹp!', captionEn: 'Warming up in the sunny cartoon park!', scenery: 'sunny_village', prop: 'star_donut', statLabel: '18 km/h' },
-      { titleVi: 'Trò 5–9: Thuyền Hải Tặc & Tháp Rơi Tự Do', titleEn: 'Rides 5–9: Pirate Ship & Drop Tower', captionVi: 'Rơi thẳng đứng khiến Vex rớt tim ra ngoài!', captionEn: 'Freefall drop leaves Vex terrified!', scenery: 'ocean_harbor', prop: 'parachute', statLabel: '125 km/h' },
-      { titleVi: 'Trò 10–13: Tàu Lượn 14 Vòng & Đỉnh Everest', titleEn: 'Rides 10–13: 14-Loop Coaster & Everest Track', captionVi: 'Lao vun vút xuyên đỉnh núi tuyết Nam Cực!', captionEn: 'Blasting through icy Everest mega-loops!', scenery: 'antarctica_ice', prop: 'missile', statLabel: '640 km/h' },
-      { titleVi: 'Trò 14–17: Trạm Không Gian & Vòng Mặt Trời', titleEn: 'Rides 14–17: Space Station & Solar Loops', captionVi: 'Kính lúp phóng mặt bắt trọn biểu cảm Vex!', captionEn: 'Dual face-magnifiers track Pip & Vex in orbit!', scenery: 'volcano_lava', prop: 'mini_sun', statLabel: '42,000 km/h' },
-      { titleVi: 'Trò 18–20: Vành Đai Sao Thổ & Dải Ngân Hà', titleEn: 'Rides 18–20: Saturn Rings & Milky Way Track', captionVi: 'Tàu lượn bao trọn cả thiên hà phát sáng!', captionEn: 'Coaster loops around Saturn rings & Milky Way!', scenery: 'deep_space_glass', prop: 'earth_globe', statLabel: '100c WARP' },
-      { titleVi: 'Màn Bonus 21: Vex Trên Ngựa Nhún 1 km/h!', titleEn: 'Bonus Ride 21: Vex on 1 km/h Spring Horse!', captionVi: 'Vex say xanh mặt trên con ngựa nhún bé xíu!', captionEn: 'Vex turns dizzy green on a coin-op spring horse!', scenery: 'sunny_village', prop: 'birthday_cake', statLabel: '1 km/h' },
-    ],
-  },
-  {
-    id: 'bp_armor_vs_63_weapons',
-    templateId: 'T10_LongVsBossRush',
-    defaultFormat: '16:9',
-    naturalDurationSec: 486,
-    pacingCurve: 'standard',
-    twistId: 'cosmic_tiny_anticlimax',
-    matchPatterns: [
-      /\b(63 vu khi|63 weapons|thu giap|armor|long vu|feather|big bang|may ep|xe tang|ufo|giap thep)\b/,
-    ],
-    hookVi: 'GIÁP THÉP CHỊU 63 VŨ KHÍ ĐẾN BIG BANG!',
-    hookEn: 'ARMOR VS 63 WEAPONS TO BIG BANG!',
-    titleVi: 'Giáp Siêu Cứng Chịu 63 Vũ Khí? Từ Lông Vũ Đến Big Bang!',
-    titleEn: "Can Pip's Mega-Armor Survive 63 Weapons? Feather to BIG BANG!",
-    scenerySequence: ['concrete_vault', 'sunny_village', 'desert_pyramids', 'deep_space_glass', 'gravity_chamber'],
-    beatSeeds: [
-      { titleVi: 'Hồi 1: Xưởng Gạch (Lông Vũ → Máy Ép Thủy Lực)', titleEn: 'Act 1: The Garage (Feather to Hydraulic Press)', captionVi: 'Mảnh vỡ tích đầy sàn nhưng giáp không xước!', captionEn: 'Shards pile up — armor stays spotless!', scenery: 'concrete_vault', prop: 'hammer' },
-      { titleVi: 'Hồi 2: Công Trường (Cần Cẩu Nam Châm & Xe Lu)', titleEn: 'Act 2: Construction Site (Magnet Crane & Roller)', captionVi: 'Xe lu & cần cẩu chữ U đều bật ngược!', captionEn: 'Steamroller & U-magnet bounce straight off!', scenery: 'sunny_village', prop: 'wooden_crate' },
-      { titleVi: 'Hồi 3: Căn Cứ Hoàng Hôn (Xe Tăng & Tên Lửa)', titleEn: 'Act 3: Sunset Range (Tank, Jet & Mega Blast)', captionVi: 'Cột khói nấm khổng lồ giữa sa mạc!', captionEn: 'Giant desert shockwave barely scratches it!', scenery: 'desert_pyramids', prop: 'missile' },
-      { titleVi: 'Hồi 4: Quỹ Đạo Trái Đất (UFO Vex Thả Mặt Trăng)', titleEn: 'Act 4: Earth Orbit (Vex UFO Drops the Moon)', captionVi: 'Vex lái đĩa bay thả nguyên Mặt Trăng!', captionEn: 'Vex’s UFO drops the entire Moon from orbit!', scenery: 'deep_space_glass', prop: 'earth_globe' },
-      { titleVi: 'Hồi 5: Vụ Nổ BIG BANG — Nhưng Pip Vẫn Khỏe Re!', titleEn: 'Act 5: THE BIG BANG — "PIP IS FINE ^^"!', captionVi: 'Giáp cuối cùng cũng vỡ... nhưng Pip cười tươi!', captionEn: 'Armor finally shatters — Pip floats smiling!', scenery: 'gravity_chamber', prop: 'mini_sun' },
-    ],
-  },
-  {
-    id: 'bp_roguelite_40_boss_rush',
-    templateId: 'T10_LongVsBossRush',
-    defaultFormat: '16:9',
-    naturalDurationSec: 497,
-    pacingCurve: 'exponential_ramp',
-    twistId: 'cosmic_tiny_anticlimax',
-    matchPatterns: [
-      /\b(40 boss|40 quai|40 mob|roguelite|cang thua cang manh|stronger every|nang cap giap|giap than nova|dai chien.*boss|boss rush)\b/,
-    ],
-    hookVi: 'CÀNG THUA CÀNG MẠNH — QUÉT SẠCH BOSS!',
-    hookEn: 'STRONGER EVERY DEFEAT — BOSS RUSH!',
-    titleVi: 'Đại Chiến Siêu Boss Roguelite — Càng Thua Càng Nâng Cấp Giáp Mạnh Hơn!',
-    titleEn: 'Roguelite Boss Rush — Getting STRONGER Every Defeat!',
-    scenerySequence: ['night_yard', 'concrete_vault', 'desert_pyramids', 'antarctica_ice', 'neon_cyber_city', 'volcano_lava', 'deep_space_glass'],
-    beatSeeds: [
-      { titleVi: 'Run 1: Tay Không & Giáp Đồng Khởi Đầu', titleEn: 'Run 1: No Gear -> Bronze Starter Armor', captionVi: 'Thua nhanh ở Boss đầu — mở khóa Giáp Đồng!', captionEn: 'Fast fail unlocks Bronze Starter Gear!', scenery: 'night_yard', prop: 'hammer' },
-      { titleVi: 'Run 2: Giáp Vàng & Kiếm Chấn Động', titleEn: 'Run 2: Gold Armor & Shock Hammer', captionVi: 'BEST RECORD mới! Vượt qua Golem Bê Tông!', captionEn: 'NEW BEST! Smashing the Concrete Golem!', scenery: 'concrete_vault', prop: 'hammer' },
-      { titleVi: 'Run 3: Giáp Thép & Khiên Sa Mạc', titleEn: 'Run 3: Steel Gear & Pharaoh Shield', captionVi: 'Đánh bại Vua Bão Cát ở Kim Tự Tháp!', captionEn: 'Defeating Pharaoh Dune at the Pyramids!', scenery: 'desert_pyramids', prop: 'wooden_crate' },
-      { titleVi: 'Run 4: Giáp Titan & Tên Lửa Băng', titleEn: 'Run 4: Titanium Gear & Cryo Missiles', captionVi: 'Sức mạnh tăng x1.5 — hạ Quái Vật Băng Giá!', captionEn: 'Power x1.5 — shattering Frost Leviathan!', scenery: 'antarctica_ice', prop: 'missile' },
-      { titleVi: 'Run 5: Giáp Plasma Thành Phố Neon', titleEn: 'Run 5: Plasma Gear & Hyper Laser', captionVi: 'Đấu súng laser nảy lửa với Mecha Sentinel!', captionEn: 'Laser showdown against Mecha Sentinel!', scenery: 'neon_cyber_city', prop: 'laser_beam' },
-      { titleVi: 'Run 6: Giáp Obsidian Lõi Dung Nham', titleEn: 'Run 6: Obsidian Armor & Magma Bomb', captionVi: 'Suýt thắng toàn bộ — ngã sát nút ở Boss cuối!', captionEn: 'So close — buried at the final gate!', scenery: 'volcano_lava', prop: 'bomb' },
-      { titleVi: 'Run Cuối: GIÁP THẦN NOVA — "VEX LÀ KẺ TIẾP THEO!"', titleEn: 'Final Run: NOVA GOD ARMOR — "VEX IS NEXT!"', captionVi: 'Quét sạch toàn bộ 40 Quái Thú — gọi tên Vex!', captionEn: 'Sweeping all bosses — teaser: VEX IS NEXT!', scenery: 'deep_space_glass', prop: 'mini_sun' },
-    ],
-  },
-  {
-    id: 'bp_invincible_4min_duel',
-    templateId: 'T4_Long10LivesGauntlet',
-    defaultFormat: '16:9',
-    naturalDurationSec: 258,
-    pacingCurve: 'standard',
-    twistId: 'cosmic_tiny_anticlimax',
-    matchPatterns: [
-      /\b(bat tu|invincible|100 hp|99 hp|muoi|mosquito|9 thu thach|1 ty von|billion volts)\b/,
-    ],
-    hookVi: 'PIP CÓ BẤT TỬ KHÔNG? (100 VS 100 HP)',
-    hookEn: 'IS PIP INVINCIBLE? (100 VS 100 HP)',
-    titleVi: 'Pip Có Thực Sự Bất Tử? 9 Thử Thách Hủy Diệt & Cú Twist 99 HP',
-    titleEn: 'Is Pip INVINCIBLE? 9 Impossible Tests & 99 HP Twist',
-    scenerySequence: ['concrete_vault', 'ocean_harbor', 'volcano_lava', 'deep_space_glass', 'sunny_village'],
-    beatSeeds: [
-      { titleVi: 'Thử 1–2: Kim Khâu & Búa Tạ 100 Tấn', titleEn: 'Tests 1–2: Pin & 100-Ton Drop Hammer', captionVi: 'PIP 100/100 HP — Búa tự gãy đôi!', captionEn: 'PIP 100/100 HP — Hammer snaps in half!', scenery: 'concrete_vault', prop: 'hammer', statLabel: '100 HP' },
-      { titleVi: 'Thử 3–4: Máy Ép Thủy Lực & Mỏ Neo 11 km', titleEn: 'Tests 3–4: Hydraulic Press & 11 km Anchor', captionVi: 'Đóng dấu X đỏ thất bại liên tiếp!', captionEn: 'Red X checklist piles up on Vex!', scenery: 'ocean_harbor', prop: 'trap', statLabel: '100 HP' },
-      { titleVi: 'Thử 5–6: 1 Tỷ Vôn & Miệng Núi Lửa', titleEn: 'Tests 5–6: Billion Volts & Molten Volcano', captionVi: 'Pip phát sáng rực rỡ nhưng không hề hấn!', captionEn: 'Pip glows neon bright without a scratch!', scenery: 'volcano_lava', prop: 'laser_beam', statLabel: '100 HP' },
-      { titleVi: 'Thử 7–9: Thiên Thạch, Mặt Trời & Hố Đen', titleEn: 'Tests 7–9: Meteor, Mini-Sun & Black Hole', captionVi: 'Hố đen cũng nhả Pip ra còn nguyên 100 HP!', captionEn: 'Even the Black Hole spits Pip out at 100 HP!', scenery: 'deep_space_glass', prop: 'mini_sun', statLabel: '100 HP' },
-      { titleVi: 'Thử Cuối: 1 Con Muỗi Tí Hon (99 HP) & Vex K.O.!', titleEn: 'Final Test: 1 Tiny Mosquito (99 HP) & Vex K.O.!', captionVi: '1 vết muỗi đốt tụt còn 99 HP — Vex vẫn K.O.!', captionEn: '1 tiny mosquito bite -> 99 HP while Vex gets K.O.!', scenery: 'sunny_village', prop: 'star_donut', statLabel: '99 HP!' },
-    ],
-  },
-  {
-    id: 'bp_evolution_tournament_12_tiers',
-    templateId: 'T8_LongEvolutionTournament',
-    defaultFormat: '16:9',
-    naturalDurationSec: 335,
-    pacingCurve: 'standard',
-    twistId: 'villain_bonus_level',
-    matchPatterns: [
-      /\b(tien hoa|evolution|12 tier|dau truong|tournament|battle royale|vong loai|sinh ton|merge|cau kinh)\b/,
-    ],
-    hookVi: 'ĐẤU TRƯỜNG TIẾN HÓA 12 CẤP: AI VÔ ĐỊCH?!',
-    hookEn: '12-TIER EVOLUTION ARENA: LAST BALL WINS!',
-    titleVi: 'Đấu Trường Tiến Hóa 12 Cấp Độ & Sinh Tồn Battle Royale',
-    titleEn: '12-Tier Ball Evolution & Survival Battle Tournament',
-    scenerySequence: ['neon_cyber_city', 'ocean_harbor', 'desert_pyramids', 'antarctica_ice', 'volcano_lava', 'deep_space_glass'],
-    beatSeeds: [
-      { titleVi: 'Vòng 1: Vòng Bo Neon & Tiến Hóa Tier 1–3', titleEn: 'Round 1: Neon Ring & Tier 1–3 Merge', captionVi: 'Các đấu thủ hợp thể tăng cấp siêu nhanh!', captionEn: 'Contestants merge rapidly inside the neon ring!', scenery: 'neon_cyber_city', prop: 'star_donut' },
-      { titleVi: 'Vòng 2: Cầu Kính Sinh Tử Trên Đại Dương', titleEn: 'Round 2: Ocean Glass Bridge Elimination', captionVi: 'Kính giả vỡ tan — một nửa đấu thủ rơi!', captionEn: 'Fake glass shatters — half the field drops!', scenery: 'ocean_harbor', prop: 'wooden_crate' },
-      { titleVi: 'Vòng 3: Mưa Thiên Thạch Sa Mạc', titleEn: 'Round 3: Desert Meteor Storm', captionVi: 'Pip tiến hóa Tier 7 né sạch mưa lửa!', captionEn: 'Pip evolves to Tier 7 dodging meteors!', scenery: 'desert_pyramids', prop: 'bomb' },
-      { titleVi: 'Vòng 4: Sàn Dung Nham & Đảo Băng', titleEn: 'Round 4: Molten Floor Is Lava', captionVi: 'Chỉ còn Top 4 trụ lại trên bệ đá!', captionEn: 'Only the Top 4 survive the rising lava!', scenery: 'volcano_lava', prop: 'mini_sun' },
-      { titleVi: 'Vòng 5: Quét Laser Siêu Tốc', titleEn: 'Round 5: Hyper Laser Sweep', captionVi: 'Pip và Vex chính thức bước vào Chung Kết!', captionEn: 'Pip and Vex lock in the Grand Finale!', scenery: 'laser_lab', prop: 'laser_beam' },
-      { titleVi: 'Chung Kết 1v1: Đỉnh Cao Tier 12 & Cúp Vô Địch!', titleEn: 'Grand 1v1 Duel: Tier 12 Champion Trophy!', captionVi: 'Pip đăng quang — Vex nhận giải ngựa nhún 1 km/h!', captionEn: 'Pip takes the crown — Vex gets 1 km/h spring horse!', scenery: 'deep_space_glass', prop: 'birthday_cake' },
-    ],
-  },
-  {
-    id: 'bp_shorts_viral_triad',
-    templateId: 'T3_ShortsDrama3Part',
-    defaultFormat: '9:16',
-    naturalDurationSec: 46,
-    pacingCurve: 'standard',
-    twistId: 'brik_disguise_sign_flip',
-    matchPatterns: [
-      /\b(ra rieng|moved out|duoi ra khoi nha|kicked out|gac cong|bouncer|tiec|party|cai trang|disguise|part 1|part 2|phan 1|phan 2|chui vao bung|inside pip)\b/,
-    ],
-    hookVi: 'CẤM PIP VÀO TIỆC CỦA VEX!',
-    hookEn: "NO PIPS ALLOWED AT VEX'S PARTY!",
-    titleVi: 'Brik Gác Cổng Tiệc Của Vex — Cải Trang Thành Vex Lật Biển Báo!',
-    titleEn: "NO PIPS ALLOWED at Vex's Party — Robot Brik Sign Reversal!",
-    scenerySequence: ['night_yard', 'sunny_village', 'concrete_vault'],
-    beatSeeds: [
-      { titleVi: 'Cảnh 1: Biển "Cấm Pip" & Robot Brik Gác Cổng', titleEn: 'Beat 1: "NO PIPS ALLOWED" & Brik Bouncer', captionVi: 'Vex đặt biển cấm & giao Brik canh cửa!', captionEn: 'Vex posts the sign with Robot Brik on guard!', scenery: 'night_yard', prop: 'security_camera' },
-      { titleVi: 'Cảnh 2: 3 Màn Cải Trang Bị Màn Hình LCD Quét Ra', titleEn: 'Beat 2: 3 Disguises Caught by Chest LCD', captionVi: 'Mũ, kính râm, thùng gỗ đều bị Brik báo đỏ!', captionEn: 'Hat, crate & mustache all trigger red X!', scenery: 'concrete_vault', prop: 'wooden_crate' },
-      { titleVi: 'Cảnh 3: Pip Cải Trang Thành Chính Vex!', titleEn: 'Beat 3: Pip Disguises as Vex Himself!', captionVi: 'Brik quét ra 2 Vex — hệ thống quá tải!', captionEn: 'Brik scans TWO Vexes — logic circuits fry!', scenery: 'sunny_village', prop: 'alarm_light' },
-      { titleVi: 'Cảnh 4: Đá Vex Thật Ra Ngoài & Lật Biển Báo!', titleEn: 'Beat 4: Real Vex Kicked Out — Sign Flips!', captionVi: 'Biển đổi thành "CẤM VEX" — PART 2?', captionEn: 'Sign flips to "NO VEXES ALLOWED" — PART 2?', scenery: 'night_yard', prop: 'birthday_cake' },
-    ],
-  },
-];
+function escapeRegExpLiteral(raw: string): string {
+  return raw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
-export function matchHarvestedBlueprint(prompt: string): HarvestedStoryBlueprint | null {
-  const folded = foldVietnamese(prompt);
-  let best: HarvestedStoryBlueprint | null = null;
-  let bestHits = 0;
-  for (const bp of HARVESTED_STORY_BLUEPRINTS) {
-    let hits = 0;
-    for (const re of bp.matchPatterns) {
-      if (re.test(folded)) hits += 1;
-    }
-    if (hits > bestHits) {
-      bestHits = hits;
-      best = bp;
+export function sanitizeBeatCaption(raw: string): string {
+  return raw
+    .replace(/\s*\((?=[^)]*_)[a-z0-9_]+,\s*[a-z0-9_]+\)\.?/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+export function truncateHookAtWordBoundary(raw: string, maxLen = 56): string {
+  const normalized = raw.replace(/\s+/g, ' ').trim();
+  if (normalized.length <= maxLen) return normalized;
+  const window = normalized.slice(0, maxLen + 1);
+  const lastSpace = window.lastIndexOf(' ');
+  let cut =
+    lastSpace >= Math.floor(maxLen * 0.4)
+      ? window.slice(0, lastSpace).trim()
+      : normalized.slice(0, maxLen).trim();
+  cut = cut.replace(/[,;:\-–—]+$/g, '').trim();
+  while (
+    /\s+(?:to|the|a|an|of|in|on|at|for|from|with|and|or|is|are|was|were|be|he|she|it|every)$/i.test(cut) &&
+    cut.length > 22
+  ) {
+    const idx = cut.lastIndexOf(' ');
+    if (idx < 16) break;
+    cut = cut.slice(0, idx).replace(/[,;:\-–—]+$/g, '').trim();
+  }
+  return cut;
+}
+
+function recoverTruncatedBlueprintHook(
+  hookText: string,
+  titleText: string,
+  heroName: string,
+  villainName: string,
+): string {
+  const cleanHook = hookText.replace(/\s+/g, ' ').trim();
+  if (!cleanHook) return cleanHook;
+  const cleanTitle = titleText
+    .split('|')[0]!
+    .replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '')
+    .replace(/\bPIP\b/g, heroName.toUpperCase())
+    .replace(/\bVEX\b/g, villainName.toUpperCase())
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (
+    cleanTitle.length > cleanHook.length &&
+    cleanTitle.toLowerCase().startsWith(cleanHook.toLowerCase()) &&
+    /[a-zA-Z0-9À-ỹ]/.test(cleanTitle[cleanHook.length] ?? '')
+  ) {
+    return cleanTitle;
+  }
+  return cleanHook;
+}
+
+export function crawledToHarvestedBlueprint(bp: CrawledStoryBlueprint): HarvestedStoryBlueprint {
+  const kwGroup = bp.keywords
+    .map((k) => k.trim().toLowerCase())
+    .filter((k) => k.length >= 2)
+    .slice(0, 14)
+    .map(escapeRegExpLiteral);
+
+  return {
+    id: bp.id,
+    templateId: bp.recommendedTemplate,
+    defaultFormat: bp.format,
+    naturalDurationSec: bp.naturalDurationSec,
+    pacingCurve: bp.pacingCurve,
+    twistId: bp.twistId,
+    matchPatterns: kwGroup.length > 0 ? [new RegExp(`\\b(${kwGroup.join('|')})\\b`, 'i')] : [],
+    hookVi: bp.hookBannerVi,
+    hookEn: bp.hookBannerEn,
+    titleVi: bp.titleVi,
+    titleEn: bp.titleEn,
+    scenerySequence: bp.scenerySequence,
+    beatSeeds: bp.beats.map((b) => ({
+      titleVi: b.titleVi,
+      titleEn: b.titleEn,
+      captionVi: sanitizeBeatCaption(b.visualActionVi),
+      captionEn: sanitizeBeatCaption(b.visualActionEn),
+      scenery: b.scenery,
+      prop: b.props[0]?.propId ?? 'star_donut',
+      statLabel: b.hudCue?.subBadge,
+    })),
+    archetype: bp.archetype,
+    loglineVi: bp.loglineVi,
+    loglineEn: bp.loglineEn,
+    ruleMechanic: bp.ruleMechanic,
+    storyBeats: bp.beats,
+    companionIds: bp.companionIds,
+    sourceProvenance: bp.sourceProvenance,
+    ctaPromptEn: bp.ctaPromptEn,
+    ctaPromptVi: bp.ctaPromptVi,
+  };
+}
+
+export const HARVESTED_STORY_BLUEPRINTS: readonly HarvestedStoryBlueprint[] =
+  ALL_STORY_BLUEPRINTS.map(crawledToHarvestedBlueprint);
+
+const HARVESTED_BY_ID: ReadonlyMap<string, HarvestedStoryBlueprint> = new Map(
+  HARVESTED_STORY_BLUEPRINTS.map((bp) => [bp.id, bp]),
+);
+
+export function matchHarvestedBlueprint(
+  prompt: string,
+  format?: VideoFormat,
+  templateId?: TemplateId,
+  blueprintId?: string,
+): HarvestedStoryBlueprint | null {
+  if (blueprintId) {
+    const exact = HARVESTED_BY_ID.get(blueprintId);
+    if (exact) return exact;
+    const crawled = getBlueprintById(blueprintId);
+    if (crawled) return crawledToHarvestedBlueprint(crawled);
+  }
+
+  let targetTemplate = templateId;
+  if (!targetTemplate) {
+    const detected = detectTemplateWithConfidence(prompt);
+    if (detected.score >= 4) {
+      targetTemplate = detected.templateId;
     }
   }
-  return best;
+
+  const ranked = findMatchingBlueprints(prompt, format, targetTemplate);
+  if (ranked.length === 0) return null;
+
+  const picked =
+    targetTemplate
+      ? ranked.find((bp) => bp.recommendedTemplate === targetTemplate) ?? ranked[0]!
+      : ranked[0]!;
+  return HARVESTED_BY_ID.get(picked.id) ?? crawledToHarvestedBlueprint(picked);
 }
 
 export interface DirectorCompileRequest extends Omit<PromptDirectorRequest, 'durationSec' | 'format'> {
   durationSec?: number;
   durationRange?: DurationRange;
   format?: VideoFormat;
+  blueprintId?: string;
+}
+
+export type LongFormDirectorRequest = DirectorCompileRequest;
+export type CompiledDirectorResult = PromptDirectorResult;
+
+export interface StoryPairBeatMapEntry {
+  beatId: string;
+  title: string;
+  phase: StoryBeatSpec['phase'];
+  scenery: SceneryTheme;
+  longTimeRangeSec: [number, number];
+  shortsTimeRangeSec: [number, number];
+}
+
+export interface CompiledStoryPairResult {
+  sharedStoryId: string;
+  blueprintId: string;
+  shortsBlueprintId: string;
+  longForm: CompiledDirectorResult;
+  shorts: CompiledDirectorResult;
+  beatMap: StoryPairBeatMapEntry[];
 }
 
 export interface PromptDirectorChapterPreview {
@@ -618,11 +519,83 @@ export function foldVietnamese(raw: string): string {
 }
 
 export function sanitizeOriginalIpText(raw: string): string {
-  return raw
-    .replace(/\bseedpit\b/gi, 'BallVerse')
-    .replace(/\bseed\b/gi, 'Pip')
-    .replace(/\bkevin\b/gi, 'Vex')
-    .replace(/\bnokia\b/gi, 'Brik');
+  if (!raw) return '';
+  let text = raw;
+
+  // Strip raw URLs & competitor social handles / hashtags
+  text = text.replace(/https?:\/\/[^\s)]+/gi, '');
+  text = text.replace(/\b(?:www\.)?(?:youtube\.com|youtu\.be)\/[^\s)]*/gi, '');
+  text = text.replace(/@seedp\w*\b/gi, '');
+  text = text.replace(/#(?:seed\w*|kevin\w*|nokia\w*|minecraft\w*)\b/gi, '');
+
+  const replacements: ReadonlyArray<readonly [RegExp, string]> = [
+    [/\bSEEDPIT\w*(?:\s+Official)?\b/gi, 'BallVerse'],
+    [/\bSeedp\w*(?:\s+Official)?\b/gi, 'BallVerse'],
+    [/\bNokia\s*3310\b/gi, 'Retro Brik'],
+    [/\bNokia\w*\b/gi, 'Brik'],
+    [/\bMinecraft\w*\b/gi, 'Voxel'],
+    [/\bKEVIN\s+CAM\b/g, 'VEX CAM'],
+    [/\bKevin\s+Cam\b/gi, 'VEX CAM'],
+    [/\bKEVIN\s+ONLY\b/g, 'VEX ONLY'],
+    [/\bKevin\s+Only\b/gi, 'VEX ONLY'],
+    [/\bNO\s+SEEDS\s+ALLOWED\b/g, 'NO PIPS ALLOWED'],
+    [/\bNo\s+Seeds\s+Allowed\b/gi, 'NO PIPS ALLOWED'],
+    [/\bNO\s+KEVINS\s+ALLOWED\b/g, 'NO VEXES ALLOWED'],
+    [/\bNo\s+Kevins\s+Allowed\b/gi, 'NO VEXES ALLOWED'],
+    [/\bMini[\s-]+Seeds?\b/gi, 'Mini Pip'],
+    [/\bMega[\s-]+Seeds?\b/gi, 'Mega Pip'],
+    [/\bSuper[\s-]+Seeds?\b/gi, 'Super Pip'],
+    [/\bGiant[\s-]+Seeds?\b/gi, 'Giant Pip'],
+    [/\bEvil[\s-]+Seeds?\b/gi, 'Shadow Pip'],
+    [/\bDark[\s-]+Seeds?\b/gi, 'Shadow Pip'],
+    [/\b(is|am|was|just|still)\s+a\s+SEED\b/g, '$1 a SPROUT'],
+    [/\b(is|am|was|just|still)\s+a\s+seed\b/g, '$1 a sprout'],
+    [/\bKEVINETTE['\u2019]S\b/g, "VEXETTE'S"],
+    [/\bKevinette['\u2019]s\b/gi, "Vexette's"],
+    [/\bKEVINETTES\b/g, 'VEXETTES'],
+    [/\bKevinettes\b/gi, 'Vexettes'],
+    [/\bKEVINETTE\b/g, 'VEXETTE'],
+    [/\bKevinette\w*\b/gi, 'Vexette'],
+    [/\bKEVIN['’]S\b/g, "VEX'S"],
+    [/\bKevin['’]s\b/gi, "Vex's"],
+    [/\bKEVINS\b/g, 'VEXES'],
+    [/\bKevins\b/gi, 'Vexes'],
+    [/\bKEVIN\b/g, 'VEX'],
+    [/\bKevin\b/g, 'Vex'],
+    [/\bKEVIN[A-Z0-9]+\b/g, 'VEX'],
+    [/\bKevin\w*\b/gi, 'Vex'],
+    [/\bSEED['’]S\b/g, "PIP'S"],
+    [/\bSeed['’]s\b/gi, "Pip's"],
+    [/\bSEEDS\b/g, 'PIPS'],
+    [/\bSeeds\b/g, 'Pips'],
+    [/\bSEED\b/g, 'PIP'],
+    [/\bSeed\b/g, 'Pip'],
+    [/\bseeds\b/g, 'sprouts'],
+    [/\bseed\b/g, 'sprout'],
+    [/\bCOOKIES\b/g, 'STAR-DONUTS'],
+    [/\bCookies\b/g, 'Star-Donuts'],
+    [/\bcookies\b/g, 'Star-Donuts'],
+    [/\bCOOKIE\b/g, 'STAR-DONUT'],
+    [/\bCookie\b/g, 'Star-Donut'],
+    [/\bcookie\b/g, 'Star-Donut'],
+  ];
+
+  for (const [pattern, replacement] of replacements) {
+    text = text.replace(pattern, replacement);
+  }
+
+  // Defense-in-depth for derivative/compound/underscored remnants
+  text = text.replace(/seedp[a-z0-9_]*/gi, 'BallVerse');
+  text = text.replace(/kevin[a-z0-9_]*/gi, 'Vex');
+  text = text.replace(/nokia[a-z0-9_]*/gi, 'Brik');
+  text = text.replace(/(?<![a-zA-Z])seeds(?![a-zA-Z])/gi, 'Pips');
+  text = text.replace(/(?<![a-zA-Z])seed(?![a-zA-Z])/gi, 'Pip');
+
+  return text
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\s+([,.;:!?])/g, '$1')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
 }
 
 export function detectLanguageFromPrompt(prompt: string): 'vi' | 'en' {
@@ -706,7 +679,7 @@ const TEMPLATE_DETECTION_RULES: readonly TemplateRule[] = [
   },
 ];
 
-export function detectTemplateFromPrompt(prompt: string): TemplateId {
+export function detectTemplateWithConfidence(prompt: string): { templateId: TemplateId; score: number } {
   const lowerRaw = prompt.toLowerCase();
   const folded = foldVietnamese(prompt);
   let bestTemplate: TemplateId = 'T9_LongStoryAdventureMovie';
@@ -737,10 +710,14 @@ export function detectTemplateFromPrompt(prompt: string): TemplateId {
       ? 4
       : 0;
   if (storyBoost >= bestScore) {
-    return 'T9_LongStoryAdventureMovie';
+    return { templateId: 'T9_LongStoryAdventureMovie', score: Math.max(storyBoost, bestScore) };
   }
 
-  return bestTemplate;
+  return { templateId: bestTemplate, score: bestScore };
+}
+
+export function detectTemplateFromPrompt(prompt: string): TemplateId {
+  return detectTemplateWithConfidence(prompt).templateId;
 }
 
 const SCENERY_KEYWORDS: ReadonlyArray<{ theme: SceneryTheme; rawPatterns: RegExp[]; foldedPatterns: RegExp[] }> = [
@@ -900,13 +877,7 @@ const CURATED_ARCS: Readonly<Record<TemplateId, readonly SceneryTheme[]>> = {
   ],
 };
 
-export function extractSceneriesFromPrompt(
-  prompt: string,
-  targetCount: number,
-  rng: SeededRandom,
-  preferred?: SceneryTheme | 'auto',
-  templateId: TemplateId = 'T9_LongStoryAdventureMovie',
-): SceneryTheme[] {
+export function extractExplicitPromptSceneries(prompt: string): SceneryTheme[] {
   const lowerRaw = prompt.toLowerCase();
   const folded = foldVietnamese(prompt);
   const found: Array<{ theme: SceneryTheme; pos: number }> = [];
@@ -932,13 +903,29 @@ export function extractSceneriesFromPrompt(
 
   found.sort((a, b) => a.pos - b.pos);
   const ordered: SceneryTheme[] = [];
+  for (const item of found) {
+    if (!ordered.includes(item.theme)) {
+      ordered.push(item.theme);
+    }
+  }
+  return ordered;
+}
+
+export function extractSceneriesFromPrompt(
+  prompt: string,
+  targetCount: number,
+  rng: SeededRandom,
+  preferred?: SceneryTheme | 'auto',
+  templateId: TemplateId = 'T9_LongStoryAdventureMovie',
+): SceneryTheme[] {
+  const ordered: SceneryTheme[] = [];
 
   if (preferred && preferred !== 'auto' && SCENERY_THEMES.includes(preferred)) {
     ordered.push(preferred);
   }
-  for (const item of found) {
-    if (!ordered.includes(item.theme)) {
-      ordered.push(item.theme);
+  for (const theme of extractExplicitPromptSceneries(prompt)) {
+    if (!ordered.includes(theme)) {
+      ordered.push(theme);
     }
   }
 
@@ -1132,24 +1119,56 @@ function distributeOrganicDurations(
   return durations;
 }
 
+interface SelectedBlueprintBeat {
+  seed: BlueprintBeatSeed;
+  spec?: StoryBeatSpec;
+  repeated: boolean;
+}
+
+function resolveBlueprintBeatIndex(seedCount: number, index: number, total: number): { seedIdx: number; repeated: boolean } {
+  if (seedCount <= 1 || index === 0) return { seedIdx: 0, repeated: false };
+  if (index >= total - 1) return { seedIdx: seedCount - 1, repeated: false };
+
+  if (total <= seedCount) {
+    // Strictly monotonic mapping across [0 .. seedCount - 1] so no beats are skipped
+    const minIdx = index;
+    const maxIdx = seedCount - 1 - (total - 1 - index);
+    const raw = Math.round((index / Math.max(1, total - 1)) * (seedCount - 1));
+    return { seedIdx: Math.max(minIdx, Math.min(maxIdx, raw)), repeated: false };
+  }
+
+  // total > seedCount: cycle middle beats smoothly so every segment has a real StoryBeatSpec
+  if (seedCount <= 2) {
+    return { seedIdx: index % seedCount, repeated: index >= seedCount };
+  }
+  const midLen = seedCount - 2;
+  const cyclePos = index - 1;
+  return {
+    seedIdx: 1 + (cyclePos % midLen),
+    repeated: cyclePos >= midLen,
+  };
+}
+
+function selectBlueprintBeatWithSpec(
+  blueprint: HarvestedStoryBlueprint | null,
+  index: number,
+  total: number,
+): SelectedBlueprintBeat | null {
+  if (!blueprint || blueprint.beatSeeds.length === 0) return null;
+  const { seedIdx, repeated } = resolveBlueprintBeatIndex(blueprint.beatSeeds.length, index, total);
+  const seed = blueprint.beatSeeds[seedIdx];
+  if (!seed) return null;
+  const spec = blueprint.storyBeats?.[seedIdx];
+  return { seed, spec, repeated };
+}
+
 function selectBlueprintBeat(
   blueprint: HarvestedStoryBlueprint | null,
   index: number,
   total: number,
 ): BlueprintBeatSeed | null {
-  if (!blueprint || blueprint.beatSeeds.length === 0) return null;
-  const seeds = blueprint.beatSeeds;
-  if (index === 0) return seeds[0]!;
-  if (index === total - 1) return seeds[seeds.length - 1]!;
-  const maxMid = seeds.length - 2;
-  if (maxMid < 1) return null;
-  const mapIdx = (i: number): number =>
-    Math.min(maxMid, Math.max(1, Math.round((i / Math.max(1, total - 1)) * (seeds.length - 1))));
-  const seedIdx = mapIdx(index);
-  if (index > 1 && mapIdx(index - 1) === seedIdx) {
-    return null;
-  }
-  return seeds[seedIdx] ?? null;
+  const picked = selectBlueprintBeatWithSpec(blueprint, index, total);
+  return picked ? picked.seed : null;
 }
 
 function classifyStoryPhase(index: number, total: number): StoryPhase {
@@ -1272,7 +1291,7 @@ function buildHookText(
         break;
     }
   }
-  return raw.length <= 40 ? raw : raw.slice(0, 39).trim();
+  return truncateHookAtWordBoundary(raw, 56);
 }
 
 function buildThumbnailConfig(
@@ -1379,7 +1398,15 @@ function buildT9StoryParams(
   rng: SeededRandom,
   blueprint: HarvestedStoryBlueprint | null,
   twist: SignatureTwistEngine,
+  format: VideoFormat = '16:9',
 ): { params: T9Params; chapters: PromptDirectorChapterPreview[] } {
+  const floorYRatio = format === '9:16' ? 0.64 : 0.76;
+  const r = format === '9:16' ? 54 : 62;
+  const arenaH = format === '9:16' ? 1920 : 1080;
+  const heroGroundY = Number((floorYRatio - r / arenaH).toFixed(3));
+  const villainGroundY = Number((floorYRatio - (r * 1.12) / arenaH).toFixed(3));
+  const memeGroundY = Number((floorYRatio - (r * 0.9) / arenaH).toFixed(3));
+
   const durations = distributeOrganicDurations(
     durationSec,
     count,
@@ -1422,7 +1449,9 @@ function buildT9StoryParams(
 
   for (let i = 0; i < count; i += 1) {
     const prevScenery = acts[acts.length - 1]?.scenery;
-    const seedBeat = selectBlueprintBeat(blueprint, i, count);
+    const pickedBeat = selectBlueprintBeatWithSpec(blueprint, i, count);
+    const seedBeat = pickedBeat?.seed ?? null;
+    const seedSpec = pickedBeat?.spec;
     const preferredScenery = seedBeat?.scenery ?? sceneries[i % sceneries.length]!;
     const scenery = pickNonRepeatingScenery(preferredScenery, prevScenery, sceneries);
     const loc = getSceneryLabel(scenery, lang);
@@ -1436,26 +1465,27 @@ function buildT9StoryParams(
 
     const prefixPool = lang === 'vi' ? bp.actPrefixVi : bp.actPrefixEn;
     const prefix = prefixPool[i % prefixPool.length]!;
-    const actTitle = seedBeat
-      ? lang === 'vi'
-        ? `Hồi ${i + 1}: ${seedBeat.titleVi}`
-        : `Act ${i + 1}: ${seedBeat.titleEn}`
-      : lang === 'vi'
-        ? isLast
-          ? `Hồi ${i + 1}: ${prefix} — ${loc}`
-          : `Hồi ${i + 1}: ${prefix} ${loc}`
-        : isLast
-          ? `Act ${i + 1}: ${prefix} — ${loc}`
-          : `Act ${i + 1}: ${prefix} ${loc}`;
+    const actTitle =
+      seedBeat && !pickedBeat?.repeated
+        ? lang === 'vi'
+          ? `Hồi ${i + 1}: ${seedBeat.titleVi}`
+          : `Act ${i + 1}: ${seedBeat.titleEn}`
+        : lang === 'vi'
+          ? isLast
+            ? `Hồi ${i + 1}: ${prefix} — ${loc}`
+            : `Hồi ${i + 1}: ${prefix} ${loc}`
+          : isLast
+            ? `Act ${i + 1}: ${prefix} — ${loc}`
+            : `Act ${i + 1}: ${prefix} ${loc}`;
 
     const narrationSubtitle = isLast
       ? lang === 'vi'
         ? twist.narrationVi(heroName, villainName)
         : twist.narrationEn(heroName, villainName)
-      : seedBeat
+      : seedBeat && !pickedBeat?.repeated
         ? lang === 'vi'
-          ? `${seedBeat.captionVi} (${loc})`
-          : `${seedBeat.captionEn} (${loc})`
+          ? `${sanitizeBeatCaption(seedBeat.captionVi)} (${loc})`
+          : `${sanitizeBeatCaption(seedBeat.captionEn)} (${loc})`
         : lang === 'vi'
           ? isFirst
             ? `Mở màn bất ngờ: ${villainName} giấu kho báu và thách thức ${heroName} trong "${topic}"!`
@@ -1482,6 +1512,40 @@ function buildT9StoryParams(
             ? 'bomb'
             : propsPool[(i * 3 + rng.int(0, 2)) % propsPool.length]!;
 
+    const specProps = seedSpec?.props.map((pr) => ({
+      propId: pr.propId,
+      pos: pr.pos,
+      role: pr.role,
+    }));
+
+    const hStartX = seedSpec ? seedSpec.actors.heroStart.x : 0.2 + (i % 2) * 0.04;
+    const hEndX = seedSpec ? seedSpec.actors.heroEnd.x : 0.56;
+    const vStartX = seedSpec ? seedSpec.actors.villainStart.x : 0.8;
+    const vEndX = seedSpec ? seedSpec.actors.villainEnd.x : 0.84;
+    const hMidX = Number(((hStartX + hEndX) * 0.5).toFixed(3));
+    const vMidX = Number(((vStartX + vEndX) * 0.5).toFixed(3));
+
+    const conflictHeroY =
+      bp.conflictAction === 'trap_dodge' || bp.conflictAction === 'climax_clash'
+        ? Number((heroGroundY - 0.055).toFixed(3))
+        : heroGroundY;
+    const counterHeroY =
+      bp.counterAction === 'trap_dodge' || bp.counterAction === 'climax_clash'
+        ? Number((heroGroundY - 0.055).toFixed(3))
+        : heroGroundY;
+    const counterVillainY =
+      seedSpec?.stageAction === 'karma_backfire'
+        ? Number((villainGroundY - 0.14).toFixed(3))
+        : villainGroundY;
+    const payoffHeroY =
+      bp.payoffAction === 'trap_dodge'
+        ? Number((heroGroundY - 0.048).toFixed(3))
+        : heroGroundY;
+    const payoffVillainY =
+      isLast && seedSpec?.stageAction === 'karma_backfire'
+        ? Number((villainGroundY - 0.14).toFixed(3))
+        : villainGroundY;
+
     const beats: T9StoryBeat[] = [
       {
         offsetRatio: 0.0,
@@ -1494,15 +1558,18 @@ function buildT9StoryParams(
               ? `${villainName} taunts ${heroName}!`
               : `${heroName} arrives at ${loc}`,
         action: bp.openingAction,
-        heroPos: { x: 0.2 + (i % 2) * 0.04, y: 0.66 },
-        villainPos: { x: 0.8, y: 0.54 },
-        memePos: { x: 0.13, y: 0.68 },
-        heroExpression: isTwist ? 'panic' : isFirst ? 'happy' : 'surprised',
-        villainExpression: isMidGag ? 'smug' : 'evil',
+        stageAction: isFirst ? 'enter_left' : seedSpec?.stageAction === 'disguise_scan' ? 'disguise_scan' : 'walk_to_prop',
+        beatSpec: seedSpec,
+        props: specProps,
+        heroPos: { x: hStartX, y: heroGroundY },
+        villainPos: { x: vStartX, y: villainGroundY },
+        memePos: { x: 0.13, y: memeGroundY },
+        heroExpression: isTwist ? 'panic' : isFirst ? 'happy' : seedSpec?.actors.heroExpression ?? 'surprised',
+        villainExpression: isMidGag ? 'smug' : seedSpec?.actors.villainExpression ?? 'evil',
         heroEmote: isTwist ? 'sweat' : isFirst ? 'star_donut' : 'question',
         villainEmote: 'idea',
         prop: actProp,
-        sfx: 'whoosh',
+        sfx: seedSpec?.sfxCue ?? 'whoosh',
         voice: 'happy_chirp',
         cameraZoom: 1.0,
       },
@@ -1521,9 +1588,12 @@ function buildT9StoryParams(
                 ? `${villainName} triggers OVERDRIVE MEGA-TRAP!`
                 : `${villainName} springs a surprise trap!`,
         action: bp.conflictAction,
-        heroPos: { x: 0.43, y: 0.61 },
-        villainPos: { x: 0.69, y: 0.55 },
-        memePos: { x: 0.26, y: 0.66 },
+        stageAction: seedSpec?.stageAction ?? (bp.conflictAction === 'trap_dodge' ? 'dodge_obstacle' : 'operate_prop'),
+        beatSpec: seedSpec,
+        props: specProps,
+        heroPos: { x: hMidX, y: conflictHeroY },
+        villainPos: { x: vMidX, y: villainGroundY },
+        memePos: { x: 0.26, y: memeGroundY },
         heroExpression: isMidGag ? 'surprised' : 'panic',
         villainExpression: 'evil',
         heroEmote: 'exclamation',
@@ -1549,9 +1619,14 @@ function buildT9StoryParams(
                 ? `${heroName} & Brik unleash the final counter!`
                 : `${heroName} pulls off a genius counter-move!`,
         action: bp.counterAction,
-        heroPos: { x: 0.58, y: 0.57 },
-        villainPos: { x: 0.79, y: 0.63 },
-        memePos: { x: 0.42, y: 0.65 },
+        stageAction:
+          seedSpec?.stageAction ??
+          (bp.counterAction === 'disguise' ? 'disguise_scan' : bp.counterAction === 'climax_clash' ? 'karma_backfire' : 'dodge_obstacle'),
+        beatSpec: seedSpec,
+        props: specProps,
+        heroPos: { x: Math.min(0.84, Number(((hMidX + hEndX) * 0.5).toFixed(3))), y: counterHeroY },
+        villainPos: { x: vEndX, y: counterVillainY },
+        memePos: { x: 0.42, y: memeGroundY },
         heroExpression: isMidGag ? 'eating' : 'smug',
         villainExpression: 'panic',
         heroEmote: 'idea',
@@ -1576,9 +1651,16 @@ function buildT9StoryParams(
               ? `CLUTCH ESCAPE — ON TO THE FINAL SHOWDOWN!`
               : `${loc} cleared — ${villainName} rages!`,
         action: bp.payoffAction,
-        heroPos: { x: 0.52, y: 0.62 },
-        villainPos: { x: 0.86, y: 0.68 },
-        memePos: { x: 0.34, y: 0.64 },
+        stageAction: isLast
+          ? seedSpec?.stageAction === 'karma_backfire' || twist.id === 'moon_overshoot_cactus'
+            ? 'karma_backfire'
+            : 'twist_reveal'
+          : 'chase_across',
+        beatSpec: seedSpec,
+        props: specProps,
+        heroPos: { x: hEndX, y: payoffHeroY },
+        villainPos: { x: Math.max(0.68, vEndX), y: payoffVillainY },
+        memePos: { x: 0.34, y: memeGroundY },
         heroExpression: isLast ? 'eating' : 'happy',
         villainExpression: isLast ? 'dizzy' : isMidGag ? 'panic' : 'angry',
         heroEmote: isLast ? 'heart' : 'star_donut',
@@ -1595,10 +1677,10 @@ function buildT9StoryParams(
       title: actTitle,
       locationLabel: loc,
       scenery,
-      weather: weatherForScenery(scenery, isLast),
-      transitionIn: isFirst ? 'none' : transitions[(i - 1) % transitions.length]!,
+      weather: seedSpec?.weather ?? weatherForScenery(scenery, isLast),
+      transitionIn: isFirst ? 'none' : seedSpec?.transitionIn && seedSpec.transitionIn !== 'none' ? seedSpec.transitionIn : transitions[(i - 1) % transitions.length]!,
       durationSec: dur,
-      bgmMood: bp.bgmMood,
+      bgmMood: seedSpec?.bgmMood ?? bp.bgmMood,
       narrationSubtitle,
       beats,
     });
@@ -1712,7 +1794,9 @@ function buildT7DoorsParams(
   for (let i = 0; i < count; i += 1) {
     const isLast = i === count - 1;
     const prevScenery = rooms[rooms.length - 1]?.scenery;
-    const seedBeat = selectBlueprintBeat(blueprint, i, count);
+    const pickedBeat = selectBlueprintBeatWithSpec(blueprint, i, count);
+    const seedBeat = pickedBeat?.seed ?? null;
+    const seedSpec = pickedBeat?.spec;
     const desiredScenery = isLast ? 'treasure_vault' : seedBeat?.scenery ?? sceneries[i % sceneries.length]!;
     const scenery = pickNonRepeatingScenery(desiredScenery, prevScenery, sceneries);
     const trapType: T7DoorRoom['trapType'] = isLast ? 'vault_lock' : traps[i % traps.length]!;
@@ -1723,13 +1807,14 @@ function buildT7DoorsParams(
           : Math.max(1, Math.round(1 + (i / Math.max(1, count - 1)) * (totalDoorsLabel - 1)))
         : i + 1;
     const dur = durations[i]!;
-    const title = seedBeat
-      ? lang === 'vi'
-        ? `Cửa ${doorNum}: ${seedBeat.titleVi}`
-        : `Door #${doorNum}: ${seedBeat.titleEn}`
-      : lang === 'vi'
-        ? `Cửa ${doorNum}: ${trapNamesVi[trapType]}`
-        : `Door #${doorNum}: ${trapNamesEn[trapType]}`;
+    const title =
+      seedBeat && !pickedBeat?.repeated
+        ? lang === 'vi'
+          ? `Cửa ${doorNum}: ${seedBeat.titleVi}`
+          : `Door #${doorNum}: ${seedBeat.titleEn}`
+        : lang === 'vi'
+          ? `Cửa ${doorNum}: ${trapNamesVi[trapType]}`
+          : `Door #${doorNum}: ${trapNamesEn[trapType]}`;
 
     rooms.push({
       roomNumber: doorNum,
@@ -1740,18 +1825,20 @@ function buildT7DoorsParams(
         ? lang === 'vi'
           ? twist.finaleCaptionVi(heroName, villainName)
           : twist.finaleCaptionEn(heroName, villainName)
-        : seedBeat
+        : seedBeat && !pickedBeat?.repeated
           ? lang === 'vi'
             ? seedBeat.captionVi
             : seedBeat.captionEn
           : lang === 'vi'
             ? hintsVi[trapType]
             : hintsEn[trapType],
-      heroExpression: isLast ? 'eating' : i % 3 === 1 ? 'surprised' : 'happy',
-      villainReaction: isLast ? 'panic' : i === 0 ? 'smug' : i > count * 0.6 ? 'panic' : 'angry',
-      hasSplitScreen: i % 2 === 1 || isLast,
+      heroExpression: isLast ? 'eating' : seedSpec?.actors.heroExpression ?? (i % 3 === 1 ? 'surprised' : 'happy'),
+      villainReaction: isLast ? 'panic' : seedSpec?.actors.villainExpression ?? (i === 0 ? 'smug' : i > count * 0.6 ? 'panic' : 'angry'),
+      hasSplitScreen: i % 2 === 1 || isLast || Boolean(seedSpec?.hudCue?.showVexCam),
       durationSec: dur,
-      bgmMood: isLast ? 'karma' : i > count * 0.65 ? 'intense' : 'scheming',
+      bgmMood: seedSpec?.bgmMood ?? (isLast ? 'karma' : i > count * 0.65 ? 'intense' : 'scheming'),
+      stageAction: seedSpec?.stageAction,
+      beatSpec: seedSpec,
     });
 
     chapters.push({
@@ -1883,7 +1970,9 @@ function buildT8TournamentParams(
 
   for (let i = 0; i < count; i += 1) {
     const isLast = i === count - 1;
-    const seedBeat = selectBlueprintBeat(blueprint, i, count);
+    const pickedBeat = selectBlueprintBeatWithSpec(blueprint, i, count);
+    const seedBeat = pickedBeat?.seed ?? null;
+    const seedSpec = pickedBeat?.spec;
     const prevScenery = rounds[rounds.length - 1]?.scenery;
     const scenery = pickNonRepeatingScenery(seedBeat?.scenery ?? sceneries[i % sceneries.length]!, prevScenery, sceneries);
     const arenaMode: T8RoundSpec['arenaMode'] = isLast ? 'final_duel' : modes[i % modes.length]!;
@@ -1893,13 +1982,14 @@ function buildT8TournamentParams(
       : Math.max(1, Math.floor((remaining - 2) / Math.max(1, roundsLeft - 1)));
     remaining = Math.max(1, remaining - elim);
     const dur = durations[i]!;
-    const title = seedBeat
-      ? lang === 'vi'
-        ? seedBeat.titleVi
-        : seedBeat.titleEn
-      : lang === 'vi'
-        ? `Vòng ${i + 1}: ${modeNamesVi[arenaMode]}`
-        : `Round ${i + 1}: ${modeNamesEn[arenaMode]}`;
+    const title =
+      seedBeat && !pickedBeat?.repeated
+        ? lang === 'vi'
+          ? seedBeat.titleVi
+          : seedBeat.titleEn
+        : lang === 'vi'
+          ? `Vòng ${i + 1}: ${modeNamesVi[arenaMode]}`
+          : `Round ${i + 1}: ${modeNamesEn[arenaMode]}`;
 
     rounds.push({
       roundNumber: i + 1,
@@ -1908,7 +1998,9 @@ function buildT8TournamentParams(
       scenery,
       eliminationsCount: elim,
       durationSec: dur,
-      bgmMood: isLast ? 'karma' : i > count * 0.5 ? 'intense' : 'playful',
+      bgmMood: seedSpec?.bgmMood ?? (isLast ? 'karma' : i > count * 0.5 ? 'intense' : 'playful'),
+      stageAction: seedSpec?.stageAction,
+      beatSpec: seedSpec,
     });
 
     chapters.push({
@@ -2053,7 +2145,9 @@ function buildT10BossRushParams(
     const arch = isLast
       ? bossArchetypes[bossArchetypes.length - 1]!
       : bossArchetypes[i % (bossArchetypes.length - 1)]!;
-    const seedBeat = selectBlueprintBeat(blueprint, i, count);
+    const pickedBeat = selectBlueprintBeatWithSpec(blueprint, i, count);
+    const seedBeat = pickedBeat?.seed ?? null;
+    const seedSpec = pickedBeat?.spec;
     const prevScenery = bosses[bosses.length - 1]?.scenery;
     const scenery = pickNonRepeatingScenery(
       isLast ? 'deep_space_glass' : seedBeat?.scenery ?? sceneries[i % sceneries.length]!,
@@ -2063,13 +2157,14 @@ function buildT10BossRushParams(
     const dur = durations[i]!;
     const suffix = !isLast && i >= bossArchetypes.length - 1 ? ` MK-${Math.floor(i / 5) + 1}` : '';
     const bossName = `${lang === 'vi' ? arch.nameVi : arch.nameEn}${suffix}`;
-    const bossTitle = seedBeat
-      ? lang === 'vi'
-        ? seedBeat.titleVi
-        : seedBeat.titleEn
-      : lang === 'vi'
-        ? arch.titleVi
-        : arch.titleEn;
+    const bossTitle =
+      seedBeat && !pickedBeat?.repeated
+        ? lang === 'vi'
+          ? seedBeat.titleVi
+          : seedBeat.titleEn
+        : lang === 'vi'
+          ? arch.titleVi
+          : arch.titleEn;
     const maxHp = isLast ? Math.max(5000, count * 1200) : Math.round(350 * Math.pow(1.45, i));
 
     bosses.push({
@@ -2087,14 +2182,17 @@ function buildT10BossRushParams(
       rewardUpgradeName: lang === 'vi' ? arch.upgradeVi : arch.upgradeEn,
       rewardUpgradeIcon: seedBeat?.prop ?? arch.icon,
       durationSec: dur,
-      bgmMood: isLast ? 'karma' : i > count * 0.5 ? 'intense' : 'scheming',
+      bgmMood: seedSpec?.bgmMood ?? (isLast ? 'karma' : i > count * 0.5 ? 'intense' : 'scheming'),
+      stageAction: seedSpec?.stageAction,
+      beatSpec: seedSpec,
     });
 
-    const chTitle = seedBeat
-      ? lang === 'vi'
-        ? `${seedBeat.titleVi} (${maxHp} HP)`
-        : `${seedBeat.titleEn} (${maxHp} HP)`
-      : `Boss ${i + 1}: ${bossName} (${maxHp} HP)`;
+    const chTitle =
+      seedBeat && !pickedBeat?.repeated
+        ? lang === 'vi'
+          ? `${seedBeat.titleVi} (${maxHp} HP)`
+          : `${seedBeat.titleEn} (${maxHp} HP)`
+        : `Boss ${i + 1}: ${bossName} (${maxHp} HP)`;
     chapters.push({
       index: i + 1,
       timeSec: cursorSec,
@@ -2164,7 +2262,9 @@ function buildT4GauntletParams(
 
   for (let i = 0; i < count; i += 1) {
     const isLast = i === count - 1;
-    const seedBeat = selectBlueprintBeat(blueprint, i, count);
+    const pickedBeat = selectBlueprintBeatWithSpec(blueprint, i, count);
+    const seedBeat = pickedBeat?.seed ?? null;
+    const seedSpec = pickedBeat?.spec;
     const prevScenery = chapters[chapters.length - 1]?.scenery;
     const scenery = pickNonRepeatingScenery(seedBeat?.scenery ?? sceneries[i % sceneries.length]!, prevScenery, sceneries);
     const loc = getSceneryLabel(scenery, lang);
@@ -2174,13 +2274,14 @@ function buildT4GauntletParams(
     if (losesLife) livesLost += 1;
     const grav = Number((1.6 + i * 2.4).toFixed(1));
     const dur = durations[i]!;
-    const name = seedBeat
-      ? lang === 'vi'
-        ? seedBeat.titleVi
-        : seedBeat.titleEn
-      : lang === 'vi'
-        ? `Màn ${i + 1}: ${loc}`
-        : `Stage ${i + 1}: ${loc}`;
+    const name =
+      seedBeat && !pickedBeat?.repeated
+        ? lang === 'vi'
+          ? seedBeat.titleVi
+          : seedBeat.titleEn
+        : lang === 'vi'
+          ? `Màn ${i + 1}: ${loc}`
+          : `Stage ${i + 1}: ${loc}`;
 
     levels.push({
       levelNumber: i + 1,
@@ -2196,8 +2297,12 @@ function buildT4GauntletParams(
       losesLife,
       nearMiss: !losesLife && i > 0,
       villainSabotage: i % 3 === 2 || isLast,
-      bgmMood: isLast ? 'karma' : i > count * 0.6 ? 'intense' : 'playful',
+      gagProp: seedSpec?.props[0]?.propId ?? seedBeat?.prop,
+      bgmMood: seedSpec?.bgmMood ?? (isLast ? 'karma' : i > count * 0.6 ? 'intense' : 'playful'),
       isBoss: isLast,
+      scenery,
+      stageAction: seedSpec?.stageAction,
+      beatSpec: seedSpec,
     });
 
     chapters.push({
@@ -2222,6 +2327,30 @@ function buildT4GauntletParams(
     },
     chapters,
   };
+}
+
+function mapActionToT5Solution(
+  action: BeatStageAction | undefined,
+  fallback: T5SolutionType,
+): T5SolutionType {
+  switch (action) {
+    case 'disguise_scan':
+      return 'disguise';
+    case 'operate_prop':
+      return 'button_accident';
+    case 'dodge_obstacle':
+      return fallback === 'squeeze_under' ? 'squeeze_under' : 'bounce_over';
+    case 'walk_to_prop':
+      return 'donut_bait';
+    case 'karma_backfire':
+      return 'ricochet';
+    case 'split_multiply':
+      return 'brik_smash';
+    case 'elevator_transit':
+      return 'parachute_drift';
+    default:
+      return fallback;
+  }
 }
 
 function buildT5HeistParams(
@@ -2263,46 +2392,56 @@ function buildT5HeistParams(
 
   for (let i = 0; i < count; i += 1) {
     const isLast = i === count - 1;
-    const seedBeat = selectBlueprintBeat(blueprint, i, count);
+    const pickedBeat = selectBlueprintBeatWithSpec(blueprint, i, count);
+    const seedBeat = pickedBeat?.seed ?? null;
+    const seedSpec = pickedBeat?.spec;
     const prevScenery = chapters[chapters.length - 1]?.scenery;
     const scenery = pickNonRepeatingScenery(seedBeat?.scenery ?? sceneries[i % sceneries.length]!, prevScenery, sceneries);
     const loc = getSceneryLabel(scenery, lang);
     const dur = durations[i]!;
-    const name = seedBeat
-      ? lang === 'vi'
-        ? seedBeat.titleVi
-        : seedBeat.titleEn
-      : lang === 'vi'
-        ? isLast
-          ? `Cấp ${i + 1}: Cửa Két Sắt Tối Mật`
-          : `Cấp ${i + 1}: Bảo Mật ${loc}`
-        : isLast
-          ? `Level ${i + 1}: Master Secret Vault`
-          : `Level ${i + 1}: ${loc} Defense`;
+    const name =
+      seedBeat && !pickedBeat?.repeated
+        ? lang === 'vi'
+          ? seedBeat.titleVi
+          : seedBeat.titleEn
+        : lang === 'vi'
+          ? isLast
+            ? `Cấp ${i + 1}: Cửa Két Sắt Tối Mật`
+            : `Cấp ${i + 1}: Bảo Mật ${loc}`
+          : isLast
+            ? `Level ${i + 1}: Master Secret Vault`
+            : `Level ${i + 1}: ${loc} Defense`;
+
+    const fallbackSol = solutions[i % solutions.length]!;
+    const solutionType = i < solutions.length ? fallbackSol : mapActionToT5Solution(seedSpec?.stageAction, fallbackSol);
 
     stages.push({
       stageNumber: i + 1,
       name,
       locationLabel: loc,
+      scenery,
       obstacleProp: isLast ? 'vault_door' : seedBeat?.prop ?? props[i % (props.length - 1)]!,
-      solutionType: solutions[i % solutions.length]!,
+      solutionType,
       setupCaption:
         lang === 'vi' ? `${villainName} khóa chặt lớp #${i + 1}!` : `${villainName} locks Stage #${i + 1}!`,
-      solutionCaption: seedBeat
-        ? lang === 'vi'
-          ? seedBeat.captionVi
-          : seedBeat.captionEn
-        : lang === 'vi'
-          ? `${heroName} vượt ải siêu mượt!`
-          : `${heroName} outsmarts the defense!`,
-      villainReaction: isLast ? 'panic' : i === 0 ? 'smug' : i > count * 0.5 ? 'panic' : 'angry',
+      solutionCaption:
+        seedBeat && !pickedBeat?.repeated
+          ? lang === 'vi'
+            ? seedBeat.captionVi
+            : seedBeat.captionEn
+          : lang === 'vi'
+            ? `${heroName} vượt ải siêu mượt!`
+            : `${heroName} outsmarts the defense!`,
+      villainReaction: isLast ? 'panic' : seedSpec?.actors.villainExpression ?? (i === 0 ? 'smug' : i > count * 0.5 ? 'panic' : 'angry'),
       durationSec: dur,
       accentColor: accents[i % accents.length]!,
       mapPos: {
         x: Number((0.14 + (i / Math.max(1, count - 1)) * 0.72).toFixed(2)),
         y: Number((0.68 - (i % 3) * 0.16).toFixed(2)),
       },
-      bgmMood: isLast ? 'karma' : i > count * 0.6 ? 'intense' : 'scheming',
+      bgmMood: seedSpec?.bgmMood ?? (isLast ? 'karma' : i > count * 0.6 ? 'intense' : 'scheming'),
+      stageAction: seedSpec?.stageAction,
+      beatSpec: seedSpec,
     });
 
     chapters.push({
@@ -2341,6 +2480,8 @@ function buildT6SizeParams(
   durationSec: number,
   lang: 'vi' | 'en',
   villainName: string,
+  sceneries: SceneryTheme[] = [],
+  blueprint: HarvestedStoryBlueprint | null = null,
 ): { params: T6Params; chapters: PromptDirectorChapterPreview[] } {
   const chapterDefs: Array<{
     titleVi: string;
@@ -2349,6 +2490,7 @@ function buildT6SizeParams(
     bottom: string;
     mood: BgmMood;
     scenery: SceneryTheme;
+    variant?: SceneryVariant;
     items: Array<{ nameVi: string; nameEn: string; log10: number; size: string; color: string; prop?: PropId; gag: T6GagType; isInf?: boolean }>;
   }> = [
     {
@@ -2371,6 +2513,7 @@ function buildT6SizeParams(
       bottom: '#0F172A',
       mood: 'playful',
       scenery: 'sunny_village',
+      variant: 'picnic_meadow',
       items: [
         { nameVi: 'Star-Donut Siêu Cay', nameEn: 'Spicy Star-Donut', log10: -1, size: '12 cm', color: '#FF6B35', prop: 'star_donut', gag: 'spicy_fire' },
         { nameVi: 'Bánh Sinh Nhật', nameEn: 'Birthday Cake', log10: -0.5, size: '35 cm', color: '#F472B6', prop: 'birthday_cake', gag: 'none' },
@@ -2437,15 +2580,18 @@ function buildT6SizeParams(
   const chapters: T6SizeChapter[] = [];
   const previews: PromptDirectorChapterPreview[] = [];
   let cursorSec = 0;
+  let globalItemIdx = 0;
+  const storyBeats = blueprint?.storyBeats ?? [];
 
   selectedChapters.forEach((ch, idx) => {
+    const chScenery = ch.scenery ?? sceneries[idx % Math.max(1, sceneries.length)] ?? 'deep_space_glass';
     const title = lang === 'vi' ? ch.titleVi : ch.titleEn;
     previews.push({
       index: idx + 1,
       timeSec: Math.round(cursorSec),
       timestamp: formatTimestamp(cursorSec),
       title,
-      scenery: ch.scenery,
+      scenery: chScenery,
     });
     chapters.push({
       chapterNumber: idx + 1,
@@ -2453,7 +2599,14 @@ function buildT6SizeParams(
       backgroundColorTop: ch.top,
       backgroundColorBottom: ch.bottom,
       bgmMood: ch.mood,
+      scenery: chScenery,
+      variant: ch.variant,
       items: ch.items.map((it) => {
+        const beatSpec =
+          storyBeats.length > 0
+            ? storyBeats[Math.min(storyBeats.length - 1, Math.floor((globalItemIdx / Math.max(1, totalItems)) * storyBeats.length))]
+            : undefined;
+        globalItemIdx += 1;
         cursorSec += perItemSec;
         return {
           name: lang === 'vi' ? it.nameVi : it.nameEn,
@@ -2461,9 +2614,13 @@ function buildT6SizeParams(
           displaySize: it.size,
           isInfinity: it.isInf,
           color: it.color,
-          propId: it.prop,
+          propId: it.prop ?? beatSpec?.props[0]?.propId,
           gag: it.gag,
           durationSec: Number(perItemSec.toFixed(2)),
+          scenery: chScenery,
+          variant: ch.variant,
+          stageAction: beatSpec?.stageAction,
+          beatSpec,
         };
       }),
     });
@@ -2479,19 +2636,80 @@ function buildT6SizeParams(
   };
 }
 
+function mapPropToWeapon(prop: PropId | undefined, fallback: WeaponId): WeaponId {
+  switch (prop) {
+    case 'knife':
+    case 'hammer':
+    case 'trap':
+    case 'bomb':
+    case 'missile':
+    case 'laser_beam':
+    case 'mini_sun':
+      return prop;
+    case 'vault_door':
+    case 'padlock':
+      return 'trap';
+    case 'earth_globe':
+      return 'mini_sun';
+    case 'security_camera':
+    case 'alarm_light':
+      return 'laser_beam';
+    default:
+      return fallback;
+  }
+}
+
+function mapSceneryToDramaEnv(scenery: SceneryTheme, beatText: string): { env: DramaEnvironment; variant: SceneryVariant } {
+  const lower = beatText.toLowerCase();
+  if (lower.includes('birthday') || lower.includes('cake') || lower.includes('party') || lower.includes('tiec') || lower.includes('sinh nhat')) {
+    return { env: 'birthday_room', variant: 'party_room' };
+  }
+  switch (scenery) {
+    case 'concrete_vault':
+    case 'laser_lab':
+    case 'gravity_chamber':
+    case 'furnace_boiler':
+      return { env: 'prison_cell', variant: 'prison_cell' };
+    case 'night_yard':
+      return { env: 'rainy_street', variant: 'rainy_suburb' };
+    case 'ocean_harbor':
+    case 'ancient_temple':
+      return { env: 'sunny_park', variant: 'picnic_meadow' };
+    case 'treasure_vault':
+      return { env: 'luxury_mansion', variant: 'cozy_living_room' };
+    default:
+      return { env: 'cozy_house', variant: 'cozy_living_room' };
+  }
+}
+
 function buildShortTemplateParams(
   templateId: 'T1_ShortsPhysicsNote' | 'T2_ShortsMultiplier' | 'T3_ShortsDrama3Part',
   topic: string,
   durationSec: number,
+  sceneries: SceneryTheme[],
   heroName: string,
   villainName: string,
   lang: 'vi' | 'en',
-): { params: Record<string, unknown>; chapters: PromptDirectorChapterPreview[] } {
+  rng: SeededRandom,
+  blueprint: HarvestedStoryBlueprint | null,
+  twist: SignatureTwistEngine,
+  format: VideoFormat = '9:16',
+): { params: Record<string, unknown>; chapters: PromptDirectorChapterPreview[]; partBadge: 'PART 1' | 'PART 2' | 'PART 3 (FINAL)' | null } {
+  const storyBeats = blueprint?.storyBeats ?? [];
+  const leadScenery = sceneries[0] ?? blueprint?.scenerySequence[0] ?? 'neon_cyber_city';
+
   if (templateId === 'T1_ShortsPhysicsNote') {
+    const foldedTopic = foldVietnamese(`${topic} ${blueprint?.ruleMechanic ?? ''}`);
+    const variant: T1Params['variant'] = /multiply|nhan|split|x2|x3/.test(foldedTopic)
+      ? 'multiply_on_hit'
+      : /gravity|trong luc|jump/.test(foldedTopic)
+        ? 'gravity_jump'
+        : 'grow_on_miss';
+    const isPolygon = /hex|oct|poly|da giac|vuong|square/.test(foldedTopic);
     const p: T1Params = {
-      variant: 'grow_on_miss',
-      cageShape: 'circle',
-      cageSides: 12,
+      variant,
+      cageShape: isPolygon ? 'polygon' : 'circle',
+      cageSides: isPolygon ? (rng.chance(0.5) ? 6 : 8) : 12,
       cageRotationSpeed: 0.85,
       cageRadiusRatio: 0.37,
       growthRatePercent: 11.5,
@@ -2504,102 +2722,253 @@ function buildShortTemplateParams(
       crackHitsThreshold: 18,
       counterLabel: lang === 'vi' ? 'NÉ ĐÒN' : 'DODGES',
       climaxTitle: lang === 'vi' ? 'VỠ LỒNG!' : 'CAGE SHATTERED!',
+      scenery: leadScenery,
     };
+
+    const chapters: PromptDirectorChapterPreview[] =
+      storyBeats.length >= 3
+        ? storyBeats.map((b, idx) => {
+            const t = Math.round((idx / Math.max(1, storyBeats.length)) * durationSec);
+            return {
+              index: idx + 1,
+              timeSec: t,
+              timestamp: formatTimestamp(t),
+              title: lang === 'vi' ? b.titleVi : b.titleEn,
+              scenery: b.scenery,
+            };
+          })
+        : [
+            { index: 1, timeSec: 0, timestamp: '0:00', title: topic, scenery: leadScenery },
+            {
+              index: 2,
+              timeSec: Math.round(durationSec * 0.5),
+              timestamp: formatTimestamp(durationSec * 0.5),
+              title: lang === 'vi' ? 'Tăng tốc tối đa' : 'Maximum Speed',
+              scenery: sceneries[1 % sceneries.length] ?? leadScenery,
+            },
+            {
+              index: 3,
+              timeSec: Math.round(durationSec * 0.85),
+              timestamp: formatTimestamp(durationSec * 0.85),
+              title: lang === 'vi' ? 'Vỡ lồng cao trào' : 'Cage Shatter Finale',
+              scenery: sceneries[2 % sceneries.length] ?? leadScenery,
+            },
+          ];
+
+    p.chapters = chapters.map((c) => ({ title: c.title, scenery: c.scenery }));
     return {
       params: p as unknown as Record<string, unknown>,
-      chapters: [
-        { index: 1, timeSec: 0, timestamp: '0:00', title: topic },
-        { index: 2, timeSec: Math.round(durationSec * 0.5), timestamp: formatTimestamp(durationSec * 0.5), title: lang === 'vi' ? 'Tăng tốc tối đa' : 'Maximum Speed' },
-        { index: 3, timeSec: Math.round(durationSec * 0.85), timestamp: formatTimestamp(durationSec * 0.85), title: lang === 'vi' ? 'Vỡ lồng cao trào' : 'Cage Shatter Finale' },
-      ],
+      chapters,
+      partBadge: null,
     };
   }
 
   if (templateId === 'T2_ShortsMultiplier') {
-    const weapons: WeaponId[] = ['knife', 'hammer', 'trap', 'bomb', 'missile', 'laser_beam', 'mini_sun'];
-    const tierDur = Math.max(2, Number((durationSec / weapons.length).toFixed(1)));
-    const tiers: T2EscalationTier[] = weapons.map((w, idx) => ({
-      name: `TIER ${idx + 1}: ${w.toUpperCase()}`,
-      weapon: w,
-      durationSec: tierDur,
-      targetCount: Math.pow(10, Math.min(6, idx + 1)),
-      villainExpression: idx > 3 ? 'panic' : 'evil',
-      heroExpression: 'happy',
-      bgmMood: idx > 4 ? 'intense' : 'scheming',
-    }));
+    const defaultWeapons: WeaponId[] = ['knife', 'hammer', 'trap', 'bomb', 'missile', 'laser_beam', 'mini_sun'];
+    const tierCount = storyBeats.length >= 4 ? storyBeats.length : defaultWeapons.length;
+    const tierDur = Math.max(2, Number((durationSec / tierCount).toFixed(2)));
+    const tiers: T2EscalationTier[] = [];
+    for (let idx = 0; idx < tierCount; idx += 1) {
+      const beatSpec = storyBeats[idx];
+      const fallbackWeapon = defaultWeapons[idx % defaultWeapons.length]!;
+      const weapon = mapPropToWeapon(beatSpec?.props[0]?.propId, fallbackWeapon);
+      const tierScenery = beatSpec?.scenery ?? sceneries[idx % Math.max(1, sceneries.length)] ?? 'concrete_vault';
+      tiers.push({
+        name: beatSpec
+          ? lang === 'vi'
+            ? beatSpec.titleVi
+            : beatSpec.titleEn
+          : `TIER ${idx + 1}: ${weapon.toUpperCase()}`,
+        weapon,
+        durationSec: tierDur,
+        targetCount: Math.pow(10, Math.min(6, idx + 1)),
+        villainExpression: beatSpec?.actors.villainExpression ?? (idx > 3 ? 'panic' : 'evil'),
+        heroExpression: beatSpec?.actors.heroExpression ?? 'happy',
+        bgmMood: beatSpec?.bgmMood ?? (idx > 4 ? 'intense' : 'scheming'),
+        popupText: beatSpec?.hudCue?.popupText,
+        scenery: tierScenery,
+        stageAction: beatSpec?.stageAction,
+        beatSpec,
+      });
+    }
+
+    const foldedMech = foldVietnamese(`${topic} ${blueprint?.ruleMechanic ?? ''}`);
+    const ruleMode: T2Params['ruleMode'] = /grow|size|bigger|lon hon|to hon/.test(foldedMech)
+      ? 'grow_size'
+      : 'multiply_count';
+    const rawRuleLabel = blueprint
+      ? (lang === 'vi' ? blueprint.hookVi : blueprint.hookEn)
+          .replace(/\bPIP\b/g, heroName.toUpperCase())
+          .replace(/\bVEX\b/g, villainName.toUpperCase())
+      : '';
     const p: T2Params = {
-      ruleMode: 'multiply_count',
-      ruleLabel: lang === 'vi' ? `MỖI ĐÒN = x2 ${heroName.toUpperCase()}` : `EVERY HIT = x2 ${heroName.toUpperCase()}`,
+      ruleMode,
+      ruleLabel:
+        rawRuleLabel.trim().length > 0
+          ? rawRuleLabel.slice(0, 42)
+          : lang === 'vi'
+            ? `MỖI ĐÒN = x2 ${heroName.toUpperCase()}`
+            : `EVERY HIT = x2 ${heroName.toUpperCase()}`,
       multiplierPerTier: 2,
       tiers,
       maxVisualBodies: 180,
       climaxCrushDurationSec: Math.min(4, durationSec * 0.15),
       counterLabel: heroName.toUpperCase(),
+      scenery: tiers[0]?.scenery ?? 'concrete_vault',
+      variant: 'brick_workshop',
     };
     return {
       params: p as unknown as Record<string, unknown>,
       chapters: tiers.map((t, idx) => {
-        const ts = Math.round(idx * tierDur);
-        return { index: idx + 1, timeSec: ts, timestamp: formatTimestamp(ts), title: t.name };
+        const ts = idx === 0 ? 0 : Math.round(idx * tierDur);
+        return {
+          index: idx + 1,
+          timeSec: ts,
+          timestamp: formatTimestamp(ts),
+          title: t.name,
+          scenery: t.scenery,
+        };
       }),
+      partBadge: null,
     };
   }
 
-  const envs: DramaEnvironment[] = ['cozy_house', 'rainy_street', 'sunny_park', 'luxury_mansion'];
-  const segDur = Math.max(4, Math.round(durationSec / 4));
-  const scenes: T3DramaScene[] = envs.map((env, idx) => {
-    const startSec = idx * segDur;
-    const endSec = idx === envs.length - 1 ? durationSec : (idx + 1) * segDur;
-    return {
-      id: `scene_${idx + 1}`,
-      environment: env,
-      weather: env === 'rainy_street' ? 'rain' : idx === 3 ? 'confetti' : 'clear',
-      startSec,
-      endSec,
-      beats: [
-        {
-          timeSec: startSec,
-          durationSec: Math.max(1, endSec - startSec),
-          caption:
-            lang === 'vi'
-              ? idx === 0
-                ? `${heroName} chia sẻ Star-Donut`
-                : idx === 1
-                  ? `${villainName} nổi cơn ghen tức!`
-                  : idx === 2
-                    ? `${heroName} đứng lên làm lại!`
-                    : `${heroName} thành công rực rỡ!`
-              : idx === 0
-                ? `${heroName} shares a Star-Donut`
-                : idx === 1
-                  ? `${villainName} gets jealous!`
-                  : idx === 2
-                    ? `${heroName} bounces back!`
-                    : `${heroName} wins big!`,
-          heroExpression: idx === 1 ? 'crying' : idx === 3 ? 'happy' : 'surprised',
-          villainExpression: idx === 3 ? 'panic' : idx === 1 ? 'evil' : 'smug',
-          heroTarget: { x: 0.34, y: 0.64 },
-          villainTarget: { x: 0.72, y: 0.58 },
-          bgmMood: idx === 3 ? 'karma' : idx === 1 ? 'intense' : 'playful',
-          sfx: idx === 1 ? 'heart_break' : idx === 3 ? 'victory_jingle' : 'pop',
-        },
-      ],
-    };
-  });
+  // T3_ShortsDrama3Part
+  const floorYRatio = format === '9:16' ? 0.64 : 0.76;
+  const r = format === '9:16' ? 54 : 62;
+  const arenaH = format === '9:16' ? 1920 : 1080;
+  const heroGroundY = Number((floorYRatio - r / arenaH).toFixed(3));
+  const villainGroundY = Number((floorYRatio - (r * 1.12) / arenaH).toFixed(3));
+
+  const foldedPrompt = foldVietnamese(topic);
+  const partMatch = /\b(?:part|phan)\s*(1|2|3)\b/.exec(foldedPrompt);
+  const partNumber: 1 | 2 | 3 =
+    blueprint?.sourceProvenance?.seriesPartGroup?.partNumber ??
+    (partMatch?.[1] === '2' ? 2 : partMatch?.[1] === '3' ? 3 : 1);
+  const partBadge: 'PART 1' | 'PART 2' | 'PART 3 (FINAL)' =
+    partNumber === 1 ? 'PART 1' : partNumber === 2 ? 'PART 2' : 'PART 3 (FINAL)';
+
+  let scenes: T3DramaScene[];
+  if (storyBeats.length >= 2) {
+    const totalRawDur = storyBeats.reduce((sum, b) => sum + Math.max(1, b.durationSec), 0);
+    let cursor = 0;
+    scenes = storyBeats.map((b, idx) => {
+      const isLast = idx === storyBeats.length - 1;
+      const segDur = isLast
+        ? Math.max(1, Number((durationSec - cursor).toFixed(2)))
+        : Math.max(1, Number(((Math.max(1, b.durationSec) / totalRawDur) * durationSec).toFixed(2)));
+      const startSec = Number(cursor.toFixed(2));
+      const endSec = isLast ? durationSec : Number((cursor + segDur).toFixed(2));
+      cursor = endSec;
+
+      const envInfo = mapSceneryToDramaEnv(b.scenery, `${b.titleEn} ${b.props.map((pr) => pr.propId).join(' ')}`);
+      const cameraFocus: T3DramaBeat['cameraFocus'] =
+        b.camera === 'closeup_reaction'
+          ? 'hero'
+          : b.camera === 'pip_villain_cam'
+            ? 'villain'
+            : 'center';
+
+      return {
+        id: `scene_${idx + 1}`,
+        environment: envInfo.env,
+        weather: b.weather,
+        startSec,
+        endSec,
+        scenery: b.scenery,
+        variant: envInfo.variant,
+        beats: [
+          {
+            timeSec: startSec,
+            durationSec: Math.max(1, Number((endSec - startSec).toFixed(2))),
+            caption: lang === 'vi' ? b.titleVi : b.titleEn,
+            heroTarget: { x: b.actors.heroEnd.x, y: heroGroundY },
+            villainTarget: { x: b.actors.villainEnd.x, y: villainGroundY },
+            heroExpression: b.actors.heroExpression,
+            villainExpression: b.actors.villainExpression,
+            cameraZoom: b.camera === 'closeup_reaction' ? 1.14 : b.camera === 'wide_establishing' ? 0.96 : 1.04,
+            cameraFocus,
+            sfx: b.sfxCue,
+            bgmMood: b.bgmMood,
+            props: b.props.map((pr) => ({ propId: pr.propId, pos: pr.pos, scale: 1 })),
+            stageAction: b.stageAction,
+            beatSpec: b,
+            variant: envInfo.variant,
+          },
+        ],
+      };
+    });
+  } else {
+    const envs: DramaEnvironment[] = ['cozy_house', 'rainy_street', 'sunny_park', 'luxury_mansion'];
+    const segDur = Math.max(4, Math.round(durationSec / 4));
+    scenes = envs.map((env, idx) => {
+      const startSec = idx * segDur;
+      const endSec = idx === envs.length - 1 ? durationSec : (idx + 1) * segDur;
+      const mappedScenery = sceneries[idx % Math.max(1, sceneries.length)] ?? 'sunny_village';
+      return {
+        id: `scene_${idx + 1}`,
+        environment: env,
+        weather: env === 'rainy_street' ? 'rain' : idx === 3 ? 'confetti' : 'clear',
+        startSec,
+        endSec,
+        scenery: mappedScenery,
+        beats: [
+          {
+            timeSec: startSec,
+            durationSec: Math.max(1, endSec - startSec),
+            caption:
+              lang === 'vi'
+                ? idx === 0
+                  ? `${heroName} chia sẻ Star-Donut`
+                  : idx === 1
+                    ? `${villainName} nổi cơn ghen tức!`
+                    : idx === 2
+                      ? `${heroName} đứng lên làm lại!`
+                      : `${heroName} thành công rực rỡ!`
+                : idx === 0
+                  ? `${heroName} shares a Star-Donut`
+                  : idx === 1
+                    ? `${villainName} gets jealous!`
+                    : idx === 2
+                      ? `${heroName} bounces back!`
+                      : `${heroName} wins big!`,
+            heroExpression: idx === 1 ? 'crying' : idx === 3 ? 'happy' : 'surprised',
+            villainExpression: idx === 3 ? 'panic' : idx === 1 ? 'evil' : 'smug',
+            heroTarget: { x: 0.34, y: heroGroundY },
+            villainTarget: { x: 0.72, y: villainGroundY },
+            cameraFocus: idx === 1 ? 'villain' : idx === 3 ? 'hero' : 'center',
+            stageAction: idx === 0 ? 'enter_left' : idx === 1 ? 'operate_prop' : idx === 2 ? 'walk_to_prop' : 'twist_reveal',
+            bgmMood: idx === 3 ? 'karma' : idx === 1 ? 'intense' : 'playful',
+            sfx: idx === 1 ? 'heart_break' : idx === 3 ? 'victory_jingle' : 'pop',
+          },
+        ],
+      };
+    });
+  }
+
+  const cliffhanger =
+    blueprint && ((lang === 'vi' ? blueprint.ctaPromptVi : blueprint.ctaPromptEn)?.trim().length ?? 0) > 0
+      ? (lang === 'vi' ? blueprint.ctaPromptVi : blueprint.ctaPromptEn)!
+      : lang === 'vi'
+        ? twist.endingCardVi(heroName, villainName)
+        : twist.endingCardEn(heroName, villainName);
+
   const p: T3Params = {
-    partNumber: 1,
+    partNumber,
     seriesTitle: topic.toUpperCase().slice(0, 32),
-    cliffhangerText: lang === 'vi' ? 'PHẦN 2 NGÀY MAI — ĐĂNG KÝ NGAY!' : 'PART 2 TOMORROW — SUBSCRIBE!',
+    cliffhangerText: cliffhanger,
     scenes,
   };
   return {
     params: p as unknown as Record<string, unknown>,
     chapters: scenes.map((s, idx) => ({
       index: idx + 1,
-      timeSec: s.startSec,
+      timeSec: Math.round(s.startSec),
       timestamp: formatTimestamp(s.startSec),
       title: s.beats[0]?.caption ?? `Scene ${idx + 1}`,
+      scenery: s.scenery,
     })),
+    partBadge,
   };
 }
 
@@ -2679,13 +3048,38 @@ export function compileLongFormPromptWithSummary(req: DirectorCompileRequest): P
   const fps: 30 | 60 = req.fps === 30 ? 30 : 60;
   const lang: 'vi' | 'en' = req.language ?? detectLanguageFromPrompt(effectivePrompt);
 
-  const matchedBlueprint = matchHarvestedBlueprint(effectivePrompt);
-  const templateId: TemplateId =
-    req.templateId && req.templateId !== 'auto'
-      ? req.templateId
-      : matchedBlueprint
-        ? matchedBlueprint.templateId
-        : detectTemplateFromPrompt(effectivePrompt);
+  let matchedBlueprint: HarvestedStoryBlueprint | null = null;
+  let templateId: TemplateId;
+
+  if (req.blueprintId) {
+    matchedBlueprint = matchHarvestedBlueprint(effectivePrompt, undefined, undefined, req.blueprintId);
+    templateId =
+      req.templateId && req.templateId !== 'auto'
+        ? req.templateId
+        : matchedBlueprint
+          ? matchedBlueprint.templateId
+          : detectTemplateFromPrompt(effectivePrompt);
+  } else if (req.templateId && req.templateId !== 'auto') {
+    templateId = req.templateId;
+    matchedBlueprint =
+      matchHarvestedBlueprint(effectivePrompt, format, templateId) ??
+      matchHarvestedBlueprint(effectivePrompt, undefined, templateId);
+    if (matchedBlueprint && matchedBlueprint.templateId !== templateId) {
+      matchedBlueprint = matchHarvestedBlueprint(effectivePrompt, undefined, templateId);
+    }
+  } else {
+    const detected = detectTemplateWithConfidence(effectivePrompt);
+    if (detected.score >= 4) {
+      templateId = detected.templateId;
+      matchedBlueprint = matchHarvestedBlueprint(effectivePrompt, format, templateId);
+      if (!matchedBlueprint || matchedBlueprint.templateId !== templateId) {
+        matchedBlueprint = matchHarvestedBlueprint(effectivePrompt, undefined, templateId);
+      }
+    } else {
+      matchedBlueprint = matchHarvestedBlueprint(effectivePrompt, format);
+      templateId = matchedBlueprint ? matchedBlueprint.templateId : detected.templateId;
+    }
+  }
 
   const rangeKey = req.durationRange
     ? `${req.durationRange.minSec}-${req.durationRange.maxSec}`
@@ -2693,7 +3087,7 @@ export function compileLongFormPromptWithSummary(req: DirectorCompileRequest): P
   const derivedSeed =
     typeof req.seed === 'number' && Number.isFinite(req.seed)
       ? Math.round(req.seed)
-      : (hashSeed(202607, `${effectivePrompt}|${rangeKey}|${format}|${fps}|${templateId}`) % 900000) + 1000;
+      : (hashSeed(202607, `${effectivePrompt}|${rangeKey}|${format}|${fps}|${templateId}|${matchedBlueprint?.id ?? ''}`) % 900000) + 1000;
   const rng = createSeededRandom(derivedSeed);
 
   const explicit = extractExplicitSegmentCount(effectivePrompt);
@@ -2743,6 +3137,7 @@ export function compileLongFormPromptWithSummary(req: DirectorCompileRequest): P
   const villainName = cast.villain.name;
   const topic = extractShortPromptTopic(effectivePrompt, lang);
 
+  const promptExplicitSceneries = extractExplicitPromptSceneries(effectivePrompt);
   const extractedSceneries = extractSceneriesFromPrompt(
     effectivePrompt,
     segmentCount,
@@ -2752,13 +3147,20 @@ export function compileLongFormPromptWithSummary(req: DirectorCompileRequest): P
   );
   const sceneries: SceneryTheme[] = [];
   if (matchedBlueprint && (!req.sceneryPreference || req.sceneryPreference === 'auto')) {
+    const mergedOrder: SceneryTheme[] = [];
+    for (const s of promptExplicitSceneries) {
+      if (!mergedOrder.includes(s)) mergedOrder.push(s);
+    }
+    for (const s of matchedBlueprint.scenerySequence) {
+      if (!mergedOrder.includes(s)) mergedOrder.push(s);
+    }
+    for (const s of extractedSceneries) {
+      if (!mergedOrder.includes(s)) mergedOrder.push(s);
+    }
     for (let idx = 0; idx < segmentCount; idx += 1) {
       const prev = sceneries[idx - 1];
-      const base =
-        idx < matchedBlueprint.scenerySequence.length
-          ? matchedBlueprint.scenerySequence[idx]!
-          : extractedSceneries[idx % extractedSceneries.length]!;
-      sceneries.push(pickNonRepeatingScenery(base, prev, extractedSceneries));
+      const base = mergedOrder[idx % mergedOrder.length]!;
+      sceneries.push(pickNonRepeatingScenery(base, prev, mergedOrder));
     }
   } else {
     sceneries.push(...extractedSceneries);
@@ -2766,6 +3168,8 @@ export function compileLongFormPromptWithSummary(req: DirectorCompileRequest): P
 
   let params: Record<string, unknown>;
   let chapters: PromptDirectorChapterPreview[];
+  let partBadge: 'PART 1' | 'PART 2' | 'PART 3 (FINAL)' | null =
+    templateId === 'T3_ShortsDrama3Part' ? 'PART 1' : null;
 
   switch (templateId) {
     case 'T9_LongStoryAdventureMovie': {
@@ -2780,6 +3184,7 @@ export function compileLongFormPromptWithSummary(req: DirectorCompileRequest): P
         rng,
         matchedBlueprint,
         twist,
+        format,
       );
       params = built.params as unknown as Record<string, unknown>;
       chapters = built.chapters;
@@ -2863,15 +3268,28 @@ export function compileLongFormPromptWithSummary(req: DirectorCompileRequest): P
       break;
     }
     case 'T6_LongSizeComparison': {
-      const built = buildT6SizeParams(durationSec, lang, villainName);
+      const built = buildT6SizeParams(durationSec, lang, villainName, sceneries, matchedBlueprint);
       params = built.params as unknown as Record<string, unknown>;
       chapters = built.chapters;
       break;
     }
     default: {
-      const built = buildShortTemplateParams(templateId, topic, durationSec, heroName, villainName, lang);
+      const built = buildShortTemplateParams(
+        templateId,
+        topic,
+        durationSec,
+        sceneries,
+        heroName,
+        villainName,
+        lang,
+        rng,
+        matchedBlueprint,
+        twist,
+        format,
+      );
       params = built.params;
       chapters = built.chapters;
+      partBadge = built.partBadge;
       break;
     }
   }
@@ -2880,12 +3298,23 @@ export function compileLongFormPromptWithSummary(req: DirectorCompileRequest): P
   const slugBase = sanitizeSlug(`dir_${templateId.slice(0, 3).toLowerCase()}_${foldedTopic}`, 'director_episode');
   const title = `${topic} — ${heroName} vs ${villainName}`;
 
-  const rawHook = matchedBlueprint
-    ? lang === 'vi'
-      ? matchedBlueprint.hookVi.replace(/\bPIP\b/g, heroName.toUpperCase()).replace(/\bVEX\b/g, villainName.toUpperCase())
-      : matchedBlueprint.hookEn.replace(/\bPIP\b/g, heroName.toUpperCase()).replace(/\bVEX\b/g, villainName.toUpperCase())
-    : buildHookText(templateId, heroName, villainName, totalDoorsLabel, lang);
-  const hookText = rawHook.length <= 40 ? rawHook : rawHook.slice(0, 39).trim();
+  const rawHookFromBp = matchedBlueprint
+    ? recoverTruncatedBlueprintHook(
+        (lang === 'vi' ? matchedBlueprint.hookVi : matchedBlueprint.hookEn)
+          .replace(/\bPIP\b/g, heroName.toUpperCase())
+          .replace(/\bVEX\b/g, villainName.toUpperCase()),
+        lang === 'vi' ? matchedBlueprint.titleVi : matchedBlueprint.titleEn,
+        heroName,
+        villainName,
+      )
+    : '';
+  const rawHook =
+    matchedBlueprint?.archetype === 'S1_Drama3Part'
+      ? rawHookFromBp
+      : rawHookFromBp.trim().length > 0
+        ? rawHookFromBp
+        : buildHookText(templateId, heroName, villainName, totalDoorsLabel, lang);
+  const hookText = truncateHookAtWordBoundary(rawHook, 56);
   const ctaText =
     lang === 'vi'
       ? 'BÌNH LUẬN Ý TƯỞNG TẬP TIẾP THEO & ĐĂNG KÝ KÊNH!'
@@ -2921,6 +3350,11 @@ export function compileLongFormPromptWithSummary(req: DirectorCompileRequest): P
   const uniqueSceneries: SceneryTheme[] = [];
   for (const s of sceneries) {
     if (!uniqueSceneries.includes(s)) uniqueSceneries.push(s);
+  }
+  for (const ch of chapters) {
+    if (ch.scenery && !uniqueSceneries.includes(ch.scenery)) {
+      uniqueSceneries.push(ch.scenery);
+    }
   }
 
   const titleSuggestions =
@@ -2977,7 +3411,7 @@ export function compileLongFormPromptWithSummary(req: DirectorCompileRequest): P
     seed: derivedSeed,
     hookText,
     ctaText,
-    partBadge: templateId === 'T3_ShortsDrama3Part' ? 'PART 1' : null,
+    partBadge,
     characters: cast,
     audio: {
       masterVolume: 0.92,
@@ -3024,4 +3458,147 @@ export function compileLongFormPromptWithSummary(req: DirectorCompileRequest): P
 
 export function compileLongFormPrompt(req: DirectorCompileRequest): EpisodeConfig {
   return compileLongFormPromptWithSummary(req).config;
+}
+
+export function compileStoryPair(req: LongFormDirectorRequest): CompiledStoryPairResult {
+  const rawPrompt = sanitizeOriginalIpText((req.prompt ?? '').trim());
+  const effectivePrompt =
+    rawPrompt.length > 0
+      ? rawPrompt
+      : 'Pip embarks on an epic multi-world adventure against Vex';
+  const lang: 'vi' | 'en' = req.language ?? detectLanguageFromPrompt(effectivePrompt);
+  const fps: 30 | 60 = req.fps === 30 ? 30 : 60;
+
+  let longBp: CrawledStoryBlueprint | undefined;
+  let shortBp: CrawledStoryBlueprint | undefined;
+
+  if (req.blueprintId) {
+    const requested = getBlueprintById(req.blueprintId);
+    if (requested?.format === '16:9') {
+      longBp = requested;
+      shortBp = pickCompanionShortBlueprint(longBp.id, effectivePrompt);
+    } else if (requested?.format === '9:16') {
+      shortBp = requested;
+      const pairMatch = LONG_SHORTS_PAIRS.find(
+        (p) => p.shortBlueprintIds.includes(requested.id) || requested.companionIds.includes(p.longBlueprintId),
+      );
+      longBp =
+        (pairMatch ? getBlueprintById(pairMatch.longBlueprintId) : undefined) ??
+        LONG_FORM_STORY_BLUEPRINTS.find((b) => requested.companionIds.includes(b.id)) ??
+        findMatchingBlueprints(effectivePrompt, '16:9')[0];
+    }
+  }
+
+  if (!longBp) {
+    const detected = detectTemplateWithConfidence(effectivePrompt);
+    const targetLongTpl =
+      req.templateId && req.templateId !== 'auto'
+        ? req.templateId
+        : detected.score >= 4
+          ? detected.templateId
+          : undefined;
+    const rankedLong = findMatchingBlueprints(effectivePrompt, '16:9', targetLongTpl);
+    longBp =
+      (targetLongTpl ? rankedLong.find((b) => b.recommendedTemplate === targetLongTpl) : undefined) ??
+      rankedLong[0] ??
+      LONG_FORM_STORY_BLUEPRINTS[0]!;
+  }
+
+  if (!shortBp) {
+    shortBp =
+      pickCompanionShortBlueprint(longBp.id, effectivePrompt) ??
+      findMatchingBlueprints(effectivePrompt, '9:16')[0] ??
+      SHORTS_STORY_BLUEPRINTS[0]!;
+  }
+
+  const baseSeed =
+    typeof req.seed === 'number' && Number.isFinite(req.seed)
+      ? Math.round(req.seed)
+      : (hashSeed(202610, `${effectivePrompt}|${longBp.id}|${shortBp.id}|${fps}`) % 900000) + 1000;
+  const sharedStoryId = `pair_${sanitizeSlug(longBp.id.replace(/^bp_long_/, ''), 'story').slice(0, 28)}_${baseSeed}`;
+
+  const longForm = compileLongFormPromptWithSummary({
+    ...req,
+    prompt: effectivePrompt,
+    format: '16:9',
+    fps,
+    language: lang,
+    seed: baseSeed,
+    blueprintId: longBp.id,
+    durationRange: req.durationRange ?? (req.durationSec ? undefined : { minSec: 150, maxSec: 238 }),
+  });
+
+  const pairSpec =
+    LONG_SHORTS_PAIRS.find((p) => p.longBlueprintId === longBp.id && p.shortBlueprintIds.includes(shortBp.id)) ??
+    LONG_SHORTS_PAIRS.find((p) => p.longBlueprintId === longBp.id);
+  const bridge = pairSpec ? (lang === 'vi' ? pairSpec.hookBridgeVi : pairSpec.hookBridgeEn) : '';
+  const shortsPrompt = bridge ? `${effectivePrompt} — ${bridge}` : effectivePrompt;
+
+  const shorts = compileLongFormPromptWithSummary({
+    ...req,
+    prompt: shortsPrompt,
+    format: '9:16',
+    fps,
+    language: lang,
+    seed: baseSeed + 1,
+    blueprintId: shortBp.id,
+    templateId: shortBp.recommendedTemplate,
+    durationSec: undefined,
+    durationRange: { minSec: 26, maxSec: 56 },
+    characters: {
+      hero: longForm.config.characters.hero,
+      villain: longForm.config.characters.villain,
+    },
+  });
+
+  longForm.config.youtubeMeta = {
+    ...(longForm.config.youtubeMeta ?? {}),
+    relatedVideoTitle: shorts.config.title,
+  };
+  shorts.config.youtubeMeta = {
+    ...(shorts.config.youtubeMeta ?? {}),
+    relatedVideoTitle: longForm.config.title,
+  };
+
+  const longChs = longForm.summary.chapters;
+  const shortChs = shorts.summary.chapters;
+  const mapCount = Math.max(1, shortChs.length);
+  const beatMap: StoryPairBeatMapEntry[] = [];
+
+  for (let i = 0; i < mapCount; i += 1) {
+    const sCh = shortChs[i];
+    const sStart = sCh ? sCh.timeSec : Math.round((i / mapCount) * shorts.config.durationSec);
+    const nextS = shortChs[i + 1]?.timeSec ?? shorts.config.durationSec;
+    const sEnd = Math.max(sStart + 1, nextS);
+
+    const lIdx = Math.min(longChs.length - 1, Math.floor((i / mapCount) * longChs.length));
+    const nextLIdx = Math.min(longChs.length, Math.floor(((i + 1) / mapCount) * longChs.length));
+    const lStart = longChs[lIdx]?.timeSec ?? Math.round((i / mapCount) * longForm.config.durationSec);
+    const lEndRaw =
+      nextLIdx < longChs.length && nextLIdx > lIdx
+        ? longChs[nextLIdx]!.timeSec
+        : i === mapCount - 1
+          ? longForm.config.durationSec
+          : longChs[Math.min(longChs.length - 1, lIdx + 1)]?.timeSec ?? longForm.config.durationSec;
+    const lEnd = Math.max(lStart + 1, lEndRaw);
+
+    const shortBeat = shortBp.beats[Math.min(shortBp.beats.length - 1, i)];
+    beatMap.push({
+      beatId: `${sharedStoryId}_beat_${i + 1}`,
+      title: sCh?.title ?? (lang === 'vi' ? shortBeat?.titleVi : shortBeat?.titleEn) ?? `Beat ${i + 1}`,
+      phase: shortBeat?.phase ?? (i === 0 ? 'hook' : i === mapCount - 1 ? 'karma_payoff' : 'escalation'),
+      scenery: sCh?.scenery ?? shortBeat?.scenery ?? longChs[lIdx]?.scenery ?? longForm.summary.sceneries[0] ?? 'sunny_village',
+      longTimeRangeSec: [lStart, lEnd],
+      shortsTimeRangeSec: [sStart, sEnd],
+    });
+  }
+
+  return {
+    sharedStoryId,
+    blueprintId: longBp.id,
+    shortsBlueprintId: shortBp.id,
+    longForm,
+    shorts,
+    beatMap,
+  };
 }

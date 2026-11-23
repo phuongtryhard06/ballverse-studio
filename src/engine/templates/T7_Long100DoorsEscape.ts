@@ -6,6 +6,7 @@ import {
   renderSplitScreen,
 } from '../CameraAndHUD';
 import { CharacterRig } from '../CharacterRig';
+import type { BeatStageAction, StoryBeatSpec } from '../data/seedpitBlueprints';
 import { DEFAULT_DESIGN_TOKENS, getSafeZonesForFormat, rectToPixels } from '../designTokens';
 import { buildCanvasFont, DISPLAY_FONT_FAMILY } from '../fonts';
 import { JuiceSystem, arcJumpVec2, evaluateEasing } from '../PhysicsJuice';
@@ -14,9 +15,12 @@ import {
   drawContactShadow,
   drawHazardStripe,
   drawSceneryBackground,
+  drawSceneryForeground,
   drawSceneTransition,
   drawWeatherOverlay,
+  isIndustrialScenery,
   SCENERY_THEMES,
+  SCENERY_VARIANTS,
 } from '../SceneryEngine';
 import type {
   AudioEvent,
@@ -30,6 +34,7 @@ import type {
   PropId,
   RenderOptions,
   SceneryTheme,
+  SceneryVariant,
   SeededRandom,
   SfxId,
   SimulationEngine,
@@ -48,6 +53,7 @@ import {
 } from '../utils/draw';
 import { buildEpisodeMetadata } from '../validation';
 import { drawEmoteBubble, drawProp } from '../VectorProps';
+import { computeCameraBleedPx } from './beatChoreography';
 
 type T7TrapType = T7DoorRoom['trapType'];
 
@@ -55,6 +61,9 @@ interface NormalizedRoom {
   roomNumber: number;
   title: string;
   scenery: SceneryTheme;
+  variant?: SceneryVariant;
+  stageAction?: BeatStageAction;
+  beatSpec?: StoryBeatSpec;
   trapType: T7TrapType;
   solutionHint: string;
   heroExpression: ExpressionState;
@@ -235,6 +244,10 @@ function isSceneryTheme(val: unknown): val is SceneryTheme {
   return typeof val === 'string' && (SCENERY_THEMES as readonly string[]).includes(val);
 }
 
+function isSceneryVariant(val: unknown): val is SceneryVariant {
+  return typeof val === 'string' && (SCENERY_VARIANTS as readonly string[]).includes(val);
+}
+
 function isTrapType(val: unknown): val is T7TrapType {
   return typeof val === 'string' && (VALID_TRAPS as readonly string[]).includes(val);
 }
@@ -279,6 +292,9 @@ function normalizeT7Params(config: EpisodeConfig): NormalizedT7 {
             : defaultNum,
         title: typeof r.title === 'string' && r.title.trim().length > 0 ? r.title.trim() : def.title,
         scenery: isSceneryTheme(r.scenery) ? r.scenery : def.scenery,
+        variant: isSceneryVariant(r.variant) ? r.variant : undefined,
+        stageAction: typeof r.stageAction === 'string' ? (r.stageAction as BeatStageAction) : undefined,
+        beatSpec: (typeof r.beatSpec === 'object' && r.beatSpec !== null ? r.beatSpec : undefined) as StoryBeatSpec | undefined,
         trapType: isTrapType(r.trapType) ? r.trapType : def.trapType,
         solutionHint:
           typeof r.solutionHint === 'string' && r.solutionHint.trim().length > 0
@@ -358,6 +374,7 @@ export class T7Long100DoorsEscapeEngine implements SimulationEngine {
   private lastRoomIdx = -1;
   private lastBeatKey = '';
   private heroPos: Vec2 = { x: 260, y: 760 };
+  private villainPos: Vec2 = { x: 1400, y: 760 };
   private heroRotation = 0;
   private heroHiddenInCrate = false;
 
@@ -403,6 +420,7 @@ export class T7Long100DoorsEscapeEngine implements SimulationEngine {
     this.lastRoomIdx = -1;
     this.lastBeatKey = '';
     this.heroPos = { x: this.arenaW * 0.16, y: this.getFloorY() - this.getHeroRadius() };
+    this.villainPos = { x: this.arenaW * 0.78, y: this.getFloorY() - this.getHeroRadius() * 1.15 };
     this.heroRotation = 0;
     this.heroHiddenInCrate = false;
 
@@ -572,9 +590,22 @@ export class T7Long100DoorsEscapeEngine implements SimulationEngine {
 
     if (slice.phase === 'room') {
       this.updateRoomMotion(slice, floorY, ceilingY, radius, timeSec, stepDt);
+      const vRecoil = slice.beat === 'clear' ? clamp((slice.localT - 0.72) / 0.13, 0, 1) * 48 : 0;
+      this.villainPos = {
+        x: clamp(this.arenaW * 0.78 + vRecoil, this.arenaW * 0.68, this.arenaW * 0.9),
+        y: floorY - radius * 1.15,
+      };
+      this.camera.targetX = clamp((this.heroPos.x - this.arenaW * 0.5) * 0.22, -this.arenaW * 0.12, this.arenaW * 0.12);
     } else if (slice.phase === 'finale') {
-      const hop = Math.abs(Math.sin(timeSec * 6.5)) * 42;
-      this.heroPos = { x: this.arenaW * 0.28, y: floorY - radius - hop };
+      const finU = evaluateEasing('easeInOutCubic', clamp(slice.localT * 1.35, 0, 1));
+      const hx = lerp(this.arenaW * 0.18, this.arenaW * 0.34, finU);
+      this.heroPos = { x: hx, y: floorY - radius };
+      this.heroRotation = (hx - this.arenaW * 0.18) / Math.max(12, radius);
+      this.villainPos = {
+        x: lerp(this.arenaW * 0.72, this.arenaW * 0.84, finU),
+        y: floorY - radius * 1.15,
+      };
+      this.camera.targetX = 0;
       if (this.frameIndex % Math.max(8, Math.round(this.config.fps * 0.45)) === 0) {
         this.juice.emitBurst('confetti', this.arenaW * this.rng.range(0.2, 0.8), this.arenaH * 0.28, 12, '#FFD166', 90, 320, 10);
       }
@@ -582,6 +613,8 @@ export class T7Long100DoorsEscapeEngine implements SimulationEngine {
       // Tower cutaway intro
       const climbY = lerp(this.arenaH * 0.78, this.arenaH * 0.28, evaluateEasing('easeInOutCubic', slice.localT));
       this.heroPos = { x: this.arenaW * 0.5, y: climbY };
+      this.villainPos = { x: this.arenaW * 0.76, y: floorY - radius * 1.15 };
+      this.camera.targetX = 0;
     }
 
     const lookTarget: Vec2 =
@@ -592,7 +625,7 @@ export class T7Long100DoorsEscapeEngine implements SimulationEngine {
     this.heroRig.update(stepDt, this.heroPos, radius, { lookAt: lookTarget });
     this.villainRig.update(
       stepDt,
-      { x: this.arenaW * 0.75, y: floorY - radius * 1.1 },
+      this.villainPos,
       radius * 1.15,
       { lookAt: this.heroPos },
     );
@@ -710,16 +743,16 @@ export class T7Long100DoorsEscapeEngine implements SimulationEngine {
         break;
       }
       case 'crusher': {
-        // Stop-and-go sprint timing between hydraulic pistons
+        // Stop-and-go sprint timing between hydraulic pistons (grounded rolling, zero Math.sin hop!)
         const stepProgress =
           dodgeT < 0.32
-            ? (dodgeT / 0.32) * 0.35
+            ? evaluateEasing('easeInOutCubic', dodgeT / 0.32) * 0.36
             : dodgeT < 0.48
-              ? 0.35
-              : 0.35 + ((dodgeT - 0.48) / 0.52) * 0.65;
+              ? 0.36
+              : 0.36 + evaluateEasing('easeInOutCubic', (dodgeT - 0.48) / 0.52) * 0.64;
         const x = lerp(startX, endX, clamp(stepProgress, 0, 1));
-        const hop = Math.abs(Math.sin(dodgeT * Math.PI * 4)) * 40;
-        this.heroPos = { x, y: floorY - radius - hop };
+        this.heroPos = { x, y: floorY - radius };
+        this.heroRotation = (x - startX) / Math.max(12, radius);
         if (Math.sin(timeSec * 5.2) > 0.96 && slice.beat === 'dodge') {
           this.juice.addShake(0.18);
           this.juice.emitBurst('smoke_cloud', this.arenaW * 0.5, floorY - 8, 6, '#CBD5E1', 60, 180, 14);
@@ -769,18 +802,25 @@ export class T7Long100DoorsEscapeEngine implements SimulationEngine {
         break;
       }
       case 'motion_sensor': {
-        // Sneaks slowly disguised inside a wooden crate whenever radar sweeps nearby
-        const x = lerp(startX, endX, evaluateEasing('easeInOutCubic', dodgeT));
-        const bob = Math.abs(Math.sin(dodgeT * Math.PI * 8)) * 12;
-        this.heroPos = { x, y: floorY - radius - bob };
-        this.heroHiddenInCrate = slice.beat === 'dodge' && dodgeT > 0.1 && dodgeT < 0.86;
+        // True crate stealth: creep -> freeze motionless inside crate as radar sweeps -> creep to exit
+        const midHoldX = lerp(startX, endX, 0.46);
+        let x = startX;
+        if (dodgeT < 0.3) {
+          x = lerp(startX, midHoldX, evaluateEasing('easeInOutCubic', dodgeT / 0.3));
+        } else if (dodgeT < 0.62) {
+          x = midHoldX;
+        } else {
+          x = lerp(midHoldX, endX, evaluateEasing('easeInOutCubic', (dodgeT - 0.62) / 0.38));
+        }
+        this.heroPos = { x, y: floorY - radius };
+        this.heroRotation = (x - startX) / Math.max(12, radius);
+        this.heroHiddenInCrate = slice.beat === 'dodge' && dodgeT > 0.14 && dodgeT < 0.88;
         break;
       }
       case 'giant_boulder': {
         const x = lerp(startX + 80, endX, evaluateEasing('easeInOutCubic', dodgeT));
-        const runBob = Math.abs(Math.sin(timeSec * 16)) * 22;
-        this.heroPos = { x, y: floorY - radius - runBob };
-        this.heroRotation = timeSec * 10;
+        this.heroPos = { x, y: floorY - radius };
+        this.heroRotation = (x - startX) / Math.max(12, radius);
         if (slice.beat === 'dodge' && this.frameIndex % 6 === 0) {
           this.juice.addShake(0.12);
         }
@@ -788,9 +828,13 @@ export class T7Long100DoorsEscapeEngine implements SimulationEngine {
       }
       case 'vault_lock': {
         const approach = clamp(dodgeT * 1.4, 0, 1);
-        const x = lerp(startX, this.arenaW * 0.52, evaluateEasing('easeOutBack', approach));
-        const hop = slice.beat === 'clear' ? Math.abs(Math.sin(timeSec * 10)) * 38 : 0;
-        this.heroPos = { x: slice.beat === 'clear' ? lerp(this.arenaW * 0.52, endX, clamp((slice.localT - 0.72) / 0.15, 0, 1)) : x, y: floorY - radius - hop };
+        const dialX = lerp(startX, this.arenaW * 0.52, evaluateEasing('easeOutBack', approach));
+        const x =
+          slice.beat === 'clear'
+            ? lerp(this.arenaW * 0.52, endX, evaluateEasing('easeInOutCubic', clamp((slice.localT - 0.72) / 0.13, 0, 1)))
+            : dialX;
+        this.heroPos = { x, y: floorY - radius };
+        this.heroRotation = (x - startX) / Math.max(12, radius);
         break;
       }
     }
@@ -1165,10 +1209,9 @@ export class T7Long100DoorsEscapeEngine implements SimulationEngine {
       });
 
       if (isCurrent) {
-        const bounce = Math.abs(Math.sin(timeSec * 8)) * 8;
         this.heroRig.render(ctx, {
           x: cx + cellW * 0.42,
-          y: cy + cellH * 0.68 - bounce,
+          y: cy + cellH * 0.7,
           radius: Math.min(cellW, cellH) * 0.18,
           overrideExpression: 'happy',
         });
@@ -1211,19 +1254,31 @@ export class T7Long100DoorsEscapeEngine implements SimulationEngine {
     timeSec: number,
   ): void {
     const floorRatio = this.getFloorYRatio();
-    const floorY = drawSceneryBackground(ctx, w, h, slice.room.scenery, {
-      timeSec,
-      floorYRatio: floorRatio,
-      roomLabel: `DOOR ${slice.room.roomNumber}`,
-      seed: hashSeed(this.seed, slice.roomIdx),
-    });
+    const bleedPx = computeCameraBleedPx(this.camera, w, h);
+    const roomSeed = hashSeed(this.seed, slice.roomIdx);
 
     ctx.save();
     this.camera.applyTransform(ctx, w, h, this.juice.getShakeOffset());
 
-    // Architectural door chamber frame + ceiling beam
+    const floorY = drawSceneryBackground(ctx, w, h, slice.room.scenery, {
+      timeSec,
+      cameraX: this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      variant: slice.room.variant,
+      floorYRatio: floorRatio,
+      roomLabel: `DOOR ${slice.room.roomNumber}`,
+      seed: roomSeed,
+    });
+
+    // Architectural door chamber frame + ceiling beam (hazard stripe strictly industrial-only!)
     const ceilingY = h * (this.config.format === '9:16' ? 0.29 : 0.21);
-    drawHazardStripe(ctx, 0, floorY, w, 16, 22);
+    if (isIndustrialScenery(slice.room.scenery)) {
+      drawHazardStripe(ctx, 0, floorY, w, 16, 22);
+    } else {
+      ctx.fillStyle = hexToRgba('#0B0C10', 0.24);
+      ctx.fillRect(-bleedPx, floorY, w + bleedPx * 2, 6);
+    }
 
     // Entry door (left) & Exit Blast Door #N (right)
     const doorOpen = slice.beat === 'clear' ? clamp((slice.localT - 0.72) / 0.1, 0, 1) : 0;
@@ -1275,6 +1330,16 @@ export class T7Long100DoorsEscapeEngine implements SimulationEngine {
 
     this.juice.renderParticles(ctx);
     this.juice.renderPopups(ctx);
+
+    drawSceneryForeground(ctx, w, h, slice.room.scenery, {
+      timeSec,
+      cameraX: this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      variant: slice.room.variant,
+      floorYRatio: floorRatio,
+      seed: roomSeed,
+    });
     ctx.restore();
   }
 
@@ -1489,7 +1554,15 @@ export class T7Long100DoorsEscapeEngine implements SimulationEngine {
       case 'moving_saws': {
         const trackX = w * 0.25;
         const trackW = w * 0.5;
-        drawHazardStripe(ctx, trackX, floorY - 12, trackW, 12, 16);
+        if (isIndustrialScenery(slice.room.scenery)) {
+          drawHazardStripe(ctx, trackX, floorY - 12, trackW, 12, 16);
+        } else {
+          ctx.fillStyle = '#1E293B';
+          ctx.fillRect(trackX, floorY - 10, trackW, 10);
+          ctx.strokeStyle = '#0B0C10';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(trackX, floorY - 10, trackW, 10);
+        }
         const sawX = trackX + (0.5 + 0.45 * Math.sin(timeSec * 3.8)) * trackW;
         const sawY = floorY - 58;
         const sawR = 66;
@@ -1669,15 +1742,22 @@ export class T7Long100DoorsEscapeEngine implements SimulationEngine {
     slice: TimelineSlice,
     timeSec: number,
   ): void {
-    const floorY = drawSceneryBackground(ctx, w, h, 'treasure_vault', {
-      timeSec,
-      floorYRatio: this.config.format === '9:16' ? 0.64 : 0.72,
-      roomLabel: `DOOR ${this.params.totalDoorsLabel} VAULT`,
-      seed: hashSeed(this.seed, 'finale'),
-    });
+    const floorRatio = this.config.format === '9:16' ? 0.64 : 0.72;
+    const bleedPx = computeCameraBleedPx(this.camera, w, h);
+    const finSeed = hashSeed(this.seed, 'finale');
 
     ctx.save();
     this.camera.applyTransform(ctx, w, h, this.juice.getShakeOffset());
+
+    const floorY = drawSceneryBackground(ctx, w, h, 'treasure_vault', {
+      timeSec,
+      cameraX: this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      floorYRatio: floorRatio,
+      roomLabel: `DOOR ${this.params.totalDoorsLabel} VAULT`,
+      seed: finSeed,
+    });
 
     // Grand open vault door archway behind pedestal
     drawProp(ctx, 'vault_door', {
@@ -1711,16 +1791,31 @@ export class T7Long100DoorsEscapeEngine implements SimulationEngine {
     const hr = this.getHeroRadius() * 1.1;
     const vr = hr * 1.1;
     drawContactShadow(ctx, this.heroPos.x, floorY, hr, Math.max(0, floorY - (this.heroPos.y + hr)));
-    drawContactShadow(ctx, w * 0.74, floorY, vr, 0);
-    this.heroRig.render(ctx, { x: this.heroPos.x, y: this.heroPos.y, radius: hr, overrideExpression: 'happy' });
-    this.villainRig.render(ctx, { x: w * 0.74, y: floorY - vr, radius: vr, overrideExpression: 'crying' });
+    drawContactShadow(ctx, this.villainPos.x, floorY, vr, 0);
+    this.heroRig.render(ctx, {
+      x: this.heroPos.x,
+      y: this.heroPos.y,
+      radius: hr,
+      rotation: this.heroRotation,
+      overrideExpression: 'happy',
+    });
+    this.villainRig.render(ctx, { x: this.villainPos.x, y: floorY - vr, radius: vr, overrideExpression: 'crying' });
 
     drawEmoteBubble(ctx, 'heart', this.heroPos.x, this.heroPos.y - hr * 1.5, 62, timeSec);
-    drawEmoteBubble(ctx, 'broken_heart', w * 0.74, floorY - vr * 2.45, 62, timeSec);
+    drawEmoteBubble(ctx, 'broken_heart', this.villainPos.x, floorY - vr * 2.45, 62, timeSec);
 
     drawWeatherOverlay(ctx, w, h, 'confetti', timeSec, this.seed);
     this.juice.renderParticles(ctx);
     this.juice.renderPopups(ctx);
+
+    drawSceneryForeground(ctx, w, h, 'treasure_vault', {
+      timeSec,
+      cameraX: this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      floorYRatio: floorRatio,
+      seed: finSeed,
+    });
     ctx.restore();
   }
 

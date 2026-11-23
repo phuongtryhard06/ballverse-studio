@@ -1,11 +1,19 @@
 import { AudioEventLedger } from '../AudioEngine';
 import { DirectorCamera, drawVerticalGradientBg, renderHud } from '../CameraAndHUD';
 import { CharacterRig } from '../CharacterRig';
+import type { BeatStageAction, StoryBeatSpec } from '../data/seedpitBlueprints';
 import { DEFAULT_DESIGN_TOKENS } from '../designTokens';
 import { buildCanvasFont } from '../fonts';
-import { JuiceSystem } from '../PhysicsJuice';
+import { JuiceSystem, evaluateEasing } from '../PhysicsJuice';
 import { hashSeed } from '../prng';
-import { drawContactShadow, drawSceneryBackground } from '../SceneryEngine';
+import {
+  drawContactShadow,
+  drawFloorReflection,
+  drawSceneryBackground,
+  drawSceneryForeground,
+  SCENERY_THEMES,
+  SCENERY_VARIANTS,
+} from '../SceneryEngine';
 import type {
   AudioEvent,
   Canvas2DLike,
@@ -15,6 +23,8 @@ import type {
   EpisodeMetadata,
   PropId,
   RenderOptions,
+  SceneryTheme,
+  SceneryVariant,
   SimulationEngine,
   T6GagType,
 } from '../types';
@@ -22,6 +32,7 @@ import { FORMAT_DIMENSIONS } from '../types';
 import { clamp, drawOutlinedText, hexToRgba, lerp } from '../utils/draw';
 import { buildEpisodeMetadata } from '../validation';
 import { drawProp } from '../VectorProps';
+import { computeCameraBleedPx } from './beatChoreography';
 
 interface FlatSizeItem {
   name: string;
@@ -34,6 +45,34 @@ interface FlatSizeItem {
   gag: T6GagType;
   bgTop: string;
   bgBottom: string;
+  scenery: SceneryTheme;
+  variant?: SceneryVariant;
+  stageAction?: BeatStageAction;
+  beatSpec?: StoryBeatSpec;
+}
+
+function isSceneryTheme(val: unknown): val is SceneryTheme {
+  return typeof val === 'string' && (SCENERY_THEMES as readonly string[]).includes(val);
+}
+
+function isSceneryVariant(val: unknown): val is SceneryVariant {
+  return typeof val === 'string' && (SCENERY_VARIANTS as readonly string[]).includes(val);
+}
+
+function defaultSceneryForScale(
+  log10Meters: number,
+  gag: T6GagType,
+): { scenery: SceneryTheme; variant?: SceneryVariant } {
+  if (log10Meters <= -2) {
+    return { scenery: 'laser_lab' };
+  }
+  if (log10Meters <= 0.5) {
+    return { scenery: 'sunny_village', variant: 'picnic_meadow' };
+  }
+  if (log10Meters <= 4.5) {
+    return { scenery: gag === 'spicy_fire' ? 'volcano_lava' : 'neon_cyber_city' };
+  }
+  return { scenery: 'deep_space_glass' };
 }
 
 interface NormalizedT6 {
@@ -72,10 +111,18 @@ function normalizeT6Params(config: EpisodeConfig): NormalizedT6 {
       const chTitle = typeof ch.title === 'string' ? ch.title : `Chapter ${chIdx + 1}`;
       const bgTop = typeof ch.backgroundColorTop === 'string' ? ch.backgroundColorTop : th[0];
       const bgBottom = typeof ch.backgroundColorBottom === 'string' ? ch.backgroundColorBottom : th[1];
+      const chScenery = isSceneryTheme(ch.scenery) ? ch.scenery : undefined;
+      const chVariant = isSceneryVariant(ch.variant) ? ch.variant : undefined;
       const chItems = Array.isArray(ch.items) ? (ch.items as Array<Record<string, unknown>>) : [];
       for (const it of chItems) {
         const log10 = typeof it.log10Meters === 'number' ? it.log10Meters : 0;
         const isInf = Boolean(it.isInfinity);
+        const gag = (typeof it.gag === 'string' ? it.gag : 'none') as T6GagType;
+        const fallbackSc = defaultSceneryForScale(log10, gag);
+        const itemScenery = isSceneryTheme(it.scenery) ? it.scenery : chScenery ?? fallbackSc.scenery;
+        const itemVariant = isSceneryVariant(it.variant)
+          ? it.variant
+          : chVariant ?? (itemScenery === fallbackSc.scenery ? fallbackSc.variant : undefined);
         items.push({
           name: typeof it.name === 'string' ? it.name : 'Object',
           chapterTitle: chTitle,
@@ -84,9 +131,13 @@ function normalizeT6Params(config: EpisodeConfig): NormalizedT6 {
           isInfinity: isInf,
           color: typeof it.color === 'string' ? it.color : '#38BDF8',
           propId: typeof it.propId === 'string' ? (it.propId as PropId) : undefined,
-          gag: (typeof it.gag === 'string' ? it.gag : 'none') as T6GagType,
+          gag,
           bgTop,
           bgBottom,
+          scenery: itemScenery,
+          variant: itemVariant,
+          stageAction: typeof it.stageAction === 'string' ? (it.stageAction as BeatStageAction) : undefined,
+          beatSpec: (typeof it.beatSpec === 'object' && it.beatSpec !== null ? it.beatSpec : undefined) as StoryBeatSpec | undefined,
         });
       }
     });
@@ -102,6 +153,14 @@ function normalizeT6Params(config: EpisodeConfig): NormalizedT6 {
       const th = CHAPTER_THEMES[(chCounter - 1) % CHAPTER_THEMES.length]!;
       const log10 = typeof raw.log10Meters === 'number' ? raw.log10Meters : 0;
       const isInf = Boolean(raw.isInfinity);
+      const gag = (typeof raw.gag === 'string' ? raw.gag : 'none') as T6GagType;
+      const fallbackSc = defaultSceneryForScale(log10, gag);
+      const itemScenery = isSceneryTheme(raw.scenery) ? raw.scenery : fallbackSc.scenery;
+      const itemVariant = isSceneryVariant(raw.variant)
+        ? raw.variant
+        : itemScenery === fallbackSc.scenery
+          ? fallbackSc.variant
+          : undefined;
       items.push({
         name: typeof raw.name === 'string' ? raw.name : 'Object',
         chapterTitle: chTitle,
@@ -110,9 +169,13 @@ function normalizeT6Params(config: EpisodeConfig): NormalizedT6 {
         isInfinity: isInf,
         color: typeof raw.color === 'string' ? raw.color : '#38BDF8',
         propId: typeof raw.propId === 'string' ? (raw.propId as PropId) : undefined,
-        gag: (typeof raw.gag === 'string' ? raw.gag : 'none') as T6GagType,
+        gag,
         bgTop: th[0],
         bgBottom: th[1],
+        scenery: itemScenery,
+        variant: itemVariant,
+        stageAction: typeof raw.stageAction === 'string' ? (raw.stageAction as BeatStageAction) : undefined,
+        beatSpec: (typeof raw.beatSpec === 'object' && raw.beatSpec !== null ? raw.beatSpec : undefined) as StoryBeatSpec | undefined,
       });
     }
   }
@@ -129,6 +192,7 @@ function normalizeT6Params(config: EpisodeConfig): NormalizedT6 {
     ];
     defaults.forEach(([name, ch, log10, color, gag], idx) => {
       const th = CHAPTER_THEMES[idx % CHAPTER_THEMES.length]!;
+      const fallbackSc = defaultSceneryForScale(log10, gag);
       items.push({
         name,
         chapterTitle: ch,
@@ -139,6 +203,8 @@ function normalizeT6Params(config: EpisodeConfig): NormalizedT6 {
         gag,
         bgTop: th[0],
         bgBottom: th[1],
+        scenery: fallbackSc.scenery,
+        variant: fallbackSc.variant,
       });
     });
   }
@@ -170,6 +236,28 @@ export class T6LongSizeComparisonEngine implements SimulationEngine {
   private arenaW = 1920;
   private arenaH = 1080;
   private lastEatenIdx = -1;
+  private heroPosX = 400;
+  private heroRot = 0;
+
+  private computeHeroApproach(width: number, heroRadius: number, localT: number, gag: T6GagType): { x: number; rot: number } {
+    const baseStartX = width * 0.22;
+    const approachX = width * 0.36;
+    const chompX = width * 0.43;
+    let x = baseStartX;
+    if (localT < 0.48) {
+      x = lerp(baseStartX, approachX, evaluateEasing('easeInOutCubic', localT / 0.48));
+    } else if (localT < 0.64) {
+      const lungeU = (localT - 0.48) / 0.16;
+      x = lerp(approachX, chompX, evaluateEasing('easeOutBack', lungeU));
+    } else if (gag === 'hard_tooth_break') {
+      const recoilU = clamp((localT - 0.64) / 0.3, 0, 1);
+      x = lerp(chompX, width * 0.24, evaluateEasing('easeOutBack', recoilU));
+    } else {
+      const settleU = clamp((localT - 0.64) / 0.36, 0, 1);
+      x = lerp(chompX, approachX, evaluateEasing('easeInOutCubic', settleU));
+    }
+    return { x, rot: (x - baseStartX) / Math.max(16, heroRadius) };
+  }
 
   public init(seed: number, config: EpisodeConfig, designTokens: DesignTokens = DEFAULT_DESIGN_TOKENS): void {
     this.config = config;
@@ -255,18 +343,24 @@ export class T6LongSizeComparisonEngine implements SimulationEngine {
       }
     }
 
+    const floorYRatio = this.config.format === '9:16' ? 0.68 : 0.78;
+    const floorY = this.arenaH * floorYRatio;
     const heroRadius = this.config.format === '9:16' ? 92 : 118;
-    const heroX = this.arenaW * (0.28 + 0.08 * Math.sin(localT * Math.PI));
-    const heroY = this.arenaH * 0.56;
+    const approach = this.computeHeroApproach(this.arenaW, heroRadius, localT, item.gag);
+    this.heroPosX = approach.x;
+    this.heroRot = approach.rot;
+    const heroY = floorY - heroRadius;
     const targetX = this.arenaW * 0.64;
-    const targetY = this.arenaH * 0.56;
+    const targetY = floorY - heroRadius * 0.7;
 
-    this.heroRig.update(dt, { x: heroX, y: heroY }, heroRadius, { lookAt: { x: targetX, y: targetY } });
-    this.villainRig.update(dt, { x: this.arenaW * 0.84, y: this.arenaH * 0.58 }, heroRadius * 0.65, {
-      lookAt: { x: heroX, y: heroY },
+    this.camera.targetX = clamp((this.heroPosX - this.arenaW * 0.34) * 0.22, -this.arenaW * 0.08, this.arenaW * 0.08);
+
+    this.heroRig.update(dt, { x: this.heroPosX, y: heroY }, heroRadius, { lookAt: { x: targetX, y: targetY } });
+    this.villainRig.update(dt, { x: this.arenaW * 0.86, y: floorY - heroRadius * 0.65 }, heroRadius * 0.65, {
+      lookAt: { x: this.heroPosX, y: heroY },
     });
     if (this.memeRig) {
-      this.memeRig.update(dt, { x: targetX, y: targetY }, heroRadius * 0.72, { lookAt: { x: heroX, y: heroY } });
+      this.memeRig.update(dt, { x: targetX, y: targetY }, heroRadius * 0.72, { lookAt: { x: this.heroPosX, y: heroY } });
     }
     for (const rp of [...this.heroRig.drainParticles(), ...this.villainRig.drainParticles()]) {
       this.juice.spawnParticle(rp);
@@ -282,34 +376,49 @@ export class T6LongSizeComparisonEngine implements SimulationEngine {
     const progress = clamp(this.frameIndex / Math.max(1, this.totalFrames), 0, 1);
     const { idx, localT, item } = this.getItemSlice(timeSec);
 
-    drawVerticalGradientBg(ctx, width, height, item.bgTop, item.bgBottom);
+    ctx.save();
+    ctx.scale(width / this.arenaW, height / this.arenaH);
+    const w = this.arenaW;
+    const h = this.arenaH;
+
+    drawVerticalGradientBg(ctx, w, h, item.bgTop, item.bgBottom);
 
     ctx.save();
-    this.camera.applyTransform(ctx, width, height, this.juice.getShakeOffset());
+    this.camera.applyTransform(ctx, w, h, this.juice.getShakeOffset());
 
     const floorYRatio = this.config.format === '9:16' ? 0.68 : 0.78;
-    const floorY = drawSceneryBackground(ctx, width, height, 'deep_space_glass', {
+    const bleedPx = computeCameraBleedPx(this.camera, w, h);
+    const activeScenery = item.scenery;
+    const isGlossyFloor =
+      activeScenery === 'deep_space_glass' ||
+      activeScenery === 'neon_cyber_city' ||
+      activeScenery === 'antarctica_ice' ||
+      activeScenery === 'laser_lab';
+    const floorY = drawSceneryBackground(ctx, w, h, activeScenery, {
       timeSec,
-      cameraX: this.camera.log10Scale * 48,
+      cameraX: this.camera.x + this.camera.log10Scale * 48,
+      cameraY: this.camera.y,
+      bleedPx,
+      variant: item.variant,
       floorYRatio,
       accentColor: item.color,
-      reflectiveFloor: true,
+      reflectiveFloor: activeScenery === 'deep_space_glass',
       seed: this.config.seed + idx * 13,
     });
 
-    // Subtle chapter mood tint blended gently over cosmic sky above horizon
+    // Subtle chapter mood tint blended gently over sky above horizon
     const chapterTint = ctx.createLinearGradient(0, 0, 0, floorY);
-    chapterTint.addColorStop(0, hexToRgba(item.bgTop, 0.28));
-    chapterTint.addColorStop(1, hexToRgba(item.bgBottom, 0.14));
+    chapterTint.addColorStop(0, hexToRgba(item.bgTop, 0.22));
+    chapterTint.addColorStop(1, hexToRgba(item.bgBottom, 0.1));
     ctx.fillStyle = chapterTint;
-    ctx.fillRect(0, 0, width, floorY);
+    ctx.fillRect(0, 0, w, floorY);
 
-    // Logarithmic Scale Ruler ticks along glossy reflective horizon
+    // Logarithmic Scale Ruler ticks along horizon
     ctx.strokeStyle = hexToRgba('#E0F2FE', 0.45);
     ctx.lineWidth = 3;
     const tickSpacing = 120;
     const scrollOffset = ((this.camera.log10Scale * 120) % tickSpacing + tickSpacing) % tickSpacing;
-    for (let tx = -scrollOffset; tx < width + tickSpacing; tx += tickSpacing) {
+    for (let tx = -scrollOffset; tx < w + tickSpacing; tx += tickSpacing) {
       ctx.beginPath();
       ctx.moveTo(tx, floorY);
       ctx.lineTo(tx, floorY + 20);
@@ -317,7 +426,8 @@ export class T6LongSizeComparisonEngine implements SimulationEngine {
     }
 
     const heroRadius = this.config.format === '9:16' ? 92 : 118;
-    const heroX = width * (0.28 + 0.08 * Math.sin(localT * Math.PI));
+    const approach = this.computeHeroApproach(w, heroRadius, localT, item.gag);
+    const heroX = approach.x;
     const heroY = floorY - heroRadius;
 
     // Target Scale Object shrinking smoothly into Hero's mouth when eaten!
@@ -328,23 +438,23 @@ export class T6LongSizeComparisonEngine implements SimulationEngine {
       heroRadius * 1.45,
     );
     const objR = objBaseR * eatenFactor;
-    const objX = lerp(width * 0.64, heroX + heroRadius * 0.6, 1 - eatenFactor);
+    const objX = lerp(w * 0.64, heroX + heroRadius * 0.6, 1 - eatenFactor);
     const objY = floorY - Math.max(24, objR);
 
-    // Soft glossy glass-floor mirror reflections under Hero & target scale object
-    const drawGlassReflection = (rx: number, rSize: number, color: string): void => {
-      if (rSize <= 4) return;
-      const g = ctx.createRadialGradient(rx, floorY + rSize * 0.36, 4, rx, floorY + rSize * 0.36, rSize * 0.92);
-      g.addColorStop(0, hexToRgba(color, 0.34));
-      g.addColorStop(1, hexToRgba(color, 0));
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.ellipse(rx, floorY + rSize * 0.36, rSize * 0.92, Math.max(14, rSize * 0.26), 0, 0, Math.PI * 2);
-      ctx.fill();
-    };
-    drawGlassReflection(heroX, heroRadius, this.config.characters.hero.palette.bodyMid);
+    // Specular floor mirror reflections via SceneryEngine when on glossy floors
+    if (isGlossyFloor) {
+      drawFloorReflection(ctx, heroX, floorY, heroRadius, this.config.characters.hero.palette.bodyMid, {
+        timeSec,
+        alpha: 0.36,
+      });
+      if (objR > 4) {
+        drawFloorReflection(ctx, objX, floorY, objR, item.color, {
+          timeSec,
+          alpha: 0.34,
+        });
+      }
+    }
     if (objR > 4) {
-      drawGlassReflection(objX, objR, item.color);
       drawContactShadow(ctx, objX, floorY, objR * 0.88, 0);
     }
 
@@ -412,27 +522,42 @@ export class T6LongSizeComparisonEngine implements SimulationEngine {
 
     // Hero munching & Villain watching in shock!
     drawContactShadow(ctx, heroX, floorY, heroRadius, 0);
-    this.heroRig.render(ctx, { x: heroX, y: heroY, radius: heroRadius });
+    this.heroRig.render(ctx, { x: heroX, y: heroY, radius: heroRadius, rotation: approach.rot });
     if (item.gag === 'villain_steal' || idx >= this.params.items.length - 2) {
-      drawGlassReflection(
-        width * 0.86,
-        heroRadius * 0.65,
-        this.config.characters.villain.palette.glowColor ?? '#FF2A7A',
-      );
-      drawContactShadow(ctx, width * 0.86, floorY, heroRadius * 0.65, 0);
-      this.villainRig.render(ctx, { x: width * 0.86, y: floorY - heroRadius * 0.65, radius: heroRadius * 0.65 });
+      if (isGlossyFloor) {
+        drawFloorReflection(
+          ctx,
+          w * 0.86,
+          floorY,
+          heroRadius * 0.65,
+          this.config.characters.villain.palette.glowColor ?? '#FF2A7A',
+          { timeSec, alpha: 0.34 },
+        );
+      }
+      drawContactShadow(ctx, w * 0.86, floorY, heroRadius * 0.65, 0);
+      this.villainRig.render(ctx, { x: w * 0.86, y: floorY - heroRadius * 0.65, radius: heroRadius * 0.65 });
     }
 
     this.juice.renderParticles(ctx);
     this.juice.renderPopups(ctx);
+    drawSceneryForeground(ctx, w, h, activeScenery, {
+      timeSec,
+      cameraX: this.camera.x + this.camera.log10Scale * 48,
+      cameraY: this.camera.y,
+      bleedPx,
+      variant: item.variant,
+      floorYRatio,
+      accentColor: item.color,
+      seed: this.config.seed + idx * 13,
+    });
     ctx.restore();
 
     renderHud(
       ctx,
       {
         format: this.config.format,
-        width,
-        height,
+        width: w,
+        height: h,
         hookText: this.config.hookText,
         levelBadgeText: item.chapterTitle.toUpperCase(),
         counterLabel: 'CURRENT SCALE',
@@ -447,6 +572,7 @@ export class T6LongSizeComparisonEngine implements SimulationEngine {
       },
       this.tokens,
     );
+    ctx.restore();
   }
 
   public drainAudioEvents(): AudioEvent[] {

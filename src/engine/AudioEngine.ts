@@ -576,11 +576,12 @@ export function renderOfflineAudioPcm(
       continue;
     }
 
-    const startSample = Math.max(0, Math.round((ev.frameIndex / 60) * AUDIO_SAMPLE_RATE));
+    const eventTimeSec = Number.isFinite(ev.timeSec) ? ev.timeSec : ev.frameIndex / 60;
+    const startSample = Math.max(0, Math.round(eventTimeSec * AUDIO_SAMPLE_RATE));
     if (startSample >= totalSamples) continue;
 
     if (ev.type === 'note' && noteVol > 0.001) {
-      const bucket = Math.floor(ev.frameIndex / 2);
+      const bucket = Math.floor(eventTimeSec * 30);
       const count = noteCountPerWindow.get(bucket) ?? 0;
       if (count >= 4) continue;
       noteCountPerWindow.set(bucket, count + 1);

@@ -233,6 +233,8 @@ export interface HudRenderState {
   padlockProgress?: { completed: number; total: number };
   showSafeZones?: boolean;
   timeSec?: number;
+  hookFadeAfterSec?: number;
+  persistentHook?: boolean;
 }
 
 export function renderHud(
@@ -243,58 +245,68 @@ export function renderHud(
   const { format, width, height, timeSec = 0 } = state;
   const zones = getSafeZonesForFormat(format, tokens);
 
-  // 1. Top Hook Banner (strictly bounded inside hookBanner SafeZone!)
+  // 1. Top Hook Banner (strictly bounded inside hookBanner SafeZone, fades smoothly after Cold Open Intro)
   if (state.hookText && state.hookText.trim().length > 0) {
-    const box = rectToPixels(zones.hookBanner, width, height);
-    const text = state.hookText.toUpperCase();
-    const maxFont = format === '9:16' ? 58 : 52;
-    const minFont = 22;
-    const fontSize = fitTextSize(
-      ctx,
-      text,
-      box.w - 28,
-      DISPLAY_FONT_FAMILY,
-      maxFont,
-      minFont,
-      800,
-    );
-    const titleGrad = ctx.createLinearGradient(0, box.y, 0, box.y + box.h);
-    titleGrad.addColorStop(0, tokens.palette.titleGoldTop);
-    titleGrad.addColorStop(0.55, tokens.palette.titleGoldMid);
-    titleGrad.addColorStop(1, tokens.palette.titleGoldBottom);
+    const hookCutoff = state.hookFadeAfterSec ?? tokens.pacing.hookDurationSec;
+    const hookAlpha = state.persistentHook
+      ? 1
+      : clamp(1 - (timeSec - (hookCutoff - 0.6)) / 0.85, 0, 1);
 
-    drawOutlinedText(ctx, text, box.x + box.w / 2, box.y + box.h * (state.hookSubtext ? 0.4 : 0.52), {
-      font: buildCanvasFont('display', fontSize, 800),
-      fillStyle: titleGrad,
-      strokeStyle: tokens.palette.outlineDark,
-      lineWidth: Math.max(6, fontSize * tokens.typography.titleStrokeRatio),
-      extrudeOffsetY: Math.max(3, fontSize * 0.08),
-      maxWidth: box.w - 16,
-    });
-
-    if (state.hookSubtext) {
-      const subSize = fitTextSize(
+    if (hookAlpha > 0.01) {
+      const box = rectToPixels(zones.hookBanner, width, height);
+      const text = state.hookText.toUpperCase();
+      const maxFont = format === '9:16' ? 58 : 52;
+      const minFont = 22;
+      const fontSize = fitTextSize(
         ctx,
-        state.hookSubtext.toUpperCase(),
-        box.w - 40,
-        HUD_FONT_FAMILY,
-        24,
-        14,
+        text,
+        box.w - 28,
+        DISPLAY_FONT_FAMILY,
+        maxFont,
+        minFont,
         800,
       );
-      drawOutlinedText(
-        ctx,
-        state.hookSubtext.toUpperCase(),
-        box.x + box.w / 2,
-        box.y + box.h * 0.85,
-        {
-          font: buildCanvasFont('hud', subSize, 800),
-          fillStyle: '#FF3B5C',
-          strokeStyle: tokens.palette.outlineDark,
-          lineWidth: 5,
-          maxWidth: box.w - 24,
-        },
-      );
+      const titleGrad = ctx.createLinearGradient(0, box.y, 0, box.y + box.h);
+      titleGrad.addColorStop(0, tokens.palette.titleGoldTop);
+      titleGrad.addColorStop(0.55, tokens.palette.titleGoldMid);
+      titleGrad.addColorStop(1, tokens.palette.titleGoldBottom);
+
+      ctx.save();
+      ctx.globalAlpha *= hookAlpha;
+      drawOutlinedText(ctx, text, box.x + box.w / 2, box.y + box.h * (state.hookSubtext ? 0.4 : 0.52), {
+        font: buildCanvasFont('display', fontSize, 800),
+        fillStyle: titleGrad,
+        strokeStyle: tokens.palette.outlineDark,
+        lineWidth: Math.max(6, fontSize * tokens.typography.titleStrokeRatio),
+        extrudeOffsetY: Math.max(3, fontSize * 0.08),
+        maxWidth: box.w - 16,
+      });
+
+      if (state.hookSubtext) {
+        const subSize = fitTextSize(
+          ctx,
+          state.hookSubtext.toUpperCase(),
+          box.w - 40,
+          HUD_FONT_FAMILY,
+          24,
+          14,
+          800,
+        );
+        drawOutlinedText(
+          ctx,
+          state.hookSubtext.toUpperCase(),
+          box.x + box.w / 2,
+          box.y + box.h * 0.85,
+          {
+            font: buildCanvasFont('hud', subSize, 800),
+            fillStyle: '#FF3B5C',
+            strokeStyle: tokens.palette.outlineDark,
+            lineWidth: 5,
+            maxWidth: box.w - 24,
+          },
+        );
+      }
+      ctx.restore();
     }
   }
 
@@ -336,7 +348,7 @@ export function renderHud(
     ctx.restore();
   }
 
-  // 3. Padlock Chain Bar (SEEDPIT 12 Security Levels signature!)
+  // 3. Padlock Chain Bar (12 Security Levels heist progression)
   if (state.padlockProgress && state.padlockProgress.total > 0) {
     const box = rectToPixels(zones.livesBar, width, height);
     ctx.save();

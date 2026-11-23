@@ -4,15 +4,21 @@ import { LiveWebAudioPlayer } from '../engine/AudioEngine';
 import { ensureBrowserFontsLoaded } from '../engine/fonts';
 import { CHARACTER_PRESET_LIST, cloneCast } from '../engine/presets/characters';
 import {
+  ALL_STORY_BLUEPRINTS,
   compileLongFormPromptWithSummary,
+  compileStoryPair,
   DURATION_RANGE_PRESETS,
   extractChapterOutline,
+  sanitizeBeatCaption,
+  type CompiledStoryPairResult,
+  type CrawledStoryBlueprint,
   type DirectorCompileRequest,
   type DurationRange,
   type PromptDirectorChapterPreview,
   type PromptDirectorSummary,
 } from '../engine/PromptDirector';
-import { SCENERY_THEME_CATALOG } from '../engine/SceneryEngine';
+import type { StoryArchetype } from '../engine/data/seedpitBlueprints';
+import { SCENERY_THEME_CATALOG, SCENERY_VARIANTS } from '../engine/SceneryEngine';
 import { createSimulationEngine, getBuiltinPresets, type BuiltinPresetEntry } from '../engine/templates';
 import { renderThumbnailToCanvas, THUMBNAIL_HEIGHT, THUMBNAIL_WIDTH } from '../engine/ThumbnailGen';
 import {
@@ -22,12 +28,21 @@ import {
   type Canvas2DLike,
   type EpisodeConfig,
   type MusicalScale,
+  type PropId,
   type SceneryTheme,
+  type SceneryVariant,
   type SimulationEngine,
   type TemplateId,
   type VideoFormat,
 } from '../engine/types';
 import { formatTimestamp, validateEpisodeConfig, type ValidationErrorItem } from '../engine/validation';
+import {
+  ALL_PROP_IDS,
+  ALL_WEAPON_IDS,
+  applyBeatPatch,
+  extractUiBeatsFromConfig,
+  type UiBeatPatch,
+} from './beatInspector';
 
 interface HealthStatus {
   ok: boolean;
@@ -120,6 +135,31 @@ const DIRECTOR_STARTER_IDEAS: ReadonlyArray<{
   },
 ];
 
+const ARCHETYPE_LABELS: Readonly<Record<StoryArchetype, string>> = {
+  S1_Drama3Part: 'S1 — Drama 3-Part',
+  S2_EscalationChallenge: 'S2 — Escalation Challenge',
+  S3_RulePhysicsLoop: 'S3 — Rule Physics Loop',
+  S4_DisguiseSocialGag: 'S4 — Disguise Social Gag',
+  L1_10LivesGauntlet: 'L1 — 10-Lives Gauntlet',
+  L2_12StagesHeist: 'L2 — 12-Stages Heist',
+  L3_SizeComparison: 'L3 — Size Comparison',
+  L4_100DoorsBiomes: 'L4 — 100 Doors Biomes',
+  L5_BossRushRoguelite: 'L5 — Boss Rush Roguelite',
+  L6_EvolutionArcade: 'L6 — Evolution Arcade',
+  L7_StoryOdysseyMovie: 'L7 — Story Odyssey Movie',
+};
+
+function sanitizeBlueprintForUi(bp: CrawledStoryBlueprint): CrawledStoryBlueprint {
+  return {
+    ...bp,
+    beats: bp.beats.map((b) => ({
+      ...b,
+      visualActionEn: sanitizeBeatCaption(b.visualActionEn),
+      visualActionVi: sanitizeBeatCaption(b.visualActionVi),
+    })),
+  };
+}
+
 function deepCloneConfig(cfg: EpisodeConfig): EpisodeConfig {
   return JSON.parse(JSON.stringify(cfg)) as EpisodeConfig;
 }
@@ -165,6 +205,18 @@ export function App(): React.ReactElement {
   const [directorSummary, setDirectorSummary] = useState<PromptDirectorSummary | null>(null);
   const [directorError, setDirectorError] = useState<string>('');
   const [chaptersOpen, setChaptersOpen] = useState<boolean>(true);
+  const [pairedStory, setPairedStory] = useState<CompiledStoryPairResult | null>(null);
+
+  // Blueprint Browser state (95 crawled IP-clean story blueprints)
+  const fallbackBlueprints = useMemo(() => ALL_STORY_BLUEPRINTS.map(sanitizeBlueprintForUi), []);
+  const [blueprints, setBlueprints] = useState<CrawledStoryBlueprint[]>(fallbackBlueprints);
+  const [blueprintFilterFormat, setBlueprintFilterFormat] = useState<'all' | VideoFormat>('all');
+  const [blueprintFilterArchetype, setBlueprintFilterArchetype] = useState<'all' | StoryArchetype>('all');
+  const [blueprintSearch, setBlueprintSearch] = useState<string>('');
+  const [selectedBlueprintId, setSelectedBlueprintId] = useState<string | null>(null);
+
+  // 2-Way Storyboard Beat Inspector state
+  const [selectedBeatIdx, setSelectedBeatIdx] = useState<number>(0);
 
   // AI Episode Generator state (apiKey stays ONLY in memory, never persisted or logged!)
   const [aiTopic, setAiTopic] = useState<string>('Vex hides 12 security lasers to protect his Star-Donuts');
@@ -321,6 +373,15 @@ export function App(): React.ReactElement {
       .then((r) => (r.ok ? r.json() : null))
       .then((data: { sfx: string[]; bgm: string[] } | null) => {
         if (data) setAudioAssets(data);
+      })
+      .catch(() => {});
+
+    fetch('/api/blueprints')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { blueprints?: CrawledStoryBlueprint[] } | null) => {
+        if (data?.blueprints && data.blueprints.length > 0) {
+          setBlueprints(data.blueprints.map(sanitizeBlueprintForUi));
+        }
       })
       .catch(() => {});
 
@@ -497,6 +558,7 @@ export function App(): React.ReactElement {
       fps: directorFps,
       templateId: directorTemplateId,
       sceneryPreference: directorScenery,
+      ...(selectedBlueprintId ? { blueprintId: selectedBlueprintId } : {}),
       characters: {
         hero: config.characters.hero,
         villain: config.characters.villain,
@@ -513,6 +575,7 @@ export function App(): React.ReactElement {
         const data = (await res.json()) as { config: EpisodeConfig; summary: PromptDirectorSummary };
         setDirectorDurationSec(data.config.durationSec);
         setDirectorSummary(data.summary);
+        setPairedStory(null);
         setChaptersOpen(true);
         applyValidConfig(data.config);
         rebuildAndSeek(0, data.config);
@@ -527,22 +590,184 @@ export function App(): React.ReactElement {
     const localResult = compileLongFormPromptWithSummary(payload);
     setDirectorDurationSec(localResult.config.durationSec);
     setDirectorSummary(localResult.summary);
+    setPairedStory(null);
     setChaptersOpen(true);
     applyValidConfig(localResult.config);
     rebuildAndSeek(0, localResult.config);
   };
 
-  const chapterOutline: PromptDirectorChapterPreview[] = useMemo(() => {
-    if (
-      directorSummary &&
-      directorSummary.templateId === config.templateId &&
-      directorSummary.durationSec === config.durationSec &&
-      directorSummary.chapters.length > 0
-    ) {
-      return directorSummary.chapters;
+  const handleCompileStoryPair = async () => {
+    const trimmed = directorPrompt.trim();
+    if (!trimmed) {
+      setDirectorError('Vui lòng nhập ý tưởng video (tiếng Việt hoặc English) trước khi tạo cặp Long + Shorts.');
+      return;
     }
+    const safeDuration = Math.max(15, Math.min(900, Math.round(Number(directorDurationSec) || 180)));
+    setDirectorError('');
+    setDirectorBusy(true);
+    setIsPlaying(false);
+
+    const payload: DirectorCompileRequest = {
+      prompt: trimmed,
+      ...(directorDurationRange ? { durationRange: directorDurationRange } : { durationSec: safeDuration }),
+      fps: directorFps,
+      templateId: directorTemplateId,
+      sceneryPreference: directorScenery,
+      ...(selectedBlueprintId ? { blueprintId: selectedBlueprintId } : {}),
+      characters: {
+        hero: config.characters.hero,
+        villain: config.characters.villain,
+      },
+    };
+
+    const applyPairResult = (pair: CompiledStoryPairResult) => {
+      setPairedStory(pair);
+      setDirectorFormat('16:9');
+      setDirectorDurationSec(pair.longForm.config.durationSec);
+      setDirectorSummary(pair.longForm.summary);
+      setChaptersOpen(true);
+      applyValidConfig(pair.longForm.config);
+      rebuildAndSeek(0, pair.longForm.config);
+    };
+
+    try {
+      const res = await fetch('/api/director/compile-pair', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as CompiledStoryPairResult;
+        applyPairResult(data);
+        return;
+      }
+    } catch {
+      // Offline fallback to local deterministic compileStoryPair
+    } finally {
+      setDirectorBusy(false);
+    }
+
+    const localPair = compileStoryPair(payload);
+    applyPairResult(localPair);
+  };
+
+  const handleSwitchPairedFormat = (target: '16:9' | '9:16') => {
+    if (!pairedStory) {
+      handleFormatChange(target);
+      return;
+    }
+    const chosen = target === '16:9' ? pairedStory.longForm : pairedStory.shorts;
+    setDirectorFormat(chosen.config.format);
+    setDirectorSummary(chosen.summary);
+    setDirectorDurationSec(chosen.config.durationSec);
+    applyValidConfig(chosen.config);
+    rebuildAndSeek(0, chosen.config);
+  };
+
+  const handleQuickFormatSwitch = () => {
+    if (pairedStory) {
+      if (config.id === pairedStory.longForm.config.id) {
+        handleSwitchPairedFormat('9:16');
+        return;
+      }
+      if (config.id === pairedStory.shorts.config.id) {
+        handleSwitchPairedFormat('16:9');
+        return;
+      }
+    }
+    handleFormatChange(config.format === '16:9' ? '9:16' : '16:9');
+  };
+
+  const handleSelectBlueprint = async (bp: CrawledStoryBlueprint) => {
+    const promptText = bp.loglineVi || bp.titleVi || bp.titleEn;
+    const targetDuration = Math.max(15, Math.min(900, Math.round(bp.naturalDurationSec || 180)));
+    setSelectedBlueprintId(bp.id);
+    setDirectorPrompt(promptText);
+    setDirectorFormat(bp.format);
+    setDirectorTemplateId(bp.recommendedTemplate);
+    setDirectorDurationRange(null);
+    setDirectorRangeId(null);
+    setDirectorDurationSec(targetDuration);
+    setDirectorError('');
+    setDirectorBusy(true);
+    setIsPlaying(false);
+
+    const payload: DirectorCompileRequest = {
+      prompt: promptText,
+      durationSec: targetDuration,
+      format: bp.format,
+      fps: directorFps,
+      templateId: bp.recommendedTemplate,
+      sceneryPreference: directorScenery,
+      blueprintId: bp.id,
+      characters: {
+        hero: config.characters.hero,
+        villain: config.characters.villain,
+      },
+    };
+
+    try {
+      const res = await fetch('/api/director/compile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { config: EpisodeConfig; summary: PromptDirectorSummary };
+        setDirectorSummary(data.summary);
+        setPairedStory(null);
+        setChaptersOpen(true);
+        applyValidConfig(data.config);
+        rebuildAndSeek(0, data.config);
+        return;
+      }
+    } catch {
+      // Offline fallback to local compiler
+    } finally {
+      setDirectorBusy(false);
+    }
+
+    const localResult = compileLongFormPromptWithSummary(payload);
+    setDirectorSummary(localResult.summary);
+    setPairedStory(null);
+    setChaptersOpen(true);
+    applyValidConfig(localResult.config);
+    rebuildAndSeek(0, localResult.config);
+  };
+
+  const blueprintCounts = useMemo(() => {
+    let longForm = 0;
+    let shorts = 0;
+    for (const bp of blueprints) {
+      if (bp.format === '16:9') longForm += 1;
+      else shorts += 1;
+    }
+    return { total: blueprints.length, longForm, shorts };
+  }, [blueprints]);
+
+  const filteredBlueprints = useMemo(() => {
+    const q = blueprintSearch.trim().toLowerCase();
+    return blueprints.filter((bp) => {
+      if (blueprintFilterFormat !== 'all' && bp.format !== blueprintFilterFormat) return false;
+      if (blueprintFilterArchetype !== 'all' && bp.archetype !== blueprintFilterArchetype) return false;
+      if (!q) return true;
+      const hay = `${bp.id} ${bp.titleVi} ${bp.titleEn} ${bp.loglineVi} ${bp.loglineEn} ${bp.archetype} ${bp.recommendedTemplate} ${bp.keywords.join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }, [blueprints, blueprintFilterFormat, blueprintFilterArchetype, blueprintSearch]);
+
+  const storyboardBeats = useMemo(() => extractUiBeatsFromConfig(config), [config]);
+  const activeBeatIdx = Math.max(0, Math.min(selectedBeatIdx, Math.max(0, storyboardBeats.length - 1)));
+  const activeBeat = storyboardBeats[activeBeatIdx] ?? null;
+
+  const handlePatchBeat = (patch: UiBeatPatch) => {
+    const nextCfg = applyBeatPatch(config, activeBeatIdx, patch);
+    applyValidConfig(nextCfg);
+  };
+
+  const chapterOutline: PromptDirectorChapterPreview[] = useMemo(() => {
     return extractChapterOutline(config);
-  }, [directorSummary, config]);
+  }, [config]);
 
   // JSON Editor change + live validation (NEVER crashes Canvas on malformed JSON!)
   const handleJsonEditorChange = (raw: string) => {
@@ -787,11 +1012,33 @@ export function App(): React.ReactElement {
       const es = new EventSource(`/api/render/${encodeURIComponent(jobId)}/events`);
       sseRef.current = es;
 
+      let pollTimer: ReturnType<typeof setInterval> | null = setInterval(async () => {
+        try {
+          const pollRes = await fetch(`/api/render/${encodeURIComponent(jobId)}`);
+          if (!pollRes.ok) return;
+          const snap = (await pollRes.json()) as RenderJobSnapshot;
+          setRenderJob(snap);
+          if (snap.status === 'completed' || snap.status === 'failed' || snap.status === 'cancelled') {
+            if (pollTimer) {
+              clearInterval(pollTimer);
+              pollTimer = null;
+            }
+            es.close();
+          }
+        } catch {
+          // ignore transient poll errors
+        }
+      }, 1000);
+
       const handleUpdate = (ev: MessageEvent) => {
         try {
           const snap = JSON.parse(ev.data) as RenderJobSnapshot;
           setRenderJob(snap);
           if (snap.status === 'completed' || snap.status === 'failed' || snap.status === 'cancelled') {
+            if (pollTimer) {
+              clearInterval(pollTimer);
+              pollTimer = null;
+            }
             es.close();
           }
         } catch {
@@ -841,11 +1088,22 @@ export function App(): React.ReactElement {
             2D Procedural 60fps YouTube Factory
           </span>
         </div>
-        <div className="health-pill">
-          <span className={`health-dot ${health.ok ? '' : 'offline'}`} />
-          <span>
-            API: {health.ok ? 'Online' : 'Offline'} | FFmpeg: {health.ffmpegAvailable ? 'Ready' : 'Check'}
-          </span>
+        <div className="topbar-actions">
+          <button
+            type="button"
+            className="btn btn-chip btn-format-switch"
+            data-testid="quick-format-switch-btn"
+            onClick={handleQuickFormatSwitch}
+            title="Chuyển nhanh 16:9 ↔ 9:16 (hoặc chuyển giữa cặp Long/Shorts)"
+          >
+            {config.format === '16:9' ? '16:9 ↔ 9:16' : '9:16 ↔ 16:9'}
+          </button>
+          <div className="health-pill">
+            <span className={`health-dot ${health.ok ? '' : 'offline'}`} />
+            <span>
+              API: {health.ok ? 'Online' : 'Offline'} | FFmpeg: {health.ffmpegAvailable ? 'Ready' : 'Check'}
+            </span>
+          </div>
         </div>
       </header>
 
@@ -1345,7 +1603,10 @@ export function App(): React.ReactElement {
                 rows={3}
                 placeholder="VD: Phiêu lưu qua làng quê, sa mạc kim tự tháp, Nam Cực băng giá và núi lửa đánh bại Vex..."
                 value={directorPrompt}
-                onChange={(e) => setDirectorPrompt(e.target.value)}
+                onChange={(e) => {
+                  setDirectorPrompt(e.target.value);
+                  setSelectedBlueprintId(null);
+                }}
               />
             </div>
 
@@ -1492,8 +1753,47 @@ export function App(): React.ReactElement {
               {directorBusy ? '⏳ Đang dựng kịch bản đa hồi...' : '⚡ Tạo Kịch Bản Video Dài Ngay'}
             </button>
 
+            <button
+              type="button"
+              className="btn btn-pair"
+              data-testid="director-compile-pair-btn"
+              disabled={directorBusy}
+              onClick={handleCompileStoryPair}
+            >
+              🔗 Tạo Cặp Video Dài (16:9) + Shorts (9:16)
+            </button>
+
             {directorError && (
               <div className="validation-box err">{directorError}</div>
+            )}
+
+            {pairedStory && (
+              <div className="pair-banner" data-testid="director-pair-banner">
+                <div className="pair-banner-title">
+                  🔗 Đồng bộ cặp <strong>{pairedStory.sharedStoryId}</strong> · {pairedStory.beatMap.length} synced beats
+                </div>
+                <div className="pair-banner-meta">
+                  Long ↔ Shorts: {pairedStory.longForm.config.youtubeMeta?.relatedVideoTitle || pairedStory.shorts.config.title}
+                </div>
+                <div className="pair-banner-actions">
+                  <button
+                    type="button"
+                    className={`btn btn-chip ${config.id === pairedStory.longForm.config.id ? 'btn-primary' : ''}`}
+                    data-testid="pair-switch-long-btn"
+                    onClick={() => handleSwitchPairedFormat('16:9')}
+                  >
+                    📺 Xem Long 16:9 ({pairedStory.longForm.config.durationSec}s)
+                  </button>
+                  <button
+                    type="button"
+                    className={`btn btn-chip ${config.id === pairedStory.shorts.config.id ? 'btn-primary' : ''}`}
+                    data-testid="pair-switch-shorts-btn"
+                    onClick={() => handleSwitchPairedFormat('9:16')}
+                  >
+                    📱 Xem Shorts 9:16 ({pairedStory.shorts.config.durationSec}s)
+                  </button>
+                </div>
+              </div>
             )}
 
             {directorSummary && (
@@ -1529,6 +1829,231 @@ export function App(): React.ReactElement {
                   ))}
                 </div>
               </details>
+            )}
+          </section>
+
+          <section className="card card-blueprints" data-testid="blueprint-browser-card">
+            <div className="director-header">
+              <h3 className="card-title" style={{ color: '#bae6fd' }}>
+                📚 Blueprint Library ({blueprintCounts.total} Kịch Bản)
+              </h3>
+              <span className="director-badge">{filteredBlueprints.length} MATCH</span>
+            </div>
+
+            <div className="duration-pills">
+              <button
+                type="button"
+                className={`btn-pill ${blueprintFilterFormat === 'all' ? 'active' : ''}`}
+                data-testid="blueprint-filter-all"
+                onClick={() => setBlueprintFilterFormat('all')}
+              >
+                Tất cả ({blueprintCounts.total})
+              </button>
+              <button
+                type="button"
+                className={`btn-pill ${blueprintFilterFormat === '16:9' ? 'active' : ''}`}
+                data-testid="blueprint-filter-long"
+                onClick={() => setBlueprintFilterFormat('16:9')}
+              >
+                Long-Form 16:9 ({blueprintCounts.longForm})
+              </button>
+              <button
+                type="button"
+                className={`btn-pill ${blueprintFilterFormat === '9:16' ? 'active' : ''}`}
+                data-testid="blueprint-filter-shorts"
+                onClick={() => setBlueprintFilterFormat('9:16')}
+              >
+                Shorts 9:16 ({blueprintCounts.shorts})
+              </button>
+            </div>
+
+            <div className="field-row">
+              <div className="field">
+                <label htmlFor="blueprint-archetype">Archetype</label>
+                <select
+                  id="blueprint-archetype"
+                  data-testid="blueprint-archetype-select"
+                  value={blueprintFilterArchetype}
+                  onChange={(e) => setBlueprintFilterArchetype(e.target.value as 'all' | StoryArchetype)}
+                >
+                  <option value="all">Tất cả Archetypes (11)</option>
+                  {(Object.keys(ARCHETYPE_LABELS) as StoryArchetype[]).map((arch) => (
+                    <option key={arch} value={arch}>
+                      {ARCHETYPE_LABELS[arch]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="field">
+                <label htmlFor="blueprint-search">Tìm kiếm</label>
+                <input
+                  id="blueprint-search"
+                  data-testid="blueprint-search-input"
+                  type="text"
+                  placeholder="vault, heist, volcano..."
+                  value={blueprintSearch}
+                  onChange={(e) => setBlueprintSearch(e.target.value)}
+                />
+              </div>
+            </div>
+
+            <div className="blueprint-list" data-testid="blueprint-list">
+              {filteredBlueprints.map((bp) => (
+                <button
+                  key={bp.id}
+                  type="button"
+                  className={`blueprint-item ${selectedBlueprintId === bp.id ? 'active' : ''}`}
+                  data-testid="blueprint-item"
+                  onClick={() => handleSelectBlueprint(bp)}
+                >
+                  <div className="blueprint-item-top">
+                    <span className={`bp-format-tag ${bp.format === '16:9' ? 'long' : 'short'}`}>{bp.format}</span>
+                    <span className="bp-template-tag">{bp.recommendedTemplate.split('_')[0]}</span>
+                    <span className="bp-title">{bp.titleVi || bp.titleEn}</span>
+                  </div>
+                  <div className="blueprint-item-meta">
+                    <span>{bp.archetype}</span>
+                    <span>
+                      {formatTimestamp(bp.naturalDurationSec)} · {bp.beats.length} beats
+                    </span>
+                  </div>
+                </button>
+              ))}
+              {filteredBlueprints.length === 0 && (
+                <div className="blueprint-empty">Không tìm thấy kịch bản phù hợp bộ lọc.</div>
+              )}
+            </div>
+          </section>
+
+          <section className="card card-beat-inspector" data-testid="beat-inspector-card">
+            <div className="director-header">
+              <h3 className="card-title" style={{ color: '#fee364' }}>
+                🎞️ Storyboard Beat Inspector ({storyboardBeats.length})
+              </h3>
+              <span className="director-badge">2-WAY SYNC</span>
+            </div>
+
+            <div className="beat-list" data-testid="beat-inspector-list">
+              {storyboardBeats.map((b) => (
+                <button
+                  key={`${b.index}-${b.label}`}
+                  type="button"
+                  className={`beat-item ${b.index === activeBeatIdx ? 'active' : ''}`}
+                  data-testid="beat-inspector-item"
+                  onClick={() => {
+                    setSelectedBeatIdx(b.index);
+                    handleScrub(Math.round(b.startSec * (config.fps || 60)));
+                  }}
+                >
+                  <span className="chapter-ts">{formatTimestamp(Math.round(b.startSec))}</span>
+                  <span className="beat-label">{b.label}</span>
+                  <span className="chapter-title">{b.title}</span>
+                  {b.scenery && <span className="chapter-scenery">{b.scenery}</span>}
+                </button>
+              ))}
+            </div>
+
+            {activeBeat && (
+              <div className="beat-editor-box">
+                <div className="field">
+                  <label htmlFor="beat-editor-title">
+                    <span>Beat Title ({activeBeat.label})</span>
+                    <span>{activeBeat.durationSec}s</span>
+                  </label>
+                  <input
+                    id="beat-editor-title"
+                    data-testid="beat-editor-title"
+                    type="text"
+                    value={activeBeat.title}
+                    onChange={(e) => handlePatchBeat({ title: e.target.value })}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="beat-editor-subtitle">Subtitle / Narration / Hint</label>
+                  <input
+                    id="beat-editor-subtitle"
+                    data-testid="beat-editor-subtitle"
+                    type="text"
+                    disabled={!activeBeat.canEditSubtitle}
+                    value={activeBeat.subtitleOrNarration}
+                    onChange={(e) => handlePatchBeat({ subtitleOrNarration: e.target.value })}
+                  />
+                </div>
+                <div className="field-row">
+                  <div className="field">
+                    <label htmlFor="beat-editor-scenery">Scenery Theme</label>
+                    <select
+                      id="beat-editor-scenery"
+                      data-testid="beat-editor-scenery"
+                      disabled={!activeBeat.canEditScenery}
+                      value={activeBeat.scenery}
+                      onChange={(e) => handlePatchBeat({ scenery: e.target.value as SceneryTheme })}
+                    >
+                      {activeBeat.scenery === '' && <option value="">(Theme default)</option>}
+                      {SCENERY_THEME_CATALOG.map((sc) => (
+                        <option key={sc.id} value={sc.id}>
+                          {sc.labelEn}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label htmlFor="beat-editor-variant">Cutaway Variant</label>
+                    <select
+                      id="beat-editor-variant"
+                      data-testid="beat-editor-variant"
+                      disabled={!activeBeat.canEditScenery}
+                      value={activeBeat.sceneryVariant}
+                      onChange={(e) => handlePatchBeat({ sceneryVariant: e.target.value as SceneryVariant | '' })}
+                    >
+                      <option value="">(None — Scenery Theme)</option>
+                      {SCENERY_VARIANTS.map((v) => (
+                        <option key={v} value={v}>
+                          {v}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+                <div className="field-row">
+                  <div className="field">
+                    <label htmlFor="beat-editor-prop">Primary Prop / Weapon</label>
+                    <select
+                      id="beat-editor-prop"
+                      data-testid="beat-editor-prop"
+                      disabled={!activeBeat.canEditProp}
+                      value={activeBeat.propId}
+                      onChange={(e) => handlePatchBeat({ propId: e.target.value as PropId | '' })}
+                    >
+                      <option value="">(None)</option>
+                      {(config.templateId === 'T2_ShortsMultiplier' ? ALL_WEAPON_IDS : ALL_PROP_IDS).map((pid) => (
+                        <option key={pid} value={pid}>
+                          {pid}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label htmlFor="beat-editor-duration">Duration (sec)</label>
+                    <input
+                      id="beat-editor-duration"
+                      data-testid="beat-editor-duration"
+                      type="number"
+                      min={0.5}
+                      max={300}
+                      step={0.5}
+                      disabled={!activeBeat.canEditTiming}
+                      value={activeBeat.durationSec}
+                      onChange={(e) => {
+                        const v = Number(e.target.value);
+                        if (Number.isFinite(v) && v >= 0.5 && v <= 300) {
+                          handlePatchBeat({ durationSec: v });
+                        }
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
             )}
           </section>
 

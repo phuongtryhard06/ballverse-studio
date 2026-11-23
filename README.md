@@ -4,13 +4,17 @@
 
 ---
 
-## Tính Năng Nổi Bật (Wave-2 v2.0)
+## Tính Năng Nổi Bật (Wave-2 & Round-2 Complete: M1–M12)
 
-- **Shared HTML5 Canvas 2D Engine (WYSIWYG 100%):** Giao diện Preview 30/60fps trên trình duyệt và Headless Renderer (`@napi-rs/canvas` Skia → FFmpeg) chạy **chung đúng 1 bộ code**, đảm bảo xem trước thế nào xuất ra MP4 y hệt thế đó.
-- **🎬 Long-Form Prompt Director (Zero API Key — Tiếng Việt & English):**
-  - Chỉ cần gõ 1 câu ý tưởng tự do bằng tiếng Việt hoặc tiếng Anh, hệ thống tự động biên dịch tức thì ra kịch bản hoàn chỉnh (`15s–900s`, `30fps` hoặc `60fps`) kèm `chapters.txt` và `metadata.json` chuẩn SEO YouTube mà **không cần bất kỳ API Key nào**.
-  - **Khoảng Thời Lượng Tự Nhiên (Flexible Duration Ranges & Zero-Round-Minute Law):** Học từ 100% dữ liệu thực tế của `@seedpit` (không bao giờ cắt cứng ở phút chẵn `:00`), tổng thời lượng tập phim nảy tự nhiên từ tổng độ dài các chương (`Intro + Stages + Finale Twist`) trong các khoảng: `Shorts 26–56s`, `1–2 phút`, `2–4 phút`, `4–6 phút`, **`6–9p (RPM Sweet Spot 8:02–8:54)`**, `9–12 phút`, hoặc kéo thanh trượt `15–900s`.
-  - **10 Harvested Story Arc Blueprints & 5 Signature Twist Engines:** Tích hợp sẵn 10 cấu trúc cốt truyện triệu view (*12 Phòng Trong Đầu Vex*, *Khoan 6.371 km Xuống Tâm Trái Đất*, *Tháp 100 Cửa Bẫy 10 Vùng Đất*, *Ăn Mọi Món Ngon Tới Vô Cực*, *Lặn Sâu 40m Đến Lõi Trái Đất*, *20 Tàu Lượn Công Viên Vũ Trụ*, *Giáp Thép Chịu 63 Vũ Khí Đến Big Bang*, *Đại Chiến 40 Boss Roguelite*, *Thử Thách Bất Tử 100 HP vs Muỗi 99 HP*, *Bộ 3 Shorts Cải Trang Robot Brik*) cùng 5 động cơ cú twist đặc trưng.
+- **Shared HTML5 Canvas 2D Engine (WYSIWYG 100%):** Giao diện Preview 30/60fps trên trình duyệt, `public/standalone-preview.html` và Headless Renderer (`@napi-rs/canvas` Skia → FFmpeg) chạy **chung đúng 1 bộ code**, đảm bảo xem trước thế nào xuất ra MP4 y hệt thế đó.
+- **🕷️ Dedicated Channel Crawler & 95 Story Blueprints (`npm run crawl:seedpit`):**
+  - Đã cào sống **35/35 Video dài + 263 Shorts (`100+` Shorts cào sâu)** và chuẩn hóa sạch bản quyền IP thành **35 blueprint Video dài + 60 blueprint Shorts = 95 kịch bản (`827` beats cốt truyện, `24` gags/bẫy, `17` cặp liên kết Long–Shorts)** trong `src/engine/data/seedpitBlueprints.ts` và `research/harvest/seedpit_story_blueprints.json`.
+- **🎨 Studio-Grade 2D Scenery Craft (`src/engine/scenery/*`):**
+  - 14 bối cảnh vector đa tầng + **7 nội thất cắt lớp (`brick_workshop`, `cozy_living_room`, `rainy_suburb`, `party_room`, `prison_cell`, `picnic_meadow`, `underground_cavern`)** với sàn phối cảnh 2.5D, phản chiếu sàn `drawFloorReflection`, lớp tiền cảnh `drawSceneryForeground`, và hiệu năng trung bình `~0.92 ms/frame` ở `1920×1080` (`<= 6.0 ms/frame`).
+- **🎬 Long-Form Prompt Director & Synchronized Long+Shorts Pair Compiler (`compileStoryPair`):**
+  - Chỉ cần gõ 1 câu ý tưởng tự do bằng tiếng Việt hoặc tiếng Anh, hệ thống biên dịch tức thì ra kịch bản đơn (`POST /api/director/compile`) hoặc **1 cặp đồng bộ Video dài `16:9` + Shorts `9:16` (`POST /api/director/compile-pair`)** tự động gắn chéo `youtubeMeta.relatedVideoTitle`.
+  - Hỗ trợ **Blueprint Library Browser** (95 kịch bản lọc theo All / Long-Form / Shorts / 11 Archetypes), nút chuyển nhanh `16:9 ↔ 9:16`, và **2-Way Storyboard Beat Inspector/Editor** sửa trực tiếp từng cảnh/bối cảnh/đạo cụ đồng bộ 2 chiều với Canvas & JSON.
+  - Diễn xuất đa cảnh thực thụ theo **`StoryBeatSpec`** trên toàn bộ `T2`–`T10` (loại bỏ hoàn toàn lỗi nhảy lặp `Math.sin` tại chỗ; hỗ trợ đủ 8 kiểu giải đố `T5`, đồng bộ `cameraX` + `bleedPx`, ẩn vạch hazard ở cảnh thiên nhiên ngoài trời, và làm mờ thanh hook sau đoạn Cold Open Intro).
 - **10 Khuôn Mẫu (Templates `T1`–`T10`) Hỗ Trợ Cả `9:16` Shorts & `16:9` Video Dài:**
   1. `T1_ShortsPhysicsNote` — Lồng xoay phát nốt nhạc theo va chạm (*Every Hit Plays a Note*), tăng kích thước `+11.5%` mỗi lần hụt hoặc nhân đôi/nhân ba, vỡ lồng Hit-Stop.
   2. `T2_ShortsMultiplier` — Quy luật cấp số nhân (`Every Hit = x2`) qua chuỗi 7 vũ khí leo thang đến `1,000,000+`.
@@ -72,11 +76,13 @@ npm run render -- --config episodes/flagship_long_16x9.json --thumbnail-only
 npm run render -- --batch episodes/ --out output/
 ```
 
-### 4. Chạy Kiểm Thử & Build
+### 4. Chạy Kiểm Thử, Cào Blueprint & Build Preview Offline
 ```bash
-npm run typecheck   # Kiểm tra TypeScript strict (0 errors)
-npm test            # Chạy bộ unit & integration test (Vitest)
-npm run build       # Build bản production Web Studio UI
+npm run typecheck      # Kiểm tra TypeScript strict (0 errors)
+npm test               # Chạy toàn bộ 7 bộ unit & integration test (71/71 Vitest tests)
+npm run build          # Build bản production Web Studio UI
+npm run build:preview  # Đóng gói engine thật thành file tự chứa public/standalone-preview.html
+npm run crawl:seedpit  # Cào & chuẩn hóa sạch IP kho 95 blueprints (hoặc -- --mode parse-only)
 ```
 
 ---

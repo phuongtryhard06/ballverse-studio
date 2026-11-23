@@ -6,6 +6,7 @@ import {
   renderHud,
 } from '../CameraAndHUD';
 import { CharacterRig } from '../CharacterRig';
+import type { BeatStageAction, StoryBeatSpec } from '../data/seedpitBlueprints';
 import { DEFAULT_DESIGN_TOKENS, getSafeZonesForFormat, rectToPixels } from '../designTokens';
 import { buildCanvasFont, DISPLAY_FONT_FAMILY, HUD_FONT_FAMILY } from '../fonts';
 import { JuiceSystem, arcJumpVec2, evaluateEasing } from '../PhysicsJuice';
@@ -14,9 +15,12 @@ import {
   drawContactShadow,
   drawHazardStripe,
   drawSceneryBackground,
+  drawSceneryForeground,
   drawSceneTransition,
   drawWeatherOverlay,
+  isIndustrialScenery,
   SCENERY_THEMES,
+  SCENERY_VARIANTS,
 } from '../SceneryEngine';
 import type {
   AccessoryType,
@@ -31,6 +35,7 @@ import type {
   PropId,
   RenderOptions,
   SceneryTheme,
+  SceneryVariant,
   SeededRandom,
   SfxId,
   SimulationEngine,
@@ -49,6 +54,7 @@ import {
 } from '../utils/draw';
 import { buildEpisodeMetadata } from '../validation';
 import { drawEmoteBubble, drawProp } from '../VectorProps';
+import { computeCameraBleedPx } from './beatChoreography';
 
 type T10AttackPattern = T10BossSpec['attackPattern'];
 
@@ -57,6 +63,9 @@ interface NormalizedBoss {
   name: string;
   title: string;
   scenery: SceneryTheme;
+  variant?: SceneryVariant;
+  stageAction?: BeatStageAction;
+  beatSpec?: StoryBeatSpec;
   maxHp: number;
   attackPattern: T10AttackPattern;
   bodyInner: string;
@@ -209,6 +218,10 @@ function isSceneryTheme(val: unknown): val is SceneryTheme {
   return typeof val === 'string' && (SCENERY_THEMES as readonly string[]).includes(val);
 }
 
+function isSceneryVariant(val: unknown): val is SceneryVariant {
+  return typeof val === 'string' && (SCENERY_VARIANTS as readonly string[]).includes(val);
+}
+
 function isPattern(val: unknown): val is T10AttackPattern {
   return typeof val === 'string' && (VALID_PATTERNS as readonly string[]).includes(val);
 }
@@ -243,6 +256,9 @@ function normalizeT10Params(config: EpisodeConfig): NormalizedT10 {
         name: typeof b.name === 'string' && b.name.trim().length > 0 ? b.name.trim() : def.name,
         title: typeof b.title === 'string' && b.title.trim().length > 0 ? b.title.trim() : def.title,
         scenery: isSceneryTheme(b.scenery) ? b.scenery : def.scenery,
+        variant: isSceneryVariant(b.variant) ? b.variant : undefined,
+        stageAction: typeof b.stageAction === 'string' ? (b.stageAction as BeatStageAction) : undefined,
+        beatSpec: (typeof b.beatSpec === 'object' && b.beatSpec !== null ? b.beatSpec : undefined) as StoryBeatSpec | undefined,
         maxHp:
           typeof b.maxHp === 'number' && Number.isFinite(b.maxHp) && b.maxHp > 0
             ? Math.round(b.maxHp)
@@ -356,6 +372,11 @@ export class T10LongVsBossRushEngine implements SimulationEngine {
   private lastSubKey = '';
   private heroPos: Vec2 = { x: 340, y: 740 };
   private bossPos: Vec2 = { x: 1450, y: 540 };
+  private heroRot = 0;
+  private bossRot = 0;
+  private heroDuck = false;
+  private crouchCycleKey = '';
+  private landCycleKey = '';
   private bossHpRatio = 1;
   private bossLagHpRatio = 1;
   private heroHpRatio = 1;
@@ -407,6 +428,11 @@ export class T10LongVsBossRushEngine implements SimulationEngine {
 
     this.lastBossIdx = -1;
     this.lastSubKey = '';
+    this.heroRot = 0;
+    this.bossRot = 0;
+    this.heroDuck = false;
+    this.crouchCycleKey = '';
+    this.landCycleKey = '';
     this.bossHpRatio = 1;
     this.bossLagHpRatio = 1;
     this.heroHpRatio = 1;
@@ -580,13 +606,23 @@ export class T10LongVsBossRushEngine implements SimulationEngine {
     const isVert = this.config.format === '9:16';
     const heroR = isVert ? 48 : 54;
     const bossR = isVert ? 98 : 122;
+    this.heroRot = 0;
+    this.bossRot = 0;
+    this.heroDuck = false;
 
     if (slice.phase === 'intro') {
-      this.heroPos = { x: this.arenaW * 0.24, y: floorY - heroR - Math.abs(Math.sin(timeSec * 6)) * 20 };
-      this.bossPos = { x: this.arenaW * 0.74, y: floorY - bossR - Math.sin(timeSec * 3) * 14 };
+      const enterU = evaluateEasing('easeInOutCubic', slice.localT);
+      const fromX = this.arenaW * 0.1;
+      this.heroPos = { x: lerp(fromX, this.arenaW * 0.24, enterU), y: floorY - heroR };
+      this.heroRot = (this.heroPos.x - fromX) / Math.max(12, heroR);
+      this.bossPos = { x: this.arenaW * 0.74, y: floorY - bossR };
+      this.camera.targetX = 0;
     } else if (slice.phase === 'victory') {
-      const hop = Math.abs(Math.sin(timeSec * 7.2)) * 44;
-      this.heroPos = { x: this.arenaW * 0.5, y: floorY - heroR * 1.2 - hop };
+      const vicU = evaluateEasing('easeOutBack', clamp(slice.localT * 1.4, 0, 1));
+      const fromX = this.arenaW * 0.26;
+      this.heroPos = { x: lerp(fromX, this.arenaW * 0.5, vicU), y: floorY - heroR * 1.2 };
+      this.heroRot = (this.heroPos.x - fromX) / Math.max(12, heroR);
+      this.camera.targetX = 0;
       if (this.frameIndex % Math.max(8, Math.round(this.config.fps * 0.45)) === 0) {
         this.juice.emitBurst('confetti', this.arenaW * this.rng.range(0.18, 0.82), this.arenaH * 0.24, 14, '#FFD166', 110, 340, 11);
       }
@@ -630,10 +666,10 @@ export class T10LongVsBossRushEngine implements SimulationEngine {
     const activeBossRig = this.bossRigs[slice.bossIdx];
     if (slice.phase === 'intro') {
       this.emitSfx('alarm', { gain: 0.72 });
-      this.juice.spawnPopup(this.params.campaignTitle.toUpperCase(), this.arenaW * 0.5, this.arenaH * 0.34, {
+      this.juice.spawnPopup(this.params.campaignTitle.toUpperCase(), this.arenaW * 0.5, this.arenaH * 0.38, {
         color: '#FEE364',
-        fontSize: 52,
-        life: 1.2,
+        fontSize: 44,
+        life: 1.0,
       });
       return;
     }
@@ -721,46 +757,143 @@ export class T10LongVsBossRushEngine implements SimulationEngine {
       this.bossPos = { x: bossHomeX, y: lerp(-bossR, bossHoverY, drop) };
       this.bossHpRatio = clamp(slice.subT, 0.05, 1);
       this.bossLagHpRatio = this.bossHpRatio;
+      this.camera.targetX = 0;
       return;
     }
 
     if (slice.subPhase === 'defeat') {
-      this.heroPos = { x: heroHomeX + 70, y: floorY - heroR - Math.abs(Math.sin(timeSec * 9)) * 32 };
+      const stepU = evaluateEasing('easeInOutCubic', clamp(slice.subT * 1.4, 0, 1));
+      this.heroPos = { x: lerp(heroHomeX, heroHomeX + 86, stepU), y: floorY - heroR };
+      this.heroRot = (this.heroPos.x - heroHomeX) / Math.max(12, heroR);
+      const dropU = evaluateEasing('easeOutBounce', slice.subT);
       this.bossPos = {
-        x: bossHomeX + Math.sin(timeSec * 48) * 14,
-        y: lerp(bossHoverY, floorY - bossR * 0.8, slice.subT),
+        x: lerp(bossHomeX, bossHomeX + 36, slice.subT),
+        y: lerp(bossHoverY, floorY - bossR * 0.8, dropU),
       };
+      this.bossRot = slice.subT * Math.PI * 2;
       this.bossHpRatio = 0;
+      this.camera.targetX = 0;
       return;
     }
 
     if (slice.subPhase === 'upgrade') {
-      this.heroPos = { x: this.arenaW * 0.5, y: floorY - heroR - Math.abs(Math.sin(timeSec * 7)) * 26 };
+      const centerU = evaluateEasing('easeInOutCubic', clamp(slice.subT * 1.8, 0, 1));
+      this.heroPos = { x: lerp(heroHomeX + 60, this.arenaW * 0.5, centerU), y: floorY - heroR };
+      this.heroRot = (this.heroPos.x - heroHomeX) / Math.max(12, heroR);
+      this.camera.targetX = 0;
       return;
     }
 
-    // Active combat loop: Hero dodges & launches 6 counter-attack combos across fight duration
+    // Active combat loop: Hero performs attack-reactive dodges & counters; Boss telegraphs lunges/slams
     const attackCount = 6;
     const bucket = Math.floor(slice.subT * attackCount);
     const localCycle = (slice.subT * attackCount) % 1;
+    const cycleKey = `${slice.bossIdx}_${bucket}`;
+    const dashSpan = isVert ? 130 : 210;
+    const pattern = slice.boss.attackPattern;
 
-    // Hero acrobatic dodge arc + dash counter
-    const dodgeJump = arcJumpVec2(
-      { x: heroHomeX - 30, y: floorY - heroR },
-      { x: heroHomeX + (isVert ? 130 : 210), y: floorY - heroR },
-      localCycle < 0.5 ? localCycle * 2 : (1 - localCycle) * 2,
-      this.arenaH * 0.17,
-    );
-    this.heroPos = dodgeJump;
+    if (pattern === 'sweeping_laser' || pattern === 'dual_beams') {
+      // Crouch-slide low under laser sweep, then roll forward into counter stance
+      if (localCycle < 0.18) {
+        this.heroPos = { x: heroHomeX, y: floorY - heroR };
+        if (this.crouchCycleKey !== cycleKey) {
+          this.crouchCycleKey = cycleKey;
+          this.heroRig.triggerAnticipationCrouch(0.28);
+        }
+      } else if (localCycle < 0.56) {
+        const slideU = (localCycle - 0.18) / 0.38;
+        this.heroDuck = true;
+        const hx = lerp(heroHomeX, heroHomeX + dashSpan, evaluateEasing('easeInOutCubic', slideU));
+        this.heroPos = { x: hx, y: floorY - heroR * 0.72 };
+        this.heroRot = (hx - heroHomeX) / Math.max(12, heroR);
+      } else {
+        const retU = (localCycle - 0.56) / 0.44;
+        const hx = lerp(heroHomeX + dashSpan, heroHomeX, evaluateEasing('easeInOutCubic', retU));
+        this.heroPos = { x: hx, y: floorY - heroR };
+        this.heroRot = (hx - heroHomeX) / Math.max(12, heroR);
+      }
+      const lungeWave = Math.sin(localCycle * Math.PI);
+      this.bossPos = {
+        x: bossHomeX - lungeWave * 36,
+        y: bossHoverY + Math.sin(localCycle * Math.PI * 2) * 14,
+      };
+    } else if (pattern === 'meteor_slam') {
+      // Boss telegraphs lift -> slams onto arena floor -> Hero leaps shockwave!
+      if (localCycle < 0.32) {
+        const liftU = evaluateEasing('easeInOutCubic', localCycle / 0.32);
+        this.bossPos = { x: bossHomeX, y: lerp(bossHoverY, bossHoverY - 76, liftU) };
+      } else if (localCycle < 0.54) {
+        const slamU = (localCycle - 0.32) / 0.22;
+        this.bossPos = { x: lerp(bossHomeX, bossHomeX - 42, slamU), y: lerp(bossHoverY - 76, floorY - bossR, slamU * slamU) };
+      } else {
+        const recU = (localCycle - 0.54) / 0.46;
+        this.bossPos = { x: lerp(bossHomeX - 42, bossHomeX, recU), y: lerp(floorY - bossR, bossHoverY, evaluateEasing('easeOutBack', recU)) };
+      }
 
-    // Boss floating & attack-pattern motion
-    let bx = bossHomeX + Math.sin(timeSec * 2.4) * 42;
-    let by = bossHoverY + Math.cos(timeSec * 3.1) * 34;
-    if (slice.boss.attackPattern === 'meteor_slam') {
-      const slamWave = Math.pow(Math.abs(Math.sin(timeSec * 2.6)), 3);
-      by = lerp(bossHoverY - 70, floorY - bossR, slamWave);
+      if (localCycle < 0.34) {
+        this.heroPos = { x: heroHomeX, y: floorY - heroR };
+        if (localCycle > 0.2 && this.crouchCycleKey !== cycleKey) {
+          this.crouchCycleKey = cycleKey;
+          this.heroRig.triggerAnticipationCrouch(0.26);
+        }
+      } else if (localCycle < 0.82) {
+        const jU = (localCycle - 0.34) / 0.48;
+        this.heroPos = arcJumpVec2(
+          { x: heroHomeX, y: floorY - heroR },
+          { x: heroHomeX + dashSpan * 0.75, y: floorY - heroR },
+          jU,
+          this.arenaH * 0.2,
+        );
+        this.heroRot = jU * Math.PI * 2;
+      } else {
+        const landU = (localCycle - 0.82) / 0.18;
+        this.heroPos = {
+          x: lerp(heroHomeX + dashSpan * 0.75, heroHomeX, evaluateEasing('easeInOutCubic', landU)),
+          y: floorY - heroR,
+        };
+        if (this.landCycleKey !== cycleKey) {
+          this.landCycleKey = cycleKey;
+          this.heroRig.triggerImpactSquash(0, 1, 0.28);
+        }
+      }
+    } else {
+      // radial_orbs / minion_swarm / nova_storm: anticipation crouch -> parabolic dash jump -> grounded counter
+      if (localCycle < 0.18) {
+        this.heroPos = { x: heroHomeX, y: floorY - heroR };
+        if (this.crouchCycleKey !== cycleKey) {
+          this.crouchCycleKey = cycleKey;
+          this.heroRig.triggerAnticipationCrouch(0.24);
+        }
+      } else if (localCycle < 0.74) {
+        const jU = (localCycle - 0.18) / 0.56;
+        const targetX = bucket % 2 === 0 ? heroHomeX + dashSpan : heroHomeX + dashSpan * 0.65;
+        this.heroPos = arcJumpVec2(
+          { x: heroHomeX, y: floorY - heroR },
+          { x: targetX, y: floorY - heroR },
+          jU,
+          this.arenaH * 0.18,
+        );
+        this.heroRot = jU * Math.PI * 2;
+      } else {
+        const retU = (localCycle - 0.74) / 0.26;
+        const fromX = bucket % 2 === 0 ? heroHomeX + dashSpan : heroHomeX + dashSpan * 0.65;
+        this.heroPos = {
+          x: lerp(fromX, heroHomeX, evaluateEasing('easeInOutCubic', retU)),
+          y: floorY - heroR,
+        };
+        if (this.landCycleKey !== cycleKey) {
+          this.landCycleKey = cycleKey;
+          this.heroRig.triggerImpactSquash(0, 1, 0.24);
+        }
+      }
+      const lungeU = localCycle < 0.45 ? localCycle / 0.45 : 1 - (localCycle - 0.45) / 0.55;
+      this.bossPos = {
+        x: bossHomeX - Math.sin(lungeU * Math.PI) * 44,
+        y: bossHoverY - Math.sin(localCycle * Math.PI) * 28,
+      };
     }
-    this.bossPos = { x: bx, y: by };
+
+    this.camera.targetX = clamp((this.heroPos.x - this.arenaW * 0.36) * 0.18, -this.arenaW * 0.1, this.arenaW * 0.1);
 
     // Fire counter-attack hit once per bucket!
     if (bucket !== this.nextAttackBucket && bucket < attackCount) {
@@ -881,23 +1014,41 @@ export class T10LongVsBossRushEngine implements SimulationEngine {
     drawRadialSunburst(ctx, w * 0.5, h * 0.54, Math.hypot(w, h) * 0.68, '#170924', '#2F0E3E', timeSec * 0.3, 18);
 
     const floorY = h * this.getFloorYRatio();
-    drawHazardStripe(ctx, 0, floorY, w, 18, 22);
+    // Sleek dark/neon arena floor trim (no industrial hazard stripe on intro card)
+    ctx.fillStyle = '#1E1B4B';
+    ctx.fillRect(0, floorY, w, h - floorY);
+    ctx.fillStyle = '#A855F7';
+    ctx.fillRect(0, floorY, w, 5);
+    ctx.strokeStyle = '#0B0C10';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(0, floorY);
+    ctx.lineTo(w, floorY);
+    ctx.stroke();
 
     // Hero on left facing boss silhouettes lined up on right
     const hr = this.config.format === '9:16' ? 54 : 64;
     drawContactShadow(ctx, this.heroPos.x, floorY, hr, Math.max(0, floorY - (this.heroPos.y + hr)));
-    this.heroRig.render(ctx, { x: this.heroPos.x, y: this.heroPos.y, radius: hr, overrideExpression: 'angry' });
+    this.heroRig.render(ctx, {
+      x: this.heroPos.x,
+      y: this.heroPos.y,
+      radius: hr,
+      rotation: this.heroRot,
+      overrideExpression: 'angry',
+    });
 
     const count = Math.min(6, this.bossRigs.length);
     for (let i = 0; i < count; i += 1) {
       const rig = this.bossRigs[i]!;
       const bx = lerp(w * 0.54, w * 0.86, i / Math.max(1, count - 1));
-      const by = floorY - 90 - (i % 2) * 58 + Math.sin(timeSec * 3.5 + i) * 10;
-      rig.render(ctx, { x: bx, y: by, radius: 52 + i * 4, overrideExpression: 'evil' });
+      const br = 52 + i * 4;
+      const by = floorY - br - (i % 2) * 58;
+      drawContactShadow(ctx, bx, floorY, br, Math.max(0, floorY - (by + br)));
+      rig.render(ctx, { x: bx, y: by, radius: br, overrideExpression: 'evil' });
     }
 
-    drawOutlinedText(ctx, `${this.params.bosses.length} GIANT BOSSES AWAIT!`, w * 0.5, h * 0.32, {
-      font: buildCanvasFont('display', fitTextSize(ctx, `${this.params.bosses.length} GIANT BOSSES AWAIT!`, w * 0.78, DISPLAY_FONT_FAMILY, 54, 22, 800), 800),
+    drawOutlinedText(ctx, `${this.params.bosses.length} GIANT BOSSES AWAIT!`, w * 0.5, h * 0.25, {
+      font: buildCanvasFont('display', fitTextSize(ctx, `${this.params.bosses.length} GIANT BOSSES AWAIT!`, w * 0.78, DISPLAY_FONT_FAMILY, 50, 22, 800), 800),
       fillStyle: '#FEE364',
       strokeStyle: '#0B0C10',
       lineWidth: 8,
@@ -913,17 +1064,30 @@ export class T10LongVsBossRushEngine implements SimulationEngine {
     timeSec: number,
     heroLevel: number,
   ): void {
-    const floorY = drawSceneryBackground(ctx, w, h, slice.boss.scenery, {
-      timeSec,
-      floorYRatio: this.getFloorYRatio(),
-      roomLabel: slice.boss.title,
-      seed: hashSeed(this.seed, slice.bossIdx),
-    });
+    const floorRatio = this.getFloorYRatio();
+    const bleedPx = computeCameraBleedPx(this.camera, w, h);
+    const bossSeed = hashSeed(this.seed, slice.bossIdx);
 
     ctx.save();
     this.camera.applyTransform(ctx, w, h, this.juice.getShakeOffset());
 
-    drawHazardStripe(ctx, 0, floorY, w, 16, 22);
+    const floorY = drawSceneryBackground(ctx, w, h, slice.boss.scenery, {
+      timeSec,
+      cameraX: this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      variant: slice.boss.variant,
+      floorYRatio: floorRatio,
+      roomLabel: slice.boss.title,
+      seed: bossSeed,
+    });
+
+    if (isIndustrialScenery(slice.boss.scenery)) {
+      drawHazardStripe(ctx, 0, floorY, w, 16, 22);
+    } else {
+      ctx.fillStyle = hexToRgba('#0B0C10', 0.25);
+      ctx.fillRect(-bleedPx, floorY, w + bleedPx * 2, 6);
+    }
 
     const isVert = this.config.format === '9:16';
     const heroR = isVert ? 48 : 54;
@@ -972,7 +1136,15 @@ export class T10LongVsBossRushEngine implements SimulationEngine {
     // Contact shadows & Characters
     drawContactShadow(ctx, this.heroPos.x, floorY, heroR, Math.max(0, floorY - (this.heroPos.y + heroR)));
     this.heroRig.renderTrail(ctx);
-    this.heroRig.render(ctx, { x: this.heroPos.x, y: this.heroPos.y, radius: heroR });
+    if (this.heroDuck) {
+      ctx.save();
+      ctx.translate(this.heroPos.x, floorY);
+      ctx.scale(1.22, 0.72);
+      this.heroRig.render(ctx, { x: 0, y: -heroR, radius: heroR, rotation: this.heroRot });
+      ctx.restore();
+    } else {
+      this.heroRig.render(ctx, { x: this.heroPos.x, y: this.heroPos.y, radius: heroR, rotation: this.heroRot });
+    }
 
     const bossRig = this.bossRigs[slice.bossIdx];
     if (bossRig && slice.subPhase !== 'upgrade') {
@@ -982,6 +1154,7 @@ export class T10LongVsBossRushEngine implements SimulationEngine {
         x: this.bossPos.x,
         y: this.bossPos.y,
         radius: bossR,
+        rotation: this.bossRot,
         crackProgress: slice.subPhase === 'defeat' ? 1 : clamp(1 - this.bossHpRatio, 0, 0.85),
         alpha: slice.subPhase === 'defeat' ? clamp(1 - slice.subT * 0.85, 0.15, 1) : 1,
       });
@@ -999,6 +1172,16 @@ export class T10LongVsBossRushEngine implements SimulationEngine {
 
     this.juice.renderParticles(ctx);
     this.juice.renderPopups(ctx);
+
+    drawSceneryForeground(ctx, w, h, slice.boss.scenery, {
+      timeSec,
+      cameraX: this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      variant: slice.boss.variant,
+      floorYRatio: floorRatio,
+      seed: bossSeed,
+    });
     ctx.restore();
   }
 
@@ -1384,14 +1567,23 @@ export class T10LongVsBossRushEngine implements SimulationEngine {
     timeSec: number,
     heroLevel: number,
   ): void {
-    const floorY = drawSceneryBackground(ctx, w, h, 'treasure_vault', {
-      timeSec,
-      floorYRatio: this.getFloorYRatio(),
-      roomLabel: 'ALL BOSSES CLEARED',
-      seed: hashSeed(this.seed, 'victory'),
-    });
+    const floorRatio = this.getFloorYRatio();
+    const bleedPx = computeCameraBleedPx(this.camera, w, h);
+    const vicSeed = hashSeed(this.seed, 'victory');
 
     ctx.save();
+    this.camera.applyTransform(ctx, w, h, this.juice.getShakeOffset());
+
+    const floorY = drawSceneryBackground(ctx, w, h, 'treasure_vault', {
+      timeSec,
+      cameraX: this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      floorYRatio: floorRatio,
+      roomLabel: 'ALL BOSSES CLEARED',
+      seed: vicSeed,
+    });
+
     drawRadialSunburst(ctx, w * 0.5, floorY - 180, Math.max(w, h) * 0.7, hexToRgba('#451A03', 0.45), hexToRgba('#F59E0B', 0.24), timeSec * 0.4, 18);
 
     const hr = this.config.format === '9:16' ? 68 : 78;
@@ -1405,7 +1597,13 @@ export class T10LongVsBossRushEngine implements SimulationEngine {
       drawProp(ctx, this.params.bosses[i]!.rewardUpgradeIcon, { x: ox, y: oy, size: 68, timeSec });
     }
 
-    this.heroRig.render(ctx, { x: this.heroPos.x, y: this.heroPos.y, radius: hr, overrideExpression: 'happy' });
+    this.heroRig.render(ctx, {
+      x: this.heroPos.x,
+      y: this.heroPos.y,
+      radius: hr,
+      rotation: this.heroRot,
+      overrideExpression: 'happy',
+    });
     drawEmoteBubble(ctx, 'heart', this.heroPos.x + hr * 1.1, this.heroPos.y - hr * 1.3, 66, timeSec);
 
     drawOutlinedText(ctx, `MAX LEVEL ${heroLevel} — ${this.params.victoryBannerText.toUpperCase()}`, w * 0.5, h * 0.3, {
@@ -1418,6 +1616,15 @@ export class T10LongVsBossRushEngine implements SimulationEngine {
     drawWeatherOverlay(ctx, w, h, 'confetti', timeSec, this.seed);
     this.juice.renderParticles(ctx);
     this.juice.renderPopups(ctx);
+
+    drawSceneryForeground(ctx, w, h, 'treasure_vault', {
+      timeSec,
+      cameraX: this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      floorYRatio: floorRatio,
+      seed: vicSeed,
+    });
     ctx.restore();
   }
 

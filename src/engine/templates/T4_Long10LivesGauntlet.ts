@@ -1,11 +1,20 @@
 import { AudioEventLedger } from '../AudioEngine';
 import { DirectorCamera, drawVerticalGradientBg, renderHud } from '../CameraAndHUD';
 import { CharacterRig } from '../CharacterRig';
+import type { BeatStageAction, StoryBeatSpec } from '../data/seedpitBlueprints';
 import { DEFAULT_DESIGN_TOKENS } from '../designTokens';
 import { buildCanvasFont } from '../fonts';
 import { JuiceSystem, arcJumpVec2, evaluateEasing } from '../PhysicsJuice';
 import { createSeededRandom, hashSeed } from '../prng';
-import { drawContactShadow, drawSceneryBackground, drawWeatherOverlay } from '../SceneryEngine';
+import {
+  drawContactShadow,
+  drawFloorReflection,
+  drawSceneryBackground,
+  drawSceneryForeground,
+  drawWeatherOverlay,
+  SCENERY_THEMES,
+  SCENERY_VARIANTS,
+} from '../SceneryEngine';
 import type {
   AudioEvent,
   Canvas2DLike,
@@ -16,26 +25,40 @@ import type {
   PropId,
   RenderOptions,
   SceneryTheme,
+  SceneryVariant,
   SeededRandom,
   SimulationEngine,
 } from '../types';
 import { FORMAT_DIMENSIONS } from '../types';
-import { clamp, drawOutlinedText, hexToRgba } from '../utils/draw';
+import { clamp, drawOutlinedText, lerp } from '../utils/draw';
 import { buildEpisodeMetadata } from '../validation';
 import { drawProp } from '../VectorProps';
+import { computeCameraBleedPx, solveBeatActionPose } from './beatChoreography';
 
 interface NormalizedLevel {
   index: number;
   name: string;
   statLabel: string;
   hazardProp: PropId;
+  hazardType?: string;
   scenery: SceneryTheme;
+  variant?: SceneryVariant;
+  stageAction?: BeatStageAction;
+  beatSpec?: StoryBeatSpec;
   bgTop: string;
   bgBottom: string;
   accentColor: string;
   losesLife: boolean;
   gagText: string;
   isBoss: boolean;
+}
+
+function isSceneryTheme(val: unknown): val is SceneryTheme {
+  return typeof val === 'string' && (SCENERY_THEMES as readonly string[]).includes(val);
+}
+
+function isSceneryVariant(val: unknown): val is SceneryVariant {
+  return typeof val === 'string' && (SCENERY_VARIANTS as readonly string[]).includes(val);
 }
 
 const GAUNTLET_ROTATION_THEMES: readonly SceneryTheme[] = [
@@ -150,7 +173,11 @@ function normalizeT4Params(config: EpisodeConfig): NormalizedT4 {
               ? lv.subtitle
               : `${((idx + 1) * 3.2).toFixed(1)} m/s²`,
         hazardProp,
-        scenery: selectGauntletScenery(name, hazardType, idx, isBoss, themeStr),
+        hazardType,
+        scenery: isSceneryTheme(lv.scenery) ? lv.scenery : selectGauntletScenery(name, hazardType, idx, isBoss, themeStr),
+        variant: isSceneryVariant(lv.variant) ? lv.variant : undefined,
+        stageAction: typeof lv.stageAction === 'string' ? (lv.stageAction as BeatStageAction) : undefined,
+        beatSpec: (typeof lv.beatSpec === 'object' && lv.beatSpec !== null ? lv.beatSpec : undefined) as StoryBeatSpec | undefined,
         bgTop: typeof lv.backgroundColorTop === 'string' ? lv.backgroundColorTop : pal[0],
         bgBottom: typeof lv.backgroundColorBottom === 'string' ? lv.backgroundColorBottom : pal[1],
         accentColor: typeof lv.accentColor === 'string' ? lv.accentColor : pal[2],
@@ -222,8 +249,13 @@ export class T4Long10LivesGauntletEngine implements SimulationEngine {
   private currentLives = 10;
   private lastLevelIdx = -1;
   private lastOutcomeLevel = -1;
+  private crouchFiredLevel = -1;
+  private landFiredLevel = -1;
   private heroPos = { x: 300, y: 700 };
   private villainPos = { x: 1500, y: 650 };
+  private heroRot = 0;
+  private villainRot = 0;
+  private propState = 0;
 
   public init(seed: number, config: EpisodeConfig, designTokens: DesignTokens = DEFAULT_DESIGN_TOKENS): void {
     this.config = config;
@@ -244,6 +276,11 @@ export class T4Long10LivesGauntletEngine implements SimulationEngine {
     this.currentLives = this.params.startingLives;
     this.lastLevelIdx = -1;
     this.lastOutcomeLevel = -1;
+    this.crouchFiredLevel = -1;
+    this.landFiredLevel = -1;
+    this.heroRot = 0;
+    this.villainRot = 0;
+    this.propState = 0;
 
     this.heroRig = new CharacterRig(config.characters.hero, hashSeed(seed, 'hero'), designTokens);
     this.villainRig = new CharacterRig(config.characters.villain, hashSeed(seed, 'villain'), designTokens);
@@ -323,15 +360,78 @@ export class T4Long10LivesGauntletEngine implements SimulationEngine {
       }
     }
 
-    // Hero arc jump across arena over hazard!
+    // Grounded hazard-aware / StoryBeatSpec choreography (zero Math.sin bounce!)
     const startPt = { x: this.arenaW * 0.16, y: floorY - radius };
     const endPt = { x: this.arenaW * 0.82, y: floorY - radius };
-    const arcH = level.losesLife && localT > 0.55 ? 70 : this.arenaH * 0.24;
-    this.heroPos = arcJumpVec2(startPt, endPt, localT, arcH);
-    this.villainPos = {
-      x: this.arenaW * 0.84,
-      y: floorY - radius * 1.15 - Math.abs(Math.sin(timeSec * 4)) * 22,
-    };
+    const villainHome = { x: this.arenaW * 0.85, y: floorY - radius * 1.12 };
+    const stageAction = level.stageAction ?? level.beatSpec?.stageAction;
+    const poseKey = inColdOpen ? -1 : idx;
+
+    if (stageAction && stageAction !== 'dodge_obstacle') {
+      const pose = solveBeatActionPose(stageAction, {
+        beatLocalT: localT,
+        floorY,
+        arenaW: this.arenaW,
+        arenaH: this.arenaH,
+        heroR: radius,
+        villainR: radius * 1.12,
+        heroStart: startPt,
+        heroEnd: endPt,
+        villainStart: { x: this.arenaW * 0.78, y: floorY - radius * 1.12 },
+        villainEnd: villainHome,
+        propPos: { x: this.arenaW * 0.5, y: floorY - 90 },
+      });
+      this.heroPos = pose.heroPos;
+      this.villainPos = pose.villainPos;
+      this.heroRot = pose.heroRot;
+      this.villainRot = pose.villainRot;
+      this.propState = pose.propState;
+      if (pose.heroCrouch > 0.12 && this.crouchFiredLevel !== poseKey) {
+        this.crouchFiredLevel = poseKey;
+        this.heroRig.triggerAnticipationCrouch(pose.heroCrouch);
+      }
+      if (pose.heroLandingSquash > 0.12 && this.landFiredLevel !== poseKey) {
+        this.landFiredLevel = poseKey;
+        this.heroRig.triggerImpactSquash(0, 1, pose.heroLandingSquash);
+      }
+    } else {
+      // Anticipation crouch (0..0.18) -> hazard-aware dodge jump (0.18..0.78) -> grounded landing (0.78..1.0)
+      if (localT < 0.18) {
+        const approachU = evaluateEasing('easeInOutCubic', localT / 0.18);
+        this.heroPos = { x: lerp(startPt.x, this.arenaW * 0.24, approachU), y: floorY - radius };
+        this.heroRot = (this.heroPos.x - startPt.x) / radius;
+        if (this.crouchFiredLevel !== poseKey && localT > 0.08) {
+          this.crouchFiredLevel = poseKey;
+          this.heroRig.triggerAnticipationCrouch(0.24);
+        }
+      } else if (localT < 0.78) {
+        const jumpU = (localT - 0.18) / 0.6;
+        const arcH = level.losesLife && localT > 0.52 ? this.arenaH * 0.11 : this.arenaH * 0.23;
+        const jumpDest = level.losesLife ? { x: this.arenaW * 0.64, y: floorY - radius } : endPt;
+        this.heroPos = arcJumpVec2({ x: this.arenaW * 0.24, y: floorY - radius }, jumpDest, jumpU, arcH);
+        this.heroRot = jumpU * Math.PI * (level.losesLife ? 1.5 : 2);
+      } else {
+        const landU = (localT - 0.78) / 0.22;
+        const fromX = level.losesLife ? this.arenaW * 0.64 : endPt.x;
+        this.heroPos = { x: lerp(fromX, endPt.x, evaluateEasing('easeInOutCubic', landU)), y: floorY - radius };
+        this.heroRot = (level.losesLife ? 1.5 : 2) * Math.PI;
+        if (this.landFiredLevel !== poseKey) {
+          this.landFiredLevel = poseKey;
+          this.heroRig.triggerImpactSquash(0, 1, level.losesLife ? 0.32 : 0.24);
+        }
+      }
+
+      // Villain grounded taunt step-forward -> recoil/celebrate
+      const vTaunt = localT < 0.55 ? evaluateEasing('easeInOutCubic', localT / 0.55) : 1 - clamp((localT - 0.55) / 0.3, 0, 1);
+      const vX = level.losesLife
+        ? lerp(this.arenaW * 0.84, this.arenaW * 0.78, clamp(localT * 1.4, 0, 1))
+        : lerp(this.arenaW * 0.8, this.arenaW * 0.88, clamp((localT - 0.58) / 0.35, 0, 1)) - vTaunt * 24;
+      this.villainPos = { x: vX, y: floorY - radius * 1.12 };
+      this.villainRot = (vX - this.arenaW * 0.82) / (radius * 1.12);
+      this.propState = localT > 0.55 ? 1 : clamp(localT / 0.55, 0, 0.8);
+    }
+
+    this.camera.targetX = clamp((this.heroPos.x - this.arenaW * 0.5) * 0.16, -this.arenaW * 0.1, this.arenaW * 0.1);
 
     this.heroRig.update(dt, this.heroPos, radius, { lookAt: this.villainPos });
     this.villainRig.update(dt, this.villainPos, radius * 1.12, { lookAt: this.heroPos });
@@ -349,17 +449,31 @@ export class T4Long10LivesGauntletEngine implements SimulationEngine {
     const progress = clamp(this.frameIndex / Math.max(1, this.totalFrames), 0, 1);
     const { inColdOpen, idx, localT, level } = this.getLevelSlice(timeSec);
 
+    ctx.save();
+    ctx.scale(width / this.arenaW, height / this.arenaH);
+    const w = this.arenaW;
+    const h = this.arenaH;
+
     // Safety backdrop bleed behind camera shake
-    drawVerticalGradientBg(ctx, width, height, level.bgTop, level.bgBottom);
+    drawVerticalGradientBg(ctx, w, h, level.bgTop, level.bgBottom);
 
     ctx.save();
-    this.camera.applyTransform(ctx, width, height, this.juice.getShakeOffset());
+    this.camera.applyTransform(ctx, w, h, this.juice.getShakeOffset());
 
     const floorYRatio = this.config.format === '9:16' ? 0.65 : 0.78;
     const isSpaceGlass = level.scenery === 'deep_space_glass';
-    const floorY = drawSceneryBackground(ctx, width, height, level.scenery, {
+    const isGlossyFloor =
+      isSpaceGlass ||
+      level.scenery === 'neon_cyber_city' ||
+      level.scenery === 'antarctica_ice' ||
+      level.scenery === 'laser_lab';
+    const bleedPx = computeCameraBleedPx(this.camera, w, h);
+    const floorY = drawSceneryBackground(ctx, w, h, level.scenery, {
       timeSec,
-      cameraX: localT * 180,
+      cameraX: this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      variant: level.variant,
       floorYRatio,
       accentColor: level.accentColor,
       reflectiveFloor: isSpaceGlass,
@@ -370,72 +484,92 @@ export class T4Long10LivesGauntletEngine implements SimulationEngine {
       seed: this.config.seed + idx * 37,
     });
 
-    // Giant planetary/hazard centerpiece in middle of arena + grounded shadow / space reflection
+    // Giant planetary/hazard centerpiece in middle of arena + grounded shadow / floor reflection
     const propSize = this.config.format === '9:16' ? 165 : 210;
     const hazardY = floorY - propSize * 0.48;
     const radius = this.config.format === '9:16' ? 54 : 62;
+    const heroAlt = Math.max(0, floorY - radius - this.heroPos.y);
+    const villainAlt = Math.max(0, floorY - radius * 1.12 - this.villainPos.y);
 
-    if (isSpaceGlass) {
-      // Soft glossy reflections on the space glass floor beneath centerpiece & characters (matches cWgL3tWSr7I!)
-      const drawFloorReflectGlow = (rx: number, rSize: number, color: string): void => {
-        const g = ctx.createRadialGradient(rx, floorY + rSize * 0.42, 4, rx, floorY + rSize * 0.42, rSize * 0.95);
-        g.addColorStop(0, hexToRgba(color, 0.32));
-        g.addColorStop(1, hexToRgba(color, 0));
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.ellipse(rx, floorY + rSize * 0.42, rSize * 0.95, Math.max(12, rSize * 0.28), 0, 0, Math.PI * 2);
-        ctx.fill();
-      };
-      drawFloorReflectGlow(width * 0.5, propSize * 0.52, level.accentColor);
-      drawFloorReflectGlow(this.heroPos.x, radius, this.config.characters.hero.palette.bodyMid);
-      drawFloorReflectGlow(
+    if (isGlossyFloor) {
+      drawFloorReflection(ctx, w * 0.5, floorY, propSize * 0.48, level.accentColor, {
+        timeSec,
+        alpha: 0.34,
+      });
+      drawFloorReflection(ctx, this.heroPos.x, floorY, radius, this.config.characters.hero.palette.bodyMid, {
+        altitude: heroAlt,
+        timeSec,
+        alpha: 0.36,
+      });
+      drawFloorReflection(
+        ctx,
         this.villainPos.x,
+        floorY,
         radius * 1.12,
         this.config.characters.villain.palette.glowColor ?? '#FF2A7A',
+        { altitude: villainAlt, timeSec, alpha: 0.34 },
       );
     }
 
-    drawContactShadow(ctx, width * 0.5, floorY, propSize * 0.44, 0);
+    drawContactShadow(ctx, w * 0.5, floorY, propSize * 0.44, 0);
     drawProp(ctx, level.hazardProp, {
-      x: width * 0.5,
+      x: w * 0.5,
       y: hazardY,
       size: propSize,
       timeSec,
-      state: localT > 0.55 ? 1 : 0,
+      state: this.propState,
     });
 
     // Characters + dynamic jump-altitude contact shadows
-    const heroAlt = Math.max(0, floorY - radius - this.heroPos.y);
-    const villainAlt = Math.max(0, floorY - radius * 1.12 - this.villainPos.y);
     drawContactShadow(ctx, this.villainPos.x, floorY, radius * 1.12, villainAlt);
     drawContactShadow(ctx, this.heroPos.x, floorY, radius, heroAlt);
 
     this.heroRig.renderTrail(ctx);
-    this.villainRig.render(ctx, { x: this.villainPos.x, y: this.villainPos.y, radius: radius * 1.12 });
-    this.heroRig.render(ctx, { x: this.heroPos.x, y: this.heroPos.y, radius });
+    this.villainRig.render(ctx, {
+      x: this.villainPos.x,
+      y: this.villainPos.y,
+      radius: radius * 1.12,
+      rotation: this.villainRot,
+    });
+    this.heroRig.render(ctx, {
+      x: this.heroPos.x,
+      y: this.heroPos.y,
+      radius,
+      rotation: this.heroRot,
+    });
 
     // Atmospheric weather overlay on arctic glacier levels
     if (level.scenery === 'antarctica_ice') {
-      drawWeatherOverlay(ctx, width, height, 'snow', timeSec, this.config.seed + idx * 17);
+      drawWeatherOverlay(ctx, w, h, 'snow', timeSec, this.config.seed + idx * 17);
     }
 
     this.juice.renderParticles(ctx);
     this.juice.renderPopups(ctx);
+    drawSceneryForeground(ctx, w, h, level.scenery, {
+      timeSec,
+      cameraX: this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      variant: level.variant,
+      floorYRatio,
+      accentColor: level.accentColor,
+      seed: this.config.seed + idx * 37,
+    });
     ctx.restore();
 
     // Level dramatic callout banner (like "LIFE 8 / BURNED TO ASH")
     if (inColdOpen) {
-      drawOutlinedText(ctx, `${this.params.startingLives} LIVES — CAN ${this.config.characters.hero.name.toUpperCase()} SURVIVE?`, width * 0.5, height * 0.34, {
+      drawOutlinedText(ctx, `${this.params.startingLives} LIVES — CAN ${this.config.characters.hero.name.toUpperCase()} SURVIVE?`, w * 0.5, h * 0.34, {
         font: buildCanvasFont('display', this.config.format === '9:16' ? 40 : 54, 800),
         fillStyle: '#FEE364',
         strokeStyle: '#0B0C10',
         lineWidth: 9,
-        maxWidth: width * 0.86,
+        maxWidth: w * 0.86,
       });
     } else if (localT < 0.32) {
       const popScale = evaluateEasing('easeOutBack', clamp(localT / 0.2, 0, 1));
       ctx.save();
-      ctx.translate(width * 0.5, height * (this.config.format === '9:16' ? 0.34 : 0.3));
+      ctx.translate(w * 0.5, h * (this.config.format === '9:16' ? 0.34 : 0.3));
       ctx.scale(popScale, popScale);
       drawOutlinedText(ctx, level.name.toUpperCase(), 0, 0, {
         font: buildCanvasFont('display', this.config.format === '9:16' ? 46 : 60, 800),
@@ -456,8 +590,8 @@ export class T4Long10LivesGauntletEngine implements SimulationEngine {
       ctx,
       {
         format: this.config.format,
-        width,
-        height,
+        width: w,
+        height: h,
         hookText: this.config.hookText,
         lives: { current: this.currentLives, max: this.params.startingLives },
         levelBadgeText: `LEVEL ${idx + 1}/${this.params.levels.length}`,
@@ -473,6 +607,7 @@ export class T4Long10LivesGauntletEngine implements SimulationEngine {
       },
       this.tokens,
     );
+    ctx.restore();
   }
 
   public drainAudioEvents(): AudioEvent[] {

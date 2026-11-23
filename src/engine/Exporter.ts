@@ -265,7 +265,7 @@ export async function exportEpisode(
         '-c:v',
         'libx264',
         '-preset',
-        'veryfast',
+        'ultrafast',
         '-crf',
         '18',
         '-pix_fmt',
@@ -356,6 +356,9 @@ export async function exportEpisode(
         lastProgressFrame = f;
         lastProgressPercent = nextPercent;
         emitProgress('rendering_frames', f + 1);
+      }
+      if (f > 0 && f % 15 === 0) {
+        await new Promise<void>((r) => setImmediate(r));
       }
     }
 

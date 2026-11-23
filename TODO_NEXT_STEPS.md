@@ -30,42 +30,27 @@
 
 ---
 
-## 2. Danh Sách Việc CÒN LẠI Cần Làm Tiếp (Round 2: `M10` → `M11` → `M12`)
+## 2. Trạng Thái Hoàn Tất Round 2 (`M8` → `M9` → `M10` → `M11` → `M12`: ĐÃ HOÀN THÀNH 100%)
 
-Khi sang phiên mới / nạp lại token, chỉ cần làm nối tiếp đúng **4 đầu việc** sau (không cần làm lại M1–M9!):
+Toàn bộ các hạng mục bàn giao Round 2 đã được hoàn thiện và kiểm thử 100%:
 
-### Bước 1 — Chốt kiểm thử nhanh cho `M8` & `M9`
-- [ ] Chạy `npm test` (xác nhận toàn bộ `tests/foundation.test.ts`, `tests/engine-and-pipeline.test.ts`, `tests/crawler-blueprints.test.ts`, `tests/scenery-craft.test.ts` PASS 100%).
-- [ ] Render lại `output/r2_scenery_gallery_sheet.png` và soi mắt bằng `view_file` đối chiếu với Contact Sheets `@seedpit` để tinh chỉnh thêm độ nét/ánh sáng nếu cần.
+### Bước 1 — Chốt kiểm thử nhanh cho `M8` & `M9` (DONE)
+- [x] Chạy `npm run crawl:seedpit` & `npm test` (xác nhận toàn bộ `tests/foundation.test.ts`, `tests/engine-and-pipeline.test.ts`, `tests/crawler-blueprints.test.ts`, `tests/scenery-craft.test.ts` PASS 100%, 0 rò rỉ IP phái sinh).
+- [x] Render `output/r2_scenery_gallery_sheet.png` (14 bối cảnh + 7 nội thất cắt lớp, trung bình `0.92 ms/frame` ở `1920×1080` `<= 6.0 ms/frame`) và kiểm định trực quan bằng `view_file`.
 
-### Bước 2 — `M10`: Nối Kho Blueprint Đã Cào Vào `PromptDirector.ts` & Nâng Cấp Diễn Hoạt Thật Cho Long-Form + Shorts (Chấm dứt lặp nhảy tại chỗ)
-- [ ] **Nối `src/engine/data/seedpitBlueprints.ts` vào `src/engine/PromptDirector.ts`:**
-  - Dùng trực tiếp 35 blueprint Long-Form + 60 blueprint Shorts (827 beats) đã cào từ `@seedpit` thay vì chỉ 10 blueprint hardcode cũ.
-  - Thêm hàm **`compileStoryPair(req)`** tạo ra **1 cặp đồng bộ `{ longForm (16:9), shorts (9:16), sharedStoryId, beatMap }`** từ cùng 1 Prompt/Blueprint (tự động gắn `relatedVideoTitle` chéo nhau chuẩn YouTube).
-- [ ] **Thay thế hoàn toàn vòng lặp nhảy `Math.sin` tại chỗ trong `T3`–`T10`:**
-  - Nâng cấp diễn xuất theo từng `StoryBeatSpec`: nhân vật di chuyển theo quỹ đạo có chủ đích (`travel`, `sneak`, `dodge_trap`, `operate_prop`, `chase`, `panic_reaction`, `climax_twist`), tương tác trực tiếp với bẫy/đạo cụ (`VectorProps`), đồng bộ góc máy (`CameraAndHUD`) với `cameraX` của bối cảnh (`SceneryEngine`) và vẽ lớp tiền cảnh `drawSceneryForeground` phía trước nhân vật để tạo chiều sâu điện ảnh!
-  - Cải thiện HUD: ẩn bớt thanh tiêu đề lặp lại sau đoạn Cold Open Intro, bỏ vạch vàng-đen ở các cảnh thiên nhiên ngoài trời, tăng kích thước nhân vật dễ nhìn hơn ở khung `16:9`.
+### Bước 2 — `M10`: Nối Kho 95 Blueprint Vào `PromptDirector.ts` & Diễn Hoạt Thật `StoryBeatSpec` (DONE)
+- [x] Nối trực tiếp 35 blueprint Long-Form + 60 blueprint Shorts (827 beats) từ `src/engine/data/seedpitBlueprints.ts` vào `src/engine/PromptDirector.ts` và export `compileStoryPair(req)` tạo cặp đồng bộ `{ sharedStoryId, blueprintId, longForm (16:9), shorts (9:16), beatMap }` có liên kết chéo `youtubeMeta.relatedVideoTitle`.
+- [x] Thay thế hoàn toàn vòng lặp nhảy `Math.sin` tại chỗ trong `T3`–`T10` bằng diễn xuất `StoryBeatSpec` (`src/engine/templates/beatChoreography.ts`), thực thi đủ 8 kiểu giải đố `T5`, đồng bộ `cameraX` + `bleedPx` với `SceneryEngine`, gọi `drawSceneryForeground`, giới hạn `drawHazardStripe` cho bối cảnh công nghiệp (`isIndustrialScenery`), làm mờ thanh hook sau Cold Open Intro, và sửa đồng bộ audio `30fps` (`ev.timeSec`).
 
-### Bước 3 — `M11`: Nâng Cấp Web Studio UI, API & Trình Xem Trước Tương Tác Chạy Bằng Engine Thật
-- [ ] **API mới trong `src/server/api.ts`:**
-  - `GET /api/blueprints` (`?format=16:9|9:16&archetype=...`) — trả về danh sách 95 blueprint đã cào từ `@seedpit`.
-  - `POST /api/director/compile-pair` — nhận 1 Prompt, trả về đồng thời cả kịch bản **Video dài (`16:9`)** lẫn **Shorts (`9:16`)**.
-- [ ] **Web Studio UI (`src/ui/App.tsx`):**
-  - Thêm mục **Blueprint Browser** (duyệt & chọn kịch bản cào từ `@seedpit` theo bộ lọc Tất cả / Long-Form / Shorts).
-  - Thêm nút **Tạo Cặp Video Dài + Shorts** và thanh chuyển nhanh `16:9 ↔ 9:16` xem ngay cả 2 bản trên Canvas thật.
-  - Thêm **Storyboard Beat Inspector/Editor** (xem và sửa từng beat/cảnh/bối cảnh trực tiếp, đồng bộ 2 chiều với JSON & Canvas — giữ nguyên 100% các `data-testid` cũ).
-- [ ] **Trình Xem Trước Offline Chạy Bằng Engine Thật (`npm run build:preview`):**
-  - Tạo `src/preview/standalone.ts` + `scripts/build_standalone_preview.mjs` để đóng gói **chính engine thật `src/engine/`** thành file `public/standalone-preview.html` tự chứa (thay thế hoàn toàn bản preview HTML cũ dùng `Math.sin` nhảy tại chỗ!).
+### Bước 3 — `M11`: Nâng Cấp Web Studio UI, API & Trình Xem Trước Offline Bằng Engine Thật (DONE)
+- [x] Thêm `GET /api/blueprints` và `POST /api/director/compile-pair` trong `src/server/api.ts`.
+- [x] Nâng cấp `src/ui/App.tsx` & `src/ui/beatInspector.ts`: thêm **Blueprint Library Browser** (95 kịch bản), nút **Tạo Cặp Video Dài (16:9) + Shorts (9:16)**, nút chuyển nhanh **`16:9 ↔ 9:16`**, và **Storyboard Beat Inspector/Editor** đồng bộ 2 chiều với Canvas & JSON (bảo toàn 100% 38 `TEST_IDS` gốc + 20 `data-testid` Wave-2 và mặc định `9:16`).
+- [x] Đóng gói trình xem trước offline chạy bằng engine thật (`src/preview/standalone.ts` + `scripts/build_standalone_preview.mjs` → `public/standalone-preview.html` qua `npm run build:preview`).
 
-### Bước 4 — `M12`: Render Kiểm Định Flagship Mới, Chạy 117+ E2E & Đẩy Bản Hoàn Chỉnh Lên GitHub
-- [ ] Render kiểm chứng 4 bộ thành phẩm bằng pipeline thật (`npm run render`):
-  1. `output/flagship_long_movie_16x9/` (Phim dài 3+ phút từ Prompt với bối cảnh M9 + diễn hoạt M10)
-  2. `output/flagship_long_16x9/` (Vault Heist 16:9)
-  3. `output/flagship_shorts_9x16/` (Shorts Physics 9:16)
-  4. `output/r2_paired_short_9x16/` (Shorts ghép cặp từ `compileStoryPair`)
-- [ ] Kiểm tra `ffprobe` + `ebur128` (`-14 ± 2 LUFS`) + xuất Contact Sheets đối chiếu mắt bằng `view_file` với `@seedpit`.
-- [ ] Chạy xanh 100%: `npm run typecheck`, `npm test`, `npm run build`, `npm run build:preview`, `node e2e/run-e2e.mjs --self-check --strict-tiers`, toàn bộ `e2e/` (`Tiers 1–4`, `117+` tests).
-- [ ] Cập nhật `PROJECT.md`, `docs/PHASE3_QA_REPORT.md`, `README.md`, `docs/USER_GUIDE.md` và `git push origin main`.
+### Bước 4 — `M12`: Render Kiểm Định 4 Mẫu Flagship, Pass 100% Vitest & 117 E2E, Cập Nhật Docs & Push GitHub (DONE)
+- [x] Render kiểm chứng 4 bộ thành phẩm bằng pipeline FFmpeg thật (`output/flagship_long_movie_16x9/`, `output/flagship_long_16x9/`, `output/flagship_shorts_9x16/`, `output/r2_paired_short_9x16/`) + kiểm định `ffprobe`, `ebur128` (`-14 ± 2 LUFS`), Contact Sheets (`view_file`).
+- [x] Pass 100% toàn bộ cổng kiểm thử: `npm run typecheck`, `npm test` (7/7 suites, 71/71 tests), `npm run build`, `npm run build:preview`, `npm run render -- --batch episodes/ --dry-run` (12/12), và 4 tầng E2E (`117/117` tests).
+- [x] Cập nhật `PROJECT.md`, `docs/PHASE3_QA_REPORT.md`, `README.md`, `docs/USER_GUIDE.md`, `TODO_NEXT_STEPS.md` và đẩy lên GitHub `phuongtryhard06/ballverse-studio`.
 
 ---
 

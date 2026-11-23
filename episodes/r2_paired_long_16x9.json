@@ -1,0 +1,3458 @@
+{
+  "schemaVersion": "1.0",
+  "id": "r2_paired_long_16x9",
+  "title": "Vex buried Pip at the center of the earth 6,371 km odyssey ac... — Pip vs Vex",
+  "slug": "r2_paired_long_16x9",
+  "templateId": "T9_LongStoryAdventureMovie",
+  "format": "16:9",
+  "fps": 30,
+  "durationSec": 207,
+  "seed": 202610,
+  "hookText": "Vex buried Pip at the CENTER of the EARTH",
+  "ctaText": "COMMENT THE NEXT CHALLENGE & SUBSCRIBE!",
+  "partBadge": null,
+  "characters": {
+    "hero": {
+      "id": "pip_hero",
+      "name": "Pip",
+      "role": "hero",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#D8FFF8",
+        "bodyMid": "#4AE8C6",
+        "bodyOuter": "#169E8E",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.075,
+        "innerRimColor": "#FFFFFF",
+        "innerRimWidthRatio": 0.045,
+        "glowBlurRatio": 0
+      },
+      "face": {
+        "eyeStyle": "dot",
+        "eyeColor": "#11151C",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#11151C",
+        "cheekBlushColor": "#FF8FA3"
+      },
+      "accessory": {
+        "type": "sprout",
+        "primaryColor": "#A3F73B",
+        "secondaryColor": "#52B788",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 780,
+        "timbre": "triangle",
+        "vocalizationGain": 0.75
+      },
+      "favoriteProp": "star_donut",
+      "trail": {
+        "enabled": true,
+        "color": "#4AE8C6",
+        "maxLength": 12,
+        "fadeAlpha": 0.45
+      }
+    },
+    "villain": {
+      "id": "vex_villain",
+      "name": "Vex",
+      "role": "villain",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#421D63",
+        "bodyMid": "#1E0B36",
+        "bodyOuter": "#0D041A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.06,
+        "glowColor": "#FF006E",
+        "glowBlurRatio": 0.38,
+        "glowRimStrokeColor": "#FF2A7A"
+      },
+      "face": {
+        "eyeStyle": "sclera_iris",
+        "eyeColor": "#FF2A7A",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "mini_horns",
+        "primaryColor": "#FF2A7A",
+        "secondaryColor": "#FF9E00",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 165,
+        "timbre": "sawtooth",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "vault_door",
+      "trail": {
+        "enabled": true,
+        "color": "#FF2A7A",
+        "maxLength": 14,
+        "fadeAlpha": 0.5
+      }
+    },
+    "meme": {
+      "id": "brik_meme",
+      "name": "Brik",
+      "role": "meme",
+      "shape": "rounded_box",
+      "palette": {
+        "bodyInner": "#8D99AE",
+        "bodyMid": "#4A5568",
+        "bodyOuter": "#2B303A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.08,
+        "innerRimColor": "#EDF2F4",
+        "innerRimWidthRatio": 0.045,
+        "glowColor": "#00F5D4",
+        "glowBlurRatio": 0.14,
+        "glowRimStrokeColor": "#00F5D4"
+      },
+      "face": {
+        "eyeStyle": "pixel_lcd",
+        "eyeColor": "#00F5D4",
+        "scleraColor": "#0F172A",
+        "browColor": "#00F5D4",
+        "mouthColor": "#00F5D4"
+      },
+      "accessory": {
+        "type": "antenna",
+        "primaryColor": "#4A5568",
+        "secondaryColor": "#00F5D4",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 440,
+        "timbre": "fm_bell",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "padlock",
+      "trail": {
+        "enabled": false,
+        "color": "#00F5D4",
+        "maxLength": 8,
+        "fadeAlpha": 0.35
+      }
+    },
+    "hybrid": {
+      "id": "nova_hybrid",
+      "name": "Nova",
+      "role": "hybrid",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#FFF176",
+        "bodyMid": "#FF2A7A",
+        "bodyOuter": "#3A0CA3",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.07,
+        "innerRimColor": "#FFD166",
+        "innerRimWidthRatio": 0.045,
+        "glowColor": "#FF2A7A",
+        "glowBlurRatio": 0.45,
+        "glowRimStrokeColor": "#FFD166"
+      },
+      "face": {
+        "eyeStyle": "starry",
+        "eyeColor": "#FFE66D",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "crown",
+        "primaryColor": "#FFD166",
+        "secondaryColor": "#FF2A7A",
+        "scale": 1.05,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 520,
+        "timbre": "fm_bell",
+        "vocalizationGain": 0.85
+      },
+      "favoriteProp": "mini_sun",
+      "trail": {
+        "enabled": true,
+        "color": "#FFD166",
+        "maxLength": 18,
+        "fadeAlpha": 0.55
+      }
+    }
+  },
+  "audio": {
+    "masterVolume": 0.92,
+    "noteVolume": 0.82,
+    "sfxVolume": 0.88,
+    "bgmVolume": 0.46,
+    "scale": "lydian",
+    "instrument": "kalimba",
+    "bgmEnabled": true,
+    "bgmMood": "playful"
+  },
+  "thumbnail": {
+    "layout": "world_action",
+    "headline": "9 EPIC WORLDS!",
+    "heroExpression": "surprised",
+    "villainExpression": "angry",
+    "accentProp": "earth_globe"
+  },
+  "simulation": {
+    "speedMultiplier": 1,
+    "particleDensity": 1,
+    "screenShakeIntensity": 1,
+    "hitStopEnabled": true
+  },
+  "youtubeMeta": {
+    "titleSuggestions": [
+      "Vex buried Pip at the center of the earth 6,371 km odyssey ac... — Pip vs Vex",
+      "Pip vs Vex: Vex buried Pip at the center of the earth 6,371 km odyssey ac...!",
+      "Can Pip Survive All 9 Chapters?!"
+    ],
+    "description": "Pip takes on \"Vex buried Pip at the center of the earth 6,371 km odyssey ac...\" against Vex's wildest gauntlet!\n\nEpisode Chapters:\n0:00 Act 1: Vex is back… and he has a PLAN\n0:14 Act 2: A giant cave… in the dark\n0:34 Act 3: A T-REX?!\n0:57 Act 4: Deeper than ANYONE has ever dug\n1:23 Act 5: MAGMA  (and popcorn )\n1:45 Act 6: The CORE of the Earth\n2:08 Act 7: RACE back to the surface!\n2:33 Act 8: To SPACE… and the MOON!\n2:58 Act 9: Pip slides HOME",
+    "hashtags": [
+      "#BallVerse",
+      "#2DAnimation",
+      "#Cartoon",
+      "#FullEpisode",
+      "#Physics",
+      "#pip"
+    ],
+    "pinnedComment": "Which chapter in \"Vex buried Pip at the center of the earth 6,371 km odyssey ac...\" was your favorite? Comment what Pip & Vex should do next!",
+    "relatedVideoTitle": "Vex buried Pip at the center of the earth 6,371 km odyssey ac... — Pip vs Vex"
+  },
+  "params": {
+    "movieTitle": "Vex buried Pip at the center of the earth 6,371 km odyssey ac...",
+    "logline": "An epic 9-act animated movie (Moon Overshoot — Emerald Beanstalk & Potted Cactus Karma) starring Pip vs Vex.",
+    "promptSummary": "Vex buried Pip at the center of the earth 6,371 km odyssey ac...",
+    "showCinematicBars": true,
+    "acts": [
+      {
+        "actNumber": 1,
+        "title": "Act 1: Vex is back… and he has a PLAN",
+        "locationLabel": "Ancient Stone Temple",
+        "scenery": "ancient_temple",
+        "weather": "night_stars",
+        "transitionIn": "none",
+        "durationSec": 14,
+        "bgmMood": "scheming",
+        "narrationSubtitle": "A jackhammer, a giant dark cave, glowing mushrooms — Pip enters left while Vex schemes ahead (Ancient Stone Temple)",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Vex taunts Pip!",
+            "action": "travel",
+            "stageAction": "enter_left",
+            "beatSpec": {
+              "beatIndex": 0,
+              "startSec": 0,
+              "durationSec": 36,
+              "phase": "hook",
+              "titleEn": "Vex is back… and he has a PLAN",
+              "titleVi": "Vex is back… and he has a PLAN",
+              "visualActionEn": "A jackhammer, a giant dark cave, glowing mushrooms — Pip enters left while Vex schemes ahead (hammer, ancient_temple).",
+              "visualActionVi": "A máy khoan địa chấn, a giant dark hang động, glowing mushrooms — Pip bước vào từ bên trái còn Vex âm thầm bày mưu.",
+              "scenery": "ancient_temple",
+              "weather": "night_stars",
+              "camera": "vertical_cutaway",
+              "transitionIn": "none",
+              "stageAction": "enter_left",
+              "actors": {
+                "heroStart": {
+                  "x": 0.1,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.33,
+                  "y": 0.72
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.86,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.71,
+                  "y": 0.68
+                },
+                "villainExpression": "smug",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "hammer",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.56,
+                    "y": 0.68
+                  },
+                  "stateChange": "revealed_entry"
+                }
+              ],
+              "sfxCue": "metal_clang",
+              "bgmMood": "scheming"
+            },
+            "props": [
+              {
+                "propId": "hammer",
+                "pos": {
+                  "x": 0.56,
+                  "y": 0.68
+                },
+                "role": "weapon"
+              }
+            ],
+            "heroPos": {
+              "x": 0.1,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.86,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.13,
+              "y": 0.708
+            },
+            "heroExpression": "happy",
+            "villainExpression": "smug",
+            "heroEmote": "star_donut",
+            "villainEmote": "idea",
+            "prop": "hammer",
+            "sfx": "metal_clang",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Vex springs a surprise trap!",
+            "action": "sneak",
+            "stageAction": "enter_left",
+            "beatSpec": {
+              "beatIndex": 0,
+              "startSec": 0,
+              "durationSec": 36,
+              "phase": "hook",
+              "titleEn": "Vex is back… and he has a PLAN",
+              "titleVi": "Vex is back… and he has a PLAN",
+              "visualActionEn": "A jackhammer, a giant dark cave, glowing mushrooms — Pip enters left while Vex schemes ahead (hammer, ancient_temple).",
+              "visualActionVi": "A máy khoan địa chấn, a giant dark hang động, glowing mushrooms — Pip bước vào từ bên trái còn Vex âm thầm bày mưu.",
+              "scenery": "ancient_temple",
+              "weather": "night_stars",
+              "camera": "vertical_cutaway",
+              "transitionIn": "none",
+              "stageAction": "enter_left",
+              "actors": {
+                "heroStart": {
+                  "x": 0.1,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.33,
+                  "y": 0.72
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.86,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.71,
+                  "y": 0.68
+                },
+                "villainExpression": "smug",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "hammer",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.56,
+                    "y": 0.68
+                  },
+                  "stateChange": "revealed_entry"
+                }
+              ],
+              "sfxCue": "metal_clang",
+              "bgmMood": "scheming"
+            },
+            "props": [
+              {
+                "propId": "hammer",
+                "pos": {
+                  "x": 0.56,
+                  "y": 0.68
+                },
+                "role": "weapon"
+              }
+            ],
+            "heroPos": {
+              "x": 0.215,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.785,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.708
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "anger",
+            "prop": "hammer",
+            "sfx": "alarm",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.07,
+            "screenShake": 4
+          },
+          {
+            "offsetRatio": 0.58,
+            "caption": "Pip pulls off a genius counter-move!",
+            "action": "trap_dodge",
+            "stageAction": "enter_left",
+            "beatSpec": {
+              "beatIndex": 0,
+              "startSec": 0,
+              "durationSec": 36,
+              "phase": "hook",
+              "titleEn": "Vex is back… and he has a PLAN",
+              "titleVi": "Vex is back… and he has a PLAN",
+              "visualActionEn": "A jackhammer, a giant dark cave, glowing mushrooms — Pip enters left while Vex schemes ahead (hammer, ancient_temple).",
+              "visualActionVi": "A máy khoan địa chấn, a giant dark hang động, glowing mushrooms — Pip bước vào từ bên trái còn Vex âm thầm bày mưu.",
+              "scenery": "ancient_temple",
+              "weather": "night_stars",
+              "camera": "vertical_cutaway",
+              "transitionIn": "none",
+              "stageAction": "enter_left",
+              "actors": {
+                "heroStart": {
+                  "x": 0.1,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.33,
+                  "y": 0.72
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.86,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.71,
+                  "y": 0.68
+                },
+                "villainExpression": "smug",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "hammer",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.56,
+                    "y": 0.68
+                  },
+                  "stateChange": "revealed_entry"
+                }
+              ],
+              "sfxCue": "metal_clang",
+              "bgmMood": "scheming"
+            },
+            "props": [
+              {
+                "propId": "hammer",
+                "pos": {
+                  "x": 0.56,
+                  "y": 0.68
+                },
+                "role": "weapon"
+              }
+            ],
+            "heroPos": {
+              "x": 0.273,
+              "y": 0.648
+            },
+            "villainPos": {
+              "x": 0.71,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.42,
+              "y": 0.708
+            },
+            "heroExpression": "smug",
+            "villainExpression": "panic",
+            "heroEmote": "idea",
+            "villainEmote": "sweat",
+            "prop": "hammer",
+            "sfx": "metal_clang",
+            "voice": "angry_growl",
+            "cameraZoom": 1.12,
+            "screenShake": 6
+          },
+          {
+            "offsetRatio": 0.82,
+            "caption": "Ancient Stone Temple cleared — Vex rages!",
+            "action": "chase",
+            "stageAction": "chase_across",
+            "beatSpec": {
+              "beatIndex": 0,
+              "startSec": 0,
+              "durationSec": 36,
+              "phase": "hook",
+              "titleEn": "Vex is back… and he has a PLAN",
+              "titleVi": "Vex is back… and he has a PLAN",
+              "visualActionEn": "A jackhammer, a giant dark cave, glowing mushrooms — Pip enters left while Vex schemes ahead (hammer, ancient_temple).",
+              "visualActionVi": "A máy khoan địa chấn, a giant dark hang động, glowing mushrooms — Pip bước vào từ bên trái còn Vex âm thầm bày mưu.",
+              "scenery": "ancient_temple",
+              "weather": "night_stars",
+              "camera": "vertical_cutaway",
+              "transitionIn": "none",
+              "stageAction": "enter_left",
+              "actors": {
+                "heroStart": {
+                  "x": 0.1,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.33,
+                  "y": 0.72
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.86,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.71,
+                  "y": 0.68
+                },
+                "villainExpression": "smug",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "hammer",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.56,
+                    "y": 0.68
+                  },
+                  "stateChange": "revealed_entry"
+                }
+              ],
+              "sfxCue": "metal_clang",
+              "bgmMood": "scheming"
+            },
+            "props": [
+              {
+                "propId": "hammer",
+                "pos": {
+                  "x": 0.56,
+                  "y": 0.68
+                },
+                "role": "weapon"
+              }
+            ],
+            "heroPos": {
+              "x": 0.33,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.71,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.34,
+              "y": 0.708
+            },
+            "heroExpression": "happy",
+            "villainExpression": "angry",
+            "heroEmote": "star_donut",
+            "villainEmote": "anger",
+            "prop": "hammer",
+            "sfx": "pop",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          }
+        ]
+      },
+      {
+        "actNumber": 2,
+        "title": "Act 2: A giant cave… in the dark",
+        "locationLabel": "Molten Lava Volcano",
+        "scenery": "volcano_lava",
+        "weather": "night_stars",
+        "transitionIn": "iris_wipe",
+        "durationSec": 20,
+        "bgmMood": "playful",
+        "narrationSubtitle": "A cave full of DIAMONDS — Environment mutates dramatically mid-beat (Molten Lava Volcano)",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip arrives at Molten Lava Volcano",
+            "action": "sneak",
+            "stageAction": "walk_to_prop",
+            "beatSpec": {
+              "beatIndex": 2,
+              "startSec": 58,
+              "durationSec": 38,
+              "phase": "escalation",
+              "titleEn": "A giant cave… in the dark",
+              "titleVi": "A giant hang động… in the dark",
+              "visualActionEn": "A cave full of DIAMONDS — Environment mutates dramatically mid-beat (star_donut, ancient_temple).",
+              "visualActionVi": "A hang động full of kim cương — Bối cảnh biến đổi ngoạn mục ngay trong cảnh.",
+              "scenery": "ancient_temple",
+              "weather": "night_stars",
+              "camera": "vertical_cutaway",
+              "transitionIn": "iris_wipe",
+              "stageAction": "transform_env",
+              "actors": {
+                "heroStart": {
+                  "x": 0.26,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.54,
+                  "y": 0.46
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.72,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.86,
+                  "y": 0.58
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "star_donut",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.5,
+                    "y": 0.58
+                  },
+                  "stateChange": "environment_mutated"
+                }
+              ],
+              "sfxCue": "munch",
+              "bgmMood": "playful"
+            },
+            "props": [
+              {
+                "propId": "star_donut",
+                "pos": {
+                  "x": 0.5,
+                  "y": 0.58
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.26,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.72,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.13,
+              "y": 0.708
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "angry",
+            "heroEmote": "question",
+            "villainEmote": "idea",
+            "prop": "star_donut",
+            "sfx": "munch",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Vex springs a surprise trap!",
+            "action": "trap_dodge",
+            "stageAction": "transform_env",
+            "beatSpec": {
+              "beatIndex": 2,
+              "startSec": 58,
+              "durationSec": 38,
+              "phase": "escalation",
+              "titleEn": "A giant cave… in the dark",
+              "titleVi": "A giant hang động… in the dark",
+              "visualActionEn": "A cave full of DIAMONDS — Environment mutates dramatically mid-beat (star_donut, ancient_temple).",
+              "visualActionVi": "A hang động full of kim cương — Bối cảnh biến đổi ngoạn mục ngay trong cảnh.",
+              "scenery": "ancient_temple",
+              "weather": "night_stars",
+              "camera": "vertical_cutaway",
+              "transitionIn": "iris_wipe",
+              "stageAction": "transform_env",
+              "actors": {
+                "heroStart": {
+                  "x": 0.26,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.54,
+                  "y": 0.46
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.72,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.86,
+                  "y": 0.58
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "star_donut",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.5,
+                    "y": 0.58
+                  },
+                  "stateChange": "environment_mutated"
+                }
+              ],
+              "sfxCue": "munch",
+              "bgmMood": "playful"
+            },
+            "props": [
+              {
+                "propId": "star_donut",
+                "pos": {
+                  "x": 0.5,
+                  "y": 0.58
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.4,
+              "y": 0.648
+            },
+            "villainPos": {
+              "x": 0.79,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.708
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "anger",
+            "prop": "star_donut",
+            "sfx": "alarm",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.1,
+            "screenShake": 5
+          },
+          {
+            "offsetRatio": 0.58,
+            "caption": "Pip pulls off a genius counter-move!",
+            "action": "disguise",
+            "stageAction": "transform_env",
+            "beatSpec": {
+              "beatIndex": 2,
+              "startSec": 58,
+              "durationSec": 38,
+              "phase": "escalation",
+              "titleEn": "A giant cave… in the dark",
+              "titleVi": "A giant hang động… in the dark",
+              "visualActionEn": "A cave full of DIAMONDS — Environment mutates dramatically mid-beat (star_donut, ancient_temple).",
+              "visualActionVi": "A hang động full of kim cương — Bối cảnh biến đổi ngoạn mục ngay trong cảnh.",
+              "scenery": "ancient_temple",
+              "weather": "night_stars",
+              "camera": "vertical_cutaway",
+              "transitionIn": "iris_wipe",
+              "stageAction": "transform_env",
+              "actors": {
+                "heroStart": {
+                  "x": 0.26,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.54,
+                  "y": 0.46
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.72,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.86,
+                  "y": 0.58
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "star_donut",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.5,
+                    "y": 0.58
+                  },
+                  "stateChange": "environment_mutated"
+                }
+              ],
+              "sfxCue": "munch",
+              "bgmMood": "playful"
+            },
+            "props": [
+              {
+                "propId": "star_donut",
+                "pos": {
+                  "x": 0.5,
+                  "y": 0.58
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.47,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.86,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.42,
+              "y": 0.708
+            },
+            "heroExpression": "smug",
+            "villainExpression": "panic",
+            "heroEmote": "idea",
+            "villainEmote": "sweat",
+            "prop": "hammer",
+            "sfx": "metal_clang",
+            "voice": "angry_growl",
+            "cameraZoom": 1.15,
+            "screenShake": 8
+          },
+          {
+            "offsetRatio": 0.82,
+            "caption": "Molten Lava Volcano cleared — Vex rages!",
+            "action": "travel",
+            "stageAction": "chase_across",
+            "beatSpec": {
+              "beatIndex": 2,
+              "startSec": 58,
+              "durationSec": 38,
+              "phase": "escalation",
+              "titleEn": "A giant cave… in the dark",
+              "titleVi": "A giant hang động… in the dark",
+              "visualActionEn": "A cave full of DIAMONDS — Environment mutates dramatically mid-beat (star_donut, ancient_temple).",
+              "visualActionVi": "A hang động full of kim cương — Bối cảnh biến đổi ngoạn mục ngay trong cảnh.",
+              "scenery": "ancient_temple",
+              "weather": "night_stars",
+              "camera": "vertical_cutaway",
+              "transitionIn": "iris_wipe",
+              "stageAction": "transform_env",
+              "actors": {
+                "heroStart": {
+                  "x": 0.26,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.54,
+                  "y": 0.46
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.72,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.86,
+                  "y": 0.58
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "star_donut",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.5,
+                    "y": 0.58
+                  },
+                  "stateChange": "environment_mutated"
+                }
+              ],
+              "sfxCue": "munch",
+              "bgmMood": "playful"
+            },
+            "props": [
+              {
+                "propId": "star_donut",
+                "pos": {
+                  "x": 0.5,
+                  "y": 0.58
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.54,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.86,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.34,
+              "y": 0.708
+            },
+            "heroExpression": "happy",
+            "villainExpression": "angry",
+            "heroEmote": "star_donut",
+            "villainEmote": "anger",
+            "prop": "star_donut",
+            "sfx": "pop",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          }
+        ]
+      },
+      {
+        "actNumber": 3,
+        "title": "Act 3: A T-REX?!",
+        "locationLabel": "Ocean Harbor Skyline",
+        "scenery": "ocean_harbor",
+        "weather": "clear",
+        "transitionIn": "slide_pan",
+        "durationSec": 23,
+        "bgmMood": "intense",
+        "narrationSubtitle": "A hidden ocean deep inside the Earth — High-speed directional chase sweeps across frame (Ocean Harbor Skyline)",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip arrives at Ocean Harbor Skyline",
+            "action": "sneak",
+            "stageAction": "walk_to_prop",
+            "beatSpec": {
+              "beatIndex": 4,
+              "startSec": 116,
+              "durationSec": 38,
+              "phase": "escalation",
+              "titleEn": "A T-REX?!",
+              "titleVi": "A khủng long T-Rex?!",
+              "visualActionEn": "A hidden ocean deep inside the Earth — High-speed directional chase sweeps across frame (earth_globe, ocean_harbor).",
+              "visualActionVi": "A hidden đại dương deep inside the Earth — Màn rượt đuổi tốc độ cao quét ngang khung hình.",
+              "scenery": "ocean_harbor",
+              "weather": "clear",
+              "camera": "vertical_cutaway",
+              "transitionIn": "slide_pan",
+              "stageAction": "chase_across",
+              "actors": {
+                "heroStart": {
+                  "x": 0.18,
+                  "y": 0.7
+                },
+                "heroEnd": {
+                  "x": 0.86,
+                  "y": 0.68
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.1,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.68,
+                  "y": 0.68
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "earth_globe",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.54,
+                    "y": 0.72
+                  },
+                  "stateChange": "chased_past"
+                }
+              ],
+              "sfxCue": "whoosh",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "earth_globe",
+                "pos": {
+                  "x": 0.54,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.18,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.1,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.13,
+              "y": 0.708
+            },
+            "heroExpression": "panic",
+            "villainExpression": "angry",
+            "heroEmote": "question",
+            "villainEmote": "idea",
+            "prop": "earth_globe",
+            "sfx": "whoosh",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Vex springs a surprise trap!",
+            "action": "trap_dodge",
+            "stageAction": "chase_across",
+            "beatSpec": {
+              "beatIndex": 4,
+              "startSec": 116,
+              "durationSec": 38,
+              "phase": "escalation",
+              "titleEn": "A T-REX?!",
+              "titleVi": "A khủng long T-Rex?!",
+              "visualActionEn": "A hidden ocean deep inside the Earth — High-speed directional chase sweeps across frame (earth_globe, ocean_harbor).",
+              "visualActionVi": "A hidden đại dương deep inside the Earth — Màn rượt đuổi tốc độ cao quét ngang khung hình.",
+              "scenery": "ocean_harbor",
+              "weather": "clear",
+              "camera": "vertical_cutaway",
+              "transitionIn": "slide_pan",
+              "stageAction": "chase_across",
+              "actors": {
+                "heroStart": {
+                  "x": 0.18,
+                  "y": 0.7
+                },
+                "heroEnd": {
+                  "x": 0.86,
+                  "y": 0.68
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.1,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.68,
+                  "y": 0.68
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "earth_globe",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.54,
+                    "y": 0.72
+                  },
+                  "stateChange": "chased_past"
+                }
+              ],
+              "sfxCue": "whoosh",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "earth_globe",
+                "pos": {
+                  "x": 0.54,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.52,
+              "y": 0.648
+            },
+            "villainPos": {
+              "x": 0.39,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.708
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "anger",
+            "prop": "earth_globe",
+            "sfx": "alarm",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.1,
+            "screenShake": 5
+          },
+          {
+            "offsetRatio": 0.58,
+            "caption": "Pip pulls off a genius counter-move!",
+            "action": "disguise",
+            "stageAction": "chase_across",
+            "beatSpec": {
+              "beatIndex": 4,
+              "startSec": 116,
+              "durationSec": 38,
+              "phase": "escalation",
+              "titleEn": "A T-REX?!",
+              "titleVi": "A khủng long T-Rex?!",
+              "visualActionEn": "A hidden ocean deep inside the Earth — High-speed directional chase sweeps across frame (earth_globe, ocean_harbor).",
+              "visualActionVi": "A hidden đại dương deep inside the Earth — Màn rượt đuổi tốc độ cao quét ngang khung hình.",
+              "scenery": "ocean_harbor",
+              "weather": "clear",
+              "camera": "vertical_cutaway",
+              "transitionIn": "slide_pan",
+              "stageAction": "chase_across",
+              "actors": {
+                "heroStart": {
+                  "x": 0.18,
+                  "y": 0.7
+                },
+                "heroEnd": {
+                  "x": 0.86,
+                  "y": 0.68
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.1,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.68,
+                  "y": 0.68
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "earth_globe",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.54,
+                    "y": 0.72
+                  },
+                  "stateChange": "chased_past"
+                }
+              ],
+              "sfxCue": "whoosh",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "earth_globe",
+                "pos": {
+                  "x": 0.54,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.69,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.68,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.42,
+              "y": 0.708
+            },
+            "heroExpression": "smug",
+            "villainExpression": "panic",
+            "heroEmote": "idea",
+            "villainEmote": "sweat",
+            "prop": "hammer",
+            "sfx": "metal_clang",
+            "voice": "angry_growl",
+            "cameraZoom": 1.15,
+            "screenShake": 8
+          },
+          {
+            "offsetRatio": 0.82,
+            "caption": "Ocean Harbor Skyline cleared — Vex rages!",
+            "action": "travel",
+            "stageAction": "chase_across",
+            "beatSpec": {
+              "beatIndex": 4,
+              "startSec": 116,
+              "durationSec": 38,
+              "phase": "escalation",
+              "titleEn": "A T-REX?!",
+              "titleVi": "A khủng long T-Rex?!",
+              "visualActionEn": "A hidden ocean deep inside the Earth — High-speed directional chase sweeps across frame (earth_globe, ocean_harbor).",
+              "visualActionVi": "A hidden đại dương deep inside the Earth — Màn rượt đuổi tốc độ cao quét ngang khung hình.",
+              "scenery": "ocean_harbor",
+              "weather": "clear",
+              "camera": "vertical_cutaway",
+              "transitionIn": "slide_pan",
+              "stageAction": "chase_across",
+              "actors": {
+                "heroStart": {
+                  "x": 0.18,
+                  "y": 0.7
+                },
+                "heroEnd": {
+                  "x": 0.86,
+                  "y": 0.68
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.1,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.68,
+                  "y": 0.68
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "earth_globe",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.54,
+                    "y": 0.72
+                  },
+                  "stateChange": "chased_past"
+                }
+              ],
+              "sfxCue": "whoosh",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "earth_globe",
+                "pos": {
+                  "x": 0.54,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.86,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.68,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.34,
+              "y": 0.708
+            },
+            "heroExpression": "happy",
+            "villainExpression": "angry",
+            "heroEmote": "star_donut",
+            "villainEmote": "anger",
+            "prop": "earth_globe",
+            "sfx": "pop",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          }
+        ]
+      },
+      {
+        "actNumber": 4,
+        "title": "Act 4: Deeper than ANYONE has ever dug",
+        "locationLabel": "Molten Lava Volcano",
+        "scenery": "volcano_lava",
+        "weather": "clear",
+        "transitionIn": "flash_cut",
+        "durationSec": 26,
+        "bgmMood": "intense",
+        "narrationSubtitle": "The core, as hot as the surface of the Sun — Pip moves directly toward the active prop (Molten Lava Volcano)",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip arrives at Molten Lava Volcano",
+            "action": "sneak",
+            "stageAction": "walk_to_prop",
+            "beatSpec": {
+              "beatIndex": 5,
+              "startSec": 154,
+              "durationSec": 22,
+              "phase": "escalation",
+              "titleEn": "Deeper than ANYONE has ever dug",
+              "titleVi": "Deeper than ANYONE has ever dug",
+              "visualActionEn": "The core, as hot as the surface of the Sun — Pip moves directly toward the active prop (mini_sun, volcano_lava).",
+              "visualActionVi": "The core, as hot as the surface of the Mặt Trời — Pip tiến thẳng tới đạo cụ trung tâm.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "flash_cut",
+              "stageAction": "walk_to_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.15,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.43,
+                  "y": 0.7
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.82,
+                  "y": 0.66
+                },
+                "villainEnd": {
+                  "x": 0.69,
+                  "y": 0.66
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "mini_sun",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.54,
+                    "y": 0.7
+                  },
+                  "stateChange": "inspected_prop"
+                }
+              ],
+              "sfxCue": "explosion",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "mini_sun",
+                "pos": {
+                  "x": 0.54,
+                  "y": 0.7
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.15,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.82,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.13,
+              "y": 0.708
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "evil",
+            "heroEmote": "question",
+            "villainEmote": "idea",
+            "prop": "mini_sun",
+            "sfx": "explosion",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Vex springs a surprise trap!",
+            "action": "trap_dodge",
+            "stageAction": "walk_to_prop",
+            "beatSpec": {
+              "beatIndex": 5,
+              "startSec": 154,
+              "durationSec": 22,
+              "phase": "escalation",
+              "titleEn": "Deeper than ANYONE has ever dug",
+              "titleVi": "Deeper than ANYONE has ever dug",
+              "visualActionEn": "The core, as hot as the surface of the Sun — Pip moves directly toward the active prop (mini_sun, volcano_lava).",
+              "visualActionVi": "The core, as hot as the surface of the Mặt Trời — Pip tiến thẳng tới đạo cụ trung tâm.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "flash_cut",
+              "stageAction": "walk_to_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.15,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.43,
+                  "y": 0.7
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.82,
+                  "y": 0.66
+                },
+                "villainEnd": {
+                  "x": 0.69,
+                  "y": 0.66
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "mini_sun",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.54,
+                    "y": 0.7
+                  },
+                  "stateChange": "inspected_prop"
+                }
+              ],
+              "sfxCue": "explosion",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "mini_sun",
+                "pos": {
+                  "x": 0.54,
+                  "y": 0.7
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.29,
+              "y": 0.648
+            },
+            "villainPos": {
+              "x": 0.755,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.708
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "anger",
+            "prop": "mini_sun",
+            "sfx": "alarm",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.1,
+            "screenShake": 5
+          },
+          {
+            "offsetRatio": 0.58,
+            "caption": "Pip pulls off a genius counter-move!",
+            "action": "disguise",
+            "stageAction": "walk_to_prop",
+            "beatSpec": {
+              "beatIndex": 5,
+              "startSec": 154,
+              "durationSec": 22,
+              "phase": "escalation",
+              "titleEn": "Deeper than ANYONE has ever dug",
+              "titleVi": "Deeper than ANYONE has ever dug",
+              "visualActionEn": "The core, as hot as the surface of the Sun — Pip moves directly toward the active prop (mini_sun, volcano_lava).",
+              "visualActionVi": "The core, as hot as the surface of the Mặt Trời — Pip tiến thẳng tới đạo cụ trung tâm.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "flash_cut",
+              "stageAction": "walk_to_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.15,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.43,
+                  "y": 0.7
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.82,
+                  "y": 0.66
+                },
+                "villainEnd": {
+                  "x": 0.69,
+                  "y": 0.66
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "mini_sun",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.54,
+                    "y": 0.7
+                  },
+                  "stateChange": "inspected_prop"
+                }
+              ],
+              "sfxCue": "explosion",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "mini_sun",
+                "pos": {
+                  "x": 0.54,
+                  "y": 0.7
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.36,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.69,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.42,
+              "y": 0.708
+            },
+            "heroExpression": "smug",
+            "villainExpression": "panic",
+            "heroEmote": "idea",
+            "villainEmote": "sweat",
+            "prop": "hammer",
+            "sfx": "metal_clang",
+            "voice": "angry_growl",
+            "cameraZoom": 1.15,
+            "screenShake": 8
+          },
+          {
+            "offsetRatio": 0.82,
+            "caption": "Molten Lava Volcano cleared — Vex rages!",
+            "action": "travel",
+            "stageAction": "chase_across",
+            "beatSpec": {
+              "beatIndex": 5,
+              "startSec": 154,
+              "durationSec": 22,
+              "phase": "escalation",
+              "titleEn": "Deeper than ANYONE has ever dug",
+              "titleVi": "Deeper than ANYONE has ever dug",
+              "visualActionEn": "The core, as hot as the surface of the Sun — Pip moves directly toward the active prop (mini_sun, volcano_lava).",
+              "visualActionVi": "The core, as hot as the surface of the Mặt Trời — Pip tiến thẳng tới đạo cụ trung tâm.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "flash_cut",
+              "stageAction": "walk_to_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.15,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.43,
+                  "y": 0.7
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.82,
+                  "y": 0.66
+                },
+                "villainEnd": {
+                  "x": 0.69,
+                  "y": 0.66
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "mini_sun",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.54,
+                    "y": 0.7
+                  },
+                  "stateChange": "inspected_prop"
+                }
+              ],
+              "sfxCue": "explosion",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "mini_sun",
+                "pos": {
+                  "x": 0.54,
+                  "y": 0.7
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.43,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.69,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.34,
+              "y": 0.708
+            },
+            "heroExpression": "happy",
+            "villainExpression": "angry",
+            "heroEmote": "star_donut",
+            "villainEmote": "anger",
+            "prop": "mini_sun",
+            "sfx": "pop",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          }
+        ]
+      },
+      {
+        "actNumber": 5,
+        "title": "Act 5: MAGMA  (and popcorn )",
+        "locationLabel": "Ocean Harbor Skyline",
+        "scenery": "ocean_harbor",
+        "weather": "clear",
+        "transitionIn": "curtain_drop",
+        "durationSec": 22,
+        "bgmMood": "intense",
+        "narrationSubtitle": "Deepest roots ever found: 120 m (a wild fig tree in South Africa) — Environment mutates dramatically mid-beat (Ocean Harbor Skyline)",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip arrives at Ocean Harbor Skyline",
+            "action": "disguise",
+            "stageAction": "walk_to_prop",
+            "beatSpec": {
+              "beatIndex": 7,
+              "startSec": 206,
+              "durationSec": 32,
+              "phase": "midpoint_twist",
+              "titleEn": "MAGMA  (and popcorn )",
+              "titleVi": "dung nham (and bỏng ngô )",
+              "visualActionEn": "Deepest roots ever found: 120 m (a wild fig tree in South Africa) — Environment mutates dramatically mid-beat (mini_sun, volcano_lava).",
+              "visualActionVi": "Deepest roots ever found: 120 m (a wild fig tree in South — Bối cảnh biến đổi ngoạn mục ngay trong cảnh.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "curtain_drop",
+              "stageAction": "transform_env",
+              "actors": {
+                "heroStart": {
+                  "x": 0.26,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.54,
+                  "y": 0.46
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.72,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.86,
+                  "y": 0.58
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "mini_sun",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.5,
+                    "y": 0.58
+                  },
+                  "stateChange": "environment_mutated"
+                }
+              ],
+              "hudCue": {
+                "showVexCam": true
+              },
+              "sfxCue": "explosion",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "mini_sun",
+                "pos": {
+                  "x": 0.5,
+                  "y": 0.58
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.26,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.72,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.13,
+              "y": 0.708
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "smug",
+            "heroEmote": "question",
+            "villainEmote": "idea",
+            "prop": "mini_sun",
+            "sfx": "explosion",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Vex's trap almost catches Pip!",
+            "action": "argument",
+            "stageAction": "transform_env",
+            "beatSpec": {
+              "beatIndex": 7,
+              "startSec": 206,
+              "durationSec": 32,
+              "phase": "midpoint_twist",
+              "titleEn": "MAGMA  (and popcorn )",
+              "titleVi": "dung nham (and bỏng ngô )",
+              "visualActionEn": "Deepest roots ever found: 120 m (a wild fig tree in South Africa) — Environment mutates dramatically mid-beat (mini_sun, volcano_lava).",
+              "visualActionVi": "Deepest roots ever found: 120 m (a wild fig tree in South — Bối cảnh biến đổi ngoạn mục ngay trong cảnh.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "curtain_drop",
+              "stageAction": "transform_env",
+              "actors": {
+                "heroStart": {
+                  "x": 0.26,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.54,
+                  "y": 0.46
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.72,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.86,
+                  "y": 0.58
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "mini_sun",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.5,
+                    "y": 0.58
+                  },
+                  "stateChange": "environment_mutated"
+                }
+              ],
+              "hudCue": {
+                "showVexCam": true
+              },
+              "sfxCue": "explosion",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "mini_sun",
+                "pos": {
+                  "x": 0.5,
+                  "y": 0.58
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.4,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.79,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.708
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "money",
+            "prop": "mini_sun",
+            "sfx": "alarm",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.15,
+            "screenShake": 7
+          },
+          {
+            "offsetRatio": 0.58,
+            "caption": "PLOT TWIST! Vex panics on CCTV!",
+            "action": "teamwork",
+            "stageAction": "transform_env",
+            "beatSpec": {
+              "beatIndex": 7,
+              "startSec": 206,
+              "durationSec": 32,
+              "phase": "midpoint_twist",
+              "titleEn": "MAGMA  (and popcorn )",
+              "titleVi": "dung nham (and bỏng ngô )",
+              "visualActionEn": "Deepest roots ever found: 120 m (a wild fig tree in South Africa) — Environment mutates dramatically mid-beat (mini_sun, volcano_lava).",
+              "visualActionVi": "Deepest roots ever found: 120 m (a wild fig tree in South — Bối cảnh biến đổi ngoạn mục ngay trong cảnh.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "curtain_drop",
+              "stageAction": "transform_env",
+              "actors": {
+                "heroStart": {
+                  "x": 0.26,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.54,
+                  "y": 0.46
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.72,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.86,
+                  "y": 0.58
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "mini_sun",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.5,
+                    "y": 0.58
+                  },
+                  "stateChange": "environment_mutated"
+                }
+              ],
+              "hudCue": {
+                "showVexCam": true
+              },
+              "sfxCue": "explosion",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "mini_sun",
+                "pos": {
+                  "x": 0.5,
+                  "y": 0.58
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.47,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.86,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.42,
+              "y": 0.708
+            },
+            "heroExpression": "eating",
+            "villainExpression": "panic",
+            "heroEmote": "idea",
+            "villainEmote": "sweat",
+            "prop": "security_camera",
+            "sfx": "boing",
+            "voice": "angry_growl",
+            "cameraZoom": 1.2,
+            "screenShake": 10
+          },
+          {
+            "offsetRatio": 0.82,
+            "caption": "Ocean Harbor Skyline cleared — Vex rages!",
+            "action": "celebrate",
+            "stageAction": "chase_across",
+            "beatSpec": {
+              "beatIndex": 7,
+              "startSec": 206,
+              "durationSec": 32,
+              "phase": "midpoint_twist",
+              "titleEn": "MAGMA  (and popcorn )",
+              "titleVi": "dung nham (and bỏng ngô )",
+              "visualActionEn": "Deepest roots ever found: 120 m (a wild fig tree in South Africa) — Environment mutates dramatically mid-beat (mini_sun, volcano_lava).",
+              "visualActionVi": "Deepest roots ever found: 120 m (a wild fig tree in South — Bối cảnh biến đổi ngoạn mục ngay trong cảnh.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "curtain_drop",
+              "stageAction": "transform_env",
+              "actors": {
+                "heroStart": {
+                  "x": 0.26,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.54,
+                  "y": 0.46
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.72,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.86,
+                  "y": 0.58
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "mini_sun",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.5,
+                    "y": 0.58
+                  },
+                  "stateChange": "environment_mutated"
+                }
+              ],
+              "hudCue": {
+                "showVexCam": true
+              },
+              "sfxCue": "explosion",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "mini_sun",
+                "pos": {
+                  "x": 0.5,
+                  "y": 0.58
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.54,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.86,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.34,
+              "y": 0.708
+            },
+            "heroExpression": "happy",
+            "villainExpression": "panic",
+            "heroEmote": "star_donut",
+            "villainEmote": "anger",
+            "prop": "mini_sun",
+            "sfx": "pop",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          }
+        ]
+      },
+      {
+        "actNumber": 6,
+        "title": "Act 6: The CORE of the Earth",
+        "locationLabel": "Molten Lava Volcano",
+        "scenery": "volcano_lava",
+        "weather": "clear",
+        "transitionIn": "slide_pan",
+        "durationSec": 23,
+        "bgmMood": "intense",
+        "narrationSubtitle": "Deepest mine in the world: about 4 km (South Africa) — High-speed directional chase sweeps across frame (Molten Lava Volcano)",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip arrives at Molten Lava Volcano",
+            "action": "sneak",
+            "stageAction": "walk_to_prop",
+            "beatSpec": {
+              "beatIndex": 9,
+              "startSec": 271,
+              "durationSec": 26,
+              "phase": "escalation",
+              "titleEn": "The CORE of the Earth",
+              "titleVi": "The CORE of the Earth",
+              "visualActionEn": "Deepest mine in the world: about 4 km (South Africa) — High-speed directional chase sweeps across frame (mini_sun, volcano_lava).",
+              "visualActionVi": "Deepest mine in the Thế giới: about 4 km (South Africa) — Màn rượt đuổi tốc độ cao quét ngang khung hình.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "slide_pan",
+              "stageAction": "chase_across",
+              "actors": {
+                "heroStart": {
+                  "x": 0.18,
+                  "y": 0.7
+                },
+                "heroEnd": {
+                  "x": 0.86,
+                  "y": 0.68
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.1,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.68,
+                  "y": 0.68
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "mini_sun",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.54,
+                    "y": 0.72
+                  },
+                  "stateChange": "chased_past"
+                }
+              ],
+              "sfxCue": "explosion",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "mini_sun",
+                "pos": {
+                  "x": 0.54,
+                  "y": 0.72
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.18,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.1,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.13,
+              "y": 0.708
+            },
+            "heroExpression": "panic",
+            "villainExpression": "angry",
+            "heroEmote": "question",
+            "villainEmote": "idea",
+            "prop": "mini_sun",
+            "sfx": "explosion",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Vex springs a surprise trap!",
+            "action": "trap_dodge",
+            "stageAction": "chase_across",
+            "beatSpec": {
+              "beatIndex": 9,
+              "startSec": 271,
+              "durationSec": 26,
+              "phase": "escalation",
+              "titleEn": "The CORE of the Earth",
+              "titleVi": "The CORE of the Earth",
+              "visualActionEn": "Deepest mine in the world: about 4 km (South Africa) — High-speed directional chase sweeps across frame (mini_sun, volcano_lava).",
+              "visualActionVi": "Deepest mine in the Thế giới: about 4 km (South Africa) — Màn rượt đuổi tốc độ cao quét ngang khung hình.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "slide_pan",
+              "stageAction": "chase_across",
+              "actors": {
+                "heroStart": {
+                  "x": 0.18,
+                  "y": 0.7
+                },
+                "heroEnd": {
+                  "x": 0.86,
+                  "y": 0.68
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.1,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.68,
+                  "y": 0.68
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "mini_sun",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.54,
+                    "y": 0.72
+                  },
+                  "stateChange": "chased_past"
+                }
+              ],
+              "sfxCue": "explosion",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "mini_sun",
+                "pos": {
+                  "x": 0.54,
+                  "y": 0.72
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.52,
+              "y": 0.648
+            },
+            "villainPos": {
+              "x": 0.39,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.708
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "anger",
+            "prop": "mini_sun",
+            "sfx": "alarm",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.1,
+            "screenShake": 5
+          },
+          {
+            "offsetRatio": 0.58,
+            "caption": "Pip pulls off a genius counter-move!",
+            "action": "disguise",
+            "stageAction": "chase_across",
+            "beatSpec": {
+              "beatIndex": 9,
+              "startSec": 271,
+              "durationSec": 26,
+              "phase": "escalation",
+              "titleEn": "The CORE of the Earth",
+              "titleVi": "The CORE of the Earth",
+              "visualActionEn": "Deepest mine in the world: about 4 km (South Africa) — High-speed directional chase sweeps across frame (mini_sun, volcano_lava).",
+              "visualActionVi": "Deepest mine in the Thế giới: about 4 km (South Africa) — Màn rượt đuổi tốc độ cao quét ngang khung hình.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "slide_pan",
+              "stageAction": "chase_across",
+              "actors": {
+                "heroStart": {
+                  "x": 0.18,
+                  "y": 0.7
+                },
+                "heroEnd": {
+                  "x": 0.86,
+                  "y": 0.68
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.1,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.68,
+                  "y": 0.68
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "mini_sun",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.54,
+                    "y": 0.72
+                  },
+                  "stateChange": "chased_past"
+                }
+              ],
+              "sfxCue": "explosion",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "mini_sun",
+                "pos": {
+                  "x": 0.54,
+                  "y": 0.72
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.69,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.68,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.42,
+              "y": 0.708
+            },
+            "heroExpression": "smug",
+            "villainExpression": "panic",
+            "heroEmote": "idea",
+            "villainEmote": "sweat",
+            "prop": "hammer",
+            "sfx": "metal_clang",
+            "voice": "angry_growl",
+            "cameraZoom": 1.15,
+            "screenShake": 8
+          },
+          {
+            "offsetRatio": 0.82,
+            "caption": "Molten Lava Volcano cleared — Vex rages!",
+            "action": "travel",
+            "stageAction": "chase_across",
+            "beatSpec": {
+              "beatIndex": 9,
+              "startSec": 271,
+              "durationSec": 26,
+              "phase": "escalation",
+              "titleEn": "The CORE of the Earth",
+              "titleVi": "The CORE of the Earth",
+              "visualActionEn": "Deepest mine in the world: about 4 km (South Africa) — High-speed directional chase sweeps across frame (mini_sun, volcano_lava).",
+              "visualActionVi": "Deepest mine in the Thế giới: about 4 km (South Africa) — Màn rượt đuổi tốc độ cao quét ngang khung hình.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "slide_pan",
+              "stageAction": "chase_across",
+              "actors": {
+                "heroStart": {
+                  "x": 0.18,
+                  "y": 0.7
+                },
+                "heroEnd": {
+                  "x": 0.86,
+                  "y": 0.68
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.1,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.68,
+                  "y": 0.68
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "mini_sun",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.54,
+                    "y": 0.72
+                  },
+                  "stateChange": "chased_past"
+                }
+              ],
+              "sfxCue": "explosion",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "mini_sun",
+                "pos": {
+                  "x": 0.54,
+                  "y": 0.72
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.86,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.68,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.34,
+              "y": 0.708
+            },
+            "heroExpression": "happy",
+            "villainExpression": "angry",
+            "heroEmote": "star_donut",
+            "villainEmote": "anger",
+            "prop": "mini_sun",
+            "sfx": "pop",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          }
+        ]
+      },
+      {
+        "actNumber": 7,
+        "title": "Act 7: RACE back to the surface!",
+        "locationLabel": "Ocean Harbor Skyline",
+        "scenery": "ocean_harbor",
+        "weather": "clear",
+        "transitionIn": "slide_pan",
+        "durationSec": 25,
+        "bgmMood": "playful",
+        "narrationSubtitle": "The crust ends around 35 km under the continents — High-speed directional chase sweeps across frame (Ocean Harbor Skyline)",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip arrives at Ocean Harbor Skyline",
+            "action": "sneak",
+            "stageAction": "walk_to_prop",
+            "beatSpec": {
+              "beatIndex": 11,
+              "startSec": 325,
+              "durationSec": 51,
+              "phase": "escalation",
+              "titleEn": "RACE back to the surface!",
+              "titleVi": "RACE back to the surface!",
+              "visualActionEn": "The crust ends around 35 km under the continents — High-speed directional chase sweeps across frame (star_donut, volcano_lava).",
+              "visualActionVi": "The crust ends around 35 km under the continents — Màn rượt đuổi tốc độ cao quét ngang khung hình.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "slide_pan",
+              "stageAction": "chase_across",
+              "actors": {
+                "heroStart": {
+                  "x": 0.18,
+                  "y": 0.7
+                },
+                "heroEnd": {
+                  "x": 0.86,
+                  "y": 0.68
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.1,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.68,
+                  "y": 0.68
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "star_donut",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.54,
+                    "y": 0.72
+                  },
+                  "stateChange": "chased_past"
+                }
+              ],
+              "sfxCue": "munch",
+              "bgmMood": "playful"
+            },
+            "props": [
+              {
+                "propId": "star_donut",
+                "pos": {
+                  "x": 0.54,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.18,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.1,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.13,
+              "y": 0.708
+            },
+            "heroExpression": "panic",
+            "villainExpression": "angry",
+            "heroEmote": "question",
+            "villainEmote": "idea",
+            "prop": "star_donut",
+            "sfx": "munch",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Vex springs a surprise trap!",
+            "action": "trap_dodge",
+            "stageAction": "chase_across",
+            "beatSpec": {
+              "beatIndex": 11,
+              "startSec": 325,
+              "durationSec": 51,
+              "phase": "escalation",
+              "titleEn": "RACE back to the surface!",
+              "titleVi": "RACE back to the surface!",
+              "visualActionEn": "The crust ends around 35 km under the continents — High-speed directional chase sweeps across frame (star_donut, volcano_lava).",
+              "visualActionVi": "The crust ends around 35 km under the continents — Màn rượt đuổi tốc độ cao quét ngang khung hình.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "slide_pan",
+              "stageAction": "chase_across",
+              "actors": {
+                "heroStart": {
+                  "x": 0.18,
+                  "y": 0.7
+                },
+                "heroEnd": {
+                  "x": 0.86,
+                  "y": 0.68
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.1,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.68,
+                  "y": 0.68
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "star_donut",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.54,
+                    "y": 0.72
+                  },
+                  "stateChange": "chased_past"
+                }
+              ],
+              "sfxCue": "munch",
+              "bgmMood": "playful"
+            },
+            "props": [
+              {
+                "propId": "star_donut",
+                "pos": {
+                  "x": 0.54,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.52,
+              "y": 0.648
+            },
+            "villainPos": {
+              "x": 0.39,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.708
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "anger",
+            "prop": "star_donut",
+            "sfx": "alarm",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.1,
+            "screenShake": 5
+          },
+          {
+            "offsetRatio": 0.58,
+            "caption": "Pip pulls off a genius counter-move!",
+            "action": "disguise",
+            "stageAction": "chase_across",
+            "beatSpec": {
+              "beatIndex": 11,
+              "startSec": 325,
+              "durationSec": 51,
+              "phase": "escalation",
+              "titleEn": "RACE back to the surface!",
+              "titleVi": "RACE back to the surface!",
+              "visualActionEn": "The crust ends around 35 km under the continents — High-speed directional chase sweeps across frame (star_donut, volcano_lava).",
+              "visualActionVi": "The crust ends around 35 km under the continents — Màn rượt đuổi tốc độ cao quét ngang khung hình.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "slide_pan",
+              "stageAction": "chase_across",
+              "actors": {
+                "heroStart": {
+                  "x": 0.18,
+                  "y": 0.7
+                },
+                "heroEnd": {
+                  "x": 0.86,
+                  "y": 0.68
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.1,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.68,
+                  "y": 0.68
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "star_donut",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.54,
+                    "y": 0.72
+                  },
+                  "stateChange": "chased_past"
+                }
+              ],
+              "sfxCue": "munch",
+              "bgmMood": "playful"
+            },
+            "props": [
+              {
+                "propId": "star_donut",
+                "pos": {
+                  "x": 0.54,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.69,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.68,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.42,
+              "y": 0.708
+            },
+            "heroExpression": "smug",
+            "villainExpression": "panic",
+            "heroEmote": "idea",
+            "villainEmote": "sweat",
+            "prop": "hammer",
+            "sfx": "metal_clang",
+            "voice": "angry_growl",
+            "cameraZoom": 1.15,
+            "screenShake": 8
+          },
+          {
+            "offsetRatio": 0.82,
+            "caption": "Ocean Harbor Skyline cleared — Vex rages!",
+            "action": "travel",
+            "stageAction": "chase_across",
+            "beatSpec": {
+              "beatIndex": 11,
+              "startSec": 325,
+              "durationSec": 51,
+              "phase": "escalation",
+              "titleEn": "RACE back to the surface!",
+              "titleVi": "RACE back to the surface!",
+              "visualActionEn": "The crust ends around 35 km under the continents — High-speed directional chase sweeps across frame (star_donut, volcano_lava).",
+              "visualActionVi": "The crust ends around 35 km under the continents — Màn rượt đuổi tốc độ cao quét ngang khung hình.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "slide_pan",
+              "stageAction": "chase_across",
+              "actors": {
+                "heroStart": {
+                  "x": 0.18,
+                  "y": 0.7
+                },
+                "heroEnd": {
+                  "x": 0.86,
+                  "y": 0.68
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.1,
+                  "y": 0.68
+                },
+                "villainEnd": {
+                  "x": 0.68,
+                  "y": 0.68
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "star_donut",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.54,
+                    "y": 0.72
+                  },
+                  "stateChange": "chased_past"
+                }
+              ],
+              "sfxCue": "munch",
+              "bgmMood": "playful"
+            },
+            "props": [
+              {
+                "propId": "star_donut",
+                "pos": {
+                  "x": 0.54,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.86,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.68,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.34,
+              "y": 0.708
+            },
+            "heroExpression": "happy",
+            "villainExpression": "angry",
+            "heroEmote": "star_donut",
+            "villainEmote": "anger",
+            "prop": "star_donut",
+            "sfx": "pop",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          }
+        ]
+      },
+      {
+        "actNumber": 8,
+        "title": "Act 8: To SPACE… and the MOON!",
+        "locationLabel": "Deep Space Reflective Floor",
+        "scenery": "deep_space_glass",
+        "weather": "night_stars",
+        "transitionIn": "slide_pan",
+        "durationSec": 25,
+        "bgmMood": "playful",
+        "narrationSubtitle": "Diamonds are born about 150–200 km down — Vex triggers a contraption across the stage (Deep Space Reflective Floor)",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip arrives at Deep Space Reflective Floor",
+            "action": "chase",
+            "stageAction": "walk_to_prop",
+            "beatSpec": {
+              "beatIndex": 12,
+              "startSec": 376,
+              "durationSec": 31,
+              "phase": "escalation",
+              "titleEn": "To SPACE… and the MOON!",
+              "titleVi": "To ngoài vũ trụ… and the Mặt Trăng!",
+              "visualActionEn": "Diamonds are born about 150–200 km down — Vex triggers a contraption across the stage (star_donut, deep_space_glass).",
+              "visualActionVi": "kim cương are born about 150–200 km down — Vex kích hoạt cỗ máy bẫy giữa sân khấu.",
+              "scenery": "deep_space_glass",
+              "weather": "night_stars",
+              "camera": "medium_action",
+              "transitionIn": "slide_pan",
+              "stageAction": "operate_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.28,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.44,
+                  "y": 0.66
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.82,
+                  "y": 0.66
+                },
+                "villainEnd": {
+                  "x": 0.62,
+                  "y": 0.66
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "star_donut",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.56,
+                    "y": 0.64
+                  },
+                  "stateChange": "triggered_mechanism"
+                }
+              ],
+              "sfxCue": "munch",
+              "bgmMood": "playful"
+            },
+            "props": [
+              {
+                "propId": "star_donut",
+                "pos": {
+                  "x": 0.56,
+                  "y": 0.64
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.28,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.82,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.13,
+              "y": 0.708
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "sweat",
+            "villainEmote": "idea",
+            "prop": "star_donut",
+            "sfx": "munch",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Vex triggers OVERDRIVE MEGA-TRAP!",
+            "action": "climax_clash",
+            "stageAction": "operate_prop",
+            "beatSpec": {
+              "beatIndex": 12,
+              "startSec": 376,
+              "durationSec": 31,
+              "phase": "escalation",
+              "titleEn": "To SPACE… and the MOON!",
+              "titleVi": "To ngoài vũ trụ… and the Mặt Trăng!",
+              "visualActionEn": "Diamonds are born about 150–200 km down — Vex triggers a contraption across the stage (star_donut, deep_space_glass).",
+              "visualActionVi": "kim cương are born about 150–200 km down — Vex kích hoạt cỗ máy bẫy giữa sân khấu.",
+              "scenery": "deep_space_glass",
+              "weather": "night_stars",
+              "camera": "medium_action",
+              "transitionIn": "slide_pan",
+              "stageAction": "operate_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.28,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.44,
+                  "y": 0.66
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.82,
+                  "y": 0.66
+                },
+                "villainEnd": {
+                  "x": 0.62,
+                  "y": 0.66
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "star_donut",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.56,
+                    "y": 0.64
+                  },
+                  "stateChange": "triggered_mechanism"
+                }
+              ],
+              "sfxCue": "munch",
+              "bgmMood": "playful"
+            },
+            "props": [
+              {
+                "propId": "star_donut",
+                "pos": {
+                  "x": 0.56,
+                  "y": 0.64
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.36,
+              "y": 0.648
+            },
+            "villainPos": {
+              "x": 0.72,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.708
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "anger",
+            "prop": "star_donut",
+            "sfx": "laser_zap",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.19,
+            "screenShake": 10
+          },
+          {
+            "offsetRatio": 0.58,
+            "caption": "Pip pulls off a genius counter-move!",
+            "action": "teamwork",
+            "stageAction": "operate_prop",
+            "beatSpec": {
+              "beatIndex": 12,
+              "startSec": 376,
+              "durationSec": 31,
+              "phase": "escalation",
+              "titleEn": "To SPACE… and the MOON!",
+              "titleVi": "To ngoài vũ trụ… and the Mặt Trăng!",
+              "visualActionEn": "Diamonds are born about 150–200 km down — Vex triggers a contraption across the stage (star_donut, deep_space_glass).",
+              "visualActionVi": "kim cương are born about 150–200 km down — Vex kích hoạt cỗ máy bẫy giữa sân khấu.",
+              "scenery": "deep_space_glass",
+              "weather": "night_stars",
+              "camera": "medium_action",
+              "transitionIn": "slide_pan",
+              "stageAction": "operate_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.28,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.44,
+                  "y": 0.66
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.82,
+                  "y": 0.66
+                },
+                "villainEnd": {
+                  "x": 0.62,
+                  "y": 0.66
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "star_donut",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.56,
+                    "y": 0.64
+                  },
+                  "stateChange": "triggered_mechanism"
+                }
+              ],
+              "sfxCue": "munch",
+              "bgmMood": "playful"
+            },
+            "props": [
+              {
+                "propId": "star_donut",
+                "pos": {
+                  "x": 0.56,
+                  "y": 0.64
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.4,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.62,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.42,
+              "y": 0.708
+            },
+            "heroExpression": "smug",
+            "villainExpression": "panic",
+            "heroEmote": "idea",
+            "villainEmote": "sweat",
+            "prop": "hammer",
+            "sfx": "metal_clang",
+            "voice": "angry_growl",
+            "cameraZoom": 1.24,
+            "screenShake": 13
+          },
+          {
+            "offsetRatio": 0.82,
+            "caption": "CLUTCH ESCAPE — ON TO THE FINAL SHOWDOWN!",
+            "action": "trap_dodge",
+            "stageAction": "chase_across",
+            "beatSpec": {
+              "beatIndex": 12,
+              "startSec": 376,
+              "durationSec": 31,
+              "phase": "escalation",
+              "titleEn": "To SPACE… and the MOON!",
+              "titleVi": "To ngoài vũ trụ… and the Mặt Trăng!",
+              "visualActionEn": "Diamonds are born about 150–200 km down — Vex triggers a contraption across the stage (star_donut, deep_space_glass).",
+              "visualActionVi": "kim cương are born about 150–200 km down — Vex kích hoạt cỗ máy bẫy giữa sân khấu.",
+              "scenery": "deep_space_glass",
+              "weather": "night_stars",
+              "camera": "medium_action",
+              "transitionIn": "slide_pan",
+              "stageAction": "operate_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.28,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.44,
+                  "y": 0.66
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.82,
+                  "y": 0.66
+                },
+                "villainEnd": {
+                  "x": 0.62,
+                  "y": 0.66
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "star_donut",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.56,
+                    "y": 0.64
+                  },
+                  "stateChange": "triggered_mechanism"
+                }
+              ],
+              "sfxCue": "munch",
+              "bgmMood": "playful"
+            },
+            "props": [
+              {
+                "propId": "star_donut",
+                "pos": {
+                  "x": 0.56,
+                  "y": 0.64
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.44,
+              "y": 0.655
+            },
+            "villainPos": {
+              "x": 0.68,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.34,
+              "y": 0.708
+            },
+            "heroExpression": "happy",
+            "villainExpression": "angry",
+            "heroEmote": "star_donut",
+            "villainEmote": "anger",
+            "prop": "star_donut",
+            "sfx": "pop",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          }
+        ]
+      },
+      {
+        "actNumber": 9,
+        "title": "Act 9: Pip slides HOME",
+        "locationLabel": "Molten Lava Volcano",
+        "scenery": "volcano_lava",
+        "weather": "clear",
+        "transitionIn": "flash_cut",
+        "durationSec": 29,
+        "bgmMood": "karma",
+        "narrationSubtitle": "Launching from the core overshoots straight to the Moon — Pip slides home down an emerald sprout-beanstalk and leaves Vex potted as a grumpy cactus!",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip arrives at Molten Lava Volcano",
+            "action": "sneak",
+            "stageAction": "walk_to_prop",
+            "beatSpec": {
+              "beatIndex": 14,
+              "startSec": 441,
+              "durationSec": 60,
+              "phase": "karma_payoff",
+              "titleEn": "Pip slides HOME",
+              "titleVi": "Pip slides HOME",
+              "visualActionEn": "Liquid iron in the outer core makes Earth's magnetic field — Vex’s own trap rebounds straight back (mini_sun, volcano_lava).",
+              "visualActionVi": "Liquid iron in the outer core makes Earth's magnetic field — Bẫy của Vex phản tác dụng dội ngược vào chính Vex.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "closeup_reaction",
+              "transitionIn": "flash_cut",
+              "stageAction": "karma_backfire",
+              "actors": {
+                "heroStart": {
+                  "x": 0.24,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.4,
+                  "y": 0.68
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.66,
+                  "y": 0.66
+                },
+                "villainEnd": {
+                  "x": 0.88,
+                  "y": 0.26
+                },
+                "villainExpression": "dizzy",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "mini_sun",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.62,
+                    "y": 0.62
+                  },
+                  "stateChange": "backfired_on_vex"
+                }
+              ],
+              "hudCue": {
+                "popupText": "KARMA!"
+              },
+              "sfxCue": "explosion",
+              "bgmMood": "karma"
+            },
+            "props": [
+              {
+                "propId": "mini_sun",
+                "pos": {
+                  "x": 0.62,
+                  "y": 0.62
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.24,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.66,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.13,
+              "y": 0.708
+            },
+            "heroExpression": "happy",
+            "villainExpression": "dizzy",
+            "heroEmote": "question",
+            "villainEmote": "idea",
+            "prop": "earth_globe",
+            "sfx": "explosion",
+            "voice": "happy_chirp",
+            "cameraZoom": 1
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Vex springs a surprise trap!",
+            "action": "climax_clash",
+            "stageAction": "karma_backfire",
+            "beatSpec": {
+              "beatIndex": 14,
+              "startSec": 441,
+              "durationSec": 60,
+              "phase": "karma_payoff",
+              "titleEn": "Pip slides HOME",
+              "titleVi": "Pip slides HOME",
+              "visualActionEn": "Liquid iron in the outer core makes Earth's magnetic field — Vex’s own trap rebounds straight back (mini_sun, volcano_lava).",
+              "visualActionVi": "Liquid iron in the outer core makes Earth's magnetic field — Bẫy của Vex phản tác dụng dội ngược vào chính Vex.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "closeup_reaction",
+              "transitionIn": "flash_cut",
+              "stageAction": "karma_backfire",
+              "actors": {
+                "heroStart": {
+                  "x": 0.24,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.4,
+                  "y": 0.68
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.66,
+                  "y": 0.66
+                },
+                "villainEnd": {
+                  "x": 0.88,
+                  "y": 0.26
+                },
+                "villainExpression": "dizzy",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "mini_sun",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.62,
+                    "y": 0.62
+                  },
+                  "stateChange": "backfired_on_vex"
+                }
+              ],
+              "hudCue": {
+                "popupText": "KARMA!"
+              },
+              "sfxCue": "explosion",
+              "bgmMood": "karma"
+            },
+            "props": [
+              {
+                "propId": "mini_sun",
+                "pos": {
+                  "x": 0.62,
+                  "y": 0.62
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.32,
+              "y": 0.648
+            },
+            "villainPos": {
+              "x": 0.77,
+              "y": 0.696
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.708
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "anger",
+            "prop": "mini_sun",
+            "sfx": "laser_zap",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.21,
+            "screenShake": 13
+          },
+          {
+            "offsetRatio": 0.58,
+            "caption": "Pip & Brik unleash the final counter!",
+            "action": "climax_clash",
+            "stageAction": "karma_backfire",
+            "beatSpec": {
+              "beatIndex": 14,
+              "startSec": 441,
+              "durationSec": 60,
+              "phase": "karma_payoff",
+              "titleEn": "Pip slides HOME",
+              "titleVi": "Pip slides HOME",
+              "visualActionEn": "Liquid iron in the outer core makes Earth's magnetic field — Vex’s own trap rebounds straight back (mini_sun, volcano_lava).",
+              "visualActionVi": "Liquid iron in the outer core makes Earth's magnetic field — Bẫy của Vex phản tác dụng dội ngược vào chính Vex.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "closeup_reaction",
+              "transitionIn": "flash_cut",
+              "stageAction": "karma_backfire",
+              "actors": {
+                "heroStart": {
+                  "x": 0.24,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.4,
+                  "y": 0.68
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.66,
+                  "y": 0.66
+                },
+                "villainEnd": {
+                  "x": 0.88,
+                  "y": 0.26
+                },
+                "villainExpression": "dizzy",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "mini_sun",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.62,
+                    "y": 0.62
+                  },
+                  "stateChange": "backfired_on_vex"
+                }
+              ],
+              "hudCue": {
+                "popupText": "KARMA!"
+              },
+              "sfxCue": "explosion",
+              "bgmMood": "karma"
+            },
+            "props": [
+              {
+                "propId": "mini_sun",
+                "pos": {
+                  "x": 0.62,
+                  "y": 0.62
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.36,
+              "y": 0.648
+            },
+            "villainPos": {
+              "x": 0.88,
+              "y": 0.556
+            },
+            "memePos": {
+              "x": 0.42,
+              "y": 0.708
+            },
+            "heroExpression": "smug",
+            "villainExpression": "panic",
+            "heroEmote": "idea",
+            "villainEmote": "sweat",
+            "prop": "star_donut",
+            "sfx": "explosion",
+            "voice": "angry_growl",
+            "cameraZoom": 1.26,
+            "screenShake": 16
+          },
+          {
+            "offsetRatio": 0.82,
+            "caption": "PIP OVERSHOOTS TO MOON, SLIDES BEANSTALK HOME — VEX BECOMES CACTUS!",
+            "action": "celebrate",
+            "stageAction": "karma_backfire",
+            "beatSpec": {
+              "beatIndex": 14,
+              "startSec": 441,
+              "durationSec": 60,
+              "phase": "karma_payoff",
+              "titleEn": "Pip slides HOME",
+              "titleVi": "Pip slides HOME",
+              "visualActionEn": "Liquid iron in the outer core makes Earth's magnetic field — Vex’s own trap rebounds straight back (mini_sun, volcano_lava).",
+              "visualActionVi": "Liquid iron in the outer core makes Earth's magnetic field — Bẫy của Vex phản tác dụng dội ngược vào chính Vex.",
+              "scenery": "volcano_lava",
+              "weather": "clear",
+              "camera": "closeup_reaction",
+              "transitionIn": "flash_cut",
+              "stageAction": "karma_backfire",
+              "actors": {
+                "heroStart": {
+                  "x": 0.24,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.4,
+                  "y": 0.68
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.66,
+                  "y": 0.66
+                },
+                "villainEnd": {
+                  "x": 0.88,
+                  "y": 0.26
+                },
+                "villainExpression": "dizzy",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "mini_sun",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.62,
+                    "y": 0.62
+                  },
+                  "stateChange": "backfired_on_vex"
+                }
+              ],
+              "hudCue": {
+                "popupText": "KARMA!"
+              },
+              "sfxCue": "explosion",
+              "bgmMood": "karma"
+            },
+            "props": [
+              {
+                "propId": "mini_sun",
+                "pos": {
+                  "x": 0.62,
+                  "y": 0.62
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.4,
+              "y": 0.703
+            },
+            "villainPos": {
+              "x": 0.88,
+              "y": 0.556
+            },
+            "memePos": {
+              "x": 0.34,
+              "y": 0.708
+            },
+            "heroExpression": "eating",
+            "villainExpression": "dizzy",
+            "heroEmote": "heart",
+            "villainEmote": "skull",
+            "prop": "earth_globe",
+            "sfx": "victory_jingle",
+            "voice": "happy_chirp",
+            "cameraZoom": 1.12
+          }
+        ]
+      }
+    ],
+    "endingCardText": "PIP MADE IT HOME — SUBSCRIBE FOR THE NEXT ODYSSEY!"
+  }
+}

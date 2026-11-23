@@ -5,17 +5,21 @@ import {
   renderHud,
 } from '../CameraAndHUD';
 import { CharacterRig } from '../CharacterRig';
+import type { BeatStageAction, StoryBeatSpec } from '../data/seedpitBlueprints';
 import { DEFAULT_DESIGN_TOKENS } from '../designTokens';
 import { buildCanvasFont, DISPLAY_FONT_FAMILY } from '../fonts';
-import { JuiceSystem, arcJumpVec2, evaluateEasing, tweenVec2 } from '../PhysicsJuice';
+import { JuiceSystem, evaluateEasing } from '../PhysicsJuice';
 import { createSeededRandom, hashSeed } from '../prng';
 import {
   drawContactShadow,
   drawHazardStripe,
   drawSceneryBackground,
+  drawSceneryForeground,
   drawSceneTransition,
   drawWeatherOverlay,
+  isIndustrialScenery,
   SCENERY_THEMES,
+  SCENERY_VARIANTS,
 } from '../SceneryEngine';
 import type {
   AudioEvent,
@@ -30,6 +34,7 @@ import type {
   PropId,
   RenderOptions,
   SceneryTheme,
+  SceneryVariant,
   SceneTransitionKind,
   SeededRandom,
   SfxId,
@@ -47,10 +52,16 @@ import {
   drawRoundedRect,
   fitTextSize,
   hexToRgba,
+  lerp,
   wrapText,
 } from '../utils/draw';
 import { buildEpisodeMetadata } from '../validation';
 import { drawEmoteBubble, drawProp } from '../VectorProps';
+import {
+  computeCameraBleedPx,
+  mapT9ActionToBeatStageAction,
+  solveBeatActionPose,
+} from './beatChoreography';
 
 type T9Action = T9StoryBeat['action'];
 
@@ -58,6 +69,9 @@ interface NormalizedBeat {
   offsetRatio: number;
   caption: string;
   action: T9Action;
+  stageAction?: BeatStageAction;
+  beatSpec?: StoryBeatSpec;
+  props?: Array<{ propId: PropId; pos: Vec2; role?: string }>;
   heroPos: Vec2;
   villainPos: Vec2;
   memePos?: Vec2;
@@ -77,6 +91,7 @@ interface NormalizedAct {
   title: string;
   locationLabel: string;
   scenery: SceneryTheme;
+  variant?: SceneryVariant;
   weather: WeatherType;
   transitionIn: SceneTransitionKind;
   weight: number;
@@ -137,6 +152,10 @@ const VALID_WEATHERS: readonly WeatherType[] = [
 
 function isSceneryTheme(val: unknown): val is SceneryTheme {
   return typeof val === 'string' && (SCENERY_THEMES as readonly string[]).includes(val);
+}
+
+function isSceneryVariant(val: unknown): val is SceneryVariant {
+  return typeof val === 'string' && (SCENERY_VARIANTS as readonly string[]).includes(val);
 }
 
 function isAction(val: unknown): val is T9Action {
@@ -359,10 +378,13 @@ function normalizeT9Params(config: EpisodeConfig): NormalizedT9 {
                   ? clamp(b.offsetRatio, 0, 0.99)
                   : bIdx / Math.max(1, rawBeats.length),
               caption:
-                typeof b.caption === 'string' && b.caption.trim().length > 0
-                  ? b.caption.trim()
-                  : narrationSubtitle,
+                typeof b.caption === 'string' ? b.caption.trim() : '',
               action: isAction(b.action) ? b.action : VALID_ACTIONS[bIdx % VALID_ACTIONS.length]!,
+              stageAction: typeof b.stageAction === 'string' ? (b.stageAction as BeatStageAction) : undefined,
+              beatSpec: (typeof b.beatSpec === 'object' && b.beatSpec !== null ? b.beatSpec : undefined) as StoryBeatSpec | undefined,
+              props: Array.isArray(b.props)
+                ? (b.props as Array<{ propId: PropId; pos: Vec2; role?: string }>)
+                : undefined,
               heroPos: normalizeVec2(b.heroPos, { x: 0.32, y: 0.72 }),
               villainPos: normalizeVec2(b.villainPos, { x: 0.72, y: 0.72 }),
               memePos: b.memePos ? normalizeVec2(b.memePos, { x: 0.2, y: 0.72 }) : undefined,
@@ -407,6 +429,7 @@ function normalizeT9Params(config: EpisodeConfig): NormalizedT9 {
           ? a.locationLabel.trim()
           : scenery.replace(/_/g, ' ').toUpperCase(),
       scenery,
+      variant: isSceneryVariant(a.variant) ? a.variant : undefined,
       weather,
       transitionIn,
       weight:
@@ -464,8 +487,14 @@ export class T9LongStoryAdventureMovieEngine implements SimulationEngine {
   private heroPos: Vec2 = { x: 500, y: 740 };
   private villainPos: Vec2 = { x: 1320, y: 740 };
   private memePos: Vec2 = { x: 320, y: 740 };
+  private hybridPos: Vec2 = { x: 380, y: 660 };
   private heroRot = 0;
   private villainRot = 0;
+  private propState = 0;
+  private propScale = 1;
+  private heroHiddenInCrate = false;
+  private crouchFiredBeat = '';
+  private landFiredBeat = '';
   private cameraPanX = 0;
 
   public init(seed: number, config: EpisodeConfig, designTokens: DesignTokens = DEFAULT_DESIGN_TOKENS): void {
@@ -507,6 +536,11 @@ export class T9LongStoryAdventureMovieEngine implements SimulationEngine {
     this.lastActIdx = -1;
     this.lastBeatKey = '';
     this.cameraPanX = 0;
+    this.propState = 0;
+    this.propScale = 1;
+    this.heroHiddenInCrate = false;
+    this.crouchFiredBeat = '';
+    this.landFiredBeat = '';
 
     this.heroRig = new CharacterRig(config.characters.hero, hashSeed(seed, 't9_hero'), designTokens);
     this.villainRig = new CharacterRig(config.characters.villain, hashSeed(seed, 't9_villain'), designTokens);
@@ -674,23 +708,38 @@ export class T9LongStoryAdventureMovieEngine implements SimulationEngine {
     const radius = this.config.format === '9:16' ? 54 : 62;
     this.heroRot = 0;
     this.villainRot = 0;
+    this.propState = 0;
+    this.propScale = 1;
+    this.heroHiddenInCrate = false;
 
     if (slice.phase === 'opening') {
-      this.heroPos = { x: this.arenaW * 0.34, y: floorY - radius - Math.abs(Math.sin(timeSec * 5)) * 18 };
-      this.villainPos = { x: this.arenaW * 0.68, y: floorY - radius * 1.1 - Math.sin(timeSec * 3.5) * 10 };
+      const enterU = evaluateEasing('easeInOutCubic', slice.actLocalT);
+      const startX = this.arenaW * 0.22;
+      this.heroPos = { x: lerp(startX, this.arenaW * 0.34, enterU), y: floorY - radius };
+      this.heroRot = (this.heroPos.x - startX) / Math.max(12, radius);
+      this.villainPos = { x: lerp(this.arenaW * 0.78, this.arenaW * 0.68, enterU), y: floorY - radius * 1.12 };
+      this.camera.targetX = 0;
       this.camera.targetZoom = 1.04;
     } else if (slice.phase === 'ending') {
-      const hop = Math.abs(Math.sin(timeSec * 6.5)) * 34;
-      this.heroPos = { x: this.arenaW * 0.42, y: floorY - radius - hop };
-      this.villainPos = { x: this.arenaW * 0.72, y: floorY - radius * 1.1 };
-      this.memePos = { x: this.arenaW * 0.24, y: floorY - radius * 0.9 - hop * 0.7 };
+      const endU = evaluateEasing('easeInOutCubic', clamp(slice.actLocalT * 1.4, 0, 1));
+      const hFrom = this.arenaW * 0.32;
+      this.heroPos = { x: lerp(hFrom, this.arenaW * 0.42, endU), y: floorY - radius };
+      this.heroRot = (this.heroPos.x - hFrom) / Math.max(12, radius);
+      this.villainPos = { x: this.arenaW * 0.72, y: floorY - radius * 1.12 };
+      this.memePos = { x: lerp(this.arenaW * 0.16, this.arenaW * 0.24, endU), y: floorY - radius * 0.9 };
+      this.camera.targetX = 0;
       this.camera.targetZoom = 1.02;
       if (this.frameIndex % Math.max(8, Math.round(this.config.fps * 0.45)) === 0) {
         this.juice.emitBurst('confetti', this.arenaW * this.rng.range(0.2, 0.8), this.arenaH * 0.26, 12, '#FFD166', 100, 320, 10);
       }
     } else {
-      this.updateActChoreography(slice, floorY, radius, timeSec, stepDt);
+      this.updateActChoreography(slice, floorY, radius, stepDt, beatKey);
     }
+
+    this.hybridPos = {
+      x: clamp(this.heroPos.x - 115, radius, this.arenaW - radius),
+      y: slice.beat.action === 'climax_clash' ? this.heroPos.y - 82 : floorY - radius * 0.82,
+    };
 
     this.heroRig.update(stepDt, this.heroPos, radius, { lookAt: this.villainPos });
     this.villainRig.update(stepDt, this.villainPos, radius * 1.12, { lookAt: this.heroPos });
@@ -698,11 +747,7 @@ export class T9LongStoryAdventureMovieEngine implements SimulationEngine {
       this.memeRig.update(stepDt, this.memePos, radius * 0.9, { lookAt: this.heroPos });
     }
     if (this.hybridRig) {
-      const hybPos = {
-        x: this.heroPos.x - 120,
-        y: this.heroPos.y - 110 + Math.sin(timeSec * 4) * 18,
-      };
-      this.hybridRig.update(stepDt, hybPos, radius * 0.82, { lookAt: this.villainPos });
+      this.hybridRig.update(stepDt, this.hybridPos, radius * 0.82, { lookAt: this.villainPos });
     }
 
     for (const rp of [...this.heroRig.drainParticles(), ...this.villainRig.drainParticles()]) {
@@ -772,108 +817,94 @@ export class T9LongStoryAdventureMovieEngine implements SimulationEngine {
     slice: T9Slice,
     floorY: number,
     radius: number,
-    timeSec: number,
     stepDt: number,
+    beatKey: string,
   ): void {
     const b = slice.beat;
     const prev = slice.prevBeat;
-    const toWorld = (v: Vec2, r: number): Vec2 => ({
+    const isAirborneBeat =
+      b.action === 'trap_dodge' ||
+      b.action === 'climax_clash' ||
+      b.stageAction === 'karma_backfire' ||
+      b.stageAction === 'dodge_obstacle';
+
+    const toWorld = (v: Vec2, r: number, allowLift: boolean): Vec2 => ({
       x: v.x * this.arenaW,
-      y: Math.min(floorY - r, v.y * this.arenaH),
+      y: allowLift && v.y <= 0.62 ? Math.min(floorY - r, v.y * this.arenaH) : floorY - r,
     });
 
-    const baseHero = tweenVec2(toWorld(prev.heroPos, radius), toWorld(b.heroPos, radius), clamp(slice.beatLocalT * 1.4, 0, 1));
-    const baseVillain = tweenVec2(
-      toWorld(prev.villainPos, radius * 1.12),
-      toWorld(b.villainPos, radius * 1.12),
-      clamp(slice.beatLocalT * 1.4, 0, 1),
-    );
-    const baseMeme = toWorld(b.memePos ?? { x: 0.18, y: 0.72 }, radius * 0.9);
+    const stageAction = b.stageAction ?? mapT9ActionToBeatStageAction(b.action);
+    const heroStart = toWorld(b.beatSpec?.actors.heroStart ?? prev.heroPos, radius, false);
+    const heroEnd = toWorld(b.beatSpec?.actors.heroEnd ?? b.heroPos, radius, isAirborneBeat);
+    const villainStart = toWorld(b.beatSpec?.actors.villainStart ?? prev.villainPos, radius * 1.12, false);
+    const villainEnd = toWorld(b.beatSpec?.actors.villainEnd ?? b.villainPos, radius * 1.12, isAirborneBeat);
+    const propWorld = b.props?.[0]
+      ? { x: b.props[0].pos.x * this.arenaW, y: floorY - 56 }
+      : b.beatSpec?.props?.[0]
+        ? { x: b.beatSpec.props[0].pos.x * this.arenaW, y: floorY - 56 }
+        : { x: (heroEnd.x + villainEnd.x) * 0.5, y: floorY - 56 };
 
-    this.heroPos = { ...baseHero };
-    this.villainPos = { ...baseVillain };
-    this.memePos = { ...baseMeme };
+    const pose = solveBeatActionPose(stageAction, {
+      beatLocalT: slice.beatLocalT,
+      floorY,
+      arenaW: this.arenaW,
+      arenaH: this.arenaH,
+      heroR: radius,
+      villainR: radius * 1.12,
+      heroStart,
+      heroEnd,
+      villainStart,
+      villainEnd,
+      propPos: propWorld,
+      allowAirborne: true,
+    });
 
-    switch (b.action) {
-      case 'travel': {
-        this.cameraPanX += stepDt * 75;
-        this.heroPos.y -= Math.abs(Math.sin(timeSec * 6.8)) * 28;
-        this.villainPos.y -= Math.abs(Math.sin(timeSec * 5.2 + 1)) * 18;
-        break;
+    this.heroPos = pose.heroPos;
+    this.villainPos = pose.villainPos;
+    this.heroRot = pose.heroRot;
+    this.villainRot = pose.villainRot;
+    this.propState = pose.propState;
+    this.propScale = pose.propScale;
+    this.heroHiddenInCrate = pose.heroHiddenInCrate || b.action === 'disguise';
+
+    const baseMeme = toWorld(b.memePos ?? { x: 0.18, y: 0.72 }, radius * 0.9, false);
+    const prevMeme = toWorld(prev.memePos ?? { x: 0.14, y: 0.72 }, radius * 0.9, false);
+    const memeU = evaluateEasing('easeInOutCubic', clamp(slice.beatLocalT * 1.35, 0, 1));
+    this.memePos = {
+      x: lerp(prevMeme.x, baseMeme.x, memeU),
+      y: floorY - radius * 0.9,
+    };
+
+    if (pose.heroCrouch > 0.12 && this.crouchFiredBeat !== beatKey) {
+      this.crouchFiredBeat = beatKey;
+      this.heroRig.triggerAnticipationCrouch(pose.heroCrouch);
+    }
+    if (pose.heroLandingSquash > 0.12 && this.landFiredBeat !== beatKey) {
+      this.landFiredBeat = beatKey;
+      this.heroRig.triggerImpactSquash(0, 1, pose.heroLandingSquash);
+    }
+
+    if (b.action === 'travel') {
+      this.cameraPanX += stepDt * 75;
+    } else if (b.action === 'sneak') {
+      this.cameraPanX += stepDt * 24;
+    } else if (b.action === 'chase') {
+      this.cameraPanX += stepDt * 170;
+      if (this.frameIndex % 7 === 0) {
+        this.juice.emitBurst('smoke_cloud', this.heroPos.x - 36, floorY - 8, 2, '#E2E8F0', 40, 120, 12);
       }
-      case 'sneak': {
-        this.cameraPanX += stepDt * 24;
-        const stepPulse = Math.pow(Math.max(0, Math.sin(timeSec * 4.5)), 2);
-        this.heroPos.x += Math.sin(timeSec * 2.2) * 18;
-        this.heroPos.y += 10 - stepPulse * 14;
-        break;
-      }
-      case 'chase': {
-        this.cameraPanX += stepDt * 170;
-        this.heroPos.x += Math.sin(timeSec * 3.2) * 55;
-        this.heroPos.y -= Math.abs(Math.sin(timeSec * 12)) * 38;
-        this.villainPos.x = Math.max(this.heroPos.x + 170, baseVillain.x + Math.sin(timeSec * 3.2) * 45);
-        this.villainPos.y -= Math.abs(Math.sin(timeSec * 11 + 0.8)) * 32;
-        this.heroRot = Math.sin(timeSec * 14) * 0.16;
-        if (this.frameIndex % 7 === 0) {
-          this.juice.emitBurst('smoke_cloud', this.heroPos.x - 36, floorY - 8, 2, '#E2E8F0', 40, 120, 12);
-        }
-        break;
-      }
-      case 'trap_dodge': {
-        const arc = arcJumpVec2(
-          { x: baseHero.x - 90, y: floorY - radius },
-          { x: baseHero.x + 110, y: floorY - radius },
-          (timeSec * 0.85) % 1,
-          this.arenaH * 0.2,
-        );
-        this.heroPos = arc;
-        this.heroRot = ((timeSec * 0.85) % 1) * Math.PI * 2;
-        break;
-      }
-      case 'disguise': {
-        this.heroPos.y -= Math.abs(Math.sin(timeSec * 3.5)) * 8;
-        this.villainPos.x += Math.sin(timeSec * 2.4) * 70;
-        break;
-      }
-      case 'argument': {
-        const bounceH = Math.abs(Math.sin(timeSec * 9.5)) * 28;
-        const bounceV = Math.abs(Math.sin(timeSec * 9.5 + Math.PI * 0.5)) * 28;
-        this.heroPos.y -= bounceH;
-        this.villainPos.y -= bounceV;
-        this.heroPos.x += Math.sin(timeSec * 9.5) * 16;
-        this.villainPos.x -= Math.sin(timeSec * 9.5) * 16;
-        break;
-      }
-      case 'teamwork': {
-        const syncHop = Math.abs(Math.sin(timeSec * 7.5)) * 32;
-        this.heroPos.y -= syncHop;
-        this.memePos.y -= syncHop * 0.85;
-        if (this.frameIndex % 10 === 0) {
-          this.juice.emitBurst('spark', (this.heroPos.x + this.memePos.x) * 0.5, this.heroPos.y - 40, 6, '#00E5FF', 80, 220, 7);
-        }
-        break;
-      }
-      case 'climax_clash': {
-        const jitter = Math.sin(timeSec * 42) * 10;
-        this.heroPos.x += jitter;
-        this.villainPos.x -= jitter;
-        this.heroPos.y -= 26 + Math.sin(timeSec * 14) * 10;
-        this.villainPos.y -= 32 + Math.cos(timeSec * 14) * 10;
-        if (this.frameIndex % 5 === 0) {
-          const midX = (this.heroPos.x + this.villainPos.x) * 0.5;
-          const midY = (this.heroPos.y + this.villainPos.y) * 0.5;
-          this.juice.emitBurst('spark', midX, midY, 8, '#FEE364', 180, 460, 8);
-          this.juice.addShake(0.14);
-        }
-        break;
-      }
-      case 'celebrate': {
-        const cheer = Math.abs(Math.sin(timeSec * 7.2)) * 46;
-        this.heroPos.y -= cheer;
-        this.memePos.y -= Math.abs(Math.sin(timeSec * 7.2 + 0.6)) * 36;
-        break;
-      }
+    } else if (b.action === 'teamwork' && this.frameIndex % 10 === 0) {
+      this.juice.emitBurst('spark', (this.heroPos.x + this.memePos.x) * 0.5, this.heroPos.y - 40, 6, '#00E5FF', 80, 220, 7);
+    } else if (b.action === 'climax_clash' && this.frameIndex % 5 === 0) {
+      const midX = (this.heroPos.x + this.villainPos.x) * 0.5;
+      const midY = (this.heroPos.y + this.villainPos.y) * 0.5;
+      this.juice.emitBurst('spark', midX, midY, 8, '#FEE364', 180, 460, 8);
+      this.juice.addShake(0.14);
+    }
+
+    this.camera.targetX = pose.cameraTargetX;
+    if (pose.cameraTargetZoom > 1) {
+      this.camera.targetZoom = Math.max(b.cameraZoom, pose.cameraTargetZoom);
     }
   }
 
@@ -889,17 +920,24 @@ export class T9LongStoryAdventureMovieEngine implements SimulationEngine {
     const w = this.arenaW;
     const h = this.arenaH;
 
-    const floorY = drawSceneryBackground(ctx, w, h, slice.act.scenery, {
-      timeSec,
-      cameraX: this.cameraPanX,
-      floorYRatio: this.getFloorYRatio(),
-      roomLabel: slice.act.locationLabel,
-      weather: slice.act.weather,
-      seed: hashSeed(this.seed, slice.actIdx),
-    });
+    const floorRatio = this.getFloorYRatio();
+    const bleedPx = computeCameraBleedPx(this.camera, w, h);
+    const actSeed = hashSeed(this.seed, slice.actIdx);
 
     ctx.save();
     this.camera.applyTransform(ctx, w, h, this.juice.getShakeOffset());
+
+    const floorY = drawSceneryBackground(ctx, w, h, slice.act.scenery, {
+      timeSec,
+      cameraX: this.cameraPanX + this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      variant: slice.act.variant,
+      floorYRatio: floorRatio,
+      roomLabel: slice.act.locationLabel,
+      weather: slice.act.weather,
+      seed: actSeed,
+    });
 
     const radius = this.config.format === '9:16' ? 54 : 62;
 
@@ -910,12 +948,20 @@ export class T9LongStoryAdventureMovieEngine implements SimulationEngine {
       drawRadialSunburst(ctx, w * 0.5, h * 0.45, Math.max(w, h) * 0.7, hexToRgba('#0F172A', 0.35), hexToRgba('#F59E0B', 0.16), timeSec * 0.3, 16);
     }
 
-    // Interactive story prop
-    if (slice.phase === 'act' && slice.beat.prop && slice.beat.action !== 'disguise') {
-      const propX = (this.heroPos.x + this.villainPos.x) * 0.5;
-      const propY = floorY - 68 - Math.sin(timeSec * 4) * 10;
-      drawContactShadow(ctx, propX, floorY, 44, Math.max(0, floorY - propY - 40));
-      drawProp(ctx, slice.beat.prop, { x: propX, y: propY, size: 112, timeSec });
+    // Interactive story prop (grounded on floor, animated via propState/propScale)
+    if (slice.phase === 'act' && slice.beat.prop && !this.heroHiddenInCrate) {
+      const propX = slice.beat.props?.[0]
+        ? slice.beat.props[0].pos.x * w
+        : (this.heroPos.x + this.villainPos.x) * 0.5;
+      const propY = floorY - 56;
+      drawContactShadow(ctx, propX, floorY, 44 * this.propScale, 0);
+      drawProp(ctx, slice.beat.prop, {
+        x: propX,
+        y: propY,
+        size: 112 * this.propScale,
+        timeSec,
+        state: this.propState,
+      });
     }
 
     // Optional Meme (Brik) & Hybrid (Nova) sidekicks on teamwork / celebrate / ending / memePos beats
@@ -925,9 +971,9 @@ export class T9LongStoryAdventureMovieEngine implements SimulationEngine {
       this.memeRig.render(ctx, { x: this.memePos.x, y: this.memePos.y, radius: mr, overrideExpression: 'happy' });
     }
     if (this.hybridRig && (slice.beat.action === 'teamwork' || slice.beat.action === 'climax_clash')) {
-      const hx = this.heroPos.x - 120;
-      const hy = this.heroPos.y - 110 + Math.sin(timeSec * 4) * 18;
-      this.hybridRig.render(ctx, { x: hx, y: hy, radius: radius * 0.8, overrideExpression: 'smug' });
+      const hr = radius * 0.8;
+      drawContactShadow(ctx, this.hybridPos.x, floorY, hr, Math.max(0, floorY - (this.hybridPos.y + hr)));
+      this.hybridRig.render(ctx, { x: this.hybridPos.x, y: this.hybridPos.y, radius: hr, overrideExpression: 'smug' });
     }
 
     // Contact shadows + Hero & Villain
@@ -939,7 +985,7 @@ export class T9LongStoryAdventureMovieEngine implements SimulationEngine {
     this.heroRig.renderTrail(ctx);
     this.villainRig.renderTrail(ctx);
 
-    if (slice.phase === 'act' && slice.beat.action === 'disguise') {
+    if (slice.phase === 'act' && this.heroHiddenInCrate) {
       drawProp(ctx, slice.beat.prop ?? 'wooden_crate', {
         x: this.heroPos.x,
         y: this.heroPos.y - 4,
@@ -969,6 +1015,17 @@ export class T9LongStoryAdventureMovieEngine implements SimulationEngine {
 
     this.juice.renderParticles(ctx);
     this.juice.renderPopups(ctx);
+
+    drawSceneryForeground(ctx, w, h, slice.act.scenery, {
+      timeSec,
+      cameraX: this.cameraPanX + this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      variant: slice.act.variant,
+      floorYRatio: floorRatio,
+      weather: slice.act.weather,
+      seed: actSeed,
+    });
     ctx.restore();
 
     // Weather overlay
@@ -1008,8 +1065,14 @@ export class T9LongStoryAdventureMovieEngine implements SimulationEngine {
         this.renderPipReactionCam(ctx, w, h, slice, timeSec);
       }
 
-      // Bilingual-friendly narration subtitle bar
-      const subText = slice.beat.caption || slice.act.narrationSubtitle;
+      // Bilingual-friendly narration subtitle bar (displays act.narrationSubtitle during establishing or empty beat caption!)
+      const hasNarration = slice.act.narrationSubtitle.trim().length > 0;
+      const showNarration =
+        hasNarration &&
+        (slice.beat.caption.trim().length === 0 || (slice.beatIdx === 0 && slice.beatLocalT < 0.65));
+      const subText = showNarration
+        ? slice.act.narrationSubtitle
+        : slice.beat.caption || slice.act.narrationSubtitle;
       if (subText.trim().length > 0) {
         this.renderSubtitleBar(ctx, w, h, subText);
       }
@@ -1066,9 +1129,17 @@ export class T9LongStoryAdventureMovieEngine implements SimulationEngine {
       }
       ctx.restore();
     } else if (action === 'trap_dodge') {
-      // Hazard floor spikes underneath jump arc
+      // Hazard floor spikes underneath jump arc (hazard stripe strictly industrial-only!)
       const sx = this.heroPos.x - 110;
-      drawHazardStripe(ctx, sx, floorY - 12, 220, 12, 16);
+      if (isIndustrialScenery(slice.act.scenery)) {
+        drawHazardStripe(ctx, sx, floorY - 12, 220, 12, 16);
+      } else {
+        ctx.fillStyle = '#1E293B';
+        ctx.fillRect(sx, floorY - 12, 220, 12);
+        ctx.strokeStyle = '#0B0C10';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(sx, floorY - 12, 220, 12);
+      }
       ctx.fillStyle = '#CBD5E1';
       ctx.strokeStyle = '#0B0C10';
       ctx.lineWidth = 4;
@@ -1189,7 +1260,11 @@ export class T9LongStoryAdventureMovieEngine implements SimulationEngine {
     ctx.lineWidth = 4.5;
     ctx.stroke();
 
-    const actHeading = `ACT ${act.actNumber}: ${act.title.toUpperCase()}`;
+    const trimmedTitle = act.title.trim();
+    const hasActPrefix = /^(?:act|hồi)\s*\d+\s*[:—-]/i.test(trimmedTitle);
+    const actHeading = hasActPrefix
+      ? trimmedTitle.toUpperCase()
+      : `ACT ${act.actNumber}: ${trimmedTitle.toUpperCase()}`;
     const hSize = fitTextSize(ctx, actHeading, bw - 48, DISPLAY_FONT_FAMILY, 38, 18, 800);
     drawOutlinedText(ctx, actHeading, w * 0.5, by + 42, {
       font: buildCanvasFont('display', hSize, 800),
@@ -1416,10 +1491,12 @@ export class T9LongStoryAdventureMovieEngine implements SimulationEngine {
     for (let i = 0; i < this.params.acts.length; i += 1) {
       const a = this.params.acts[i]!;
       const t = this.actStarts[i]!;
+      const trimmedActTitle = a.title.trim();
+      const hasActPrefix = /^(?:act|hồi)\s*\d+\s*[:—-]/i.test(trimmedActTitle);
       chapters.push({
         timeSec: t,
         frameIndex: Math.round(t * this.config.fps),
-        title: `Act ${a.actNumber}: ${a.title}`,
+        title: hasActPrefix ? trimmedActTitle : `Act ${a.actNumber}: ${trimmedActTitle}`,
       });
     }
     const endStart = Math.max(0, this.config.durationSec - this.endingDur);

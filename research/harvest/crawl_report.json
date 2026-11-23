@@ -2,7 +2,7 @@
   "channelHandle": "@seedpit",
   "channelId": "UCTnl4K8C1l-lKqwjSmRVRAg",
   "mode": "incremental",
-  "crawledAt": "2026-11-23T05:24:23.070Z",
+  "crawledAt": "2026-11-23T06:36:25.405Z",
   "rssCheck": {
     "checked": true,
     "ok": true,
@@ -54,7 +54,7 @@
   },
   "shorts": {
     "flatIndexCount": 263,
-    "deepCrawledCount": 115,
+    "deepCrawledCount": 100,
     "withCommentsCount": 36,
     "priorityIdsCovered": [
       "ddztjSTVxAw",

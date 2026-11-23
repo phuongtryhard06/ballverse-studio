@@ -599,7 +599,7 @@ export class CharacterRig {
       this.renderBodyCracks(ctx, r, clamp(crackProgress, 0, 1));
     }
 
-    // 6. Dual-contrast rim & bold outline (matches @seedpit dark/light readability!)
+    // 6. Dual-contrast rim & bold outline (high-contrast dark/light readability)
     if (palette.innerRimColor && (palette.innerRimWidthRatio ?? 0) > 0) {
       const innerRimW = Math.max(1.5, r * (palette.innerRimWidthRatio ?? 0.04));
       ctx.save();
@@ -951,7 +951,7 @@ export class CharacterRig {
       ctx.restore();
     }
 
-    // Static panic sweat droplet attached to forehead (like Kevin thumbnail!)
+    // Static panic sweat droplet attached to forehead (high-CTR cartoon reaction)
     if (expr === 'panic') {
       this.renderForeheadSweat(ctx, -r * 0.62, -r * 0.46, r * 0.14);
       this.renderForeheadSweat(ctx, r * 0.65, -r * 0.34, r * 0.12);
@@ -1001,7 +1001,7 @@ export class CharacterRig {
     }
 
     if (expr === 'happy' || state.eyeOpen < 0.12) {
-      // Iconic curved happy ^^ eyes (Seed/Pip style!)
+      // Iconic curved happy ^^ eyes (BallVerse hero style)
       ctx.strokeStyle = face.eyeStyle === 'sclera_iris' ? face.scleraColor : face.eyeColor;
       ctx.lineWidth = Math.max(2.5, bodyR * 0.065);
       ctx.lineCap = 'round';

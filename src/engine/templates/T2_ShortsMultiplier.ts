@@ -1,9 +1,17 @@
 import { AudioEventLedger } from '../AudioEngine';
 import { DirectorCamera, drawVerticalGradientBg, renderHud } from '../CameraAndHUD';
 import { CharacterRig } from '../CharacterRig';
+import type { BeatStageAction, StoryBeatSpec } from '../data/seedpitBlueprints';
 import { DEFAULT_DESIGN_TOKENS } from '../designTokens';
 import { JuiceSystem, evaluateEasing } from '../PhysicsJuice';
 import { createSeededRandom, hashSeed } from '../prng';
+import {
+  drawContactShadow,
+  drawSceneryBackground,
+  drawSceneryForeground,
+  SCENERY_THEMES,
+  SCENERY_VARIANTS,
+} from '../SceneryEngine';
 import type {
   AudioEvent,
   Canvas2DLike,
@@ -12,6 +20,8 @@ import type {
   EpisodeMetadata,
   ExpressionState,
   RenderOptions,
+  SceneryTheme,
+  SceneryVariant,
   SeededRandom,
   SimulationEngine,
   WeaponId,
@@ -20,6 +30,7 @@ import { FORMAT_DIMENSIONS } from '../types';
 import { clamp, lerp } from '../utils/draw';
 import { buildEpisodeMetadata } from '../validation';
 import { drawProp } from '../VectorProps';
+import { computeCameraBleedPx } from './beatChoreography';
 
 interface SwarmBall {
   x: number;
@@ -35,6 +46,10 @@ interface NormalizedTier {
   targetCount: number;
   villainExpression: ExpressionState;
   heroExpression: ExpressionState;
+  scenery?: SceneryTheme;
+  variant?: SceneryVariant;
+  stageAction?: BeatStageAction;
+  beatSpec?: StoryBeatSpec;
 }
 
 interface NormalizedT2 {
@@ -44,6 +59,16 @@ interface NormalizedT2 {
   maxVisualBodies: number;
   counterLabel: string;
   particleDensity: number;
+  scenery: SceneryTheme;
+  variant?: SceneryVariant;
+}
+
+function isSceneryTheme(val: unknown): val is SceneryTheme {
+  return typeof val === 'string' && (SCENERY_THEMES as readonly string[]).includes(val);
+}
+
+function isSceneryVariant(val: unknown): val is SceneryVariant {
+  return typeof val === 'string' && (SCENERY_VARIANTS as readonly string[]).includes(val);
 }
 
 const DEFAULT_WEAPONS: WeaponId[] = [
@@ -79,6 +104,10 @@ function normalizeT2Params(config: EpisodeConfig): NormalizedT2 {
         targetCount: typeof r.targetCount === 'number' ? r.targetCount : Math.pow(multiplyFactor, idx + 1),
         villainExpression: (typeof r.villainExpression === 'string' ? r.villainExpression : idx > 3 ? 'panic' : 'evil') as ExpressionState,
         heroExpression: (typeof r.heroExpression === 'string' ? r.heroExpression : 'happy') as ExpressionState,
+        scenery: isSceneryTheme(r.scenery) ? r.scenery : undefined,
+        variant: isSceneryVariant(r.variant) ? r.variant : undefined,
+        stageAction: typeof r.stageAction === 'string' ? (r.stageAction as BeatStageAction) : undefined,
+        beatSpec: (typeof r.beatSpec === 'object' && r.beatSpec !== null ? r.beatSpec : undefined) as StoryBeatSpec | undefined,
       };
     });
   } else {
@@ -99,6 +128,13 @@ function normalizeT2Params(config: EpisodeConfig): NormalizedT2 {
     });
   }
 
+  const scenery = isSceneryTheme(p.scenery) ? p.scenery : 'concrete_vault';
+  const variant = isSceneryVariant(p.variant)
+    ? p.variant
+    : !isSceneryTheme(p.scenery)
+      ? 'brick_workshop'
+      : undefined;
+
   return {
     ruleLabel: typeof p.ruleLabel === 'string' ? p.ruleLabel : `EVERY HIT = x${multiplyFactor}`,
     multiplyFactor,
@@ -109,6 +145,8 @@ function normalizeT2Params(config: EpisodeConfig): NormalizedT2 {
       typeof p.particleDensity === 'number'
         ? clamp(p.particleDensity, 0, 2)
         : clamp(config.simulation?.particleDensity ?? 1.0, 0, 2),
+    scenery,
+    variant,
   };
 }
 
@@ -133,6 +171,8 @@ export class T2ShortsMultiplierEngine implements SimulationEngine {
   private swarm: SwarmBall[] = [];
   private logicalCount = 1;
   private lastTriggeredTier = -1;
+  private villainX = 0;
+  private villainRecoil = 0;
   private villainY = 0;
   private villainSquash = 1;
   private climaxTriggered = false;
@@ -162,6 +202,8 @@ export class T2ShortsMultiplierEngine implements SimulationEngine {
     this.lastTriggeredTier = -1;
     this.climaxTriggered = false;
     this.villainSquash = 1;
+    this.villainX = dims.width * 0.74;
+    this.villainRecoil = 0;
     this.villainY = dims.height * (config.format === '9:16' ? 0.56 : 0.68);
 
     this.swarm = [
@@ -251,6 +293,8 @@ export class T2ShortsMultiplierEngine implements SimulationEngine {
         { color: '#FEE364', fontSize: 52, life: 0.65 },
       );
       this.villainRig.setExpression(tier.villainExpression);
+      this.villainRig.triggerImpactSquash(-1, 0, 0.22);
+      this.villainRecoil = Math.min(this.arenaW * 0.14, this.villainRecoil + 26 + tierIdx * 6);
       this.heroRig.setExpression(tier.heroExpression);
     }
 
@@ -261,6 +305,7 @@ export class T2ShortsMultiplierEngine implements SimulationEngine {
       this.audio.recordSfx(this.frameIndex + 8, 'victory_jingle', { gain: 0.9 });
       this.audio.recordBgmMood(this.frameIndex, 'karma');
       this.villainRig.setExpression('dizzy');
+      this.villainRig.triggerImpactSquash(0, 1, 0.42);
       this.juice.addShake(0.8);
       this.juice.spawnPopup('OVERWHELMED!', this.arenaW * 0.5, floorY - 180, {
         color: '#FF3B5C',
@@ -278,7 +323,7 @@ export class T2ShortsMultiplierEngine implements SimulationEngine {
     for (const b of this.swarm) {
       b.vy += 1050 * dt;
       if (isClimax) {
-        const vxTarget = (this.arenaW * 0.74 - b.x) * 3.5;
+        const vxTarget = (this.villainX - b.x) * 3.5;
         b.vx = lerp(b.vx, vxTarget, dt * 4);
       }
       b.x += b.vx * dt;
@@ -297,14 +342,21 @@ export class T2ShortsMultiplierEngine implements SimulationEngine {
     }
 
     const lead = this.swarm[0]!;
-    const villainX = this.arenaW * 0.76;
+    this.villainRecoil = Math.max(0, this.villainRecoil - dt * 28);
+    const targetVillainX = clamp(
+      this.arenaW * 0.72 + this.villainRecoil + (tierIdx / Math.max(1, tiers.length)) * this.arenaW * 0.1,
+      this.arenaW * 0.66,
+      this.arenaW * 0.88,
+    );
+    this.villainX = lerp(this.villainX, targetVillainX, clamp(dt * 7, 0, 1));
     this.villainY = floorY - 68 * this.villainSquash;
+    this.camera.targetX = clamp((lead.x - this.arenaW * 0.5) * 0.14, -this.arenaW * 0.08, this.arenaW * 0.08);
     this.heroRig.update(dt, { x: lead.x, y: lead.y }, lead.r, {
       vx: lead.vx,
       vy: lead.vy,
-      lookAt: { x: villainX, y: this.villainY },
+      lookAt: { x: this.villainX, y: this.villainY },
     });
-    this.villainRig.update(dt, { x: villainX, y: this.villainY }, 68, {
+    this.villainRig.update(dt, { x: this.villainX, y: this.villainY }, 68, {
       lookAt: { x: lead.x, y: lead.y },
     });
     for (const rp of [...this.heroRig.drainParticles(), ...this.villainRig.drainParticles()]) {
@@ -325,27 +377,38 @@ export class T2ShortsMultiplierEngine implements SimulationEngine {
     const tierLocalT = tierFrac * this.params.tiers.length - tierIdx;
     const tier = this.params.tiers[tierIdx]!;
 
-    // Rich dark workshop backdrop
-    drawVerticalGradientBg(ctx, width, height, '#13172A', '#090C18');
+    ctx.save();
+    ctx.scale(width / this.arenaW, height / this.arenaH);
+    const w = this.arenaW;
+    const h = this.arenaH;
+
+    // Safety backdrop behind camera shake
+    drawVerticalGradientBg(ctx, w, h, '#13172A', '#090C18');
 
     ctx.save();
-    this.camera.applyTransform(ctx, width, height, this.juice.getShakeOffset());
+    this.camera.applyTransform(ctx, w, h, this.juice.getShakeOffset());
 
-    const floorY = height * (this.config.format === '9:16' ? 0.64 : 0.8);
-    // Floor slab
-    ctx.fillStyle = '#1E293B';
-    ctx.fillRect(0, floorY, width, height - floorY);
-    ctx.strokeStyle = '#0B0C10';
-    ctx.lineWidth = 8;
-    ctx.beginPath();
-    ctx.moveTo(0, floorY);
-    ctx.lineTo(width, floorY);
-    ctx.stroke();
+    const floorYRatio = this.config.format === '9:16' ? 0.64 : 0.8;
+    const activeScenery = tier.scenery ?? this.params.scenery;
+    const activeVariant =
+      tier.variant ??
+      (activeScenery === this.params.scenery ? this.params.variant : undefined);
+    const bleedPx = computeCameraBleedPx(this.camera, w, h);
+    const floorY = drawSceneryBackground(ctx, w, h, activeScenery, {
+      timeSec,
+      cameraX: this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      variant: activeVariant,
+      floorYRatio,
+      roomLabel: activeScenery === 'concrete_vault' ? 'WORKSHOP-01' : undefined,
+      seed: this.config.seed + tierIdx * 17,
+    });
 
     // Active Weapon descending / striking
     if (progress < climaxStart) {
       const strikeT = tierLocalT < 0.5 ? tierLocalT / 0.5 : 1 - (tierLocalT - 0.5) / 0.5;
-      const wx = lerp(width * 0.72, width * 0.42, evaluateEasing('easeOutBack', strikeT));
+      const wx = lerp(w * 0.72, w * 0.42, evaluateEasing('easeOutBack', strikeT));
       const wy = lerp(floorY - 340, floorY - 95, evaluateEasing('easeInOutCubic', strikeT));
       drawProp(ctx, tier.weapon, {
         x: wx,
@@ -357,8 +420,14 @@ export class T2ShortsMultiplierEngine implements SimulationEngine {
       });
     }
 
-    // Villain on right (gets squashed during climax!)
-    const villainX = width * 0.76;
+    // Contact shadows & Villain on right (recoils on hits, gets squashed during climax!)
+    const villainX = this.villainX || w * 0.76;
+    drawContactShadow(ctx, villainX, floorY, 68 * Math.max(0.6, this.villainSquash), 0);
+    const lead = this.swarm[0];
+    if (lead) {
+      drawContactShadow(ctx, lead.x, floorY, lead.r, Math.max(0, floorY - lead.y - lead.r));
+    }
+
     ctx.save();
     ctx.translate(villainX, floorY);
     ctx.scale(1 / Math.sqrt(this.villainSquash), this.villainSquash);
@@ -378,14 +447,24 @@ export class T2ShortsMultiplierEngine implements SimulationEngine {
 
     this.juice.renderParticles(ctx);
     this.juice.renderPopups(ctx);
+
+    drawSceneryForeground(ctx, w, h, activeScenery, {
+      timeSec,
+      cameraX: this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      variant: activeVariant,
+      floorYRatio,
+      seed: this.config.seed + tierIdx * 17,
+    });
     ctx.restore();
 
     renderHud(
       ctx,
       {
         format: this.config.format,
-        width,
-        height,
+        width: w,
+        height: h,
         hookText: this.config.hookText,
         hookSubtext: this.params.ruleLabel,
         levelBadgeText: `WEAPON ${tierIdx + 1}/${this.params.tiers.length}: ${tier.name}`,
@@ -401,6 +480,7 @@ export class T2ShortsMultiplierEngine implements SimulationEngine {
       },
       this.tokens,
     );
+    ctx.restore();
   }
 
   public drainAudioEvents(): AudioEvent[] {

@@ -607,3 +607,179 @@ textarea.mono {
   flex-shrink: 0;
 }
 
+
+/* === M11 Blueprint Browser, Paired Switcher & 2-Way Beat Inspector === */
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-format-switch {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
+  font-weight: 700;
+}
+
+.btn-pair {
+  width: 100%;
+  background: rgba(254, 227, 100, 0.12);
+  border-color: rgba(254, 227, 100, 0.45);
+  color: #fef08a;
+  font-weight: 700;
+}
+
+.btn-pair:hover:not(:disabled) {
+  background: rgba(254, 227, 100, 0.22);
+  border-color: var(--accent-gold);
+}
+
+.pair-banner {
+  padding: 8px 9px;
+  border-radius: 7px;
+  background: rgba(254, 227, 100, 0.08);
+  border: 1px solid rgba(254, 227, 100, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.pair-banner-title {
+  color: #fef08a;
+}
+
+.pair-banner-meta {
+  color: var(--text-muted);
+  font-size: 10.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pair-banner-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.blueprint-list,
+.beat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 190px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.blueprint-item,
+.beat-item {
+  width: 100%;
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(37, 47, 74, 0.9);
+  background: rgba(12, 16, 29, 0.85);
+  color: var(--text);
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.blueprint-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.beat-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.blueprint-item:hover,
+.beat-item:hover {
+  border-color: var(--accent-blue);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.blueprint-item.active,
+.beat-item.active {
+  border-color: var(--accent-mint);
+  background: rgba(74, 232, 198, 0.14);
+}
+
+.blueprint-item-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bp-format-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.bp-format-tag.long {
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+}
+
+.bp-format-tag.short {
+  background: rgba(255, 42, 122, 0.2);
+  color: #f9a8d4;
+}
+
+.bp-template-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--accent-gold);
+  background: rgba(254, 227, 100, 0.12);
+  padding: 1px 4px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.bp-title {
+  flex: 1;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blueprint-item-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.blueprint-empty {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 10px 4px;
+}
+
+.beat-label {
+  font-weight: 700;
+  color: var(--accent-mint);
+  font-size: 10.5px;
+  flex-shrink: 0;
+}
+
+.beat-editor-box {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}

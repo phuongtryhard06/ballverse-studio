@@ -10,6 +10,7 @@ interface CliArgs {
   configPath?: string;
   batchDir?: string;
   outDir: string;
+  episodeName?: string;
   fps?: number;
   width?: number;
   height?: number;
@@ -19,7 +20,7 @@ interface CliArgs {
   failFast: boolean;
 }
 
-const HELP_TEXT = `BallVerse Studio — Headless 60fps Video & Thumbnail CLI Factory
+const HELP_TEXT = `BallVerse Studio — Headless 30/60fps Video & Thumbnail CLI Factory
 
 Usage:
   npm run render -- --config <episode.json> [options]
@@ -29,7 +30,7 @@ Options:
   --config <path>      Single EpisodeConfig JSON file to render
   --batch, --dir <dir> Render all *.json EpisodeConfig files in directory (sorted)
   --out <dir>          Output root directory (default: ./output)
-  --fps <60>           Frames per second (default: config.fps = 60)
+  --fps <30|60>        Frames per second (default: config.fps = 60)
   --width <px>         Override video width (must be positive even integer)
   --height <px>        Override video height (must be positive even integer)
   --duration <sec>     Override episode duration in seconds
@@ -93,6 +94,10 @@ function parseArgs(argv: string[]): CliArgs {
       const out = argv[++i];
       if (!out) throw new CliUsageError('--out requires a directory path');
       args.outDir = path.resolve(out);
+    } else if (token === '--name') {
+      const name = argv[++i];
+      if (!name) throw new CliUsageError('--name requires an output episode folder name');
+      args.episodeName = name;
     } else if (token === '--fps') {
       args.fps = parseIntStrict('--fps', argv[++i]);
     } else if (token === '--width') {
@@ -124,8 +129,8 @@ function parseArgs(argv: string[]): CliArgs {
   if (args.height !== undefined && (args.height <= 0 || args.height % 2 !== 0)) {
     throw new CliUsageError(`--height must be a positive even integer for yuv420p (got ${args.height})`);
   }
-  if (args.fps !== undefined && args.fps !== 60) {
-    throw new CliUsageError(`--fps must be 60 (got ${args.fps})`);
+  if (args.fps !== undefined && args.fps !== 30 && args.fps !== 60) {
+    throw new CliUsageError(`--fps must be 30 or 60 (got ${args.fps})`);
   }
 
   return args;
@@ -174,6 +179,7 @@ async function runSingleFile(filePath: string, args: CliArgs): Promise<void> {
   let lastLoggedPct = -10;
   const result = await exportEpisode(cfg, {
     outputRootDir: args.outDir,
+    ...(args.episodeName ? { episodeName: args.episodeName } : {}),
     width,
     height,
     fps,

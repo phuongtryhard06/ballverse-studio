@@ -496,6 +496,20 @@ describe('M8 Dedicated @seedpit Crawler & Story Blueprints', () => {
       expect(() => assertZeroIpLeaks({ nested: 'Kevin stole the donut' })).toThrow();
       expect(() => assertZeroIpLeaks(['Nokia phone'])).toThrow();
       expect(() => assertZeroIpLeaks('check https://youtu.be/abc12345678')).toThrow();
+      expect(() => assertZeroIpLeaks('Subscribe for the next Seedpite run.')).toThrow();
+      expect(() => assertZeroIpLeaks('Meet KEVINETTE today')).toThrow();
+      expect(() => assertZeroIpLeaks('Nokia3310')).toThrow();
+
+      const derivatives = sanitizeCompetitorText(
+        'Subscribe for the next Seedpite run! Meet KEVINETTE and Kevinette on Nokia3310 with KevinJr and seed_boss #seedpite #kevinette',
+      );
+      expect(derivatives).toContain('BallVerse');
+      expect(derivatives).toContain('VEXETTE');
+      expect(derivatives).toContain('Vexette');
+      expect(derivatives).toContain('Brik');
+      expect(derivatives).toContain('Vex');
+      expect(derivatives).toContain('Pip_boss');
+      expect(() => assertZeroIpLeaks(derivatives)).not.toThrow();
     });
 
     it('parses empty, malformed, emoji-bulleted, and arrow-chain descriptions deterministically', () => {

@@ -8,12 +8,14 @@
 
 ## 1. Danh Sách Tập Mẫu Flagship Đã Xuất Thực Tế (v2.0 Production Bundles)
 
-| Mẫu | Đường dẫn gói đầu ra | Template | Tỷ lệ / Độ phân giải | FPS | Thời lượng / Số Frame | Dung lượng MP4 | Trạng thái |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Sample A (Shorts 9:16)** | `output/flagship_shorts_9x16/` | `T1_ShortsPhysicsNote` | `9:16` (`1080×1920`) | `60/1` | `22.00s` (`1,320` frames) | `13.90 MB` | **PASS (v2.0 Wave-2)** |
-| **Sample B (Long-Form Heist 16:9)** | `output/flagship_long_16x9/` | `T5_Long12StagesHeist` | `16:9` (`1920×1080`) | `60/1` | `30.00s` (`1,800` frames) | `8.77 MB` | **PASS (v2.0 Wave-2)** |
-| **Sample C (Multi-Minute Movie 16:9)** | `output/flagship_long_movie_16x9/` | `T9_LongStoryAdventureMovie` | `16:9` (`1920×1080`) | `30/1` | `198.00s` (`3:18`, `5,940` frames) | `79.28 MB` | **PASS (v2.0 Zero-Key Prompt Director)** |
-| **Showcase T7–T10 (2×2 HD Grid)** | `output/t7_t10_showcase_sheet.png` | `T7`, `T8`, `T9`, `T10` | `16:9` (`1920×1080`) | N/A | 4-Panel HD Visual Showcase | `800 KB` PNG | **PASS (v2.0 Visual Audit)** |
+| Mẫu | Đường dẫn gói đầu ra | Template | Tỷ lệ / Độ phân giải | FPS | Thời lượng / Số Frame | Dung lượng MP4 | Âm lượng `ebur128` | Trạng thái |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Sample A (Shorts 9:16)** | `output/flagship_shorts_9x16/` | `T1_ShortsPhysicsNote` | `9:16` (`1080×1920`) | `60/1` | `22.00s` (`1,320` frames) | `13.91 MB` | `-12.0 LUFS` (`-1.0 dBTP`) | **PASS (Round 2 M9+M10)** |
+| **Sample B (Long-Form Heist 16:9)** | `output/flagship_long_16x9/` | `T5_Long12StagesHeist` | `16:9` (`1920×1080`) | `60/1` | `30.00s` (`1,800` frames) | `12.06 MB` | `-14.1 LUFS` (`-1.8 dBTP`) | **PASS (Round 2 M9+M10)** |
+| **Sample C (Paired Shorts 9:16)** | `output/r2_paired_short_9x16/` | `T2_ShortsMultiplier` | `9:16` (`1080×1920`) | `60/1` | `50.00s` (`3,000` frames) | `42.17 MB` | `-15.2 LUFS` | **PASS (Round 2 `compileStoryPair`)** |
+| **Sample D (Multi-Minute Movie 16:9)** | `output/flagship_long_movie_16x9/` | `T9_LongStoryAdventureMovie` | `16:9` (`1920×1080`) | `30/1` | `207.00s` (`3:27`, `6,210` frames) | `73.36 MB` | `-14.6 LUFS` | **PASS (Round 2 95-Blueprint Director)** |
+| **M9 Scenery Gallery (21 Scenes)** | `output/r2_scenery_gallery_sheet.png` | 14 Themes + 7 Interiors | `16:9` (`1920×1080` bench) | N/A | 21-Tile HD Gallery (`0.92 ms/f`) | `1.8 MB` PNG | N/A | **PASS (Round 2 Visual Audit)** |
+| **M10 Acting & 8 Heist Strip** | `output/m10_acting_contact_strip.png` | `T2`–`T10` `StoryBeatSpec` | `16:9` (`4×6` 24-Tile) | N/A | Grounded Acting & Camera Sync | `1.9 MB` PNG | N/A | **PASS (Round 2 Visual Audit)** |
 
 ---
 

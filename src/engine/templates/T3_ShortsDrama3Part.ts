@@ -1,11 +1,19 @@
 import { AudioEventLedger } from '../AudioEngine';
 import { DirectorCamera, drawVerticalGradientBg, renderHud } from '../CameraAndHUD';
 import { CharacterRig } from '../CharacterRig';
+import type { BeatStageAction, StoryBeatSpec } from '../data/seedpitBlueprints';
 import { DEFAULT_DESIGN_TOKENS } from '../designTokens';
-import { buildCanvasFont } from '../fonts';
+import { buildCanvasFont, DISPLAY_FONT_FAMILY } from '../fonts';
 import { JuiceSystem, tweenVec2 } from '../PhysicsJuice';
 import { createSeededRandom, hashSeed } from '../prng';
-import { drawContactShadow, drawSceneryBackground, drawWeatherOverlay } from '../SceneryEngine';
+import {
+  drawContactShadow,
+  drawSceneryBackground,
+  drawSceneryForeground,
+  drawWeatherOverlay,
+  SCENERY_THEMES,
+  SCENERY_VARIANTS,
+} from '../SceneryEngine';
 import type {
   AudioEvent,
   BgmMood,
@@ -20,6 +28,7 @@ import type {
   PropId,
   RenderOptions,
   SceneryTheme,
+  SceneryVariant,
   SeededRandom,
   SfxId,
   SimulationEngine,
@@ -27,41 +36,60 @@ import type {
   WeatherType,
 } from '../types';
 import { FORMAT_DIMENSIONS } from '../types';
-import { clamp, drawOutlinedText } from '../utils/draw';
+import { clamp, drawOutlinedText, fitTextSize } from '../utils/draw';
 import { buildEpisodeMetadata } from '../validation';
 import { drawEmoteBubble, drawProp } from '../VectorProps';
+import { computeCameraBleedPx, solveBeatActionPose } from './beatChoreography';
 
-function mapDramaEnvironmentToScenery(env: DramaEnvironment): SceneryTheme {
+export function mapDramaEnvironmentToScenery(env: DramaEnvironment): {
+  theme: SceneryTheme;
+  variant?: SceneryVariant;
+} {
   switch (env) {
     case 'cozy_house':
+      return { theme: 'sunny_village', variant: 'cozy_living_room' };
     case 'birthday_room':
-      return 'sunny_village';
+      return { theme: 'sunny_village', variant: 'party_room' };
     case 'prison_cell':
-      return 'concrete_vault';
+      return { theme: 'concrete_vault', variant: 'prison_cell' };
     case 'rainy_street':
-      return 'night_yard';
+      return { theme: 'night_yard', variant: 'rainy_suburb' };
     case 'sunny_park':
-      return 'ocean_harbor';
+      return { theme: 'sunny_village', variant: 'picnic_meadow' };
     case 'luxury_mansion':
-      return 'treasure_vault';
+      return { theme: 'treasure_vault' };
   }
+}
+
+function isSceneryTheme(val: unknown): val is SceneryTheme {
+  return typeof val === 'string' && (SCENERY_THEMES as readonly string[]).includes(val);
+}
+
+function isSceneryVariant(val: unknown): val is SceneryVariant {
+  return typeof val === 'string' && (SCENERY_VARIANTS as readonly string[]).includes(val);
 }
 
 interface FlatDramaSegment {
   startSec: number;
   endSec: number;
   environment: DramaEnvironment;
+  scenery?: SceneryTheme;
+  variant?: SceneryVariant;
   weather: WeatherType;
   heroExpression: ExpressionState;
   villainExpression: ExpressionState;
   heroPos: Vec2;
   villainPos: Vec2;
+  memePos?: Vec2;
   emoteIcon: EmoteIcon | null;
   villainEmote: EmoteIcon | null;
   caption?: string;
   bgmMood?: BgmMood;
   sfx?: SfxId;
   cameraZoom: number;
+  cameraFocus?: 'center' | 'hero' | 'villain' | 'meme';
+  stageAction?: BeatStageAction;
+  beatSpec?: StoryBeatSpec;
   props: Array<{ propId: PropId; pos: Vec2; scale: number }>;
 }
 
@@ -93,26 +121,39 @@ function normalizeT3Params(config: EpisodeConfig): NormalizedT3 {
     const weather = (typeof sc.weather === 'string' ? sc.weather : 'clear') as WeatherType;
     const scStart = typeof sc.startSec === 'number' ? sc.startSec : 0;
     const scEnd = typeof sc.endSec === 'number' ? sc.endSec : config.durationSec;
+    const scScenery = isSceneryTheme(sc.scenery) ? sc.scenery : undefined;
+    const scVariant = isSceneryVariant(sc.variant) ? sc.variant : undefined;
 
     if (Array.isArray(sc.beats) && sc.beats.length > 0) {
       for (const rawBeat of sc.beats as Array<Record<string, unknown>>) {
         const bStart = typeof rawBeat.timeSec === 'number' ? rawBeat.timeSec : scStart;
         const bDur = typeof rawBeat.durationSec === 'number' ? rawBeat.durationSec : Math.max(0.5, scEnd - bStart);
+        const focus = rawBeat.cameraFocus;
+        const cameraFocus =
+          focus === 'hero' || focus === 'villain' || focus === 'meme' || focus === 'center'
+            ? focus
+            : undefined;
         segments.push({
           startSec: bStart,
           endSec: bStart + bDur,
           environment: env,
+          scenery: scScenery,
+          variant: isSceneryVariant(rawBeat.variant) ? rawBeat.variant : scVariant,
           weather,
           heroExpression: (rawBeat.heroExpression as ExpressionState) ?? 'happy',
           villainExpression: (rawBeat.villainExpression as ExpressionState) ?? 'evil',
           heroPos: (rawBeat.heroTarget as Vec2) ?? { x: 0.34, y: 0.62 },
           villainPos: (rawBeat.villainTarget as Vec2) ?? { x: 0.72, y: 0.58 },
+          memePos: rawBeat.memeTarget as Vec2 | undefined,
           emoteIcon: (rawBeat.heroEmote as EmoteIcon | null) ?? null,
           villainEmote: (rawBeat.villainEmote as EmoteIcon | null) ?? null,
           caption: typeof rawBeat.caption === 'string' ? rawBeat.caption : undefined,
           bgmMood: rawBeat.bgmMood as BgmMood | undefined,
           sfx: rawBeat.sfx as SfxId | undefined,
           cameraZoom: typeof rawBeat.cameraZoom === 'number' ? rawBeat.cameraZoom : 1.0,
+          cameraFocus,
+          stageAction: typeof rawBeat.stageAction === 'string' ? (rawBeat.stageAction as BeatStageAction) : undefined,
+          beatSpec: (typeof rawBeat.beatSpec === 'object' && rawBeat.beatSpec !== null ? rawBeat.beatSpec : undefined) as StoryBeatSpec | undefined,
           props: Array.isArray(rawBeat.props)
             ? (rawBeat.props as Array<{ propId: PropId; pos: Vec2; scale?: number }>).map((pr) => ({
                 propId: pr.propId,
@@ -123,21 +164,32 @@ function normalizeT3Params(config: EpisodeConfig): NormalizedT3 {
         });
       }
     } else {
+      const focus = sc.cameraFocus;
+      const cameraFocus =
+        focus === 'hero' || focus === 'villain' || focus === 'meme' || focus === 'center'
+          ? focus
+          : undefined;
       segments.push({
         startSec: scStart,
         endSec: scEnd,
         environment: env,
+        scenery: scScenery,
+        variant: scVariant,
         weather,
         heroExpression: (sc.heroExpression as ExpressionState) ?? 'happy',
         villainExpression: (sc.villainExpression as ExpressionState) ?? 'evil',
         heroPos: (sc.heroPos as Vec2) ?? { x: 0.35, y: 0.62 },
         villainPos: (sc.villainPos as Vec2) ?? { x: 0.72, y: 0.58 },
+        memePos: sc.memePos as Vec2 | undefined,
         emoteIcon: (sc.emoteIcon as EmoteIcon | null) ?? null,
         villainEmote: (sc.villainEmote as EmoteIcon | null) ?? null,
         caption: typeof sc.caption === 'string' ? sc.caption : undefined,
         bgmMood: sc.bgmMood as BgmMood | undefined,
         sfx: sc.sfx as SfxId | undefined,
         cameraZoom: typeof sc.cameraZoom === 'number' ? sc.cameraZoom : 1.0,
+        cameraFocus,
+        stageAction: typeof sc.stageAction === 'string' ? (sc.stageAction as BeatStageAction) : undefined,
+        beatSpec: (typeof sc.beatSpec === 'object' && sc.beatSpec !== null ? sc.beatSpec : undefined) as StoryBeatSpec | undefined,
         props: [],
       });
     }
@@ -232,6 +284,12 @@ export class T3ShortsDrama3PartEngine implements SimulationEngine {
   private lastSegmentIdx = -1;
   private heroCur: Vec2 = { x: 350, y: 1100 };
   private villainCur: Vec2 = { x: 750, y: 1100 };
+  private heroRot = 0;
+  private villainRot = 0;
+  private propState = 0;
+  private heroHiddenInCrate = false;
+  private crouchFiredSeg = -1;
+  private landFiredSeg = -1;
 
   public init(seed: number, config: EpisodeConfig, designTokens: DesignTokens = DEFAULT_DESIGN_TOKENS): void {
     this.config = config;
@@ -249,13 +307,24 @@ export class T3ShortsDrama3PartEngine implements SimulationEngine {
     this.arenaW = dims.width;
     this.arenaH = dims.height;
     this.lastSegmentIdx = -1;
+    this.crouchFiredSeg = -1;
+    this.landFiredSeg = -1;
+    this.heroRot = 0;
+    this.villainRot = 0;
+    this.propState = 0;
+    this.heroHiddenInCrate = false;
 
     this.heroRig = new CharacterRig(config.characters.hero, hashSeed(seed, 'hero'), designTokens);
     this.villainRig = new CharacterRig(config.characters.villain, hashSeed(seed, 'villain'), designTokens);
 
+    const floorY = this.arenaH * 0.69;
+    const radius = this.config.format === '9:16' ? 74 : 78;
     const seg0 = this.params.segments[0]!;
-    this.heroCur = { x: seg0.heroPos.x * this.arenaW, y: seg0.heroPos.y * this.arenaH };
-    this.villainCur = { x: seg0.villainPos.x * this.arenaW, y: seg0.villainPos.y * this.arenaH };
+    this.heroCur = { x: seg0.heroPos.x * this.arenaW, y: floorY - radius };
+    this.villainCur = {
+      x: seg0.villainPos.x * this.arenaW,
+      y: seg0.villainPos.y < 0.52 ? seg0.villainPos.y * this.arenaH : floorY - radius * 1.06,
+    };
     this.heroRig.setExpression(seg0.heroExpression, true);
     this.villainRig.setExpression(seg0.villainExpression, true);
   }
@@ -308,19 +377,97 @@ export class T3ShortsDrama3PartEngine implements SimulationEngine {
       this.camera.triggerPunchZoom(0.06);
     }
 
-    const fromH = { x: prev.heroPos.x * this.arenaW, y: prev.heroPos.y * this.arenaH };
-    const toH = { x: seg.heroPos.x * this.arenaW, y: seg.heroPos.y * this.arenaH };
-    const fromV = { x: prev.villainPos.x * this.arenaW, y: prev.villainPos.y * this.arenaH };
-    const toV = { x: seg.villainPos.x * this.arenaW, y: seg.villainPos.y * this.arenaH };
-
-    const hop = Math.abs(Math.sin(localT * Math.PI * 3)) * (seg.heroExpression === 'crying' ? 8 : 24);
-    const nextH = tweenVec2(fromH, toH, clamp(localT * 1.4, 0, 1), 'easeInOutCubic');
-    nextH.y -= hop;
-    const nextV = tweenVec2(fromV, toV, clamp(localT * 1.4, 0, 1), 'easeInOutCubic');
-
+    const floorY = this.arenaH * 0.69;
     const radius = this.config.format === '9:16' ? 74 : 78;
+    const villainR = radius * 1.06;
+
+    const toHeroWorld = (v: Vec2): Vec2 => ({
+      x: v.x * this.arenaW,
+      y: floorY - radius,
+    });
+    const toVillainWorld = (v: Vec2): Vec2 => ({
+      x: v.x * this.arenaW,
+      y: v.y < 0.52 ? v.y * this.arenaH : floorY - villainR,
+    });
+
+    const fromH = toHeroWorld(seg.beatSpec?.actors.heroStart ?? prev.heroPos);
+    const toH = toHeroWorld(seg.beatSpec?.actors.heroEnd ?? seg.heroPos);
+    const fromV = toVillainWorld(seg.beatSpec?.actors.villainStart ?? prev.villainPos);
+    const toV = toVillainWorld(seg.beatSpec?.actors.villainEnd ?? seg.villainPos);
+
+    const action: BeatStageAction =
+      seg.stageAction ??
+      seg.beatSpec?.stageAction ??
+      (seg.heroExpression === 'crying'
+        ? 'reaction_cutaway'
+        : seg.villainExpression === 'panic'
+          ? 'karma_backfire'
+          : index === 0
+            ? 'enter_left'
+            : 'walk_to_prop');
+
+    const propWorld = seg.props[0]
+      ? { x: seg.props[0].pos.x * this.arenaW, y: seg.props[0].pos.y * this.arenaH }
+      : seg.beatSpec?.props[0]
+        ? { x: seg.beatSpec.props[0].pos.x * this.arenaW, y: seg.beatSpec.props[0].pos.y * this.arenaH }
+        : undefined;
+
+    const pose = solveBeatActionPose(action, {
+      beatLocalT: localT,
+      floorY,
+      arenaW: this.arenaW,
+      arenaH: this.arenaH,
+      heroR: radius,
+      villainR,
+      heroStart: fromH,
+      heroEnd: toH,
+      villainStart: fromV,
+      villainEnd: toV,
+      propPos: propWorld,
+    });
+
+    const nextH = pose.heroPos;
+    const nextV = toV.y < floorY - villainR - 20
+      ? tweenVec2(fromV, toV, clamp(localT * 1.4, 0, 1), 'easeInOutCubic')
+      : pose.villainPos;
+
+    this.heroRot = pose.heroRot;
+    this.villainRot = pose.villainRot;
+    this.propState = pose.propState;
+    this.heroHiddenInCrate = pose.heroHiddenInCrate;
+
+    if (pose.heroCrouch > 0.12 && this.crouchFiredSeg !== index) {
+      this.crouchFiredSeg = index;
+      this.heroRig.triggerAnticipationCrouch(pose.heroCrouch);
+    }
+    if (pose.heroLandingSquash > 0.12 && this.landFiredSeg !== index) {
+      this.landFiredSeg = index;
+      this.heroRig.triggerImpactSquash(0, 1, pose.heroLandingSquash);
+    }
+
+    // Honor explicit cameraFocus ('hero' | 'villain' | 'meme' | 'center')
+    const focus = seg.cameraFocus;
+    if (focus === 'hero') {
+      this.camera.targetX = clamp((nextH.x - this.arenaW * 0.5) * 0.36, -this.arenaW * 0.14, this.arenaW * 0.14);
+      this.camera.targetY = clamp((nextH.y - (floorY - radius)) * 0.2, -this.arenaH * 0.08, this.arenaH * 0.08);
+    } else if (focus === 'villain') {
+      this.camera.targetX = clamp((nextV.x - this.arenaW * 0.5) * 0.36, -this.arenaW * 0.14, this.arenaW * 0.14);
+      this.camera.targetY = clamp((nextV.y - (floorY - villainR)) * 0.25, -this.arenaH * 0.1, this.arenaH * 0.08);
+    } else if (focus === 'meme') {
+      const mx = (seg.memePos?.x ?? 0.5) * this.arenaW;
+      this.camera.targetX = clamp((mx - this.arenaW * 0.5) * 0.36, -this.arenaW * 0.14, this.arenaW * 0.14);
+      this.camera.targetY = 0;
+    } else {
+      this.camera.targetX = focus === 'center' ? 0 : pose.cameraTargetX;
+      this.camera.targetY = 0;
+    }
+
+    if (pose.cameraTargetZoom > 1) {
+      this.camera.targetZoom = Math.max(seg.cameraZoom, pose.cameraTargetZoom);
+    }
+
     this.heroRig.update(dt, nextH, radius, { lookAt: nextV });
-    this.villainRig.update(dt, nextV, radius * 1.06, { lookAt: nextH });
+    this.villainRig.update(dt, nextV, villainR, { lookAt: nextH });
     this.heroCur = nextH;
     this.villainCur = nextV;
 
@@ -338,20 +485,43 @@ export class T3ShortsDrama3PartEngine implements SimulationEngine {
     const progress = clamp(this.frameIndex / Math.max(1, this.totalFrames), 0, 1);
     const { seg } = this.getSegmentAt(timeSec);
 
-    drawVerticalGradientBg(ctx, width, height, '#0F172A', '#1E293B');
     ctx.save();
-    this.camera.applyTransform(ctx, width, height, this.juice.getShakeOffset());
+    ctx.scale(width / this.arenaW, height / this.arenaH);
+    const w = this.arenaW;
+    const h = this.arenaH;
+
+    drawVerticalGradientBg(ctx, w, h, '#0F172A', '#1E293B');
+    ctx.save();
+    this.camera.applyTransform(ctx, w, h, this.juice.getShakeOffset());
+
+    const mapped = mapDramaEnvironmentToScenery(seg.environment);
+    const activeTheme = seg.scenery ?? mapped.theme;
+    const activeVariant = seg.variant ?? mapped.variant;
+    const bleedPx = computeCameraBleedPx(this.camera, w, h);
+    const segSeed = this.config.seed + Math.max(0, this.lastSegmentIdx) * 19;
 
     // 1. Rich Multi-Layer Studio Scenery Environment mapped from DramaEnvironment
-    const floorY = this.renderEnvironment(ctx, width, height, seg.environment, seg.weather, timeSec);
+    const floorY = this.renderEnvironment(
+      ctx,
+      w,
+      h,
+      seg.environment,
+      activeTheme,
+      activeVariant,
+      seg.weather,
+      timeSec,
+      bleedPx,
+      segSeed,
+    );
 
     // 2. Scene Props
     for (const pr of seg.props) {
       drawProp(ctx, pr.propId, {
-        x: pr.pos.x * width,
-        y: pr.pos.y * height,
+        x: pr.pos.x * w,
+        y: Math.min(floorY - 46 * pr.scale, pr.pos.y * h),
         size: 130 * pr.scale,
         timeSec,
+        state: this.propState,
       });
     }
 
@@ -363,8 +533,28 @@ export class T3ShortsDrama3PartEngine implements SimulationEngine {
     drawContactShadow(ctx, this.villainCur.x, floorY, villainR, villainAlt);
     drawContactShadow(ctx, this.heroCur.x, floorY, radius, heroAlt);
 
-    this.villainRig.render(ctx, { x: this.villainCur.x, y: this.villainCur.y, radius: villainR });
-    this.heroRig.render(ctx, { x: this.heroCur.x, y: this.heroCur.y, radius });
+    this.villainRig.render(ctx, {
+      x: this.villainCur.x,
+      y: this.villainCur.y,
+      radius: villainR,
+      rotation: this.villainRot,
+    });
+    if (this.heroHiddenInCrate) {
+      drawProp(ctx, 'wooden_crate', {
+        x: this.heroCur.x,
+        y: this.heroCur.y - 4,
+        size: radius * 2.3,
+        timeSec,
+        label: 'SHHH...',
+      });
+    } else {
+      this.heroRig.render(ctx, {
+        x: this.heroCur.x,
+        y: this.heroCur.y,
+        radius,
+        rotation: this.heroRot,
+      });
+    }
 
     // 4. Wordless Emote Speech Bubbles
     if (seg.emoteIcon) {
@@ -375,21 +565,35 @@ export class T3ShortsDrama3PartEngine implements SimulationEngine {
     }
 
     // 5. Studio Weather Overlay (Rain + Splashes / Storm Lightning / Snow / Confetti / Stars)
-    drawWeatherOverlay(ctx, width, height, seg.weather, timeSec, this.config.seed + Math.max(0, this.lastSegmentIdx) * 31);
+    drawWeatherOverlay(ctx, w, h, seg.weather, timeSec, this.config.seed + Math.max(0, this.lastSegmentIdx) * 31);
 
-    // 6. Particles
+    // 6. Particles & Foreground Parallax Layer
     this.juice.renderParticles(ctx);
+    drawSceneryForeground(ctx, w, h, activeTheme, {
+      timeSec,
+      cameraX: this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      variant: activeVariant,
+      floorYRatio: 0.69,
+      weather: seg.weather,
+      seed: segSeed,
+    });
     ctx.restore();
 
-    // Story caption pill in center-safe region
-    if (seg.caption) {
-      const capY = this.config.format === '9:16' ? height * 0.27 : height * 0.24;
-      drawOutlinedText(ctx, seg.caption.toUpperCase(), width * 0.5, capY, {
-        font: buildCanvasFont('display', 52, 800),
+    // Story caption pill in center-safe region (fitted cleanly inside safe width!)
+    if (seg.caption && seg.caption.trim().length > 0) {
+      const cap = seg.caption.toUpperCase();
+      const capY = this.config.format === '9:16' ? h * 0.295 : h * 0.24;
+      const maxCapW = this.config.format === '9:16' ? w * 0.74 : w * 0.8;
+      const capSize = fitTextSize(ctx, cap, maxCapW, DISPLAY_FONT_FAMILY, 48, 20, 800);
+      drawOutlinedText(ctx, cap, w * (this.config.format === '9:16' ? 0.44 : 0.5), capY, {
+        font: buildCanvasFont('display', capSize, 800),
         fillStyle: '#FFFFFF',
         strokeStyle: '#0B0C10',
-        lineWidth: 9,
-        extrudeOffsetY: 5,
+        lineWidth: Math.max(6, capSize * 0.18),
+        extrudeOffsetY: 4,
+        maxWidth: maxCapW,
       });
     }
 
@@ -397,8 +601,8 @@ export class T3ShortsDrama3PartEngine implements SimulationEngine {
       ctx,
       {
         format: this.config.format,
-        width,
-        height,
+        width: w,
+        height: h,
         hookText: this.config.hookText,
         partBadge: this.params.partBadge,
         ctaText: progress >= 0.72 ? this.params.cliffhangerText : undefined,
@@ -411,6 +615,7 @@ export class T3ShortsDrama3PartEngine implements SimulationEngine {
       },
       this.tokens,
     );
+    ctx.restore();
   }
 
   private renderEnvironment(
@@ -418,17 +623,23 @@ export class T3ShortsDrama3PartEngine implements SimulationEngine {
     w: number,
     h: number,
     env: DramaEnvironment,
+    scenery: SceneryTheme,
+    variant: SceneryVariant | undefined,
     weather: WeatherType,
     timeSec: number,
+    bleedPx: number,
+    segSeed: number,
   ): number {
-    const scenery = mapDramaEnvironmentToScenery(env);
     const floorY = drawSceneryBackground(ctx, w, h, scenery, {
       timeSec,
-      cameraX: (this.heroCur.x - w * 0.5) * 0.25,
+      cameraX: this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      variant,
       floorYRatio: 0.69,
       weather,
       roomLabel: env === 'prison_cell' ? 'CELL 01' : undefined,
-      seed: this.config.seed + Math.max(0, this.lastSegmentIdx) * 19,
+      seed: segSeed,
     });
 
     // Dramatic set-dressing overlays tailored to story environments
@@ -461,8 +672,6 @@ export class T3ShortsDrama3PartEngine implements SimulationEngine {
 
       drawContactShadow(ctx, w * 0.5, floorY, 56, 0);
       drawProp(ctx, 'birthday_cake', { x: w * 0.5, y: floorY - 52, size: 130, timeSec });
-    } else if (env === 'prison_cell') {
-      drawProp(ctx, 'prison_bars', { x: w * 0.5, y: h * 0.5, size: Math.min(w, h) * 0.52, timeSec });
     }
 
     return floorY;

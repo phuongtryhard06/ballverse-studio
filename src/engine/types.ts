@@ -1,3 +1,5 @@
+import type { BeatStageAction, StoryBeatSpec } from './data/seedpitBlueprints';
+
 // === 1. Canonical Primitives, Geometry & Formats ===
 
 export interface Vec2 {
@@ -522,6 +524,9 @@ export interface T1Params {
   counterLabel: string;
   subSteps?: number;
   climaxTitle?: string;
+  scenery?: SceneryTheme;
+  sceneryVariant?: SceneryVariant;
+  chapters?: Array<{ title: string; scenery?: SceneryTheme }>;
 }
 
 export interface T2EscalationTier {
@@ -533,6 +538,10 @@ export interface T2EscalationTier {
   heroExpression: ExpressionState;
   bgmMood?: BgmMood;
   popupText?: string;
+  scenery?: SceneryTheme;
+  variant?: SceneryVariant;
+  stageAction?: BeatStageAction;
+  beatSpec?: StoryBeatSpec;
 }
 
 export interface T2Params {
@@ -543,6 +552,8 @@ export interface T2Params {
   maxVisualBodies: number;
   climaxCrushDurationSec: number;
   counterLabel: string;
+  scenery?: SceneryTheme;
+  variant?: SceneryVariant;
 }
 
 export interface T3DramaPropPlacement {
@@ -571,6 +582,9 @@ export interface T3DramaBeat {
   bgmMood?: BgmMood;
   screenShake?: number;
   props?: T3DramaPropPlacement[];
+  stageAction?: BeatStageAction;
+  beatSpec?: StoryBeatSpec;
+  variant?: SceneryVariant;
 }
 
 export interface T3DramaScene {
@@ -579,6 +593,8 @@ export interface T3DramaScene {
   weather: WeatherType;
   startSec: number;
   endSec: number;
+  scenery?: SceneryTheme;
+  variant?: SceneryVariant;
   beats: T3DramaBeat[];
 }
 
@@ -616,6 +632,10 @@ export interface T4GauntletLevel {
   gagProp?: PropId;
   bgmMood?: BgmMood;
   isBoss?: boolean;
+  scenery?: SceneryTheme;
+  variant?: SceneryVariant;
+  stageAction?: BeatStageAction;
+  beatSpec?: StoryBeatSpec;
 }
 
 export interface T4Params {
@@ -651,6 +671,10 @@ export interface T5HeistStage {
   accentColor: string;
   mapPos: Vec2;
   bgmMood?: BgmMood;
+  scenery?: SceneryTheme;
+  variant?: SceneryVariant;
+  stageAction?: BeatStageAction;
+  beatSpec?: StoryBeatSpec;
 }
 
 export interface T5Params {
@@ -686,6 +710,10 @@ export interface T6SizeItem {
   gag: T6GagType;
   gagCaption?: string;
   durationSec?: number;
+  scenery?: SceneryTheme;
+  variant?: SceneryVariant;
+  stageAction?: BeatStageAction;
+  beatSpec?: StoryBeatSpec;
 }
 
 export interface T6SizeChapter {
@@ -694,6 +722,8 @@ export interface T6SizeChapter {
   backgroundColorTop: string;
   backgroundColorBottom: string;
   bgmMood?: BgmMood;
+  scenery?: SceneryTheme;
+  variant?: SceneryVariant;
   items: T6SizeItem[];
 }
 
@@ -714,6 +744,9 @@ export interface T7DoorRoom {
   hasSplitScreen?: boolean;
   durationSec?: number;
   bgmMood?: BgmMood;
+  variant?: SceneryVariant;
+  stageAction?: BeatStageAction;
+  beatSpec?: StoryBeatSpec;
 }
 
 export interface T7Params {
@@ -746,6 +779,9 @@ export interface T8RoundSpec {
   eliminationsCount: number;
   durationSec?: number;
   bgmMood?: BgmMood;
+  variant?: SceneryVariant;
+  stageAction?: BeatStageAction;
+  beatSpec?: StoryBeatSpec;
 }
 
 export interface T8Params {
@@ -773,6 +809,9 @@ export interface T9StoryBeat {
   voice?: VoiceId;
   cameraZoom?: number;
   screenShake?: number;
+  stageAction?: BeatStageAction;
+  beatSpec?: StoryBeatSpec;
+  props?: Array<{ propId: PropId; pos: Vec2; role?: string }>;
 }
 
 export interface T9StoryAct {
@@ -780,6 +819,7 @@ export interface T9StoryAct {
   title: string;
   locationLabel: string;
   scenery: SceneryTheme;
+  variant?: SceneryVariant;
   weather: WeatherType;
   transitionIn: SceneTransitionKind;
   durationSec: number;
@@ -813,6 +853,9 @@ export interface T10BossSpec {
   rewardUpgradeIcon: PropId;
   durationSec?: number;
   bgmMood?: BgmMood;
+  variant?: SceneryVariant;
+  stageAction?: BeatStageAction;
+  beatSpec?: StoryBeatSpec;
 }
 
 export interface T10Params {
@@ -846,6 +889,7 @@ export interface PromptDirectorRequest {
   sceneryPreference?: SceneryTheme | 'auto';
   language?: 'vi' | 'en';
   seed?: number;
+  blueprintId?: string;
   characters?: {
     hero?: Partial<CharacterConfig>;
     villain?: Partial<CharacterConfig>;

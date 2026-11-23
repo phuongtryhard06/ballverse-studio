@@ -6,16 +6,16 @@ const uiPort = process.env.BALLVERSE_UI_PORT || process.env.VITE_PORT || '5173';
 const apiTarget = process.env.VITE_API_TARGET || `http://127.0.0.1:${apiPort}`;
 
 const cwd = process.cwd();
-const tsxBin = path.resolve(cwd, 'node_modules/.bin/tsx');
-const viteBin = path.resolve(cwd, 'node_modules/.bin/vite');
+const tsxEntry = path.resolve(cwd, 'node_modules/tsx/dist/cli.mjs');
+const viteEntry = path.resolve(cwd, 'node_modules/vite/bin/vite.js');
 
-const apiChild = spawn(tsxBin, ['src/server/api.ts'], {
+const apiChild = spawn(process.execPath, [tsxEntry, 'src/server/api.ts'], {
   cwd,
   stdio: 'inherit',
   env: { ...process.env, BALLVERSE_API_PORT: apiPort },
 });
 
-const viteChild = spawn(viteBin, ['--host', '127.0.0.1', '--port', uiPort], {
+const viteChild = spawn(process.execPath, [viteEntry, '--host', '127.0.0.1', '--port', uiPort], {
   cwd,
   stdio: 'inherit',
   env: {
@@ -25,13 +25,19 @@ const viteChild = spawn(viteBin, ['--host', '127.0.0.1', '--port', uiPort], {
   },
 });
 
+const terminateChild = (child, signal) => {
+  try {
+    if (child && !child.killed) {
+      child.kill(signal);
+    }
+  } catch {
+    // ignore termination errors across Windows/Linux
+  }
+};
+
 const shutdown = (signal) => {
-  try {
-    apiChild.kill(signal);
-  } catch {}
-  try {
-    viteChild.kill(signal);
-  } catch {}
+  terminateChild(apiChild, signal);
+  terminateChild(viteChild, signal);
   process.exit(0);
 };
 
@@ -40,16 +46,12 @@ process.on('SIGTERM', () => shutdown('SIGTERM'));
 
 apiChild.on('exit', (code) => {
   if (code && code !== 0) {
-    try {
-      viteChild.kill('SIGTERM');
-    } catch {}
+    terminateChild(viteChild, 'SIGTERM');
     process.exit(code);
   }
 });
 
 viteChild.on('exit', (code) => {
-  try {
-    apiChild.kill('SIGTERM');
-  } catch {}
+  terminateChild(apiChild, 'SIGTERM');
   process.exit(code ?? 0);
 });

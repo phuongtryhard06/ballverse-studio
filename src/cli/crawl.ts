@@ -81,8 +81,9 @@ export const PRIORITY_SHORT_IDS: readonly string[] = [
 ];
 
 export const IP_DENYLIST_PATTERNS: readonly RegExp[] = [
-  /\b(seedpit|kevin|kevins|nokia|seeds?)\b/i,
-  /@seedpit/i,
+  /\b(seedpit\w*|seedp\w*|kevin\w*|nokia\w*|seeds?)\b/i,
+  /(seedp|kevin|nokia)/i,
+  /@seedp/i,
   /youtube\.com|youtu\.be/i,
 ];
 
@@ -519,15 +520,16 @@ export function sanitizeCompetitorText(input: string): string {
   // Strip raw URLs & competitor social handles / hashtags
   text = text.replace(/https?:\/\/[^\s)]+/gi, '');
   text = text.replace(/\b(?:www\.)?(?:youtube\.com|youtu\.be)\/[^\s)]*/gi, '');
-  text = text.replace(/@seedpit\b/gi, '');
-  text = text.replace(/#(?:seedpit|seeds?|kevin\w*|nokia\w*|minecraft\w*)\b/gi, '');
+  text = text.replace(/@seedp\w*\b/gi, '');
+  text = text.replace(/#(?:seed\w*|kevin\w*|nokia\w*|minecraft\w*)\b/gi, '');
 
   // Phrase-level brand & cast substitutions (longest/most specific first)
   const replacements: ReadonlyArray<readonly [RegExp, string]> = [
-    [/\bSEEDPIT(?:\s+Official)?\b/gi, 'BallVerse'],
+    [/\bSEEDPIT\w*(?:\s+Official)?\b/gi, 'BallVerse'],
+    [/\bSeedp\w*(?:\s+Official)?\b/gi, 'BallVerse'],
     [/\bNokia\s*3310\b/gi, 'Retro Brik'],
-    [/\bNokia\b/gi, 'Brik'],
-    [/\bMinecraft\b/gi, 'Voxel'],
+    [/\bNokia\w*\b/gi, 'Brik'],
+    [/\bMinecraft\w*\b/gi, 'Voxel'],
     [/\bKEVIN\s+CAM\b/g, 'VEX CAM'],
     [/\bKevin\s+Cam\b/gi, 'VEX CAM'],
     [/\bKEVIN\s+ONLY\b/g, 'VEX ONLY'],
@@ -544,12 +546,20 @@ export function sanitizeCompetitorText(input: string): string {
     [/\bDark[\s-]+Seeds?\b/gi, 'Shadow Pip'],
     [/\b(is|am|was|just|still)\s+a\s+SEED\b/g, '$1 a SPROUT'],
     [/\b(is|am|was|just|still)\s+a\s+seed\b/gi, '$1 a sprout'],
+    [/\bKEVINETTE['\u2019]S\b/g, "VEXETTE'S"],
+    [/\bKevinette['\u2019]s\b/gi, "Vexette's"],
+    [/\bKEVINETTES\b/g, 'VEXETTES'],
+    [/\bKevinettes\b/gi, 'Vexettes'],
+    [/\bKEVINETTE\b/g, 'VEXETTE'],
+    [/\bKevinette\w*\b/gi, 'Vexette'],
     [/\bKEVIN['’]S\b/g, "VEX'S"],
     [/\bKevin['’]s\b/gi, "Vex's"],
     [/\bKEVINS\b/g, 'VEXES'],
     [/\bKevins\b/gi, 'Vexes'],
     [/\bKEVIN\b/g, 'VEX'],
     [/\bKevin\b/gi, 'Vex'],
+    [/\bKEVIN[A-Z0-9]+\b/g, 'VEX'],
+    [/\bKevin\w*\b/gi, 'Vex'],
     [/\bSEED['’]S\b/g, "PIP'S"],
     [/\bSeed['’]s\b/gi, "Pip's"],
     [/\bSEEDS\b/g, 'PIPS'],
@@ -570,12 +580,12 @@ export function sanitizeCompetitorText(input: string): string {
     text = text.replace(pattern, replacement);
   }
 
-  // Defense-in-depth for hyphenated/underscored remnants (e.g. anti-seed, seed_boss)
-  text = text.replace(/\bseedpit\b/gi, 'BallVerse');
-  text = text.replace(/\bkevins?\b/gi, 'Vex');
-  text = text.replace(/\bnokia\b/gi, 'Brik');
-  text = text.replace(/\bseeds\b/gi, 'Pips');
-  text = text.replace(/\bseed\b/gi, 'Pip');
+  // Defense-in-depth for derivative/typo/compound/underscored remnants (e.g. Seedpite, anti-seed, seed_boss)
+  text = text.replace(/seedp[a-z0-9_]*/gi, 'BallVerse');
+  text = text.replace(/kevin[a-z0-9_]*/gi, 'Vex');
+  text = text.replace(/nokia[a-z0-9_]*/gi, 'Brik');
+  text = text.replace(/(?<![a-zA-Z])seeds(?![a-zA-Z])/gi, 'Pips');
+  text = text.replace(/(?<![a-zA-Z])seed(?![a-zA-Z])/gi, 'Pip');
 
   // Normalize punctuation and whitespace
   text = text

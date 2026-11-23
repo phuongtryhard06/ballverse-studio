@@ -30,9 +30,16 @@ Sau khi chạy `npm run dev` và mở trình duyệt tại `http://localhost:517
 4. **Chọn Tốc Độ Khung Hình (`30fps` hoặc `60fps`), Template (`Auto` hoặc `T1–T10`) & Bối Cảnh (`Auto` hoặc 14 Sceneries):**
    - Để `Auto` để hệ thống tự chọn khuôn mẫu và chuỗi bối cảnh đa dạng theo cốt truyện, hoặc khóa cứng vào 1 Template/Bối cảnh cụ thể.
    - Chọn `30fps` khi muốn xuất video dài 8–15 phút nhanh gấp đôi, hoặc `60fps` cho chuyển động vật lý siêu mượt.
-5. **Bấm `⚡ Tạo Kịch Bản Video Dài Ngay`:**
-   - Hệ thống gọi `POST /api/director/compile` (hoặc biên dịch tức thì trên trình duyệt), nạp ngay kịch bản vào màn hình Preview và hiển thị **Chapter Timeline Outline**.
+5. **Bấm `⚡ Tạo Kịch Bản Video Dài Ngay` hoặc `🔗 Tạo Cặp Video Dài (16:9) + Shorts (9:16)`:**
+   - Hệ thống gọi `POST /api/director/compile` hoặc `POST /api/director/compile-pair` (có fallback offline tức thì trên trình duyệt), nạp ngay kịch bản vào màn hình Preview và hiển thị **Chapter Timeline Outline**.
+   - Khi tạo cặp Long + Shorts, hệ thống sinh đồng thời bản `16:9` và bản `9:16` cùng chung `sharedStoryId`, tự gắn `youtubeMeta.relatedVideoTitle` chéo nhau, và cho phép bấm nút chuyển nhanh **`16:9 ↔ 9:16`** trên thanh Topbar hoặc trong thẻ Pair Banner để xem ngay cả 2 bản.
    - **Click vào bất kỳ chương nào** trong danh sách `Chapter Timeline Outline` để tua khung hình Canvas tới đúng phân cảnh đó ngay lập tức!
+6. **📚 Blueprint Library Browser (95 Kịch Bản Cào Sạch Bản Quyền IP):**
+   - Duyệt toàn bộ **35 blueprint Video dài + 60 blueprint Shorts (827 beats)** theo bộ lọc `Tất cả (95)`, `Long-Form 16:9 (35)`, `Shorts 9:16 (60)`, 11 nhóm `StoryArchetype`, hoặc ô tìm kiếm từ khóa. Click vào bất kỳ blueprint nào để nạp và biên dịch ngay lên Canvas.
+7. **🎞️ Storyboard Beat Inspector / Editor (Đồng Bộ 2 Chiều Canvas ↔ JSON):**
+   - Liệt kê từng Act / Stage / Door / Round / Boss / Scene của tập phim hiện tại; click vào từng beat để tua Canvas đến đúng thời điểm `startSec` và chỉnh sửa trực tiếp **Beat Title**, **Subtitle / Narration**, **Scenery Theme (14 bối cảnh)**, **Cutaway Variant (7 nội thất cắt lớp)**, **Primary Prop / Weapon**, và **Duration (sec)** đồng bộ 2 chiều tức thì với `Episode JSON` và Canvas.
+8. **Trình Xem Trước Offline Đóng Gói Engine Thật (`npm run build:preview`):**
+   - Chạy `npm run build:preview` để đóng gói trực tiếp `src/engine/` và phông chữ OFL vào file tự chứa `public/standalone-preview.html` (chạy hoàn toàn bằng `SimulationEngine` thật, 0 vòng lặp `Math.sin` giả).
 
 ### Cột Trái — Thiết Lập Kênh, 10 Templates & Nhân Vật Độc Quyền
 1. **Aspect Format:** Chọn `9:16` (`1080×1920` cho YouTube Shorts) hoặc `16:9` (`1920×1080` cho Video dài).

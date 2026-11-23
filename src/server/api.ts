@@ -7,10 +7,20 @@ import { AiBridgeError, buildAiEpisodePrompt, generateEpisodeViaAi } from '../en
 import { listDropInAudioAssets } from '../engine/AudioAssetsNode';
 import { ExportCancelledError, exportEpisode, type ExportProgress, type ExportStage } from '../engine/Exporter';
 import {
+  ALL_STORY_BLUEPRINTS,
+  LONG_FORM_STORY_BLUEPRINTS,
+  LONG_SHORTS_PAIRS,
+  SHORTS_STORY_BLUEPRINTS,
   compileLongFormPromptWithSummary,
+  compileStoryPair,
+  findMatchingBlueprints,
+  getBlueprintById,
+  sanitizeBeatCaption,
+  type CrawledStoryBlueprint,
   type DirectorCompileRequest,
   type DurationRange,
 } from '../engine/PromptDirector';
+import type { StoryArchetype } from '../engine/data/seedpitBlueprints';
 import { SCENERY_THEMES } from '../engine/SceneryEngine';
 import { getBuiltinPresets, type BuiltinPresetEntry } from '../engine/templates';
 import { renderThumbnailPngBuffer, THUMBNAIL_HEIGHT, THUMBNAIL_WIDTH } from '../engine/ThumbnailGen';
@@ -26,6 +36,201 @@ const ALL_VALID_TEMPLATE_IDS: ReadonlySet<TemplateId> = new Set<TemplateId>([
 ]);
 
 const VALID_SCENERY_THEMES: ReadonlySet<SceneryTheme> = new Set<SceneryTheme>(SCENERY_THEMES);
+
+const VALID_ARCHETYPES: ReadonlySet<StoryArchetype> = new Set<StoryArchetype>([
+  'S1_Drama3Part',
+  'S2_EscalationChallenge',
+  'S3_RulePhysicsLoop',
+  'S4_DisguiseSocialGag',
+  'L1_10LivesGauntlet',
+  'L2_12StagesHeist',
+  'L3_SizeComparison',
+  'L4_100DoorsBiomes',
+  'L5_BossRushRoguelite',
+  'L6_EvolutionArcade',
+  'L7_StoryOdysseyMovie',
+]);
+
+function sanitizeBlueprintForApi(bp: CrawledStoryBlueprint): CrawledStoryBlueprint {
+  return {
+    ...bp,
+    beats: bp.beats.map((b) => ({
+      ...b,
+      visualActionEn: sanitizeBeatCaption(b.visualActionEn),
+      visualActionVi: sanitizeBeatCaption(b.visualActionVi),
+    })),
+  };
+}
+
+function blueprintMatchesQuery(bp: CrawledStoryBlueprint, query: string): boolean {
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+  const hay = [
+    bp.id,
+    bp.titleEn,
+    bp.titleVi,
+    bp.loglineEn,
+    bp.loglineVi,
+    bp.archetype,
+    bp.recommendedTemplate,
+    bp.ruleMechanic,
+    ...bp.keywords,
+    ...bp.scenerySequence,
+  ]
+    .join(' ')
+    .toLowerCase();
+  if (hay.includes(q)) return true;
+  const tokens = q.split(/[\s,;|/]+/).filter((t) => t.length >= 2);
+  return tokens.length > 0 && tokens.some((tok) => hay.includes(tok));
+}
+
+function parseDirectorPayload(
+  body: Record<string, unknown>,
+  options: { defaultDurationSec?: number; requireFormatDefault?: VideoFormat },
+): { ok: true; request: DirectorCompileRequest } | { ok: false; error: string; errors: Array<{ path: string; message: string }> } {
+  const rawPrompt = typeof body.prompt === 'string' ? body.prompt.trim() : '';
+  if (rawPrompt.length === 0) {
+    return {
+      ok: false,
+      error: 'prompt must be a non-empty string',
+      errors: [{ path: '$.prompt', message: 'must be a non-empty string' }],
+    };
+  }
+
+  let durationRange: DurationRange | undefined;
+  if (body.durationRange !== undefined && body.durationRange !== null) {
+    const dr = body.durationRange as Record<string, unknown>;
+    if (
+      typeof dr !== 'object' ||
+      typeof dr.minSec !== 'number' ||
+      typeof dr.maxSec !== 'number' ||
+      !Number.isFinite(dr.minSec) ||
+      !Number.isFinite(dr.maxSec) ||
+      dr.minSec < 15 ||
+      dr.maxSec > 900 ||
+      dr.minSec > dr.maxSec
+    ) {
+      return {
+        ok: false,
+        error: 'durationRange must have finite minSec/maxSec with 15 <= minSec <= maxSec <= 900',
+        errors: [{ path: '$.durationRange', message: 'must have 15 <= minSec <= maxSec <= 900' }],
+      };
+    }
+    durationRange = { minSec: dr.minSec, maxSec: dr.maxSec };
+  }
+
+  const durationSec =
+    body.durationSec === undefined || body.durationSec === null
+      ? durationRange
+        ? undefined
+        : options.defaultDurationSec
+      : body.durationSec;
+  if (
+    durationSec !== undefined &&
+    (typeof durationSec !== 'number' ||
+      !Number.isFinite(durationSec) ||
+      durationSec < 15 ||
+      durationSec > 900)
+  ) {
+    return {
+      ok: false,
+      error: 'durationSec must be a finite number in [15, 900]',
+      errors: [{ path: '$.durationSec', message: 'must be a finite number between 15 and 900' }],
+    };
+  }
+
+  let format: VideoFormat | undefined = options.requireFormatDefault;
+  if (body.format !== undefined && body.format !== null) {
+    if (typeof body.format !== 'string' || !VALID_FORMATS.has(body.format as VideoFormat)) {
+      return {
+        ok: false,
+        error: 'format must be "9:16" or "16:9"',
+        errors: [{ path: '$.format', message: 'must be "9:16" or "16:9"' }],
+      };
+    }
+    format = body.format as VideoFormat;
+  }
+
+  const fps = body.fps === undefined || body.fps === null ? 60 : body.fps;
+  if (fps !== 30 && fps !== 60) {
+    return {
+      ok: false,
+      error: 'fps must be 30 or 60',
+      errors: [{ path: '$.fps', message: 'must be 30 or 60' }],
+    };
+  }
+
+  const templateId = (body.templateId ?? 'auto') as TemplateId | 'auto';
+  if (templateId !== 'auto' && !ALL_VALID_TEMPLATE_IDS.has(templateId)) {
+    return {
+      ok: false,
+      error: 'Invalid templateId',
+      errors: [{ path: '$.templateId', message: 'must be "auto" or a valid templateId T1-T10' }],
+    };
+  }
+
+  const sceneryPreference = (body.sceneryPreference ?? 'auto') as SceneryTheme | 'auto';
+  if (sceneryPreference !== 'auto' && !VALID_SCENERY_THEMES.has(sceneryPreference)) {
+    return {
+      ok: false,
+      error: 'Invalid sceneryPreference',
+      errors: [{ path: '$.sceneryPreference', message: 'must be "auto" or a valid SceneryTheme' }],
+    };
+  }
+
+  if (body.language !== undefined && body.language !== null && body.language !== 'vi' && body.language !== 'en') {
+    return {
+      ok: false,
+      error: 'language must be "vi" or "en"',
+      errors: [{ path: '$.language', message: 'must be "vi" or "en"' }],
+    };
+  }
+
+  if (body.seed !== undefined && body.seed !== null && (typeof body.seed !== 'number' || !Number.isFinite(body.seed))) {
+    return {
+      ok: false,
+      error: 'seed must be a finite number',
+      errors: [{ path: '$.seed', message: 'must be a finite number' }],
+    };
+  }
+
+  let blueprintId: string | undefined;
+  if (body.blueprintId !== undefined && body.blueprintId !== null) {
+    if (typeof body.blueprintId !== 'string' || body.blueprintId.trim().length === 0) {
+      return {
+        ok: false,
+        error: 'blueprintId must be a non-empty string when provided',
+        errors: [{ path: '$.blueprintId', message: 'must be a non-empty string' }],
+      };
+    }
+    const candidateId = body.blueprintId.trim();
+    if (!getBlueprintById(candidateId)) {
+      return {
+        ok: false,
+        error: `Unknown blueprintId "${candidateId}"`,
+        errors: [{ path: '$.blueprintId', message: `Unknown blueprintId "${candidateId}"` }],
+      };
+    }
+    blueprintId = candidateId;
+  }
+
+  return {
+    ok: true,
+    request: {
+      prompt: rawPrompt,
+      durationSec: durationSec as number | undefined,
+      durationRange,
+      format,
+      fps,
+      templateId,
+      sceneryPreference,
+      language: (body.language ?? undefined) as 'vi' | 'en' | undefined,
+      seed: (body.seed ?? undefined) as number | undefined,
+      blueprintId,
+      characters: body.characters as DirectorCompileRequest['characters'],
+    },
+  };
+}
 
 interface RenderJobState {
   jobId: string;
@@ -221,6 +426,107 @@ export function createApiServer(): http.Server {
       // 2. GET /api/presets
       if (req.method === 'GET' && pathname === '/api/presets') {
         sendJson(res, 200, { presets: loadAllPresets() });
+        return;
+      }
+
+      // 2b. GET /api/blueprints (95 crawled IP-clean story blueprints & 17 Long+Shorts pairs)
+      if (req.method === 'GET' && pathname === '/api/blueprints') {
+        const formatRaw = url.searchParams.get('format');
+        let formatFilter: VideoFormat | undefined;
+        if (formatRaw !== null && formatRaw.trim() !== '') {
+          const fTrim = formatRaw.trim();
+          if (!VALID_FORMATS.has(fTrim as VideoFormat)) {
+            sendJson(res, 400, {
+              error: 'format must be "9:16" or "16:9"',
+              errors: [{ path: '$.format', message: 'must be "9:16" or "16:9"' }],
+            });
+            return;
+          }
+          formatFilter = fTrim as VideoFormat;
+        }
+
+        const archetypeRaw = url.searchParams.get('archetype');
+        let archetypeFilter: StoryArchetype | undefined;
+        if (archetypeRaw !== null && archetypeRaw.trim() !== '') {
+          const aTrim = archetypeRaw.trim();
+          if (!VALID_ARCHETYPES.has(aTrim as StoryArchetype)) {
+            sendJson(res, 400, {
+              error: 'Invalid archetype',
+              errors: [{ path: '$.archetype', message: 'must be a valid StoryArchetype' }],
+            });
+            return;
+          }
+          archetypeFilter = aTrim as StoryArchetype;
+        }
+
+        const templateRaw = url.searchParams.get('templateId');
+        let templateFilter: TemplateId | undefined;
+        if (templateRaw !== null && templateRaw.trim() !== '') {
+          const tTrim = templateRaw.trim();
+          if (!ALL_VALID_TEMPLATE_IDS.has(tTrim as TemplateId)) {
+            sendJson(res, 400, {
+              error: 'Invalid templateId',
+              errors: [{ path: '$.templateId', message: 'must be a valid templateId T1-T10' }],
+            });
+            return;
+          }
+          templateFilter = tTrim as TemplateId;
+        }
+
+        const limitRaw = url.searchParams.get('limit');
+        let limitValue: number | undefined;
+        if (limitRaw !== null) {
+          const lTrim = limitRaw.trim();
+          if (!/^\d+$/.test(lTrim)) {
+            sendJson(res, 400, {
+              error: 'limit must be a positive integer between 1 and 200',
+              errors: [{ path: '$.limit', message: 'must be a positive integer between 1 and 200' }],
+            });
+            return;
+          }
+          const parsedLimit = Number(lTrim);
+          if (!Number.isInteger(parsedLimit) || parsedLimit < 1 || parsedLimit > 200) {
+            sendJson(res, 400, {
+              error: 'limit must be a positive integer between 1 and 200',
+              errors: [{ path: '$.limit', message: 'must be a positive integer between 1 and 200' }],
+            });
+            return;
+          }
+          limitValue = parsedLimit;
+        }
+
+        const qRaw = (url.searchParams.get('q') ?? '').trim();
+        let matched: CrawledStoryBlueprint[];
+        if (qRaw.length > 0) {
+          const ranked = findMatchingBlueprints(qRaw, formatFilter, templateFilter);
+          matched = ranked.filter((bp) => blueprintMatchesQuery(bp, qRaw));
+        } else {
+          matched = ALL_STORY_BLUEPRINTS.filter((bp) => {
+            if (formatFilter && bp.format !== formatFilter) return false;
+            if (templateFilter && bp.recommendedTemplate !== templateFilter) return false;
+            return true;
+          });
+        }
+
+        if (archetypeFilter) {
+          matched = matched.filter((bp) => bp.archetype === archetypeFilter);
+        }
+
+        const filteredCount = matched.length;
+        const sliced = limitValue !== undefined ? matched.slice(0, limitValue) : matched;
+        const blueprints = sliced.map(sanitizeBlueprintForApi);
+
+        sendJson(res, 200, {
+          total: ALL_STORY_BLUEPRINTS.length,
+          filtered: filteredCount,
+          counts: {
+            longForm: LONG_FORM_STORY_BLUEPRINTS.length,
+            shorts: SHORTS_STORY_BLUEPRINTS.length,
+            pairs: LONG_SHORTS_PAIRS.length,
+          },
+          blueprints,
+          pairs: LONG_SHORTS_PAIRS,
+        });
         return;
       }
 
@@ -519,121 +825,38 @@ export function createApiServer(): http.Server {
       // 11b. POST /api/director/compile (Zero-API-Key Multi-Minute Prompt-to-Episode Compiler)
       if (req.method === 'POST' && pathname === '/api/director/compile') {
         const body = (await readJsonBody(req)) as Record<string, unknown>;
-        const rawPrompt = typeof body.prompt === 'string' ? body.prompt.trim() : '';
-        if (rawPrompt.length === 0) {
-          sendJson(res, 400, {
-            error: 'prompt must be a non-empty string',
-            errors: [{ path: '$.prompt', message: 'must be a non-empty string' }],
-          });
+        const parsed = parseDirectorPayload(body, {
+          defaultDurationSec: 180,
+          requireFormatDefault: '16:9',
+        });
+        if (!parsed.ok) {
+          sendJson(res, 400, { error: parsed.error, errors: parsed.errors });
           return;
         }
-
-        let durationRange: DurationRange | undefined;
-        if (body.durationRange !== undefined && body.durationRange !== null) {
-          const dr = body.durationRange as Record<string, unknown>;
-          if (
-            typeof dr !== 'object' ||
-            typeof dr.minSec !== 'number' ||
-            typeof dr.maxSec !== 'number' ||
-            !Number.isFinite(dr.minSec) ||
-            !Number.isFinite(dr.maxSec) ||
-            dr.minSec < 15 ||
-            dr.maxSec > 900 ||
-            dr.minSec > dr.maxSec
-          ) {
-            sendJson(res, 400, {
-              error: 'durationRange must have finite minSec/maxSec with 15 <= minSec <= maxSec <= 900',
-              errors: [{ path: '$.durationRange', message: 'must have 15 <= minSec <= maxSec <= 900' }],
-            });
-            return;
-          }
-          durationRange = { minSec: dr.minSec, maxSec: dr.maxSec };
-        }
-
-        const durationSec = body.durationSec === undefined ? (durationRange ? undefined : 180) : body.durationSec;
-        if (
-          durationSec !== undefined &&
-          (typeof durationSec !== 'number' ||
-            !Number.isFinite(durationSec) ||
-            durationSec < 15 ||
-            durationSec > 900)
-        ) {
-          sendJson(res, 400, {
-            error: 'durationSec must be a finite number in [15, 900]',
-            errors: [{ path: '$.durationSec', message: 'must be a finite number between 15 and 900' }],
-          });
-          return;
-        }
-
-        const format = (body.format ?? '16:9') as VideoFormat;
-        if (!VALID_FORMATS.has(format)) {
-          sendJson(res, 400, {
-            error: 'format must be "9:16" or "16:9"',
-            errors: [{ path: '$.format', message: 'must be "9:16" or "16:9"' }],
-          });
-          return;
-        }
-
-        const fps = body.fps === undefined ? 60 : body.fps;
-        if (fps !== 30 && fps !== 60) {
-          sendJson(res, 400, {
-            error: 'fps must be 30 or 60',
-            errors: [{ path: '$.fps', message: 'must be 30 or 60' }],
-          });
-          return;
-        }
-
-        const templateId = (body.templateId ?? 'auto') as TemplateId | 'auto';
-        if (templateId !== 'auto' && !ALL_VALID_TEMPLATE_IDS.has(templateId)) {
-          sendJson(res, 400, {
-            error: 'Invalid templateId',
-            errors: [{ path: '$.templateId', message: 'must be "auto" or a valid templateId T1-T10' }],
-          });
-          return;
-        }
-
-        const sceneryPreference = (body.sceneryPreference ?? 'auto') as SceneryTheme | 'auto';
-        if (sceneryPreference !== 'auto' && !VALID_SCENERY_THEMES.has(sceneryPreference)) {
-          sendJson(res, 400, {
-            error: 'Invalid sceneryPreference',
-            errors: [{ path: '$.sceneryPreference', message: 'must be "auto" or a valid SceneryTheme' }],
-          });
-          return;
-        }
-
-        if (body.language !== undefined && body.language !== 'vi' && body.language !== 'en') {
-          sendJson(res, 400, {
-            error: 'language must be "vi" or "en"',
-            errors: [{ path: '$.language', message: 'must be "vi" or "en"' }],
-          });
-          return;
-        }
-
-        if (body.seed !== undefined && (typeof body.seed !== 'number' || !Number.isFinite(body.seed))) {
-          sendJson(res, 400, {
-            error: 'seed must be a finite number',
-            errors: [{ path: '$.seed', message: 'must be a finite number' }],
-          });
-          return;
-        }
-
-        const directorReq: DirectorCompileRequest = {
-          prompt: rawPrompt,
-          durationSec,
-          durationRange,
-          format,
-          fps,
-          templateId,
-          sceneryPreference,
-          language: body.language,
-          seed: body.seed,
-          characters: body.characters as DirectorCompileRequest['characters'],
-        };
-
-        const result = compileLongFormPromptWithSummary(directorReq);
+        const result = compileLongFormPromptWithSummary(parsed.request);
         sendJson(res, 200, {
           config: result.config,
           summary: result.summary,
+        });
+        return;
+      }
+
+      // 11c. POST /api/director/compile-pair (Synchronized Long-Form 16:9 + Shorts 9:16 Pair Compiler)
+      if (req.method === 'POST' && pathname === '/api/director/compile-pair') {
+        const body = (await readJsonBody(req)) as Record<string, unknown>;
+        const parsed = parseDirectorPayload(body, {});
+        if (!parsed.ok) {
+          sendJson(res, 400, { error: parsed.error, errors: parsed.errors });
+          return;
+        }
+        const pairResult = compileStoryPair(parsed.request);
+        sendJson(res, 200, {
+          sharedStoryId: pairResult.sharedStoryId,
+          blueprintId: pairResult.blueprintId,
+          shortsBlueprintId: pairResult.shortsBlueprintId,
+          longForm: pairResult.longForm,
+          shorts: pairResult.shorts,
+          beatMap: pairResult.beatMap,
         });
         return;
       }

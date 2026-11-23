@@ -11,6 +11,7 @@
     "dev:ui": "vite",
     "api": "tsx src/server/api.ts",
     "build": "vite build",
+    "build:preview": "node scripts/build_standalone_preview.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

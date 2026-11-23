@@ -6,6 +6,7 @@ import {
   renderHud,
 } from '../CameraAndHUD';
 import { CharacterRig } from '../CharacterRig';
+import type { BeatStageAction, StoryBeatSpec } from '../data/seedpitBlueprints';
 import { DEFAULT_DESIGN_TOKENS, getSafeZonesForFormat, rectToPixels } from '../designTokens';
 import { buildCanvasFont, DISPLAY_FONT_FAMILY, HUD_FONT_FAMILY } from '../fonts';
 import { JuiceSystem, evaluateEasing } from '../PhysicsJuice';
@@ -14,9 +15,12 @@ import {
   drawContactShadow,
   drawHazardStripe,
   drawSceneryBackground,
+  drawSceneryForeground,
   drawSceneTransition,
   drawWeatherOverlay,
+  isIndustrialScenery,
   SCENERY_THEMES,
+  SCENERY_VARIANTS,
 } from '../SceneryEngine';
 import type {
   AccessoryType,
@@ -31,6 +35,7 @@ import type {
   ExpressionState,
   RenderOptions,
   SceneryTheme,
+  SceneryVariant,
   SeededRandom,
   SfxId,
   SimulationEngine,
@@ -49,6 +54,7 @@ import {
 } from '../utils/draw';
 import { buildEpisodeMetadata } from '../validation';
 import { drawEmoteBubble, drawProp } from '../VectorProps';
+import { computeCameraBleedPx } from './beatChoreography';
 
 type T8ArenaMode = T8RoundSpec['arenaMode'];
 
@@ -57,6 +63,9 @@ interface NormalizedRound {
   title: string;
   arenaMode: T8ArenaMode;
   scenery: SceneryTheme;
+  variant?: SceneryVariant;
+  stageAction?: BeatStageAction;
+  beatSpec?: StoryBeatSpec;
   eliminationsCount: number;
   weight: number;
   bgmMood: BgmMood;
@@ -189,6 +198,10 @@ function isSceneryTheme(val: unknown): val is SceneryTheme {
   return typeof val === 'string' && (SCENERY_THEMES as readonly string[]).includes(val);
 }
 
+function isSceneryVariant(val: unknown): val is SceneryVariant {
+  return typeof val === 'string' && (SCENERY_VARIANTS as readonly string[]).includes(val);
+}
+
 function isArenaMode(val: unknown): val is T8ArenaMode {
   return typeof val === 'string' && (VALID_ARENA_MODES as readonly string[]).includes(val);
 }
@@ -226,6 +239,9 @@ function normalizeT8Params(config: EpisodeConfig): NormalizedT8 {
         title: typeof r.title === 'string' && r.title.trim().length > 0 ? r.title.trim() : def.title,
         arenaMode: isArenaMode(r.arenaMode) ? r.arenaMode : def.arenaMode,
         scenery: isSceneryTheme(r.scenery) ? r.scenery : def.scenery,
+        variant: isSceneryVariant(r.variant) ? r.variant : undefined,
+        stageAction: typeof r.stageAction === 'string' ? (r.stageAction as BeatStageAction) : undefined,
+        beatSpec: (typeof r.beatSpec === 'object' && r.beatSpec !== null ? r.beatSpec : undefined) as StoryBeatSpec | undefined,
         eliminationsCount:
           typeof r.eliminationsCount === 'number' && Number.isFinite(r.eliminationsCount)
             ? Math.max(1, Math.round(r.eliminationsCount))
@@ -795,9 +811,11 @@ export class T8LongEvolutionTournamentEngine implements SimulationEngine {
       const gridH = this.arenaH * (this.config.format === '9:16' ? 0.34 : 0.44);
       const gx = (this.arenaW - gridW) * 0.5 + ((col + 0.5) / cols) * gridW;
       const gy = this.arenaH * (this.config.format === '9:16' ? 0.36 : 0.34) + ((row + 0.5) / Math.max(1, rows)) * gridH;
-      const hop = Math.abs(Math.sin(timeSec * 5 + c.phaseOffset)) * 12;
-      c.x = gx;
-      c.y = gy - hop;
+      const stagger = clamp((slice.localT * 1.4 - (idx / Math.max(1, this.contestants.length)) * 0.35) / 0.65, 0, 1);
+      const arriveE = evaluateEasing('easeOutBack', stagger);
+      const startX = col < cols / 2 ? -baseR : this.arenaW + baseR;
+      c.x = lerp(startX, gx, arriveE);
+      c.y = gy;
       c.rig.setExpression(c.isVillain ? 'evil' : 'happy');
       c.rig.update(dt, { x: c.x, y: c.y }, baseR);
       return;
@@ -805,15 +823,15 @@ export class T8LongEvolutionTournamentEngine implements SimulationEngine {
 
     if (slice.phase === 'podium') {
       const floorY = this.arenaH * (this.config.format === '9:16' ? 0.64 : 0.76);
-      const hop = Math.abs(Math.sin(timeSec * 7)) * 34;
+      const rise = evaluateEasing('easeOutBack', clamp(slice.localT * 2.2, 0, 1));
       c.x = cx;
-      c.y = floorY - 220 - baseR * 1.4 - hop;
+      c.y = floorY - 225 * rise - baseR * 1.4 - 6;
       c.rig.setExpression('happy');
       c.rig.update(dt, { x: c.x, y: c.y }, baseR * 1.5);
       return;
     }
 
-    // Active round gameplay motion tailored to arenaMode
+    // Active round gameplay motion tailored to arenaMode (goal-directed steering & dodging!)
     const mode = slice.round.arenaMode;
     const imminentElim = c.eliminatedRound === slice.roundIdx && c.eliminatedAtLocalT - slice.localT < 0.14;
     let expr: ExpressionState = imminentElim
@@ -828,12 +846,13 @@ export class T8LongEvolutionTournamentEngine implements SimulationEngine {
       case 'shrinking_ring': {
         const maxRing = Math.min(this.arenaW, this.arenaH) * (this.config.format === '9:16' ? 0.34 : 0.33);
         const ringR = lerp(maxRing, maxRing * 0.44, slice.localT);
-        const orbitR = imminentElim
-          ? ringR * 0.98
-          : ringR * (0.28 + 0.52 * (0.5 + 0.5 * Math.sin(timeSec * 1.6 + c.phaseOffset)));
-        const angle = timeSec * (1.2 + (idx % 5) * 0.22) + c.phaseOffset;
-        c.x = cx + Math.cos(angle) * orbitR;
-        c.y = cy + Math.sin(angle) * orbitR * 0.72;
+        const laneFrac = 0.28 + ((idx % 4) / 3) * 0.44;
+        const targetOrbit = imminentElim ? ringR * 0.98 : ringR * laneFrac;
+        const angle = (idx / Math.max(1, this.contestants.length)) * Math.PI * 2 + slice.localT * (1.8 + (idx % 3) * 0.35);
+        const tx = cx + Math.cos(angle) * targetOrbit;
+        const ty = cy + Math.sin(angle) * targetOrbit * 0.72;
+        c.x = lerp(c.x, tx, clamp(dt * 6, 0, 1));
+        c.y = lerp(c.y, ty, clamp(dt * 6, 0, 1));
         c.flyDirX = Math.cos(angle);
         c.flyDirY = Math.sin(angle);
         break;
@@ -843,7 +862,8 @@ export class T8LongEvolutionTournamentEngine implements SimulationEngine {
         const rightX = this.arenaW * 0.84;
         const laneY = cy + (idx % 2 === 0 ? -72 : 72);
         const stepProg = clamp(slice.localT * 0.92 + ((idx % 4) * 0.04), 0.04, 0.96);
-        const hop = Math.abs(Math.sin(stepProg * Math.PI * 6 + c.phaseOffset)) * 46;
+        const tileStep = (stepProg * 5) % 1;
+        const hop = Math.sin(tileStep * Math.PI) * 38;
         c.x = lerp(leftX, rightX, stepProg);
         c.y = laneY - hop;
         c.flyDirX = 0.2;
@@ -852,33 +872,56 @@ export class T8LongEvolutionTournamentEngine implements SimulationEngine {
       }
       case 'meteor_rain': {
         const floorY = this.arenaH * (this.config.format === '9:16' ? 0.64 : 0.76);
-        const span = this.arenaW * 0.68;
-        const xOff = Math.sin(timeSec * (1.8 + (idx % 4) * 0.35) + c.phaseOffset) * (span * 0.45);
-        const dodgeHop = Math.abs(Math.sin(timeSec * 5.2 + c.phaseOffset)) * 55;
-        c.x = cx + xOff;
-        c.y = floorY - baseR - dodgeHop;
-        c.flyDirX = xOff >= 0 ? 0.9 : -0.9;
+        const homeSlot = ((idx + 0.5) / Math.max(1, this.contestants.length)) * 0.68 - 0.34;
+        let goalX = cx + homeSlot * this.arenaW;
+        let dodgeArc = 0;
+        for (let m = 0; m < 4; m += 1) {
+          const cycle = (timeSec * 1.15 + m * 0.27) % 1;
+          const mx = this.arenaW * (0.2 + m * 0.2 + Math.sin(m * 3.1) * 0.04);
+          const dx = goalX - mx;
+          if (Math.abs(dx) < 88) {
+            goalX += (dx >= 0 ? 1 : -1) * (94 - Math.abs(dx));
+            if (cycle > 0.68 && !imminentElim) {
+              dodgeArc = Math.max(dodgeArc, Math.sin(((cycle - 0.68) / 0.32) * Math.PI) * 52);
+            }
+          }
+        }
+        c.x = lerp(c.x, clamp(goalX, this.arenaW * 0.12, this.arenaW * 0.88), clamp(dt * 6.5, 0, 1));
+        c.y = floorY - baseR - dodgeArc;
+        c.flyDirX = c.x >= cx ? 0.9 : -0.9;
         c.flyDirY = -1.1;
         break;
       }
       case 'floor_is_lava': {
         const platCount = 4;
-        const platIdx = idx % platCount;
-        const px = this.arenaW * (0.2 + (platIdx / (platCount - 1)) * 0.6);
-        const py = cy + Math.sin(timeSec * 2.5 + platIdx * 1.4) * 28;
-        const jitter = Math.sin(timeSec * 4.5 + c.phaseOffset) * 34;
-        c.x = px + jitter;
-        c.y = py - baseR - 14 - Math.abs(Math.sin(timeSec * 6 + c.phaseOffset)) * 22;
-        c.flyDirX = jitter >= 0 ? 0.5 : -0.5;
+        const swapPhase = Math.floor(slice.localT * 3);
+        const platIdx = (idx + swapPhase) % platCount;
+        const nextPlatIdx = (idx + swapPhase + 1) % platCount;
+        const subHopT = (slice.localT * 3) % 1;
+        const isHopping = subHopT > 0.78 && !imminentElim;
+        const curPx = this.arenaW * (0.2 + (platIdx / (platCount - 1)) * 0.6);
+        const nxtPx = this.arenaW * (0.2 + (nextPlatIdx / (platCount - 1)) * 0.6);
+        const curPy = cy + Math.sin(timeSec * 2.5 + platIdx * 1.4) * 28;
+        const nxtPy = cy + Math.sin(timeSec * 2.5 + nextPlatIdx * 1.4) * 28;
+        const slotOff = ((idx % 4) - 1.5) * 28;
+        if (isHopping) {
+          const u = (subHopT - 0.78) / 0.22;
+          c.x = lerp(curPx + slotOff, nxtPx + slotOff, u);
+          c.y = lerp(curPy, nxtPy, u) - 16 - baseR - Math.sin(u * Math.PI) * 68;
+        } else {
+          c.x = lerp(c.x, curPx + slotOff, clamp(dt * 8, 0, 1));
+          c.y = curPy - 16 - baseR;
+        }
+        c.flyDirX = c.x >= cx ? 0.5 : -0.5;
         c.flyDirY = 1.3;
         break;
       }
       case 'laser_sweep': {
         const orbit = Math.min(this.arenaW, this.arenaH) * 0.24;
-        const ang = timeSec * 1.5 + c.phaseOffset;
+        const ang = (idx / Math.max(1, this.contestants.length)) * Math.PI * 2 + slice.localT * 2.2;
         const beamAngle = timeSec * 2.7;
         const diff = Math.abs(Math.sin(ang - beamAngle));
-        const jumpOver = diff < 0.25 && !imminentElim ? 58 : 0;
+        const jumpOver = diff < 0.28 && !imminentElim ? Math.cos((diff / 0.28) * (Math.PI * 0.5)) * 68 : 0;
         c.x = cx + Math.cos(ang) * orbit;
         c.y = cy + Math.sin(ang) * orbit * 0.65 - jumpOver;
         c.flyDirX = Math.cos(ang);
@@ -888,15 +931,30 @@ export class T8LongEvolutionTournamentEngine implements SimulationEngine {
       case 'final_duel': {
         const floorY = this.arenaH * (this.config.format === '9:16' ? 0.64 : 0.76);
         const side = c.placement === 1 ? -1 : 1;
-        const clashWave = Math.pow(Math.abs(Math.sin(slice.localT * Math.PI * 4)), 1.6);
-        const dist = lerp(this.arenaW * 0.26, 72, clashWave);
-        const jump = Math.abs(Math.sin(slice.localT * Math.PI * 6 + (side > 0 ? 0 : 1))) * 95;
+        const duelT = slice.localT;
+        let dist = this.arenaW * 0.24;
+        let leapY = 0;
+        if (duelT < 0.2) {
+          dist = lerp(this.arenaW * 0.28, this.arenaW * 0.22, evaluateEasing('easeInOutCubic', duelT / 0.2));
+        } else if (duelT < 0.45) {
+          const u = (duelT - 0.2) / 0.25;
+          dist = lerp(this.arenaW * 0.22, 68, Math.sin(u * Math.PI));
+          leapY = Math.sin(u * Math.PI) * 72;
+        } else if (duelT < 0.6) {
+          dist = this.arenaW * 0.22;
+        } else if (duelT < 0.85) {
+          const u = (duelT - 0.6) / 0.25;
+          dist = lerp(this.arenaW * 0.22, 64, Math.sin(u * Math.PI));
+          leapY = Math.sin(u * Math.PI) * 86;
+        } else {
+          dist = lerp(this.arenaW * 0.2, this.arenaW * 0.28, (duelT - 0.85) / 0.15);
+        }
         c.x = cx + side * dist;
-        c.y = floorY - baseR * 1.5 - jump;
+        c.y = floorY - baseR * 1.5 - leapY;
         c.flyDirX = side * 1.3;
         c.flyDirY = -1.1;
         expr = c.placement === 1 ? 'angry' : imminentElim ? 'panic' : 'evil';
-        if (clashWave > 0.94 && this.frameIndex % 6 === 0) {
+        if (dist < 82 && this.frameIndex % 6 === 0) {
           this.juice.emitBurst('spark', cx, floorY - 120, 12, '#FEE364', 180, 440, 8);
           this.juice.addShake(0.22);
         }
@@ -939,7 +997,7 @@ export class T8LongEvolutionTournamentEngine implements SimulationEngine {
     if (slice.phase === 'round') {
       this.renderLiveLeaderboardOverlay(ctx, w, h, aliveCount, slice.roundIdx);
       if (this.elimBanner) {
-        this.renderEliminationCalloutBanner(ctx, w, h, timeSec);
+        this.renderEliminationCalloutBanner(ctx, w, h, timeSec, slice.round.scenery);
       }
     }
 
@@ -1014,19 +1072,27 @@ export class T8LongEvolutionTournamentEngine implements SimulationEngine {
     timeSec: number,
   ): void {
     const floorRatio = this.config.format === '9:16' ? 0.64 : 0.76;
-    const floorY = drawSceneryBackground(ctx, w, h, slice.round.scenery, {
-      timeSec,
-      floorYRatio: floorRatio,
-      roomLabel: `ROUND ${slice.round.roundNumber}`,
-      seed: hashSeed(this.seed, slice.roundIdx),
-    });
+    const bleedPx = computeCameraBleedPx(this.camera, w, h);
+    const roundSeed = hashSeed(this.seed, slice.roundIdx);
 
     ctx.save();
     this.camera.applyTransform(ctx, w, h, this.juice.getShakeOffset());
 
+    const floorY = drawSceneryBackground(ctx, w, h, slice.round.scenery, {
+      timeSec,
+      cameraX: this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      variant: slice.round.variant,
+      floorYRatio: floorRatio,
+      roomLabel: `ROUND ${slice.round.roundNumber}`,
+      seed: roundSeed,
+    });
+
     const cx = w * 0.5;
     const cy = h * (this.config.format === '9:16' ? 0.52 : 0.56);
     const mode = slice.round.arenaMode;
+    const isIndustrial = isIndustrialScenery(slice.round.scenery);
 
     // Draw mode-specific interactive arena floor/hazards
     if (mode === 'shrinking_ring') {
@@ -1069,7 +1135,12 @@ export class T8LongEvolutionTournamentEngine implements SimulationEngine {
         }
       }
     } else if (mode === 'meteor_rain') {
-      drawHazardStripe(ctx, 0, floorY, w, 16, 20);
+      if (isIndustrial) {
+        drawHazardStripe(ctx, 0, floorY, w, 16, 20);
+      } else {
+        ctx.fillStyle = hexToRgba('#0B0C10', 0.25);
+        ctx.fillRect(-bleedPx, floorY, w + bleedPx * 2, 6);
+      }
       // Falling flaming meteors
       for (let m = 0; m < 4; m += 1) {
         const cycle = (timeSec * 1.15 + m * 0.27) % 1;
@@ -1090,7 +1161,7 @@ export class T8LongEvolutionTournamentEngine implements SimulationEngine {
       lavaGrad.addColorStop(0.4, '#DC2626');
       lavaGrad.addColorStop(1, '#7F1D1D');
       ctx.fillStyle = lavaGrad;
-      ctx.fillRect(0, lavaY, w, h - lavaY);
+      ctx.fillRect(-bleedPx, lavaY, w + bleedPx * 2, h - lavaY + bleedPx);
       // Bubbling magma crests
       ctx.fillStyle = '#FEE364';
       for (let b = 0; b < 9; b += 1) {
@@ -1110,7 +1181,12 @@ export class T8LongEvolutionTournamentEngine implements SimulationEngine {
         ctx.strokeStyle = '#0B0C10';
         ctx.lineWidth = 5;
         ctx.stroke();
-        drawHazardStripe(ctx, px - 82, py - 12, 164, 10, 14);
+        if (isIndustrial) {
+          drawHazardStripe(ctx, px - 82, py - 12, 164, 10, 14);
+        } else {
+          ctx.fillStyle = '#94A3B8';
+          ctx.fillRect(px - 80, py - 11, 160, 6);
+        }
       }
     } else if (mode === 'laser_sweep') {
       // Rotating twin laser sweeper turret in center
@@ -1141,7 +1217,12 @@ export class T8LongEvolutionTournamentEngine implements SimulationEngine {
       ctx.stroke();
       ctx.restore();
     } else if (mode === 'final_duel') {
-      drawHazardStripe(ctx, 0, floorY, w, 18, 22);
+      if (isIndustrial) {
+        drawHazardStripe(ctx, 0, floorY, w, 18, 22);
+      } else {
+        ctx.fillStyle = hexToRgba('#00E5FF', 0.25);
+        ctx.fillRect(-bleedPx, floorY - 3, w + bleedPx * 2, 6);
+      }
       // Dramatic VS lightning divider aura
       ctx.save();
       const auraGrad = ctx.createRadialGradient(cx, cy, 20, cx, cy, 280);
@@ -1187,6 +1268,16 @@ export class T8LongEvolutionTournamentEngine implements SimulationEngine {
 
     this.juice.renderParticles(ctx);
     this.juice.renderPopups(ctx);
+
+    drawSceneryForeground(ctx, w, h, slice.round.scenery, {
+      timeSec,
+      cameraX: this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      variant: slice.round.variant,
+      floorYRatio: floorRatio,
+      seed: roundSeed,
+    });
     ctx.restore();
   }
 
@@ -1240,6 +1331,7 @@ export class T8LongEvolutionTournamentEngine implements SimulationEngine {
     w: number,
     h: number,
     timeSec: number,
+    scenery: SceneryTheme,
   ): void {
     if (!this.elimBanner) return;
     const zones = getSafeZonesForFormat(this.config.format, this.tokens);
@@ -1264,9 +1356,17 @@ export class T8LongEvolutionTournamentEngine implements SimulationEngine {
     ctx.lineWidth = 4.5;
     ctx.stroke();
 
-    // Left & right hazard trim accents
-    drawHazardStripe(ctx, -bw / 2 + 8, -bh / 2 + 8, 18, bh - 16, 10);
-    drawHazardStripe(ctx, bw / 2 - 26, -bh / 2 + 8, 18, bh - 16, 10);
+    // Left & right hazard trim accents on industrial biomes; sleek solid warning bevels elsewhere
+    if (isIndustrialScenery(scenery)) {
+      drawHazardStripe(ctx, -bw / 2 + 8, -bh / 2 + 8, 18, bh - 16, 10);
+      drawHazardStripe(ctx, bw / 2 - 26, -bh / 2 + 8, 18, bh - 16, 10);
+    } else {
+      ctx.fillStyle = flash ? '#F59E0B' : '#EF4444';
+      drawRoundedRect(ctx, -bw / 2 + 10, -bh / 2 + 9, 10, bh - 18, 5);
+      ctx.fill();
+      drawRoundedRect(ctx, bw / 2 - 20, -bh / 2 + 9, 10, bh - 18, 5);
+      ctx.fill();
+    }
 
     const textSize = fitTextSize(ctx, this.elimBanner.text, bw - 82, DISPLAY_FONT_FAMILY, 30, 15, 800);
     drawOutlinedText(ctx, this.elimBanner.text, 0, 1, {
@@ -1362,14 +1462,23 @@ export class T8LongEvolutionTournamentEngine implements SimulationEngine {
     slice: T8Slice,
     timeSec: number,
   ): void {
-    const floorY = drawSceneryBackground(ctx, w, h, 'treasure_vault', {
-      timeSec,
-      floorYRatio: this.config.format === '9:16' ? 0.65 : 0.78,
-      roomLabel: 'CHAMPION PODIUM',
-      seed: hashSeed(this.seed, 'podium'),
-    });
+    const floorRatio = this.config.format === '9:16' ? 0.65 : 0.78;
+    const bleedPx = computeCameraBleedPx(this.camera, w, h);
+    const podSeed = hashSeed(this.seed, 'podium');
 
     ctx.save();
+    this.camera.applyTransform(ctx, w, h, this.juice.getShakeOffset());
+
+    const floorY = drawSceneryBackground(ctx, w, h, 'treasure_vault', {
+      timeSec,
+      cameraX: this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      floorYRatio: floorRatio,
+      roomLabel: 'CHAMPION PODIUM',
+      seed: podSeed,
+    });
+
     drawRadialSunburst(ctx, w * 0.5, floorY - 220, Math.max(w, h) * 0.7, hexToRgba('#451A03', 0.45), hexToRgba('#F59E0B', 0.22), timeSec * 0.35, 16);
 
     const rise = evaluateEasing('easeOutBack', clamp(slice.localT * 2.2, 0, 1));
@@ -1404,9 +1513,8 @@ export class T8LongEvolutionTournamentEngine implements SimulationEngine {
 
       const c = trio[i]!;
       const r = i === 1 ? 66 : 48;
-      const hop = i === 1 ? Math.abs(Math.sin(timeSec * 7)) * 32 : 0;
       const cx = w * 0.5 + offsets[i]!;
-      const cy = py - r - 6 - hop;
+      const cy = py - r - 6;
       c.rig.render(ctx, {
         x: cx,
         y: cy,
@@ -1418,7 +1526,7 @@ export class T8LongEvolutionTournamentEngine implements SimulationEngine {
         drawEmoteBubble(ctx, 'heart', cx + r * 1.15, cy - r * 1.1, 60, timeSec);
         drawProp(ctx, 'star_donut', { x: cx - r * 1.35, y: cy - r * 0.7, size: 78, timeSec });
       }
-      drawOutlinedText(ctx, c.name.toUpperCase(), cx, py - r * 2.25 - hop, {
+      drawOutlinedText(ctx, c.name.toUpperCase(), cx, py - r * 2.25, {
         font: buildCanvasFont('hud', fitTextSize(ctx, c.name.toUpperCase(), stepW * 0.9, HUD_FONT_FAMILY, 24, 14, 800), 800),
         fillStyle: i === 1 ? '#FEE364' : '#F8FAFC',
         strokeStyle: '#0B0C10',
@@ -1430,6 +1538,15 @@ export class T8LongEvolutionTournamentEngine implements SimulationEngine {
     drawWeatherOverlay(ctx, w, h, 'confetti', timeSec, this.seed);
     this.juice.renderParticles(ctx);
     this.juice.renderPopups(ctx);
+
+    drawSceneryForeground(ctx, w, h, 'treasure_vault', {
+      timeSec,
+      cameraX: this.camera.x,
+      cameraY: this.camera.y,
+      bleedPx,
+      floorYRatio: floorRatio,
+      seed: podSeed,
+    });
     ctx.restore();
   }
 
