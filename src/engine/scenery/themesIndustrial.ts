@@ -15,6 +15,7 @@ import {
   drawDiegeticWallPlaque,
   drawRadialGlow,
   drawSparkleStar,
+  drawStenciledLevelNumber,
   drawVerticalGradient,
   type StageMetrics,
   wrapMod,
@@ -175,6 +176,9 @@ export function renderConcreteVault(
   const sway = Math.sin(t * 1.1) * 0.025;
   drawIndustrialLamp(ctx, w * 0.33, y0 + 20 * scale, horizonY * 0.24, scale, '#334155', m.floorY, sway, '#FEF3C7', 0.16);
   drawIndustrialLamp(ctx, w * 0.67, y0 + 20 * scale, horizonY * 0.24, scale, '#334155', m.floorY, -sway, '#FEF3C7', 0.16);
+
+  // Optional stenciled bunker level number (only rendered when opts.levelStencil is set)
+  drawStenciledLevelNumber(ctx, m, opts.levelStencil);
 
   // Subtle corner industrial wall plaque ONLY if roomLabel passed (<= 14px!)
   drawDiegeticWallPlaque(ctx, m, opts.roomLabel, accent);

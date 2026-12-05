@@ -1,4 +1,13 @@
-import type { EpisodeConfig, PropId, SceneryTheme, SceneryVariant, WeaponId } from '../engine/types';
+import type {
+  CameraShotType,
+  CharacterMaterialEffect,
+  EpisodeConfig,
+  HudStyle,
+  PropId,
+  SceneryTheme,
+  SceneryVariant,
+  WeaponId,
+} from '../engine/types';
 
 export const ALL_PROP_IDS: readonly PropId[] = [
   'star_donut',
@@ -20,6 +29,16 @@ export const ALL_PROP_IDS: readonly PropId[] = [
   'padlock',
   'alarm_light',
   'security_camera',
+  'watering_can',
+  'sprout_pot',
+  'flashlight',
+  'chainsaw',
+  'remote_control',
+  'popcorn_bucket',
+  'chili_pepper',
+  'cactus_pot',
+  'giant_fan',
+  'boulder',
 ] as const;
 
 export const ALL_WEAPON_IDS: readonly WeaponId[] = [
@@ -32,6 +51,32 @@ export const ALL_WEAPON_IDS: readonly WeaponId[] = [
   'mini_sun',
 ] as const;
 
+export const ALL_CAMERA_SHOTS: readonly CameraShotType[] = [
+  'wide_establishing',
+  'two_shot',
+  'close_up_hero',
+  'close_up_villain',
+  'vertical_shaft',
+  'dutch_tilt',
+] as const;
+
+export const ALL_MATERIAL_EFFECTS: readonly CharacterMaterialEffect[] = [
+  'none',
+  'frozen_ice',
+  'spicy_fire',
+  'soot_burnt',
+  'cube_crushed',
+  'gold_shine',
+  'potted_cactus',
+] as const;
+
+export const ALL_HUD_STYLES: readonly HudStyle[] = [
+  'classic',
+  'cinema_clean',
+  'level_dots',
+  'depth_ruler',
+] as const;
+
 export interface UiBeatEntry {
   index: number;
   label: string;
@@ -42,10 +87,16 @@ export interface UiBeatEntry {
   propId: PropId | '';
   startSec: number;
   durationSec: number;
+  cameraShot?: CameraShotType | '';
+  tetheredCam?: 'none' | 'hero' | 'villain' | 'both' | '';
+  heroMaterial?: CharacterMaterialEffect;
+  villainMaterial?: CharacterMaterialEffect;
+  hudStyle?: HudStyle;
   canEditScenery: boolean;
   canEditProp: boolean;
   canEditSubtitle: boolean;
   canEditTiming: boolean;
+  canEditCinema?: boolean;
 }
 
 export interface UiBeatPatch {
@@ -55,6 +106,11 @@ export interface UiBeatPatch {
   sceneryVariant?: SceneryVariant | '';
   propId?: PropId | '';
   durationSec?: number;
+  cameraShot?: CameraShotType | '';
+  tetheredCam?: 'none' | 'hero' | 'villain' | 'both' | '';
+  heroMaterial?: CharacterMaterialEffect;
+  villainMaterial?: CharacterMaterialEffect;
+  hudStyle?: HudStyle;
 }
 
 function clamp(v: number, min: number, max: number): number {
@@ -161,10 +217,16 @@ export function extractUiBeatsFromConfig(config: EpisodeConfig): UiBeatEntry[] {
           propId: prop,
           startSec: slices[i]!.startSec,
           durationSec: round2(positiveNum(act.durationSec) ?? slices[i]!.durationSec),
+          cameraShot: (b0 ? (strOrEmpty(b0.cameraShot) as CameraShotType | '') : '') || '',
+          tetheredCam: (b0 ? (strOrEmpty(b0.tetheredCam) as 'none' | 'hero' | 'villain' | 'both' | '') : '') || '',
+          heroMaterial: (b0 && typeof b0.heroMaterial === 'string' ? b0.heroMaterial : 'none') as CharacterMaterialEffect,
+          villainMaterial: (b0 && typeof b0.villainMaterial === 'string' ? b0.villainMaterial : 'none') as CharacterMaterialEffect,
+          hudStyle: (typeof act.hudStyle === 'string' ? act.hudStyle : typeof p.hudStyle === 'string' ? p.hudStyle : 'classic') as HudStyle,
           canEditScenery: true,
           canEditProp: true,
           canEditSubtitle: true,
           canEditTiming: true,
+          canEditCinema: true,
         };
       });
     }
@@ -568,6 +630,32 @@ export function applyBeatPatch(config: EpisodeConfig, beatIndex: number, patch: 
             }
           }
           writeBeatSpecProp(beats[0], patch.propId);
+        }
+      }
+      if (patch.hudStyle !== undefined) {
+        act.hudStyle = patch.hudStyle;
+      }
+      const ensureFirstBeat = (): Record<string, unknown> | undefined => {
+        const beats = Array.isArray(act.beats) ? (act.beats as Array<Record<string, unknown>>) : [];
+        return beats[0];
+      };
+      const b0 = ensureFirstBeat();
+      if (b0) {
+        if (patch.cameraShot !== undefined) {
+          if (patch.cameraShot === '') delete b0.cameraShot;
+          else b0.cameraShot = patch.cameraShot;
+        }
+        if (patch.tetheredCam !== undefined) {
+          if (patch.tetheredCam === '') delete b0.tetheredCam;
+          else b0.tetheredCam = patch.tetheredCam;
+        }
+        if (patch.heroMaterial !== undefined) {
+          if (patch.heroMaterial === 'none') delete b0.heroMaterial;
+          else b0.heroMaterial = patch.heroMaterial;
+        }
+        if (patch.villainMaterial !== undefined) {
+          if (patch.villainMaterial === 'none') delete b0.villainMaterial;
+          else b0.villainMaterial = patch.villainMaterial;
         }
       }
       const newDur = adjustTotalDuration(currentBeat.durationSec, patch.durationSec);

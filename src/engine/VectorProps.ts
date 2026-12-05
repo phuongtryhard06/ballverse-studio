@@ -1,7 +1,7 @@
 import { DEFAULT_DESIGN_TOKENS } from './designTokens';
-import { buildCanvasFont } from './fonts';
-import type { Canvas2DLike, EmoteIcon, PropId } from './types';
-import { clamp, drawOutlinedText, drawRoundedRect, hexToRgba, lerp } from './utils/draw';
+import { buildCanvasFont, DISPLAY_FONT_FAMILY, HUD_FONT_FAMILY } from './fonts';
+import type { Canvas2DLike, EmoteIcon, ExpressionState, PropId, SceneryTheme } from './types';
+import { clamp, drawOutlinedText, drawRoundedRect, fitTextSize, hexToRgba, lerp } from './utils/draw';
 
 export interface PropDrawOptions {
   x: number;
@@ -90,6 +90,36 @@ export function drawProp(ctx: Canvas2DLike, propId: PropId, opts: PropDrawOption
       break;
     case 'security_camera':
       drawSecurityCamera(ctx, size, ow, timeSec);
+      break;
+    case 'watering_can':
+      drawWateringCan(ctx, size, ow, timeSec, state);
+      break;
+    case 'sprout_pot':
+      drawSproutPot(ctx, size, ow, timeSec, state);
+      break;
+    case 'flashlight':
+      drawFlashlight(ctx, size, ow, state);
+      break;
+    case 'chainsaw':
+      drawChainsaw(ctx, size, ow, timeSec);
+      break;
+    case 'remote_control':
+      drawRemoteControl(ctx, size, ow, timeSec, state);
+      break;
+    case 'popcorn_bucket':
+      drawPopcornBucket(ctx, size, ow);
+      break;
+    case 'chili_pepper':
+      drawChiliPepper(ctx, size, ow, timeSec, state);
+      break;
+    case 'cactus_pot':
+      drawCactusPot(ctx, size, ow);
+      break;
+    case 'giant_fan':
+      drawGiantFan(ctx, size, ow, timeSec, state);
+      break;
+    case 'boulder':
+      drawBoulder(ctx, size, ow);
       break;
   }
 
@@ -1286,6 +1316,854 @@ function drawSecurityCamera(ctx: Canvas2DLike, s: number, ow: number, timeSec: n
   ctx.restore();
 }
 
+function drawWateringCan(
+  ctx: Canvas2DLike,
+  s: number,
+  ow: number,
+  timeSec: number,
+  pourState: number,
+): void {
+  const bw = s * 0.48;
+  const bh = s * 0.44;
+  const bodyX = -s * 0.14;
+  const bodyY = -s * 0.04;
+
+  // Curved top & rear handle
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = Math.max(3, s * 0.09);
+  ctx.beginPath();
+  ctx.arc(bodyX - bw * 0.06, bodyY - bh * 0.12, bw * 0.62, Math.PI * 0.88, Math.PI * 1.98);
+  ctx.stroke();
+  ctx.strokeStyle = '#7DD3FC';
+  ctx.lineWidth = Math.max(1.8, s * 0.045);
+  ctx.beginPath();
+  ctx.arc(bodyX - bw * 0.06, bodyY - bh * 0.12, bw * 0.62, Math.PI * 0.88, Math.PI * 1.98);
+  ctx.stroke();
+
+  // Tapered angled spout + brass sprinkler rose
+  ctx.fillStyle = '#0EA5E9';
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow * 0.85;
+  ctx.beginPath();
+  ctx.moveTo(bodyX + bw * 0.42, bodyY + bh * 0.28);
+  ctx.lineTo(s * 0.42, -s * 0.2);
+  ctx.lineTo(s * 0.36, -s * 0.28);
+  ctx.lineTo(bodyX + bw * 0.36, bodyY + bh * 0.02);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Brass rose head
+  ctx.fillStyle = '#FACC15';
+  ctx.beginPath();
+  ctx.ellipse(s * 0.42, -s * 0.24, s * 0.075, s * 0.12, -0.55, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Watering can body
+  const bodyGrad = ctx.createLinearGradient(bodyX - bw * 0.5, bodyY, bodyX + bw * 0.5, bodyY);
+  bodyGrad.addColorStop(0, '#BAE6FD');
+  bodyGrad.addColorStop(0.45, '#38BDF8');
+  bodyGrad.addColorStop(1, '#0284C7');
+  ctx.fillStyle = bodyGrad;
+  ctx.beginPath();
+  ctx.moveTo(bodyX - bw * 0.5, bodyY + bh * 0.5);
+  ctx.lineTo(bodyX - bw * 0.42, bodyY - bh * 0.5);
+  ctx.lineTo(bodyX + bw * 0.42, bodyY - bh * 0.5);
+  ctx.lineTo(bodyX + bw * 0.5, bodyY + bh * 0.5);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow;
+  ctx.stroke();
+
+  // Top half-hood collar
+  ctx.fillStyle = '#0369A1';
+  drawRoundedRect(ctx, bodyX - bw * 0.44, bodyY - bh * 0.56, bw * 0.88, bh * 0.16, s * 0.03);
+  ctx.fill();
+  ctx.stroke();
+
+  // Optional water drops streaming when pouring (state > 0.15)
+  if (pourState > 0.15) {
+    ctx.fillStyle = '#BAE6FD';
+    for (let i = 0; i < 4; i += 1) {
+      const phase = ((timeSec * 3.2 + i * 0.25) % 1 + 1) % 1;
+      const dx = s * 0.46 + i * s * 0.035;
+      const dy = -s * 0.15 + phase * s * 0.46;
+      ctx.beginPath();
+      ctx.arc(dx, dy, Math.max(1.8, s * 0.03), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
+
+function drawSproutPot(
+  ctx: Canvas2DLike,
+  s: number,
+  ow: number,
+  timeSec: number,
+  growState: number,
+): void {
+  const potW = s * 0.58;
+  const potH = s * 0.42;
+  const potTop = s * 0.04;
+  const sway = Math.sin(timeSec * 3.2) * 0.07;
+
+  // Sprout stem & twin leaves
+  ctx.save();
+  ctx.translate(0, potTop);
+  ctx.rotate(sway);
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = Math.max(3, s * 0.08);
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.quadraticCurveTo(s * 0.04, -s * 0.22, 0, -s * 0.36);
+  ctx.stroke();
+  ctx.strokeStyle = '#22C55E';
+  ctx.lineWidth = Math.max(2, s * 0.045);
+  ctx.stroke();
+
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow * 0.78;
+  ctx.fillStyle = '#A3F73B';
+  ctx.beginPath();
+  ctx.ellipse(-s * 0.16, -s * 0.34, s * 0.18, s * 0.095, -0.42, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#4ADE80';
+  ctx.beginPath();
+  ctx.ellipse(s * 0.16, -s * 0.3, s * 0.16, s * 0.085, 0.4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  if (growState > 0.35) {
+    ctx.fillStyle = '#FEF08A';
+    ctx.beginPath();
+    ctx.arc(0, -s * 0.44, s * 0.085, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Potting soil rim
+  ctx.fillStyle = '#4A2C18';
+  ctx.beginPath();
+  ctx.ellipse(0, potTop, potW * 0.44, s * 0.06, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Terracotta flower pot trapezoid + flared lip
+  const potGrad = ctx.createLinearGradient(-potW * 0.5, potTop, potW * 0.5, potTop);
+  potGrad.addColorStop(0, '#F08A65');
+  potGrad.addColorStop(0.55, '#D4623F');
+  potGrad.addColorStop(1, '#9E3E22');
+  ctx.fillStyle = potGrad;
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow;
+  ctx.beginPath();
+  ctx.moveTo(-potW * 0.46, potTop);
+  ctx.lineTo(potW * 0.46, potTop);
+  ctx.lineTo(potW * 0.34, potTop + potH);
+  ctx.lineTo(-potW * 0.34, potTop + potH);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  drawRoundedRect(ctx, -potW * 0.54, potTop - s * 0.04, potW * 1.08, s * 0.11, s * 0.03);
+  ctx.fillStyle = '#EA7B56';
+  ctx.fill();
+  ctx.stroke();
+}
+
+function drawFlashlight(ctx: Canvas2DLike, s: number, ow: number, beamState: number): void {
+  const beamStrength = beamState > 0 ? clamp(beamState, 0.25, 1) : 0.85;
+  // Soft light beam cone extending right
+  const beamGrad = ctx.createLinearGradient(s * 0.28, 0, s * 0.95, 0);
+  beamGrad.addColorStop(0, hexToRgba('#FEF08A', 0.45 * beamStrength));
+  beamGrad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+  ctx.fillStyle = beamGrad;
+  ctx.beginPath();
+  ctx.moveTo(s * 0.28, -s * 0.14);
+  ctx.lineTo(s * 0.96, -s * 0.44);
+  ctx.lineTo(s * 0.96, s * 0.44);
+  ctx.lineTo(s * 0.28, s * 0.14);
+  ctx.closePath();
+  ctx.fill();
+
+  // Yellow body handle
+  const bodyGrad = ctx.createLinearGradient(0, -s * 0.12, 0, s * 0.12);
+  bodyGrad.addColorStop(0, '#FEF08A');
+  bodyGrad.addColorStop(0.45, '#FACC15');
+  bodyGrad.addColorStop(1, '#CA8A04');
+  drawRoundedRect(ctx, -s * 0.46, -s * 0.11, s * 0.54, s * 0.22, s * 0.06);
+  ctx.fillStyle = bodyGrad;
+  ctx.fill();
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow;
+  ctx.stroke();
+
+  // Red power button
+  ctx.fillStyle = '#EF4444';
+  drawRoundedRect(ctx, -s * 0.14, -s * 0.16, s * 0.14, s * 0.07, s * 0.025);
+  ctx.fill();
+  ctx.stroke();
+
+  // Flared slate bezel head
+  ctx.fillStyle = '#334155';
+  ctx.beginPath();
+  ctx.moveTo(s * 0.04, -s * 0.12);
+  ctx.lineTo(s * 0.28, -s * 0.2);
+  ctx.lineTo(s * 0.28, s * 0.2);
+  ctx.lineTo(s * 0.04, s * 0.12);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Glowing lens face
+  ctx.fillStyle = '#FFFBEB';
+  ctx.fillRect(s * 0.26, -s * 0.17, s * 0.06, s * 0.34);
+  ctx.strokeRect(s * 0.26, -s * 0.17, s * 0.06, s * 0.34);
+}
+
+function drawChainsaw(ctx: Canvas2DLike, s: number, ow: number, timeSec: number): void {
+  // Animated saw chain teeth along guide bar
+  const teethCount = 7;
+  const barLeft = -s * 0.04;
+  const barRight = s * 0.48;
+  const barW = barRight - barLeft;
+  const shift = ((timeSec * 3.5) % 1 + 1) % 1;
+
+  ctx.fillStyle = '#CBD5E1';
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow * 0.55;
+  for (let i = 0; i < teethCount; i += 1) {
+    const u = ((i + shift) / teethCount) % 1;
+    const tx = lerp(barLeft + s * 0.03, barRight - s * 0.04, u);
+    ctx.fillRect(tx - s * 0.02, -s * 0.11, s * 0.04, s * 0.22);
+    ctx.strokeRect(tx - s * 0.02, -s * 0.11, s * 0.04, s * 0.22);
+  }
+
+  // Steel guide bar
+  const barGrad = ctx.createLinearGradient(0, -s * 0.08, 0, s * 0.08);
+  barGrad.addColorStop(0, '#E2E8F0');
+  barGrad.addColorStop(1, '#64748B');
+  drawRoundedRect(ctx, barLeft, -s * 0.08, barW, s * 0.16, s * 0.08);
+  ctx.fillStyle = barGrad;
+  ctx.fill();
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow * 0.85;
+  ctx.stroke();
+
+  // Rear grip handle + top tubular handlebar
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = Math.max(3, s * 0.08);
+  ctx.beginPath();
+  ctx.moveTo(-s * 0.38, s * 0.14);
+  ctx.lineTo(-s * 0.48, -s * 0.1);
+  ctx.lineTo(-s * 0.3, -s * 0.12);
+  ctx.moveTo(-s * 0.18, -s * 0.14);
+  ctx.quadraticCurveTo(-s * 0.1, -s * 0.34, s * 0.04, -s * 0.14);
+  ctx.stroke();
+
+  // Crimson engine casing
+  const engGrad = ctx.createLinearGradient(-s * 0.38, -s * 0.18, -s * 0.02, s * 0.18);
+  engGrad.addColorStop(0, '#F87171');
+  engGrad.addColorStop(0.5, '#EF4444');
+  engGrad.addColorStop(1, '#991B1B');
+  drawRoundedRect(ctx, -s * 0.4, -s * 0.18, s * 0.42, s * 0.36, s * 0.08);
+  ctx.fillStyle = engGrad;
+  ctx.fill();
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow;
+  ctx.stroke();
+
+  // Engine vent slots
+  ctx.fillStyle = '#1E293B';
+  for (let v = 0; v < 3; v += 1) {
+    ctx.fillRect(-s * 0.32 + v * s * 0.08, -s * 0.08, s * 0.04, s * 0.16);
+  }
+}
+
+function drawRemoteControl(
+  ctx: Canvas2DLike,
+  s: number,
+  ow: number,
+  timeSec: number,
+  state: number,
+): void {
+  // Antenna + glowing signal tip
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = Math.max(2.5, ow * 0.75);
+  ctx.beginPath();
+  ctx.moveTo(s * 0.1, -s * 0.24);
+  ctx.lineTo(s * 0.1, -s * 0.48);
+  ctx.stroke();
+
+  const pulse = 0.65 + 0.35 * Math.sin(timeSec * 9);
+  ctx.fillStyle = state > 0.3 || pulse > 0.7 ? '#FF3B5C' : '#991B1B';
+  ctx.beginPath();
+  ctx.arc(s * 0.1, -s * 0.5, s * 0.075, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Dark slate handheld remote casing
+  const bw = s * 0.46;
+  const bh = s * 0.72;
+  drawRoundedRect(ctx, -bw * 0.5, -bh * 0.34, bw, bh, s * 0.08);
+  ctx.fillStyle = '#334155';
+  ctx.fill();
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow;
+  ctx.stroke();
+
+  // Top cyan status window
+  ctx.fillStyle = '#0F172A';
+  drawRoundedRect(ctx, -bw * 0.36, -bh * 0.26, bw * 0.72, bh * 0.18, s * 0.03);
+  ctx.fill();
+  ctx.fillStyle = '#38BDF8';
+  ctx.fillRect(-bw * 0.26, -bh * 0.19, bw * 0.52, s * 0.035);
+
+  // Big glossy red trigger button
+  const btnScale = state > 0.4 ? 0.88 : 1;
+  ctx.fillStyle = '#EF4444';
+  ctx.beginPath();
+  ctx.arc(0, bh * 0.12, bw * 0.26 * btnScale, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Small directional ticks below
+  ctx.fillStyle = '#94A3B8';
+  ctx.fillRect(-bw * 0.26, bh * 0.42, bw * 0.18, s * 0.06);
+  ctx.fillRect(bw * 0.08, bh * 0.42, bw * 0.18, s * 0.06);
+}
+
+function drawPopcornBucket(ctx: Canvas2DLike, s: number, ow: number): void {
+  const topW = s * 0.68;
+  const botW = s * 0.46;
+  const topY = -s * 0.12;
+  const botY = s * 0.46;
+
+  // Fluffy mound of overflowing buttered popcorn puffs
+  const puffs: Array<[number, number, number, string]> = [
+    [-0.22, -0.18, 0.13, '#FDE68A'],
+    [0.2, -0.17, 0.13, '#FDE68A'],
+    [-0.12, -0.3, 0.15, '#FFFBEB'],
+    [0.12, -0.32, 0.14, '#FEF08A'],
+    [0.0, -0.38, 0.16, '#FFFDF5'],
+    [-0.26, -0.09, 0.11, '#FFFBEB'],
+    [0.26, -0.09, 0.11, '#FFFBEB'],
+    [0.0, -0.22, 0.16, '#FFFBEB'],
+  ];
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow * 0.72;
+  for (const [px, py, pr, col] of puffs) {
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.arc(px * s, py * s, pr * s, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // Striped red-and-white cinema bucket trapezoid
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(-topW * 0.5, topY);
+  ctx.lineTo(topW * 0.5, topY);
+  ctx.lineTo(botW * 0.5, botY);
+  ctx.lineTo(-botW * 0.5, botY);
+  ctx.closePath();
+  ctx.fillStyle = '#FFFDF8';
+  ctx.fill();
+
+  ctx.save();
+  ctx.clip();
+  ctx.fillStyle = '#EF4444';
+  const stripes = 5;
+  for (let i = 0; i < stripes; i += 2) {
+    const u0 = i / stripes - 0.5;
+    const u1 = (i + 1) / stripes - 0.5;
+    ctx.beginPath();
+    ctx.moveTo(u0 * topW, topY);
+    ctx.lineTo(u1 * topW, topY);
+    ctx.lineTo(u1 * botW, botY);
+    ctx.lineTo(u0 * botW, botY);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow;
+  ctx.stroke();
+  ctx.restore();
+
+  // Golden top rim trim
+  drawRoundedRect(ctx, -topW * 0.53, topY - s * 0.04, topW * 1.06, s * 0.09, s * 0.03);
+  ctx.fillStyle = '#FACC15';
+  ctx.fill();
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow * 0.8;
+  ctx.stroke();
+}
+
+function drawChiliPepper(
+  ctx: Canvas2DLike,
+  s: number,
+  ow: number,
+  timeSec: number,
+  state: number,
+): void {
+  // Optional wavy heat wisps when fiery
+  if (state > 0.2) {
+    ctx.strokeStyle = 'rgba(255, 140, 0, 0.72)';
+    ctx.lineWidth = Math.max(1.8, s * 0.035);
+    for (const wx of [-s * 0.16, s * 0.12]) {
+      const wave = Math.sin(timeSec * 8 + wx) * s * 0.05;
+      ctx.beginPath();
+      ctx.moveTo(wx, -s * 0.22);
+      ctx.quadraticCurveTo(wx + wave, -s * 0.36, wx - wave * 0.6, -s * 0.48);
+      ctx.stroke();
+    }
+  }
+
+  // Curved fiery red chili pod
+  const podGrad = ctx.createLinearGradient(-s * 0.3, -s * 0.2, s * 0.3, s * 0.35);
+  podGrad.addColorStop(0, '#FF4D4D');
+  podGrad.addColorStop(0.5, '#DC2626');
+  podGrad.addColorStop(1, '#7F1D1D');
+  ctx.fillStyle = podGrad;
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow;
+  ctx.beginPath();
+  ctx.moveTo(-s * 0.16, -s * 0.24);
+  ctx.bezierCurveTo(s * 0.32, -s * 0.22, s * 0.44, s * 0.18, s * 0.2, s * 0.44);
+  ctx.bezierCurveTo(s * 0.06, s * 0.22, -s * 0.12, s * 0.14, -s * 0.3, -s * 0.06);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Glossy specular highlight on pepper curve
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+  ctx.lineWidth = Math.max(2, s * 0.045);
+  ctx.beginPath();
+  ctx.moveTo(-s * 0.06, -s * 0.12);
+  ctx.quadraticCurveTo(s * 0.18, -s * 0.04, s * 0.21, s * 0.22);
+  ctx.stroke();
+
+  // Green calyx cap & curly stem
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow * 0.8;
+  ctx.fillStyle = '#22C55E';
+  ctx.beginPath();
+  ctx.moveTo(-s * 0.32, -s * 0.06);
+  ctx.quadraticCurveTo(-s * 0.28, -s * 0.28, -s * 0.12, -s * 0.26);
+  ctx.lineTo(-s * 0.18, -s * 0.08);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(-s * 0.24, -s * 0.22);
+  ctx.quadraticCurveTo(-s * 0.36, -s * 0.38, -s * 0.22, -s * 0.46);
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = Math.max(3, s * 0.08);
+  ctx.stroke();
+  ctx.strokeStyle = '#16A34A';
+  ctx.lineWidth = Math.max(1.8, s * 0.045);
+  ctx.stroke();
+}
+
+function drawCactusPot(ctx: Canvas2DLike, s: number, ow: number): void {
+  const potTop = s * 0.12;
+  const potW = s * 0.54;
+  const potH = s * 0.34;
+
+  // Side cactus arms
+  ctx.fillStyle = '#22C55E';
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow * 0.85;
+  drawRoundedRect(ctx, -s * 0.34, -s * 0.22, s * 0.22, s * 0.12, s * 0.06);
+  ctx.fill();
+  ctx.stroke();
+  drawRoundedRect(ctx, -s * 0.34, -s * 0.32, s * 0.12, s * 0.2, s * 0.06);
+  ctx.fill();
+  ctx.stroke();
+
+  drawRoundedRect(ctx, s * 0.12, -s * 0.16, s * 0.22, s * 0.12, s * 0.06);
+  ctx.fill();
+  ctx.stroke();
+  drawRoundedRect(ctx, s * 0.22, -s * 0.28, s * 0.12, s * 0.2, s * 0.06);
+  ctx.fill();
+  ctx.stroke();
+
+  // Main central cactus column
+  const cacGrad = ctx.createLinearGradient(-s * 0.16, 0, s * 0.16, 0);
+  cacGrad.addColorStop(0, '#4ADE80');
+  cacGrad.addColorStop(0.6, '#22C55E');
+  cacGrad.addColorStop(1, '#15803D');
+  drawRoundedRect(ctx, -s * 0.17, -s * 0.4, s * 0.34, s * 0.56, s * 0.16);
+  ctx.fillStyle = cacGrad;
+  ctx.fill();
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow;
+  ctx.stroke();
+
+  // Vertical cactus rib line + tiny spine ticks
+  ctx.strokeStyle = '#14532D';
+  ctx.lineWidth = Math.max(1.2, ow * 0.45);
+  ctx.beginPath();
+  ctx.moveTo(0, -s * 0.36);
+  ctx.lineTo(0, potTop);
+  ctx.stroke();
+
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = Math.max(1.2, s * 0.025);
+  ctx.beginPath();
+  for (const [sx, sy, dir] of [
+    [-0.17, -0.26, -1],
+    [-0.17, -0.06, -1],
+    [0.17, -0.22, 1],
+    [0.17, -0.02, 1],
+  ] as const) {
+    ctx.moveTo(sx * s, sy * s);
+    ctx.lineTo((sx + dir * 0.07) * s, (sy - 0.03) * s);
+  }
+  ctx.stroke();
+
+  // Cute pink desert flower bloom on top
+  ctx.fillStyle = '#F472B6';
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow * 0.65;
+  ctx.beginPath();
+  ctx.arc(-s * 0.05, -s * 0.43, s * 0.065, 0, Math.PI * 2);
+  ctx.arc(s * 0.05, -s * 0.43, s * 0.065, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#FEF08A';
+  ctx.beginPath();
+  ctx.arc(0, -s * 0.43, s * 0.045, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Terracotta flower pot base
+  ctx.fillStyle = '#D4623F';
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow;
+  ctx.beginPath();
+  ctx.moveTo(-potW * 0.46, potTop);
+  ctx.lineTo(potW * 0.46, potTop);
+  ctx.lineTo(potW * 0.34, potTop + potH);
+  ctx.lineTo(-potW * 0.34, potTop + potH);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  drawRoundedRect(ctx, -potW * 0.54, potTop - s * 0.03, potW * 1.08, s * 0.09, s * 0.03);
+  ctx.fillStyle = '#EA7B56';
+  ctx.fill();
+  ctx.stroke();
+}
+
+function drawGiantFan(
+  ctx: Canvas2DLike,
+  s: number,
+  ow: number,
+  timeSec: number,
+  windState: number,
+): void {
+  const r = s * 0.42;
+
+  // Heavy industrial steel support legs
+  ctx.fillStyle = '#334155';
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow * 0.85;
+  ctx.fillRect(-r * 0.72, r * 0.65, r * 0.32, r * 0.45);
+  ctx.strokeRect(-r * 0.72, r * 0.65, r * 0.32, r * 0.45);
+  ctx.fillRect(r * 0.4, r * 0.65, r * 0.32, r * 0.45);
+  ctx.strokeRect(r * 0.4, r * 0.65, r * 0.32, r * 0.45);
+
+  // Outer turbine steel casing ring
+  ctx.fillStyle = '#64748B';
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow;
+  ctx.stroke();
+
+  // Recessed dark wind tunnel
+  ctx.fillStyle = '#0F172A';
+  ctx.beginPath();
+  ctx.arc(0, 0, r * 0.8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Rotating metallic propeller blades
+  ctx.save();
+  ctx.rotate(timeSec * 14);
+  ctx.fillStyle = '#38BDF8';
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow * 0.65;
+  for (let b = 0; b < 4; b += 1) {
+    ctx.rotate(Math.PI / 2);
+    ctx.beginPath();
+    ctx.ellipse(r * 0.38, 0, r * 0.36, r * 0.14, 0.25, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Center spinner hub
+  ctx.fillStyle = '#FACC15';
+  ctx.beginPath();
+  ctx.arc(0, 0, r * 0.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Crisp wind gust ribbons when blowing
+  if (windState > 0.15) {
+    ctx.strokeStyle = 'rgba(186, 230, 253, 0.75)';
+    ctx.lineWidth = Math.max(2, s * 0.04);
+    for (let i = -1; i <= 1; i += 1) {
+      const wy = i * r * 0.42;
+      const offset = ((timeSec * 2.5 + i * 0.3) % 1) * s * 0.14;
+      ctx.beginPath();
+      ctx.moveTo(r * 0.9 + offset, wy);
+      ctx.lineTo(r * 1.45 + offset, wy);
+      ctx.stroke();
+    }
+  }
+}
+
+function drawBoulder(ctx: Canvas2DLike, s: number, ow: number): void {
+  const r = s * 0.48;
+  const pts: Array<[number, number]> = [
+    [-0.92, 0.24],
+    [-0.84, -0.42],
+    [-0.36, -0.88],
+    [0.26, -0.92],
+    [0.82, -0.52],
+    [0.96, 0.12],
+    [0.72, 0.76],
+    [0.08, 0.92],
+    [-0.64, 0.78],
+  ];
+
+  const rockGrad = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.08, 0, 0, r);
+  rockGrad.addColorStop(0, '#CBD5E1');
+  rockGrad.addColorStop(0.55, '#64748B');
+  rockGrad.addColorStop(1, '#334155');
+  ctx.fillStyle = rockGrad;
+  ctx.beginPath();
+  for (let i = 0; i < pts.length; i += 1) {
+    const px = pts[i]![0] * r;
+    const py = pts[i]![1] * r;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.fill();
+
+  // Sunlit upper-left bevel facet
+  ctx.fillStyle = 'rgba(241, 245, 249, 0.28)';
+  ctx.beginPath();
+  ctx.moveTo(-0.84 * r, -0.42 * r);
+  ctx.lineTo(-0.36 * r, -0.88 * r);
+  ctx.lineTo(0.26 * r, -0.92 * r);
+  ctx.lineTo(-0.12 * r, -0.22 * r);
+  ctx.closePath();
+  ctx.fill();
+
+  // Jagged granite cracks
+  ctx.strokeStyle = 'rgba(15, 23, 42, 0.58)';
+  ctx.lineWidth = Math.max(1.8, ow * 0.6);
+  ctx.beginPath();
+  ctx.moveTo(-r * 0.45, -r * 0.24);
+  ctx.lineTo(-r * 0.08, r * 0.04);
+  ctx.lineTo(r * 0.22, -r * 0.14);
+  ctx.moveTo(-r * 0.08, r * 0.04);
+  ctx.lineTo(r * 0.12, r * 0.46);
+  ctx.stroke();
+
+  // Outer cartoon contour
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow;
+  ctx.beginPath();
+  for (let i = 0; i < pts.length; i += 1) {
+    const px = pts[i]![0] * r;
+    const py = pts[i]![1] * r;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.stroke();
+}
+
+export function drawEmoteGlyph(
+  ctx: Canvas2DLike,
+  icon: EmoteIcon,
+  glyphSize: number,
+  ow: number,
+  timeSec = 0,
+): void {
+  switch (icon) {
+    case 'heart':
+      drawHeart(ctx, glyphSize, ow * 0.65, '#FF3B5C', false);
+      break;
+    case 'broken_heart':
+      drawHeart(ctx, glyphSize, ow * 0.65, '#FF3B5C', true);
+      break;
+    case 'star_donut':
+      drawStarDonut(ctx, glyphSize, ow * 0.6);
+      break;
+    case 'sweat':
+      ctx.fillStyle = DEFAULT_DESIGN_TOKENS.palette.sweatCyan;
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = Math.max(1.8, ow * 0.62);
+      ctx.beginPath();
+      ctx.moveTo(0, -glyphSize * 0.48);
+      ctx.bezierCurveTo(glyphSize * 0.44, -glyphSize * 0.04, glyphSize * 0.46, glyphSize * 0.36, 0, glyphSize * 0.46);
+      ctx.bezierCurveTo(-glyphSize * 0.46, glyphSize * 0.36, -glyphSize * 0.44, -glyphSize * 0.04, 0, -glyphSize * 0.48);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+      ctx.beginPath();
+      ctx.ellipse(-glyphSize * 0.11, glyphSize * 0.08, glyphSize * 0.07, glyphSize * 0.14, -0.25, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    case 'sprout': {
+      ctx.save();
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = Math.max(2, ow * 0.7);
+      ctx.beginPath();
+      ctx.moveTo(0, glyphSize * 0.34);
+      ctx.lineTo(0, -glyphSize * 0.12);
+      ctx.stroke();
+      ctx.fillStyle = '#4ADE80';
+      ctx.lineWidth = Math.max(1.5, ow * 0.5);
+      ctx.beginPath();
+      ctx.ellipse(-glyphSize * 0.2, -glyphSize * 0.16, glyphSize * 0.22, glyphSize * 0.12, -0.45, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#A3F73B';
+      ctx.beginPath();
+      ctx.ellipse(glyphSize * 0.2, -glyphSize * 0.12, glyphSize * 0.2, glyphSize * 0.11, 0.42, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+      break;
+    }
+    case 'key': {
+      ctx.save();
+      ctx.fillStyle = '#FACC15';
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = Math.max(1.5, ow * 0.52);
+      ctx.beginPath();
+      ctx.arc(-glyphSize * 0.24, 0, glyphSize * 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillRect(-glyphSize * 0.06, -glyphSize * 0.06, glyphSize * 0.48, glyphSize * 0.12);
+      ctx.strokeRect(-glyphSize * 0.06, -glyphSize * 0.06, glyphSize * 0.48, glyphSize * 0.12);
+      ctx.fillRect(glyphSize * 0.2, glyphSize * 0.06, glyphSize * 0.09, glyphSize * 0.14);
+      ctx.fillRect(glyphSize * 0.33, glyphSize * 0.06, glyphSize * 0.09, glyphSize * 0.11);
+      ctx.restore();
+      break;
+    }
+    case 'lock':
+      drawPadlock(ctx, glyphSize * 0.92, Math.max(1.5, ow * 0.55), false);
+      break;
+    case 'fire': {
+      ctx.save();
+      const sway = Math.sin(timeSec * 8) * glyphSize * 0.04;
+      ctx.fillStyle = '#F97316';
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = Math.max(1.5, ow * 0.5);
+      ctx.beginPath();
+      ctx.moveTo(0, glyphSize * 0.4);
+      ctx.bezierCurveTo(-glyphSize * 0.42, glyphSize * 0.28, -glyphSize * 0.34, -glyphSize * 0.12, sway, -glyphSize * 0.44);
+      ctx.bezierCurveTo(glyphSize * 0.34, -glyphSize * 0.12, glyphSize * 0.42, glyphSize * 0.28, 0, glyphSize * 0.4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#FEF08A';
+      ctx.beginPath();
+      ctx.moveTo(0, glyphSize * 0.34);
+      ctx.bezierCurveTo(-glyphSize * 0.2, glyphSize * 0.22, -glyphSize * 0.16, 0, sway * 0.5, -glyphSize * 0.18);
+      ctx.bezierCurveTo(glyphSize * 0.16, 0, glyphSize * 0.2, glyphSize * 0.22, 0, glyphSize * 0.34);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+      break;
+    }
+    case 'ice': {
+      ctx.save();
+      ctx.strokeStyle = '#0284C7';
+      ctx.lineWidth = Math.max(2, glyphSize * 0.12);
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 3; i += 1) {
+        const a = (i * Math.PI) / 3;
+        const r = glyphSize * 0.38;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+        ctx.lineTo(-Math.cos(a) * r, -Math.sin(a) * r);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#BAE6FD';
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = Math.max(1.2, ow * 0.45);
+      ctx.beginPath();
+      ctx.moveTo(0, -glyphSize * 0.24);
+      ctx.lineTo(glyphSize * 0.22, 0);
+      ctx.lineTo(0, glyphSize * 0.24);
+      ctx.lineTo(-glyphSize * 0.22, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+      break;
+    }
+    case 'arrow_right': {
+      ctx.save();
+      ctx.fillStyle = '#38BDF8';
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = Math.max(1.4, ow * 0.48);
+      ctx.beginPath();
+      ctx.moveTo(-glyphSize * 0.36, -glyphSize * 0.14);
+      ctx.lineTo(glyphSize * 0.04, -glyphSize * 0.14);
+      ctx.lineTo(glyphSize * 0.04, -glyphSize * 0.3);
+      ctx.lineTo(glyphSize * 0.38, 0);
+      ctx.lineTo(glyphSize * 0.04, glyphSize * 0.3);
+      ctx.lineTo(glyphSize * 0.04, glyphSize * 0.14);
+      ctx.lineTo(-glyphSize * 0.36, glyphSize * 0.14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+      break;
+    }
+    default: {
+      const symbolMap: Record<string, { text: string; color: string }> = {
+        exclamation: { text: '!', color: '#EC2926' },
+        question: { text: '?', color: '#2563EB' },
+        anger: { text: '#', color: '#EC2926' },
+        music: { text: '♪', color: '#9333EA' },
+        skull: { text: '✕', color: '#0B0C10' },
+        money: { text: '$', color: '#16A34A' },
+        zzz: { text: 'Zzz', color: '#3B82F6' },
+        idea: { text: '★', color: '#F59E0B' },
+      };
+      const spec = symbolMap[icon] ?? { text: '!', color: '#EC2926' };
+      drawOutlinedText(ctx, spec.text, 0, 1, {
+        font: buildCanvasFont('display', Math.max(12, glyphSize * 0.72), 800),
+        fillStyle: spec.color,
+        strokeStyle: OUTLINE,
+        lineWidth: Math.max(1.5, ow * 0.45),
+      });
+      break;
+    }
+  }
+}
+
 export function drawEmoteBubble(
   ctx: Canvas2DLike,
   icon: EmoteIcon,
@@ -1322,47 +2200,342 @@ export function drawEmoteBubble(
   ctx.stroke();
 
   // Icon glyph inside
-  const glyphSize = size * 0.54;
-  switch (icon) {
-    case 'heart':
-      drawHeart(ctx, glyphSize, ow * 0.65, '#FF3B5C', false);
-      break;
-    case 'broken_heart':
-      drawHeart(ctx, glyphSize, ow * 0.65, '#FF3B5C', true);
-      break;
-    case 'star_donut':
-      drawStarDonut(ctx, glyphSize, ow * 0.6);
-      break;
-    case 'sweat':
-      ctx.fillStyle = DEFAULT_DESIGN_TOKENS.palette.sweatCyan;
-      ctx.beginPath();
-      ctx.moveTo(0, -glyphSize * 0.42);
-      ctx.quadraticCurveTo(glyphSize * 0.35, glyphSize * 0.1, 0, glyphSize * 0.42);
-      ctx.quadraticCurveTo(-glyphSize * 0.35, glyphSize * 0.1, 0, -glyphSize * 0.42);
-      ctx.fill();
-      ctx.stroke();
-      break;
-    default: {
-      const symbolMap: Record<string, { text: string; color: string }> = {
-        exclamation: { text: '!', color: '#EC2926' },
-        question: { text: '?', color: '#2563EB' },
-        anger: { text: '#', color: '#EC2926' },
-        music: { text: '♪', color: '#9333EA' },
-        skull: { text: '✕', color: '#0B0C10' },
-        money: { text: '$', color: '#16A34A' },
-        zzz: { text: 'Zzz', color: '#3B82F6' },
-        idea: { text: '★', color: '#F59E0B' },
-      };
-      const spec = symbolMap[icon] ?? { text: '!', color: '#EC2926' };
-      drawOutlinedText(ctx, spec.text, 0, 1, {
-        font: buildCanvasFont('display', Math.max(12, glyphSize * 0.72), 800),
-        fillStyle: spec.color,
-        strokeStyle: OUTLINE,
-        lineWidth: Math.max(1.5, ow * 0.45),
-      });
-      break;
+  drawEmoteGlyph(ctx, icon, size * 0.54, ow, timeSec);
+
+  ctx.restore();
+}
+
+export interface ThoughtChainOptions {
+  size?: number;
+  timeSec?: number;
+  arrow?: boolean;
+  side?: 'left' | 'right';
+  alpha?: number;
+}
+
+export function drawThoughtChain(
+  ctx: Canvas2DLike,
+  icons: readonly EmoteIcon[],
+  x: number,
+  y: number,
+  opts: ThoughtChainOptions = {},
+): void {
+  if (icons.length === 0) return;
+  const size = clamp(opts.size ?? 54, 24, 140);
+  const timeSec = opts.timeSec ?? 0;
+  const showArrow = Boolean(opts.arrow) && icons.length > 1;
+  const alpha = clamp(opts.alpha ?? 1, 0, 1);
+  if (alpha <= 0.001) return;
+
+  const bob = Math.sin(timeSec * 4.2) * size * 0.05;
+  const ow = Math.max(2, size * 0.06);
+  const slotStep = size * 0.86;
+  const arrowStep = showArrow ? size * 0.44 : 0;
+  const totalSlotsW = icons.length * slotStep + Math.max(0, icons.length - 1) * arrowStep;
+  const pillW = Math.max(size * 1.35, totalSlotsW + size * 0.45);
+  const pillH = size * 1.15;
+
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  ctx.translate(x, y + bob);
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+
+  // Trailing thought cloud puffs leading toward thinker
+  const puffDir = opts.side === 'right' ? 1 : -1;
+  ctx.fillStyle = '#FFFFFF';
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow;
+  for (const [ox, oy, pr] of [
+    [puffDir * size * 0.26, pillH * 0.68, size * 0.16],
+    [puffDir * size * 0.42, pillH * 0.96, size * 0.1],
+  ] as const) {
+    ctx.beginPath();
+    ctx.arc(ox, oy, pr, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // Main cloud-pill thought bubble
+  drawRoundedRect(ctx, -pillW * 0.5, -pillH * 0.5, pillW, pillH, pillH * 0.48);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fill();
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = ow;
+  ctx.stroke();
+
+  // Render icon chain + optional arrow_right connectors
+  let cursorX = -totalSlotsW * 0.5 + slotStep * 0.5;
+  const glyphSize = size * 0.62;
+  for (let i = 0; i < icons.length; i += 1) {
+    ctx.save();
+    ctx.translate(cursorX, 0);
+    drawEmoteGlyph(ctx, icons[i]!, glyphSize, ow, timeSec);
+    ctx.restore();
+
+    if (showArrow && i < icons.length - 1) {
+      const arrowX = cursorX + slotStep * 0.5 + arrowStep * 0.5;
+      ctx.save();
+      ctx.translate(arrowX, 0);
+      drawEmoteGlyph(ctx, 'arrow_right', glyphSize * 0.68, ow * 0.85, timeSec);
+      ctx.restore();
     }
+    cursorX += slotStep + arrowStep;
   }
 
   ctx.restore();
 }
+
+export interface PolaroidCardOptions {
+  title?: string;
+  scenery?: SceneryTheme;
+  heroExpr?: ExpressionState;
+  villainExpr?: ExpressionState;
+  angleDeg?: number;
+  timeSec?: number;
+  alpha?: number;
+}
+
+export function drawPolaroidCard(
+  ctx: Canvas2DLike,
+  x: number,
+  y: number,
+  width: number,
+  opts: PolaroidCardOptions = {},
+): void {
+  const w = clamp(width, 64, 480);
+  const h = w * 1.18;
+  const pad = w * 0.085;
+  const photoW = w - pad * 2;
+  const photoH = w * 0.84;
+  const angleRad = ((opts.angleDeg ?? -6.5) * Math.PI) / 180;
+  const alpha = clamp(opts.alpha ?? 1, 0, 1);
+  if (alpha <= 0.001) return;
+
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  ctx.translate(x, y);
+  ctx.rotate(angleRad);
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+
+  // Soft cast drop shadow behind Polaroid print
+  drawRoundedRect(ctx, -w * 0.5 + 8, -h * 0.5 + 10, w, h, w * 0.04);
+  ctx.fillStyle = 'rgba(6, 10, 20, 0.42)';
+  ctx.fill();
+
+  // Ivory white Polaroid paper frame
+  drawRoundedRect(ctx, -w * 0.5, -h * 0.5, w, h, w * 0.04);
+  ctx.fillStyle = '#FFFDF7';
+  ctx.fill();
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = Math.max(2.5, w * 0.024);
+  ctx.stroke();
+
+  // Red masking tape tab holding photo at top
+  ctx.fillStyle = 'rgba(239, 68, 68, 0.82)';
+  ctx.fillRect(-w * 0.16, -h * 0.54, w * 0.32, h * 0.075);
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = Math.max(1.5, w * 0.012);
+  ctx.strokeRect(-w * 0.16, -h * 0.54, w * 0.32, h * 0.075);
+
+  // Inner photo frame
+  const px = -photoW * 0.5;
+  const py = -h * 0.5 + pad;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(px, py, photoW, photoH);
+  ctx.clip();
+
+  // Warm sunset memory sky (or subtle theme tint)
+  const isCold = opts.scenery === 'antarctica_ice' || opts.scenery === 'night_yard';
+  const skyGrad = ctx.createLinearGradient(0, py, 0, py + photoH);
+  if (isCold) {
+    skyGrad.addColorStop(0, '#1D4ED8');
+    skyGrad.addColorStop(0.6, '#93C5FD');
+    skyGrad.addColorStop(1, '#E0F2FE');
+  } else {
+    skyGrad.addColorStop(0, '#60A5FA');
+    skyGrad.addColorStop(0.55, '#FDBA74');
+    skyGrad.addColorStop(1, '#FEF08A');
+  }
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(px, py, photoW, photoH);
+
+  // Rolling sunny meadow hill inside photo
+  ctx.fillStyle = isCold ? '#7DD3FC' : '#4ADE80';
+  ctx.beginPath();
+  ctx.arc(px + photoW * 0.3, py + photoH * 1.05, photoW * 0.55, Math.PI, 0);
+  ctx.arc(px + photoW * 0.82, py + photoH * 1.08, photoW * 0.45, Math.PI, 0);
+  ctx.fill();
+
+  // Mini smiling Pip, Vex & Brik memory silhouettes standing together!
+  const charY = py + photoH * 0.72;
+  const rPip = photoW * 0.135;
+  const rVex = photoW * 0.145;
+  const rBrik = photoW * 0.115;
+
+  // Brik (left)
+  const bx = -photoW * 0.28;
+  drawRoundedRect(ctx, bx - rBrik, charY - rBrik, rBrik * 2, rBrik * 2, rBrik * 0.3);
+  ctx.fillStyle = '#64748B';
+  ctx.fill();
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = Math.max(1.5, w * 0.012);
+  ctx.stroke();
+  ctx.fillStyle = '#00F5D4';
+  ctx.fillRect(bx - rBrik * 0.52, charY - rBrik * 0.25, rBrik * 0.3, rBrik * 0.3);
+  ctx.fillRect(bx + rBrik * 0.22, charY - rBrik * 0.25, rBrik * 0.3, rBrik * 0.3);
+
+  // Pip (center)
+  const hpx = 0;
+  ctx.fillStyle = '#4AE8C6';
+  ctx.beginPath();
+  ctx.arc(hpx, charY, rPip, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  // Mini sprout
+  ctx.fillStyle = '#A3F73B';
+  ctx.beginPath();
+  ctx.ellipse(hpx - rPip * 0.25, charY - rPip * 1.18, rPip * 0.28, rPip * 0.14, -0.4, 0, Math.PI * 2);
+  ctx.ellipse(hpx + rPip * 0.22, charY - rPip * 1.14, rPip * 0.24, rPip * 0.12, 0.4, 0, Math.PI * 2);
+  ctx.fill();
+  // Happy ^^ eyes & smile
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = Math.max(1.4, w * 0.011);
+  for (const s of [-1, 1] as const) {
+    ctx.beginPath();
+    ctx.arc(hpx + s * rPip * 0.32, charY - rPip * 0.05, rPip * 0.16, Math.PI * 1.15, Math.PI * 1.85);
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  ctx.arc(hpx, charY + rPip * 0.2, rPip * 0.24, 0.15 * Math.PI, 0.85 * Math.PI);
+  ctx.stroke();
+
+  // Vex (right, smiling with mini horns!)
+  const vx = photoW * 0.28;
+  ctx.fillStyle = '#2E1065';
+  ctx.beginPath();
+  ctx.arc(vx, charY - (rVex - rPip), rVex, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#FF2A7A';
+  for (const s of [-1, 1] as const) {
+    ctx.beginPath();
+    ctx.moveTo(vx + s * rVex * 0.35, charY - rVex * 0.82);
+    ctx.lineTo(vx + s * rVex * 0.62, charY - rVex * 1.32);
+    ctx.lineTo(vx + s * rVex * 0.72, charY - rVex * 0.72);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.beginPath();
+  ctx.arc(vx - rVex * 0.3, charY - rVex * 0.1, rVex * 0.16, Math.PI * 1.15, Math.PI * 1.85);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(vx + rVex * 0.3, charY - rVex * 0.1, rVex * 0.16, Math.PI * 1.15, Math.PI * 1.85);
+  ctx.stroke();
+
+  // Diagonal glossy photo glare ribbon
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.26)';
+  ctx.beginPath();
+  ctx.moveTo(px + photoW * 0.12, py);
+  ctx.lineTo(px + photoW * 0.34, py);
+  ctx.lineTo(px + photoW * 0.08, py + photoH);
+  ctx.lineTo(px, py + photoH);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = Math.max(1.8, w * 0.014);
+  ctx.strokeRect(px, py, photoW, photoH);
+
+  // Bottom Polaroid handwritten-style caption strip
+  const label = (opts.title?.trim() || 'OLD MEMORIES').toUpperCase();
+  const capY = py + photoH + (h * 0.5 - (py + photoH)) * 0.52;
+  const fontSize = fitTextSize(ctx, label, photoW - 8, HUD_FONT_FAMILY, Math.max(12, w * 0.11), 9, 800);
+  ctx.font = buildCanvasFont('hud', fontSize, 800);
+  ctx.fillStyle = '#1E293B';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label, 0, capY, photoW - 6);
+
+  ctx.restore();
+}
+
+export interface ComicBurstPopupOptions {
+  color?: string;
+  textColor?: string;
+  scale?: number;
+  size?: number;
+  rotationDeg?: number;
+  alpha?: number;
+}
+
+export function drawComicBurstPopup(
+  ctx: Canvas2DLike,
+  text: string,
+  x: number,
+  y: number,
+  opts: ComicBurstPopupOptions = {},
+): void {
+  const trimmed = text.trim();
+  if (trimmed.length === 0) return;
+  const scale = clamp(opts.scale ?? 1, 0.15, 2.5);
+  const alpha = clamp(opts.alpha ?? 1, 0, 1);
+  if (alpha <= 0.001) return;
+
+  const baseW = Math.max(opts.size ?? 132, trimmed.length * 16 + 44);
+  const rx = baseW * 0.56;
+  const ry = (opts.size ?? 132) * 0.38;
+  const spikes = 14;
+  const rot = ((opts.rotationDeg ?? -4) * Math.PI) / 180;
+
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  ctx.scale(scale, scale);
+  ctx.lineJoin = 'round';
+
+  const traceBurst = (dx: number, dy: number): void => {
+    ctx.beginPath();
+    for (let i = 0; i < spikes * 2; i += 1) {
+      const a = (i / (spikes * 2)) * Math.PI * 2;
+      const isOuter = i % 2 === 0;
+      const jitter = isOuter ? 1 + ((i * 7) % 3) * 0.08 : 0.66;
+      const px = dx + Math.cos(a) * rx * jitter;
+      const py = dy + Math.sin(a) * ry * jitter;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+  };
+
+  // Offset comic shadow
+  traceBurst(5, 6);
+  ctx.fillStyle = OUTLINE;
+  ctx.fill();
+
+  // Vibrant jagged starburst fill + crisp black contour
+  traceBurst(0, 0);
+  ctx.fillStyle = opts.color ?? '#FEE364';
+  ctx.fill();
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = 4.5;
+  ctx.stroke();
+
+  const label = trimmed.toUpperCase();
+  const fontSize = fitTextSize(ctx, label, rx * 1.4, DISPLAY_FONT_FAMILY, 34, 14, 800);
+  drawOutlinedText(ctx, label, 0, 1, {
+    font: buildCanvasFont('display', fontSize, 800),
+    fillStyle: opts.textColor ?? '#FFFFFF',
+    strokeStyle: OUTLINE,
+    lineWidth: 6,
+    maxWidth: rx * 1.48,
+  });
+
+  ctx.restore();
+}
+

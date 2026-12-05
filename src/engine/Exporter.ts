@@ -336,10 +336,11 @@ export async function exportEpisode(
       if (drained.length > 0) {
         const frameTimeSec = f * dt;
         for (const ev of drained) {
+          const evFrame = Math.max(f, ev.frameIndex);
           allAudioEvents.push({
             ...ev,
-            frameIndex: f,
-            timeSec: frameTimeSec,
+            frameIndex: evFrame,
+            timeSec: ev.frameIndex >= f && ev.timeSec >= frameTimeSec ? ev.timeSec : evFrame * dt,
           });
         }
       }
@@ -403,10 +404,12 @@ export async function exportEpisode(
           '1:a:0',
           '-c:v',
           'copy',
+          '-af',
+          'alimiter=limit=-1.8dB:level=false:attack=2:release=50',
           '-c:a',
           'aac',
           '-b:a',
-          '192k',
+          '256k',
           '-ar',
           '48000',
           '-ac',

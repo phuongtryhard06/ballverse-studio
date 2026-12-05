@@ -1,10 +1,15 @@
+import type { CharacterRig } from './CharacterRig';
 import { DEFAULT_DESIGN_TOKENS, getSafeZonesForFormat, rectToPixels } from './designTokens';
 import { buildCanvasFont, DISPLAY_FONT_FAMILY, HUD_FONT_FAMILY } from './fonts';
 import type {
   Canvas2DLike,
   CharacterConfig,
+  CharacterMaterialEffect,
   DesignTokens,
+  ExpressionState,
+  HudStyle,
   PartBadge,
+  Vec2,
   VideoFormat,
 } from './types';
 import {
@@ -17,15 +22,17 @@ import {
 } from './utils/draw';
 import { drawHeart } from './VectorProps';
 
-// === 1. Director Camera (Follow Lerp, Punch-Zoom, Logarithmic Scale) ===
+// === 1. Director Camera (Follow Lerp, Dutch Tilt Rotation, Punch-Zoom, Logarithmic Scale) ===
 
 export class DirectorCamera {
   public x = 0;
   public y = 0;
   public zoom = 1;
+  public rotation = 0; // radians (Dutch tilt)
   public targetX = 0;
   public targetY = 0;
   public targetZoom = 1;
+  public targetRotation = 0;
 
   // Logarithmic scale camera (log10 meters, avoids IEEE-754 precision jitter)
   public log10Scale = 0;
@@ -40,6 +47,8 @@ export class DirectorCamera {
     this.targetY = y;
     this.zoom = zoom;
     this.targetZoom = zoom;
+    this.rotation = 0;
+    this.targetRotation = 0;
     this.punchZoom = 0;
     this.log10Scale = 0;
     this.targetLog10Scale = 0;
@@ -54,6 +63,7 @@ export class DirectorCamera {
     this.x = lerp(this.x, this.targetX, smooth);
     this.y = lerp(this.y, this.targetY, smooth);
     this.zoom = lerp(this.zoom, this.targetZoom, smooth);
+    this.rotation = lerp(this.rotation, this.targetRotation, smooth);
     this.log10Scale = lerp(this.log10Scale, this.targetLog10Scale, clamp(1 - Math.exp(-5 * dt), 0, 1));
     this.punchZoom = Math.max(0, this.punchZoom - dt * 0.7);
   }
@@ -69,12 +79,51 @@ export class DirectorCamera {
     shake?: { ox: number; oy: number; rot: number },
   ): void {
     const z = this.getEffectiveZoom();
+    const totalRot = this.rotation + (shake?.rot ?? 0);
     ctx.translate(width / 2 + (shake?.ox ?? 0), height / 2 + (shake?.oy ?? 0));
-    if (shake?.rot) {
-      ctx.rotate(shake.rot);
+    if (totalRot !== 0) {
+      ctx.rotate(totalRot);
     }
     ctx.scale(z, z);
     ctx.translate(-width / 2 - this.x, -height / 2 - this.y);
+  }
+
+  public worldToScreen(
+    pt: Vec2,
+    width: number,
+    height: number,
+    shake?: { ox: number; oy: number; rot: number },
+  ): Vec2 {
+    const z = this.getEffectiveZoom();
+    const totalRot = this.rotation + (shake?.rot ?? 0);
+    const dx = (pt.x - (width / 2 + this.x)) * z;
+    const dy = (pt.y - (height / 2 + this.y)) * z;
+    const cos = Math.cos(totalRot);
+    const sin = Math.sin(totalRot);
+    return {
+      x: width / 2 + (shake?.ox ?? 0) + (dx * cos - dy * sin),
+      y: height / 2 + (shake?.oy ?? 0) + (dx * sin + dy * cos),
+    };
+  }
+
+  public screenToWorld(
+    scr: Vec2,
+    width: number,
+    height: number,
+    shake?: { ox: number; oy: number; rot: number },
+  ): Vec2 {
+    const z = this.getEffectiveZoom();
+    const totalRot = this.rotation + (shake?.rot ?? 0);
+    const sx = scr.x - (width / 2 + (shake?.ox ?? 0));
+    const sy = scr.y - (height / 2 + (shake?.oy ?? 0));
+    const cos = Math.cos(-totalRot);
+    const sin = Math.sin(-totalRot);
+    const dx = sx * cos - sy * sin;
+    const dy = sx * sin + sy * cos;
+    return {
+      x: width / 2 + this.x + dx / z,
+      y: height / 2 + this.y + dy / z,
+    };
   }
 
   /**
@@ -214,6 +263,183 @@ export function drawRadialSunburst(
   ctx.restore();
 }
 
+// === 2b. Tethered Circular Face-Magnifier Bubble ===
+
+export interface TetheredZoomBubbleSpec {
+  rig: CharacterRig;
+  targetScreenPos: Vec2;
+  targetScreenRadius?: number;
+  bubbleCenter: Vec2;
+  radius: number;
+  expression?: ExpressionState;
+  ringColor?: string;
+  bgTop?: string;
+  bgBot?: string;
+  label?: string;
+  timeSec?: number;
+  popScale?: number;
+  lookAt?: Vec2 | null;
+  vocalEnvelope?: number;
+  materialEffect?: CharacterMaterialEffect;
+  squashOverride?: { sx: number; sy: number; angle?: number };
+}
+
+export function computeTetherAnchorPoint(
+  targetScreenPos: Vec2,
+  bubbleCenter: Vec2,
+  targetScreenRadius?: number,
+): Vec2 {
+  if (!targetScreenRadius || targetScreenRadius <= 0) {
+    return { x: targetScreenPos.x, y: targetScreenPos.y };
+  }
+  const toBubbleX = bubbleCenter.x - targetScreenPos.x;
+  const toBubbleY = bubbleCenter.y - targetScreenPos.y;
+  const rawDist = Math.hypot(toBubbleX, toBubbleY);
+  if (rawDist <= 1e-3) {
+    return { x: targetScreenPos.x, y: targetScreenPos.y };
+  }
+  const rimOffset = targetScreenRadius * 0.72;
+  if (rawDist <= rimOffset) {
+    return { x: targetScreenPos.x, y: targetScreenPos.y };
+  }
+  return {
+    x: targetScreenPos.x + (toBubbleX / rawDist) * rimOffset,
+    y: targetScreenPos.y + (toBubbleY / rawDist) * rimOffset,
+  };
+}
+
+export function renderTetheredZoomBubble(
+  ctx: Canvas2DLike,
+  spec: TetheredZoomBubbleSpec,
+): void {
+  const r = Math.max(12, spec.radius);
+  const pop = clamp(spec.popScale ?? 1, 0.05, 1.5);
+  const effR = r * pop;
+  const bx = spec.bubbleCenter.x;
+  const by = spec.bubbleCenter.y;
+  const anchor = computeTetherAnchorPoint(
+    spec.targetScreenPos,
+    spec.bubbleCenter,
+    spec.targetScreenRadius,
+  );
+  const tx = anchor.x;
+  const ty = anchor.y;
+
+  ctx.save();
+
+  // 1. Crisp thin white pointer tether line from circular lens rim to character outer rim/crown
+  const rawDist = Math.hypot(spec.targetScreenPos.x - bx, spec.targetScreenPos.y - by);
+  const rimOffset = spec.targetScreenRadius && spec.targetScreenRadius > 0 ? spec.targetScreenRadius * 0.72 : 0;
+  const dx = tx - bx;
+  const dy = ty - by;
+  const dist = Math.hypot(dx, dy);
+  if (rawDist > rimOffset + effR + 4 && dist > effR + 4) {
+    const ux = dx / dist;
+    const uy = dy / dist;
+    const rimX = bx + ux * effR;
+    const rimY = by + uy * effR;
+
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(11, 12, 16, 0.84)';
+    ctx.lineWidth = 4.6;
+    ctx.beginPath();
+    ctx.moveTo(rimX, rimY);
+    ctx.lineTo(tx, ty);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    ctx.moveTo(rimX, rimY);
+    ctx.lineTo(tx, ty);
+    ctx.stroke();
+
+    // Anchor dot right on character screen position
+    ctx.fillStyle = '#0B0C10';
+    ctx.beginPath();
+    ctx.arc(tx, ty, 4.8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(tx, ty, 2.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 2. Circular Zoom Lens
+  ctx.translate(bx, by);
+  ctx.scale(pop, pop);
+
+  const ringColor = spec.ringColor ?? '#FFFFFF';
+  const bgTop = spec.bgTop ?? '#0F172A';
+  const bgBot = spec.bgBot ?? '#020617';
+
+  // Crisp backing halo
+  ctx.fillStyle = 'rgba(11, 12, 16, 0.72)';
+  ctx.beginPath();
+  ctx.arc(0, 0, r + 4, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Clipped face zoom view
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.clip();
+
+  const bgGrad = ctx.createRadialGradient(-r * 0.2, -r * 0.2, r * 0.08, 0, 0, r * 1.1);
+  bgGrad.addColorStop(0, bgTop);
+  bgGrad.addColorStop(1, bgBot);
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(-r, -r, r * 2, r * 2);
+
+  spec.rig.render(ctx, {
+    x: 0,
+    y: r * 0.08,
+    radius: r * 0.78,
+    overrideExpression: spec.expression,
+    lookAt: spec.lookAt,
+    vocalEnvelope: spec.vocalEnvelope,
+    materialEffect: spec.materialEffect,
+    squashOverride: spec.squashOverride,
+  });
+  ctx.restore();
+
+  // Outer dark rim + crisp colored lens ring
+  ctx.strokeStyle = '#0B0C10';
+  ctx.lineWidth = 6.5;
+  ctx.beginPath();
+  ctx.arc(0, 0, r + 1, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.strokeStyle = ringColor;
+  ctx.lineWidth = 3.2;
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Optional compact label below lens
+  if (spec.label && spec.label.trim().length > 0) {
+    const text = spec.label.trim().toUpperCase();
+    const pillW = clamp(text.length * 11 + 22, 68, r * 2.2);
+    const pillH = 24;
+    drawRoundedRect(ctx, -pillW * 0.5, r + 4, pillW, pillH, 10);
+    ctx.fillStyle = 'rgba(11, 17, 32, 0.9)';
+    ctx.fill();
+    ctx.strokeStyle = '#0B0C10';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    drawOutlinedText(ctx, text, 0, r + 4 + pillH * 0.52, {
+      font: buildCanvasFont('hud', 14, 800),
+      fillStyle: '#FFFFFF',
+      strokeStyle: '#0B0C10',
+      lineWidth: 3,
+      maxWidth: pillW - 12,
+    });
+  }
+
+  ctx.restore();
+}
+
 // === 3. Safe-Zone Adaptive HUD Components ===
 
 export interface HudRenderState {
@@ -235,6 +461,21 @@ export interface HudRenderState {
   timeSec?: number;
   hookFadeAfterSec?: number;
   persistentHook?: boolean;
+  hudStyle?: HudStyle;
+  levelDots?: { current: number; total: number; label?: string };
+  depthRuler?: {
+    currentMeters: number;
+    maxMeters: number;
+    milestones?: Array<{ meters: number; label: string }>;
+    livesText?: string;
+  };
+  chapterSplash?: {
+    title: string;
+    subtitle?: string;
+    elapsedSec: number;
+    durationSec?: number;
+    accentColor?: string;
+  };
 }
 
 export function renderHud(
@@ -243,6 +484,8 @@ export function renderHud(
   tokens: DesignTokens = DEFAULT_DESIGN_TOKENS,
 ): void {
   const { format, width, height, timeSec = 0 } = state;
+  const hudStyle: HudStyle = state.hudStyle ?? 'classic';
+  const isClassic = hudStyle === 'classic';
   const zones = getSafeZonesForFormat(format, tokens);
 
   // 1. Top Hook Banner (strictly bounded inside hookBanner SafeZone, fades smoothly after Cold Open Intro)
@@ -378,8 +621,8 @@ export function renderHud(
     ctx.restore();
   }
 
-  // 4. Level / Part Badge
-  const badgeText = state.partBadge ?? state.levelBadgeText;
+  // 4. Level / Part Badge (suppressed levelBadgeText in non-classic cinema modes)
+  const badgeText = state.partBadge ?? (isClassic ? state.levelBadgeText : undefined);
   if (badgeText) {
     const box = rectToPixels(zones.levelBadge, width, height);
     ctx.save();
@@ -446,8 +689,8 @@ export function renderHud(
     ctx.restore();
   }
 
-  // 6. Cyan-to-Orange Progress Bar with Hero Marker
-  if (state.progress) {
+  // 6. Cyan-to-Orange Progress Bar with Hero Marker (classic mode only)
+  if (isClassic && state.progress) {
     const box = rectToPixels(zones.progressBar, width, height);
     const p = clamp(state.progress.value, 0, 1);
     ctx.save();
@@ -477,6 +720,214 @@ export function renderHud(
     ctx.fill();
     ctx.stroke();
     ctx.restore();
+  }
+
+  // 6b. Sleek Top-Center Level Dots Pill (hudStyle === 'level_dots')
+  if (hudStyle === 'level_dots' && state.levelDots && state.levelDots.total > 0) {
+    const total = clamp(Math.round(state.levelDots.total), 1, 20);
+    const current = clamp(Math.round(state.levelDots.current), 1, total);
+    const prefix = (state.levelDots.label ?? 'LEVEL').trim().toUpperCase();
+    const label = `${prefix} ${current}/${total}`;
+    const dotGap = format === '9:16' ? 18 : 22;
+    const dotR = format === '9:16' ? 5.5 : 6.5;
+    const labelW = label.length * 12 + 24;
+    const pillW = Math.min(width * 0.78, labelW + total * dotGap + 28);
+    const pillH = 38;
+    const px = (width - pillW) * 0.5;
+    const py = format === '9:16' ? height * 0.155 : height * 0.042;
+
+    ctx.save();
+    drawRoundedRect(ctx, px, py, pillW, pillH, pillH * 0.5);
+    ctx.fillStyle = 'rgba(11, 17, 32, 0.84)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    drawOutlinedText(ctx, label, px + 18, py + pillH * 0.52, {
+      font: buildCanvasFont('hud', 16, 800),
+      fillStyle: '#F8FAFC',
+      strokeStyle: tokens.palette.outlineDark,
+      lineWidth: 3.5,
+      align: 'left',
+    });
+
+    const dotsStartX = px + labelW + 10;
+    const dotsUsableW = Math.max(24, px + pillW - 18 - dotsStartX);
+    for (let i = 0; i < total; i += 1) {
+      const dx = total === 1 ? dotsStartX + dotsUsableW * 0.5 : dotsStartX + (i / (total - 1)) * dotsUsableW;
+      const dy = py + pillH * 0.5;
+      const idx1 = i + 1;
+      const isCurrent = idx1 === current;
+      const isDone = idx1 < current;
+      ctx.fillStyle = isCurrent ? '#FEE364' : isDone ? '#4ADE80' : 'rgba(148, 163, 184, 0.35)';
+      ctx.beginPath();
+      ctx.arc(dx, dy, isCurrent ? dotR * 1.25 : dotR, 0, Math.PI * 2);
+      ctx.fill();
+      if (isCurrent) {
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  // 6c. Slim Right-Edge Vertical Depth Ruler (hudStyle === 'depth_ruler')
+  if (hudStyle === 'depth_ruler' && state.depthRuler) {
+    const dr = state.depthRuler;
+    const maxM = Math.max(1, dr.maxMeters);
+    const curM = clamp(dr.currentMeters, 0, maxM);
+    const ratio = clamp(curM / maxM, 0, 1);
+
+    const rulerX = format === '9:16' ? width - 216 : width - 92;
+    const trackTop = format === '9:16' ? height * 0.19 : height * 0.16;
+    const trackBot = format === '9:16' ? height * 0.58 : height * 0.82;
+    const trackH = Math.max(80, trackBot - trackTop);
+
+    ctx.save();
+    // Slim dark translucent vertical backing strip
+    drawRoundedRect(ctx, rulerX - 18, trackTop - 14, 36, trackH + 28, 14);
+    ctx.fillStyle = 'rgba(11, 17, 32, 0.72)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.38)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Spine line
+    ctx.strokeStyle = 'rgba(226, 232, 240, 0.65)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(rulerX, trackTop);
+    ctx.lineTo(rulerX, trackBot);
+    ctx.stroke();
+
+    // Depth scale ticks
+    for (let i = 0; i <= 8; i += 1) {
+      const u = i / 8;
+      const ty = trackTop + u * trackH;
+      const tickLen = i % 2 === 0 ? 12 : 7;
+      ctx.beginPath();
+      ctx.moveTo(rulerX - tickLen, ty);
+      ctx.lineTo(rulerX, ty);
+      ctx.stroke();
+    }
+
+    // Optional milestone labels
+    if (dr.milestones) {
+      for (const ms of dr.milestones) {
+        const mu = clamp(ms.meters / maxM, 0, 1);
+        const my = trackTop + mu * trackH;
+        ctx.fillStyle = '#94A3B8';
+        ctx.beginPath();
+        ctx.arc(rulerX, my, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+        drawOutlinedText(ctx, ms.label, rulerX - 24, my, {
+          font: buildCanvasFont('hud', 12, 700),
+          fillStyle: '#CBD5E1',
+          strokeStyle: tokens.palette.outlineDark,
+          lineWidth: 3,
+          align: 'right',
+        });
+      }
+    }
+
+    // Active current depth marker + numeric pill
+    const markerY = trackTop + ratio * trackH;
+    ctx.fillStyle = '#38BDF8';
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(rulerX, markerY, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    const depthLabel =
+      curM >= 10000
+        ? `${(curM / 1000).toFixed(2)} km`
+        : `${Math.round(curM).toLocaleString('en-US')} m`;
+    const badgeW = Math.max(92, depthLabel.length * 12 + 24);
+    drawRoundedRect(ctx, rulerX - 26 - badgeW, markerY - 16, badgeW, 32, 10);
+    ctx.fillStyle = 'rgba(11, 17, 32, 0.9)';
+    ctx.fill();
+    ctx.strokeStyle = '#38BDF8';
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    drawOutlinedText(ctx, depthLabel, rulerX - 26 - badgeW * 0.5, markerY + 1, {
+      font: buildCanvasFont('hud', 15, 800),
+      fillStyle: '#FEE364',
+      strokeStyle: tokens.palette.outlineDark,
+      lineWidth: 3,
+      maxWidth: badgeW - 12,
+    });
+
+    if (dr.livesText && dr.livesText.trim().length > 0) {
+      const lt = dr.livesText.trim().toUpperCase();
+      const lw = Math.max(118, lt.length * 12 + 28);
+      drawRoundedRect(ctx, rulerX + 18 - lw, trackTop - 54, lw, 32, 12);
+      ctx.fillStyle = 'rgba(127, 29, 29, 0.88)';
+      ctx.fill();
+      ctx.strokeStyle = '#FF3B5C';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      drawOutlinedText(ctx, lt, rulerX + 18 - lw * 0.5, trackTop - 37, {
+        font: buildCanvasFont('hud', 15, 800),
+        fillStyle: '#FFFFFF',
+        strokeStyle: tokens.palette.outlineDark,
+        lineWidth: 3,
+        maxWidth: lw - 14,
+      });
+    }
+    ctx.restore();
+  }
+
+  // 6d. Transient Auto-Fading Top-Center Chapter Splash Banner (2.5s default)
+  if (state.chapterSplash && state.chapterSplash.title.trim().length > 0) {
+    const splash = state.chapterSplash;
+    const dur = Math.max(0.4, splash.durationSec ?? 2.5);
+    const el = splash.elapsedSec;
+    if (el >= 0 && el < dur) {
+      const fadeIn = clamp(el / 0.22, 0, 1);
+      const fadeOut = clamp((dur - el) / 0.42, 0, 1);
+      const alpha = Math.min(fadeIn, fadeOut);
+      if (alpha > 0.01) {
+        const bw = Math.min(width * (format === '9:16' ? 0.74 : 0.52), 780);
+        const bh = splash.subtitle ? 84 : 58;
+        const bx = (width - bw) * 0.5;
+        const by = format === '9:16' ? height * 0.215 : height * 0.105;
+
+        ctx.save();
+        ctx.globalAlpha *= alpha;
+        drawRoundedRect(ctx, bx, by, bw, bh, 18);
+        ctx.fillStyle = 'rgba(11, 17, 32, 0.86)';
+        ctx.fill();
+        ctx.strokeStyle = splash.accentColor ?? '#38BDF8';
+        ctx.lineWidth = 3.5;
+        ctx.stroke();
+
+        const title = splash.title.trim().toUpperCase();
+        const tSize = fitTextSize(ctx, title, bw - 36, DISPLAY_FONT_FAMILY, 30, 15, 800);
+        drawOutlinedText(ctx, title, width * 0.5, by + (splash.subtitle ? 30 : bh * 0.52), {
+          font: buildCanvasFont('display', tSize, 800),
+          fillStyle: tokens.palette.titleGoldTop,
+          strokeStyle: tokens.palette.outlineDark,
+          lineWidth: 5,
+          maxWidth: bw - 28,
+        });
+
+        if (splash.subtitle && splash.subtitle.trim().length > 0) {
+          drawOutlinedText(ctx, splash.subtitle.trim().toUpperCase(), width * 0.5, by + 62, {
+            font: buildCanvasFont('hud', 16, 800),
+            fillStyle: '#38BDF8',
+            strokeStyle: tokens.palette.outlineDark,
+            lineWidth: 3.5,
+            maxWidth: bw - 32,
+          });
+        }
+        ctx.restore();
+      }
+    }
   }
 
   // 7. Bottom Safe CTA Banner

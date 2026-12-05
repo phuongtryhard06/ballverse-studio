@@ -370,17 +370,40 @@ export function renderNightYard(
   ctx.fill();
   ctx.stroke();
 
-  // Animated glowing golden fireflies drifting over bushes
+  // Animated glowing golden fireflies drifting over bushes (3 batched passes — zero per-firefly gradient allocations)
+  const fireflies: Array<[number, number, number]> = [];
   for (let f = 0; f < 10; f += 1) {
     const fx = w * rng.range(0.08, 0.92) + Math.sin(t * 1.4 + f * 2.1) * 24 * scale;
     const fy = horizonY - rng.range(10, 120) * scale + Math.cos(t * 1.9 + f) * 14 * scale;
     const pulse = 0.4 + 0.6 * Math.abs(Math.sin(t * 3.1 + f * 1.3));
-    drawRadialGlow(ctx, fx, fy, 1, 14 * scale * pulse, '#FEF08A', 0.55 * pulse, 0.16 * pulse);
-    ctx.fillStyle = '#FFFBEB';
-    ctx.beginPath();
-    ctx.arc(fx, fy, 2.2 * scale, 0, Math.PI * 2);
-    ctx.fill();
+    fireflies.push([fx, fy, pulse]);
   }
+  ctx.fillStyle = 'rgba(254, 240, 138, 0.14)';
+  ctx.beginPath();
+  for (const [fx, fy, pulse] of fireflies) {
+    const r = 14 * scale * pulse;
+    ctx.moveTo(fx + r, fy);
+    ctx.arc(fx, fy, r, 0, Math.PI * 2);
+  }
+  ctx.fill();
+
+  ctx.fillStyle = 'rgba(254, 240, 138, 0.36)';
+  ctx.beginPath();
+  for (const [fx, fy, pulse] of fireflies) {
+    const r = 7 * scale * pulse;
+    ctx.moveTo(fx + r, fy);
+    ctx.arc(fx, fy, r, 0, Math.PI * 2);
+  }
+  ctx.fill();
+
+  ctx.fillStyle = '#FFFBEB';
+  ctx.beginPath();
+  const coreR = 2.2 * scale;
+  for (const [fx, fy] of fireflies) {
+    ctx.moveTo(fx + coreR, fy);
+    ctx.arc(fx, fy, coreR, 0, Math.PI * 2);
+  }
+  ctx.fill();
 
   // Grass tufts + wildflowers + refined night subsoil cutaway
   const soilStartY = floorY + m.stageDepth * 0.46;

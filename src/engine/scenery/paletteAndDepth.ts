@@ -32,6 +32,11 @@ export const SCENERY_VARIANTS: readonly SceneryVariant[] = [
   'prison_cell',
   'picnic_meadow',
   'underground_cavern',
+  'underground_shaft',
+  'crystal_cavern',
+  'lava_core',
+  'moon_surface',
+  'cozy_garden',
 ] as const;
 
 export interface SceneryThemeMeta {
@@ -258,8 +263,8 @@ export function drawDiegeticWallPlaque(
   const padX = Math.max(8, 12 * m.scale);
   const plateH = Math.max(20, fontSize + 10);
   const plateW = clamp(trimmed.length * fontSize * 0.66 + padX * 2 + 12, 76, Math.min(260, m.w * 0.34));
-  const px = Math.max(18, m.w * 0.032);
-  const py = Math.max(18, m.horizonY * 0.13);
+  const px = clamp(m.w * 0.20 + m.camX * 0.18, m.w * 0.16, m.w * 0.28);
+  const py = Math.max(m.h * 0.175, m.horizonY * 0.26);
 
   ctx.save();
   drawRoundedRect(ctx, px, py, plateW, plateH, 5);
@@ -286,3 +291,61 @@ export function drawDiegeticWallPlaque(
   ctx.fillText(trimmed, px + padX + 2, py + plateH * 0.52, plateW - padX * 2 - 10);
   ctx.restore();
 }
+
+/**
+ * Industrial stenciled level number painted onto bunker concrete / shaft walls.
+ * Only draws when `levelStencil` is explicitly set (zero impact on existing scenes).
+ */
+export function drawStenciledLevelNumber(
+  ctx: Canvas2DLike,
+  m: StageMetrics,
+  levelStencil: string | number | undefined,
+): void {
+  if (levelStencil === undefined || levelStencil === null) return;
+  const text = String(levelStencil).trim().slice(0, 6).toUpperCase();
+  if (text.length === 0) return;
+
+  const sx = m.w * 0.5 - m.camX * 0.3;
+  const sy = m.horizonY * 0.54;
+  const fontSize = clamp(104 * m.scale, 38, 128);
+
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = buildCanvasFont('display', fontSize, 800);
+
+  // Subtle weathered stencil frame brackets
+  const boxW = clamp(text.length * fontSize * 0.68 + 36 * m.scale, 86 * m.scale, 280 * m.scale);
+  const boxH = fontSize * 1.15;
+  ctx.strokeStyle = 'rgba(226, 232, 240, 0.22)';
+  ctx.lineWidth = Math.max(2, 4 * m.scale);
+  const bx = sx - boxW * 0.5;
+  const by = sy - boxH * 0.5;
+  const brk = 16 * m.scale;
+  ctx.beginPath();
+  ctx.moveTo(bx + brk, by);
+  ctx.lineTo(bx, by);
+  ctx.lineTo(bx, by + brk);
+  ctx.moveTo(bx + boxW - brk, by);
+  ctx.lineTo(bx + boxW, by);
+  ctx.lineTo(bx + boxW, by + brk);
+  ctx.moveTo(bx, by + boxH - brk);
+  ctx.lineTo(bx, by + boxH);
+  ctx.lineTo(bx + brk, by + boxH);
+  ctx.moveTo(bx + boxW - brk, by + boxH);
+  ctx.lineTo(bx + boxW, by + boxH);
+  ctx.lineTo(bx + boxW, by + boxH - brk);
+  ctx.stroke();
+
+  // Painted shadow & matte stencil pigment
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.34)';
+  ctx.fillText(text, sx + 3 * m.scale, sy + 4 * m.scale);
+  ctx.fillStyle = 'rgba(226, 232, 240, 0.32)';
+  ctx.fillText(text, sx, sy);
+
+  // Stencil cut bridge slit across middle for authentic spray-stencil look
+  ctx.fillStyle = 'rgba(43, 51, 63, 0.42)';
+  ctx.fillRect(bx + 6 * m.scale, sy - 2 * m.scale, boxW - 12 * m.scale, Math.max(2, 4 * m.scale));
+  ctx.restore();
+}
+

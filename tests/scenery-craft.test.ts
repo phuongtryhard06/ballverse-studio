@@ -52,10 +52,10 @@ function listTsFilesRecursive(dir: string): string[] {
 }
 
 describe('Milestone M9 — Studio-Grade 2D Scenery Craft, Purity, Determinism & 1080p Perf Gate', () => {
-  it('preserves SCENERY_THEMES (14), adds SCENERY_VARIANTS (7), and enforces exact isIndustrialScenery truth table', () => {
+  it('preserves SCENERY_THEMES (14), adds SCENERY_VARIANTS (12), and enforces exact isIndustrialScenery truth table', () => {
     expect(SCENERY_THEMES).toHaveLength(14);
     expect(SCENERY_THEME_CATALOG).toHaveLength(14);
-    expect(SCENERY_VARIANTS).toHaveLength(7);
+    expect(SCENERY_VARIANTS).toHaveLength(12);
 
     const expectedIndustrial = new Set<SceneryTheme>([
       'concrete_vault',
@@ -77,10 +77,15 @@ describe('Milestone M9 — Studio-Grade 2D Scenery Craft, Purity, Determinism & 
       'prison_cell',
       'picnic_meadow',
       'underground_cavern',
+      'underground_shaft',
+      'crystal_cavern',
+      'lava_core',
+      'moon_surface',
+      'cozy_garden',
     ]);
   });
 
-  it('proves byte-for-byte SHA-256 determinism & visual distinctness across all 14 themes + 7 variants + foreground + reflections', async () => {
+  it('proves byte-for-byte SHA-256 determinism & visual distinctness across all 14 themes + 12 variants + foreground + reflections', async () => {
     await registerNodeFonts();
     const w = 320;
     const h = 180;
@@ -121,15 +126,13 @@ describe('Milestone M9 — Studio-Grade 2D Scenery Craft, Purity, Determinism & 
       hashes.add(a.hash);
     }
 
-    expect(hashes.size).toBe(21);
+    expect(hashes.size).toBe(26);
   });
 
-  it('meets strict 1920x1080 @napi-rs/canvas performance budget (<= 6.0 ms/frame bg, <= 8.0 ms/frame bg+fg) across ALL 21 scenes', async () => {
+  it('meets strict 1920x1080 @napi-rs/canvas performance budget (<= 6.0 ms/frame bg, <= 8.0 ms/frame bg+fg) across ALL 26 scenes', async () => {
     await registerNodeFonts();
     const w = 1920;
     const h = 1080;
-    const canvas = createCanvas(w, h);
-    const ctx: Canvas2DLike = canvas.getContext('2d');
 
     const scenes: Array<{ label: string; theme: SceneryTheme; variant?: SceneryVariant }> = [
       ...SCENERY_THEMES.map((theme) => ({ label: theme, theme })),
@@ -144,6 +147,8 @@ describe('Milestone M9 — Studio-Grade 2D Scenery Craft, Purity, Determinism & 
     const sampleFrames = 8;
 
     for (const scene of scenes) {
+      const canvas = createCanvas(w, h);
+      const ctx: Canvas2DLike = canvas.getContext('2d');
       const baseOpts = {
         timeSec: 1.5,
         cameraX: 120,

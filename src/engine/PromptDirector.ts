@@ -18,10 +18,15 @@ import { SCENERY_THEME_CATALOG, SCENERY_THEMES } from './SceneryEngine';
 import type {
   AccessoryType,
   BgmMood,
+  CameraShotType,
   CharacterConfig,
+  CharacterMaterialEffect,
   DramaEnvironment,
+  EmoteIcon,
   EpisodeConfig,
   ExpressionState,
+  HeldPropSpec,
+  HudStyle,
   MusicalScale,
   NoteInstrument,
   PropId,
@@ -30,6 +35,7 @@ import type {
   SceneryTheme,
   SceneryVariant,
   SeededRandom,
+  SfxId,
   T10BossSpec,
   T10Params,
   T1Params,
@@ -57,10 +63,13 @@ import type {
   T9StoryBeat,
   TemplateId,
   ThumbnailLayout,
+  Vec2,
   VideoFormat,
+  VoiceId,
   WeaponId,
   WeatherType,
 } from './types';
+import { clamp } from './utils/draw';
 import { formatTimestamp, sanitizeSlug } from './validation';
 
 export {
@@ -333,11 +342,132 @@ const HARVESTED_BY_ID: ReadonlyMap<string, HarvestedStoryBlueprint> = new Map(
   HARVESTED_STORY_BLUEPRINTS.map((bp) => [bp.id, bp]),
 );
 
+const BLUEPRINT_STOPWORDS = new Set<string>([
+  'pip', 'vex', 'brik', 'nova', 'the', 'and', 'for', 'from', 'with', 'into', 'onto',
+  'over', 'past', 'save', 'mission', 'base', 'war', 'story', 'movie', 'epic', 'adventure',
+  'world', 'worlds', 'can', 'how', 'what', 'why', 'where', 'when', 'that', 'this', 'his',
+  'her', 'their', 'our', 'you', 'your', 'launches', 'head', 'heading', 'trapped', 'inside',
+  'around', 'sneak', 'prank', 'cua', 'va', 'trong', 'qua', 'den', 'tu', 'voi', 'de', 'bi',
+  'cho', 'la', 'mot', 'cac', 'nhung', 'nay', 'kia', 'sao', 'nao', 'cuoc', 'hanh', 'trinh',
+  'phieu', 'luu', 'vung', 'dat', 'the', 'gioi', 'all', 'every', 'get', 'gets', 'only',
+]);
+
+const BLUEPRINT_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
+  bao_mat: ['vault', 'security', '12', 'laser'],
+  ket_sat: ['vault', 'security', '12'],
+  tia_laser: ['laser', 'scanner'],
+  trong_luc: ['gravity'],
+  dau_truong: ['battle', 'royale', 'arena', 'tournament'],
+  cau_kinh: ['glass', 'bridge'],
+  sinh_ton: ['survival', 'lives'],
+  tien_hoa: ['evolution', 'tier'],
+  giap: ['armor', 'upgrade'],
+  vu_khi: ['weapons', 'upgrade'],
+  sieu_boss: ['boss', 'bosses'],
+  trum: ['boss', 'bosses'],
+  nang_cap: ['upgrade', 'level'],
+  trai_dat: ['earth', 'center'],
+  tam_trai_dat: ['center', 'earth', 'core'],
+  chon_song: ['buried', 'bury'],
+  dung_nham: ['lava', 'magma', 'volcano'],
+  nui_lua: ['volcano', 'lava'],
+  dai_duong: ['ocean', 'sea'],
+  ben_cang: ['harbor'],
+  nam_cuc: ['ice', 'antarctica'],
+  sa_mac: ['desert', 'pyramid'],
+  vu_tru: ['space', 'universe', 'galaxy'],
+  cua_bay: ['doors', 'trap', 'tower'],
+  tang_thap: ['floors', 'tower', 'levels'],
+};
+
+function stemToken(w: string): string {
+  if (w.length > 4 && w.endsWith('ies')) return `${w.slice(0, -3)}y`;
+  if (w.length > 4 && w.endsWith('es') && !w.endsWith('ses')) return w.slice(0, -2);
+  if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) return w.slice(0, -1);
+  return w;
+}
+
+function tokenizeWords(raw: string): Set<string> {
+  const folded = foldVietnamese(raw);
+  const out = new Set<string>();
+  for (const part of folded.split(/[^a-z0-9]+/)) {
+    if (part.length >= 2) {
+      out.add(part);
+      out.add(stemToken(part));
+    }
+  }
+  return out;
+}
+
+function extractSubstantiveTopicTokens(prompt: string): string[] {
+  const folded = foldVietnamese(prompt);
+  const rawParts = folded.split(/[^a-z0-9]+/).filter(Boolean);
+  const tokens = new Set<string>();
+  for (const part of rawParts) {
+    if ((part.length >= 3 || /^\d{2,}$/.test(part)) && !BLUEPRINT_STOPWORDS.has(part)) {
+      tokens.add(part);
+    }
+  }
+  const underscored = folded.replace(/[^a-z0-9]+/g, '_');
+  for (const [phrase, targets] of Object.entries(BLUEPRINT_SYNONYMS)) {
+    const cleanPhrase = phrase.replace(/_/g, ' ');
+    if (folded.includes(cleanPhrase) || underscored.includes(phrase)) {
+      for (const t of targets) tokens.add(t);
+    }
+  }
+  return Array.from(tokens);
+}
+
+interface BlueprintMatchScore {
+  bp: CrawledStoryBlueprint;
+  thematicScore: number;
+  matchedTokens: number;
+  titleHits: number;
+}
+
+function scoreBlueprintThematic(
+  bp: CrawledStoryBlueprint,
+  topicTokens: readonly string[],
+): BlueprintMatchScore {
+  const titleWords = tokenizeWords(`${bp.titleEn} ${bp.titleVi}`);
+  const kwWords = tokenizeWords(`${bp.keywords.join(' ')} ${bp.scenerySequence.join(' ')}`);
+  const bodyWords = tokenizeWords(
+    `${bp.loglineEn} ${bp.loglineVi} ${bp.ruleMechanic} ${bp.beats
+      .slice(0, 6)
+      .map((b) => `${b.titleEn} ${b.titleVi}`)
+      .join(' ')}`,
+  );
+
+  let titleHits = 0;
+  let kwHits = 0;
+  let bodyHits = 0;
+  let matchedTokens = 0;
+
+  for (const rawTok of topicTokens) {
+    const tok = stemToken(rawTok);
+    const inTitle = titleWords.has(rawTok) || titleWords.has(tok);
+    const inKw = kwWords.has(rawTok) || kwWords.has(tok);
+    const inBody = bodyWords.has(rawTok) || bodyWords.has(tok);
+    if (inTitle) titleHits += 1;
+    if (inKw) kwHits += 1;
+    if (inBody) bodyHits += 1;
+    if (inTitle || inKw || inBody) matchedTokens += 1;
+  }
+
+  return {
+    bp,
+    thematicScore: titleHits * 12 + kwHits * 6 + bodyHits * 3,
+    matchedTokens,
+    titleHits,
+  };
+}
+
 export function matchHarvestedBlueprint(
   prompt: string,
   format?: VideoFormat,
   templateId?: TemplateId,
   blueprintId?: string,
+  options?: { allowWeakFallbackForSpecializedTemplate?: boolean },
 ): HarvestedStoryBlueprint | null {
   if (blueprintId) {
     const exact = HARVESTED_BY_ID.get(blueprintId);
@@ -354,14 +484,48 @@ export function matchHarvestedBlueprint(
     }
   }
 
-  const ranked = findMatchingBlueprints(prompt, format, targetTemplate);
-  if (ranked.length === 0) return null;
-
-  const picked =
+  const topicTokens = extractSubstantiveTopicTokens(prompt);
+  const basePool = findMatchingBlueprints(prompt, format, targetTemplate);
+  const pool =
     targetTemplate
-      ? ranked.find((bp) => bp.recommendedTemplate === targetTemplate) ?? ranked[0]!
-      : ranked[0]!;
-  return HARVESTED_BY_ID.get(picked.id) ?? crawledToHarvestedBlueprint(picked);
+      ? basePool.filter((bp) => bp.recommendedTemplate === targetTemplate)
+      : basePool;
+  const searchPool = pool.length > 0 ? pool : basePool;
+  if (searchPool.length === 0) return null;
+
+  const scored = searchPool
+    .map((bp) => scoreBlueprintThematic(bp, topicTokens))
+    .sort((a, b) => {
+      if (b.thematicScore !== a.thematicScore) return b.thematicScore - a.thematicScore;
+      if (b.matchedTokens !== a.matchedTokens) return b.matchedTokens - a.matchedTokens;
+      return b.bp.sourceProvenance.observedViews - a.bp.sourceProvenance.observedViews;
+    });
+
+  const best = scored[0];
+  if (!best) return null;
+
+  if (!targetTemplate) {
+    // Auto mode without strong template detection: require genuine strong thematic alignment
+    // so single weak words ("deep", "peppers", "moon") never hijack into T6 or unrelated blueprints.
+    if (best.matchedTokens < 3 || (best.titleHits < 2 && best.thematicScore < 30)) {
+      return null;
+    }
+    return HARVESTED_BY_ID.get(best.bp.id) ?? crawledToHarvestedBlueprint(best.bp);
+  }
+
+  if (targetTemplate === 'T9_LongStoryAdventureMovie') {
+    // Explicit/detected T9: only adopt a harvested T9 blueprint if >=2 substantive tokens genuinely align.
+    if (best.matchedTokens < 2 || (best.titleHits < 1 && best.thematicScore < 18)) {
+      return null;
+    }
+    return HARVESTED_BY_ID.get(best.bp.id) ?? crawledToHarvestedBlueprint(best.bp);
+  }
+
+  // Specialized templates (T4-T8, T10, T1-T3): allow strong thematic matches or optional structural fallback
+  if (best.matchedTokens >= 2 || best.thematicScore >= 12 || options?.allowWeakFallbackForSpecializedTemplate) {
+    return HARVESTED_BY_ID.get(best.bp.id) ?? crawledToHarvestedBlueprint(best.bp);
+  }
+  return null;
 }
 
 export interface DirectorCompileRequest extends Omit<PromptDirectorRequest, 'durationSec' | 'format'> {
@@ -723,13 +887,13 @@ export function detectTemplateFromPrompt(prompt: string): TemplateId {
 const SCENERY_KEYWORDS: ReadonlyArray<{ theme: SceneryTheme; rawPatterns: RegExp[]; foldedPatterns: RegExp[] }> = [
   {
     theme: 'sunny_village',
-    rawPatterns: [/\b(làng quê|làng|ngôi nhà|cánh đồng|công viên)\b/u],
-    foldedPatterns: [/\b(lang que|ngoi nha|dong co|cong vien|village|meadow|sunny|park|farm)\b/],
+    rawPatterns: [/\b(làng quê|làng|ngôi nhà|cánh đồng|công viên|khu vườn)\b/u],
+    foldedPatterns: [/\b(lang que|ngoi nha|dong co|cong vien|khu vuon|village|meadow|sunny|park|farm|garden|backyard|lawn|patio)\b/],
   },
   {
     theme: 'night_yard',
-    rawPatterns: [/\b(đêm|trăng|sân vườn)\b/u],
-    foldedPatterns: [/\b(ban dem|dem trang|san vuon|night|moon|yard|midnight)\b/],
+    rawPatterns: [/\b(đêm|sân vườn)\b/u],
+    foldedPatterns: [/\b(ban dem|dem trang|san vuon|night|yard|midnight)\b/],
   },
   {
     theme: 'desert_pyramids',
@@ -758,8 +922,8 @@ const SCENERY_KEYWORDS: ReadonlyArray<{ theme: SceneryTheme; rawPatterns: RegExp
   },
   {
     theme: 'deep_space_glass',
-    rawPatterns: [/\b(vũ trụ|không gian|thiên hà|ngân hà|ngôi sao|hành tinh)\b/u],
-    foldedPatterns: [/\b(vu tru|khong gian|thien ha|ngan ha|ngoi sao|space|galaxy|cosmos|nebula|planet|starfield)\b/],
+    rawPatterns: [/\b(vũ trụ|không gian|thiên hà|ngân hà|ngôi sao|hành tinh|mặt trăng)\b/u],
+    foldedPatterns: [/\b(vu tru|khong gian|thien ha|ngan ha|ngoi sao|mat trang|space|lunar|moon|crater|galaxy|cosmos|nebula|planet|starfield|astronaut)\b/],
   },
   {
     theme: 'ancient_temple',
@@ -929,16 +1093,36 @@ export function extractSceneriesFromPrompt(
     }
   }
 
-  const fallbackArc = CURATED_ARCS[templateId] ?? SCENERY_THEMES;
+  const foldedPrompt = foldVietnamese(prompt);
+  const isSpaceFocused =
+    /\b(deep space|lunar|crater|moon base|space rescue|astronaut|spacecraft)\b/.test(foldedPrompt) &&
+    !/\b(desert|ocean|village|antarctica|jungle|sa mac|bien|nam cuc)\b/.test(foldedPrompt);
+  const isGardenFocused =
+    /\b(garden|cozy|prank|backyard|lawn|patio|khu vuon)\b/.test(foldedPrompt) &&
+    !/\b(space|lunar|volcano|ocean|antarctica|sa mac|vu tru|nui lua)\b/.test(foldedPrompt);
+  const isCoreFocused =
+    /\b(underground|drill|shaft|molten|lava core|core)\b/.test(foldedPrompt) &&
+    !/\b(ocean|desert|space|lunar)\b/.test(foldedPrompt);
+
+  const fallbackArc: readonly SceneryTheme[] = isSpaceFocused
+    ? ['deep_space_glass', 'gravity_chamber', 'laser_lab', 'neon_cyber_city', 'concrete_vault']
+    : isGardenFocused
+      ? ['sunny_village', 'night_yard', 'ancient_temple', 'treasure_vault', 'desert_pyramids']
+      : isCoreFocused
+        ? ['concrete_vault', 'ancient_temple', 'treasure_vault', 'furnace_boiler', 'volcano_lava']
+        : (CURATED_ARCS[templateId] ?? SCENERY_THEMES);
+
   const fillCandidates: SceneryTheme[] = [];
   for (const t of fallbackArc) {
     if (!ordered.includes(t)) fillCandidates.push(t);
   }
-  for (const t of SCENERY_THEMES) {
-    if (!ordered.includes(t) && !fillCandidates.includes(t)) fillCandidates.push(t);
+  if (!isSpaceFocused && !isGardenFocused) {
+    for (const t of SCENERY_THEMES) {
+      if (!ordered.includes(t) && !fillCandidates.includes(t)) fillCandidates.push(t);
+    }
   }
 
-  if (fillCandidates.length > 2 && rng.chance(0.5)) {
+  if (!isSpaceFocused && !isGardenFocused && fillCandidates.length > 2 && rng.chance(0.5)) {
     const swapIdx = rng.int(0, Math.min(3, fillCandidates.length - 1));
     const tmp = fillCandidates[0]!;
     fillCandidates[0] = fillCandidates[swapIdx]!;
@@ -1211,7 +1395,7 @@ function extractShortPromptTopic(prompt: string, lang: 'vi' | 'en'): string {
   if (!cleaned) {
     return lang === 'vi' ? 'Cuộc Phiêu Lưu Huyền Thoại' : 'Epic BallVerse Adventure';
   }
-  return cleaned.length > 64 ? `${cleaned.slice(0, 61).trim()}...` : cleaned;
+  return cleaned.length > 64 ? truncateHookAtWordBoundary(cleaned, 64) : cleaned;
 }
 
 function buildHookText(
@@ -1387,6 +1571,172 @@ function buildThumbnailConfig(
 
 // === Template-Specific Multi-Minute Storyboard Builders ===
 
+function inferSemanticSceneryForT9(
+  semanticText: string,
+  preferred: SceneryTheme,
+  prevScenery: SceneryTheme | undefined,
+  pool: readonly SceneryTheme[],
+  isFirst: boolean,
+  isLast: boolean,
+  twist: SignatureTwistEngine,
+): { scenery: SceneryTheme; variant?: SceneryVariant } {
+  const lower = foldVietnamese(semanticText);
+  let candidates: Array<{ scenery: SceneryTheme; variant?: SceneryVariant }> = [];
+
+  if (isLast && twist.id === 'moon_overshoot_cactus') {
+    candidates = [
+      { scenery: 'deep_space_glass', variant: 'moon_surface' },
+      { scenery: 'sunny_village', variant: 'cozy_garden' },
+      { scenery: 'night_yard', variant: 'cozy_garden' },
+    ];
+  } else if (/\b(moons?|lunar|space|orbit|galax(?:y|ies)|cosmos|stars?|universe|planets?|vu tru|mat trang)\b/.test(lower)) {
+    candidates = [
+      { scenery: 'deep_space_glass', variant: /\b(moons?|lunar|mat trang)\b/.test(lower) ? 'moon_surface' : undefined },
+      { scenery: 'neon_cyber_city', variant: 'moon_surface' },
+    ];
+  } else if (/\b(diamonds?|crystals?|gems?|geodes?|amethysts?|kim cuong|pha le)\b/.test(lower)) {
+    candidates = [
+      { scenery: 'treasure_vault', variant: 'crystal_cavern' },
+      { scenery: 'ancient_temple', variant: 'crystal_cavern' },
+    ];
+  } else if (
+    /\b(core|magma|lava|volcan(?:o|oes)|molten|inferno|boilers?|furnaces?|popcorn|mantle|crust|tectonic|dung nham|nui lua|loi trai dat)\b/.test(
+      lower,
+    )
+  ) {
+    candidates = [
+      {
+        scenery: 'volcano_lava',
+        variant: /\b(core|mantle|inner|magma|loi|dung nham)\b/.test(lower) ? 'lava_core' : undefined,
+      },
+      { scenery: 'furnace_boiler', variant: 'lava_core' },
+      { scenery: 'treasure_vault', variant: 'crystal_cavern' },
+    ];
+  } else if (
+    /\b(drills?|shafts?|mines?|jackhammers?|escalators?|elevators?|buried|excavat\w*|holes?|dug|kola|khoan|ham mo|thang may)\b/.test(
+      lower,
+    )
+  ) {
+    candidates = [
+      { scenery: 'concrete_vault', variant: 'underground_shaft' },
+      { scenery: 'furnace_boiler', variant: 'underground_shaft' },
+    ];
+  } else if (
+    /\b(caves?|caverns?|tunnels?|mushrooms?|fossils?|dinos?|t-rex|skeletons?|underground|midnight zone|deepest fish|hang dong|khung long)\b/.test(
+      lower,
+    )
+  ) {
+    candidates = [
+      { scenery: 'ancient_temple', variant: 'underground_cavern' },
+      { scenery: 'treasure_vault', variant: 'crystal_cavern' },
+      { scenery: 'concrete_vault', variant: 'underground_cavern' },
+    ];
+  } else if (
+    /\b(oceans?|seas?|water|harbors?|submarines?|whales?|trench\w*|waves?|twilight zone|titanic|fish|mariana|abyss|smokers?|squids?|bien|dai duong)\b/.test(
+      lower,
+    )
+  ) {
+    candidates = [
+      { scenery: 'ocean_harbor' },
+      { scenery: 'antarctica_ice' },
+      { scenery: 'ancient_temple', variant: 'underground_cavern' },
+    ];
+  } else if (/\b(ice|snow|glaciers?|freeze|frozen|antarctica|cryo|frost|blizzards?|bang|tuyet|nam cuc)\b/.test(lower)) {
+    candidates = [
+      { scenery: 'antarctica_ice' },
+      { scenery: 'night_yard', variant: 'crystal_cavern' },
+    ];
+  } else if (
+    /\b(gardens?|sprouts?|flowers?|picnic|meadows?|home|surface|villages?|sunny|lang que|vuon|mam)\b/.test(lower)
+  ) {
+    candidates = [
+      { scenery: 'sunny_village', variant: 'cozy_garden' },
+      { scenery: 'night_yard', variant: 'cozy_garden' },
+    ];
+  } else if (/\b(lasers?|scanners?|cctv|security|robots?|cyber|neon|conveyor|bao mat)\b/.test(lower)) {
+    candidates = [{ scenery: 'laser_lab' }, { scenery: 'neon_cyber_city' }];
+  } else if (/\b(gravity|zero-g|float|trong luc)\b/.test(lower)) {
+    candidates = [{ scenery: 'gravity_chamber' }, { scenery: 'deep_space_glass' }];
+  } else if (/\b(deserts?|pyramids?|sand|dunes?|egypt|sa mac|kim tu thap)\b/.test(lower)) {
+    candidates = [{ scenery: 'desert_pyramids' }, { scenery: 'ancient_temple' }];
+  } else if (isFirst) {
+    candidates = [
+      { scenery: 'sunny_village', variant: 'cozy_garden' },
+      { scenery: 'night_yard', variant: 'cozy_garden' },
+    ];
+  }
+
+  for (const cand of candidates) {
+    if (!prevScenery || cand.scenery !== prevScenery) {
+      return cand;
+    }
+  }
+
+  const chosen = pickNonRepeatingScenery(preferred, prevScenery, pool);
+  const variantDefaults: Partial<Record<SceneryTheme, SceneryVariant>> = {
+    sunny_village: isFirst ? 'cozy_garden' : 'picnic_meadow',
+    concrete_vault: 'underground_shaft',
+    treasure_vault: 'crystal_cavern',
+    furnace_boiler: 'lava_core',
+    deep_space_glass: isLast ? 'moon_surface' : undefined,
+  };
+  return { scenery: chosen, variant: variantDefaults[chosen] };
+}
+
+function buildDistinctT9BeatSpec(opts: {
+  beatIndex: number;
+  startSec: number;
+  durationSec: number;
+  phase: StoryBeatSpec['phase'];
+  titleEn: string;
+  titleVi: string;
+  visualActionEn: string;
+  visualActionVi: string;
+  scenery: SceneryTheme;
+  weather: WeatherType;
+  camera: StoryBeatSpec['camera'];
+  transitionIn: SceneTransitionKind;
+  stageAction: BeatStageAction;
+  heroStart: Vec2;
+  heroEnd: Vec2;
+  heroExpression: ExpressionState;
+  villainStart: Vec2;
+  villainEnd: Vec2;
+  villainExpression: ExpressionState;
+  propId: PropId;
+  propPos: Vec2;
+  propRole: StoryBeatSpec['props'][number]['role'];
+  sfxCue: SfxId;
+  bgmMood: BgmMood;
+}): StoryBeatSpec {
+  return {
+    beatIndex: opts.beatIndex,
+    startSec: opts.startSec,
+    durationSec: opts.durationSec,
+    phase: opts.phase,
+    titleEn: opts.titleEn,
+    titleVi: opts.titleVi,
+    visualActionEn: opts.visualActionEn,
+    visualActionVi: opts.visualActionVi,
+    scenery: opts.scenery,
+    weather: opts.weather,
+    camera: opts.camera,
+    transitionIn: opts.transitionIn,
+    stageAction: opts.stageAction,
+    actors: {
+      heroStart: opts.heroStart,
+      heroEnd: opts.heroEnd,
+      heroExpression: opts.heroExpression,
+      villainStart: opts.villainStart,
+      villainEnd: opts.villainEnd,
+      villainExpression: opts.villainExpression,
+    },
+    props: [{ propId: opts.propId, role: opts.propRole, pos: opts.propPos }],
+    sfxCue: opts.sfxCue,
+    bgmMood: opts.bgmMood,
+  };
+}
+
 function buildT9StoryParams(
   topic: string,
   durationSec: number,
@@ -1430,6 +1780,12 @@ function buildT9StoryParams(
     'hammer',
   ];
 
+  const isUndergroundDepthPrompt =
+    /\b(center of the earth|earth|core|magma|mine|drill|deepest|underground|depth|buried|6,?371|chon|tam trai dat|dia tang|loi|khoan|ham sau|hang dong)\b/i.test(
+      `${foldVietnamese(topic)} ${blueprint?.titleEn ?? ''}`,
+    );
+  const hudStyle: HudStyle = isUndergroundDepthPrompt ? 'depth_ruler' : 'level_dots';
+
   const risingGagsVi = [
     `${heroName} ngụy trang thùng gỗ lướt thẳng qua mũi ${villainName}!`,
     `Brik vô tình bấm nhầm nút khiến bẫy của ${villainName} quay ngược lại!`,
@@ -1447,14 +1803,21 @@ function buildT9StoryParams(
   const chapters: PromptDirectorChapterPreview[] = [];
   let cursorSec = 0;
 
+  const foldedTopic = foldVietnamese(topic);
+  const isSpaceMissionPrompt = /\b(space|moon|lunar|crater|galaxy|cosmos|planet|orbit|astronaut)\b/.test(
+    foldedTopic,
+  );
+  const isGardenPrankPrompt = /\b(garden|cozy|prank|backyard|lawn|cactus|chili|pepper|vuon)\b/.test(
+    foldedTopic,
+  );
+
   for (let i = 0; i < count; i += 1) {
     const prevScenery = acts[acts.length - 1]?.scenery;
     const pickedBeat = selectBlueprintBeatWithSpec(blueprint, i, count);
     const seedBeat = pickedBeat?.seed ?? null;
     const seedSpec = pickedBeat?.spec;
-    const preferredScenery = seedBeat?.scenery ?? sceneries[i % sceneries.length]!;
-    const scenery = pickNonRepeatingScenery(preferredScenery, prevScenery, sceneries);
-    const loc = getSceneryLabel(scenery, lang);
+    const preferredScenery = sceneries[i % sceneries.length] ?? seedBeat?.scenery ?? 'sunny_village';
+
     const dur = durations[i]!;
     const phase = classifyStoryPhase(i, count);
     const bp = STORY_ARC_BLUEPRINTS[phase];
@@ -1462,6 +1825,48 @@ function buildT9StoryParams(
     const isLast = phase === 'climax_reveal';
     const isMidGag = phase === 'midpoint_gag_cctv';
     const isTwist = phase === 'penultimate_twist';
+
+    let scenery: SceneryTheme;
+    let variant: SceneryVariant | undefined;
+
+    if (seedBeat && !pickedBeat?.repeated) {
+      const resolvedEnv = inferSemanticSceneryForT9(
+        `${seedBeat.titleEn} ${seedBeat.titleVi}`,
+        preferredScenery,
+        prevScenery,
+        sceneries,
+        isFirst,
+        isLast,
+        twist,
+      );
+      scenery = resolvedEnv.scenery;
+      variant = resolvedEnv.variant;
+    } else {
+      // Pure prompt-driven organic scenery selection (respects prompt setting & never duplicates consecutively)
+      const organicDesired: SceneryTheme =
+        isFirst && isGardenPrankPrompt
+          ? 'sunny_village'
+          : isLast && isSpaceMissionPrompt
+            ? 'deep_space_glass'
+            : isLast && isGardenPrankPrompt
+              ? 'sunny_village'
+              : preferredScenery;
+      scenery = pickNonRepeatingScenery(organicDesired, prevScenery, sceneries);
+      if (scenery === 'deep_space_glass' && isSpaceMissionPrompt) {
+        variant = 'moon_surface';
+      } else if (scenery === 'sunny_village') {
+        variant = isGardenPrankPrompt ? (i % 2 === 0 ? 'cozy_garden' : 'picnic_meadow') : isFirst ? 'cozy_garden' : 'picnic_meadow';
+      } else if (scenery === 'concrete_vault') {
+        variant = 'underground_shaft';
+      } else if (scenery === 'treasure_vault') {
+        variant = 'crystal_cavern';
+      } else if (scenery === 'volcano_lava' || scenery === 'furnace_boiler') {
+        variant = isUndergroundDepthPrompt ? 'lava_core' : undefined;
+      } else if (scenery === 'night_yard' && isGardenPrankPrompt) {
+        variant = 'cozy_garden';
+      }
+    }
+    const loc = getSceneryLabel(scenery, lang);
 
     const prefixPool = lang === 'vi' ? bp.actPrefixVi : bp.actPrefixEn;
     const prefix = prefixPool[i % prefixPool.length]!;
@@ -1502,25 +1907,56 @@ function buildT9StoryParams(
                 ? `Darkest hour at ${loc}! ${villainName} unleashes the overdrive mega-trap!`
                 : `Stage ${i + 1} at ${loc}: ${risingGagsEn[i % risingGagsEn.length]!}`;
 
-    const actProp = isLast
-      ? twist.revealProp
+    // Distinct per-beat props so beats never stamp 4x duplicate prop payloads
+    const setupProp: PropId = isFirst
+      ? isSpaceMissionPrompt
+        ? 'flashlight'
+        : 'sprout_pot'
+      : isGardenPrankPrompt && i % 2 === 1
+        ? 'cactus_pot'
+        : variant === 'crystal_cavern' || scenery === 'treasure_vault'
+          ? 'flashlight'
+          : scenery === 'antarctica_ice'
+            ? 'chili_pepper'
+            : scenery === 'ocean_harbor'
+              ? 'wooden_crate'
+              : variant === 'cozy_garden'
+                ? 'watering_can'
+                : 'flashlight';
+    const trapProp: PropId =
+      scenery === 'laser_lab' || isSpaceMissionPrompt
+        ? 'laser_beam'
+        : variant === 'underground_shaft' || scenery === 'concrete_vault'
+          ? 'trap'
+          : scenery === 'volcano_lava' || scenery === 'furnace_boiler' || variant === 'lava_core'
+            ? 'bomb'
+            : scenery === 'antarctica_ice'
+              ? 'giant_fan'
+              : isGardenPrankPrompt
+                ? 'cactus_pot'
+                : 'hammer';
+    const counterProp: PropId = isMidGag
+      ? 'popcorn_bucket'
+      : isGardenPrankPrompt
+        ? 'chili_pepper'
+        : bp.counterAction === 'disguise'
+          ? 'wooden_crate'
+          : scenery === 'antarctica_ice'
+            ? 'chili_pepper'
+            : scenery === 'volcano_lava' || scenery === 'deep_space_glass'
+              ? 'parachute'
+              : 'boulder';
+    const payoffProp: PropId = isLast
+      ? twist.id === 'moon_overshoot_cactus'
+        ? 'cactus_pot'
+        : twist.revealProp
       : seedBeat
         ? seedBeat.prop
-        : isMidGag
-          ? 'security_camera'
-          : isTwist
-            ? 'bomb'
-            : propsPool[(i * 3 + rng.int(0, 2)) % propsPool.length]!;
+        : propsPool[(i * 3 + rng.int(0, 2)) % propsPool.length]!;
 
-    const specProps = seedSpec?.props.map((pr) => ({
-      propId: pr.propId,
-      pos: pr.pos,
-      role: pr.role,
-    }));
-
-    const hStartX = seedSpec ? seedSpec.actors.heroStart.x : 0.2 + (i % 2) * 0.04;
-    const hEndX = seedSpec ? seedSpec.actors.heroEnd.x : 0.56;
-    const vStartX = seedSpec ? seedSpec.actors.villainStart.x : 0.8;
+    const hStartX = seedSpec ? seedSpec.actors.heroStart.x : 0.18 + (i % 2) * 0.04;
+    const hEndX = seedSpec ? seedSpec.actors.heroEnd.x : 0.58;
+    const vStartX = seedSpec ? seedSpec.actors.villainStart.x : 0.78;
     const vEndX = seedSpec ? seedSpec.actors.villainEnd.x : 0.84;
     const hMidX = Number(((hStartX + hEndX) * 0.5).toFixed(3));
     const vMidX = Number(((vStartX + vEndX) * 0.5).toFixed(3));
@@ -1534,63 +1970,248 @@ function buildT9StoryParams(
         ? Number((heroGroundY - 0.055).toFixed(3))
         : heroGroundY;
     const counterVillainY =
-      seedSpec?.stageAction === 'karma_backfire'
+      bp.counterAction === 'climax_clash'
         ? Number((villainGroundY - 0.14).toFixed(3))
         : villainGroundY;
     const payoffHeroY =
       bp.payoffAction === 'trap_dodge'
         ? Number((heroGroundY - 0.048).toFixed(3))
         : heroGroundY;
+    const payoffStageAction: BeatStageAction = isLast
+      ? twist.id === 'moon_overshoot_cactus'
+        ? 'karma_backfire'
+        : 'twist_reveal'
+      : 'chase_across';
     const payoffVillainY =
-      isLast && seedSpec?.stageAction === 'karma_backfire'
+      payoffStageAction === 'karma_backfire'
         ? Number((villainGroundY - 0.14).toFixed(3))
         : villainGroundY;
+
+    const actWeather = seedSpec?.weather ?? weatherForScenery(scenery, isLast);
+    const actBgm = seedSpec?.bgmMood ?? bp.bgmMood;
+    const actTrans =
+      isFirst
+        ? 'none'
+        : seedSpec?.transitionIn && seedSpec.transitionIn !== 'none'
+          ? seedSpec.transitionIn
+          : transitions[(i - 1) % transitions.length]!;
+
+    // Normalized screenShake in 0.15..0.85 (replacing raw integer 4..16)
+    const shakeConflict = Number(Math.min(0.65, Math.max(0.15, (bp.shakeIntensity / 20) * 0.72)).toFixed(2));
+    const shakeCounter = Number(Math.min(0.85, Math.max(0.25, bp.shakeIntensity / 20)).toFixed(2));
+
+    const beat0Stage: BeatStageAction = isFirst ? 'enter_left' : 'walk_to_prop';
+    const beat1Stage: BeatStageAction =
+      variant === 'underground_shaft'
+        ? 'elevator_transit'
+        : bp.conflictAction === 'trap_dodge'
+          ? 'dodge_obstacle'
+          : 'operate_prop';
+    const beat2Stage: BeatStageAction =
+      bp.counterAction === 'disguise'
+        ? 'disguise_scan'
+        : bp.counterAction === 'climax_clash'
+          ? 'karma_backfire'
+          : bp.counterAction === 'teamwork'
+            ? 'operate_prop'
+            : 'dodge_obstacle';
+
+    const beat1Shot: CameraShotType =
+      variant === 'underground_shaft'
+        ? 'vertical_shaft'
+        : isMidGag || isTwist
+          ? 'dutch_tilt'
+          : 'two_shot';
+    const beat1Tilt = beat1Shot === 'dutch_tilt' ? (i % 2 === 0 ? 7.5 : -7.5) : 0;
+    const beat2Shot: CameraShotType = isMidGag
+      ? 'close_up_villain'
+      : isTwist
+        ? 'dutch_tilt'
+        : 'close_up_hero';
+    const beat2Tilt = beat2Shot === 'dutch_tilt' ? (i % 2 === 0 ? -8 : 8) : 0;
+
+    const heroMaterialB1: CharacterMaterialEffect | undefined =
+      scenery === 'antarctica_ice' ? 'frozen_ice' : undefined;
+    const villainMaterialB2: CharacterMaterialEffect | undefined =
+      scenery === 'volcano_lava' || scenery === 'furnace_boiler' || variant === 'lava_core'
+        ? 'soot_burnt'
+        : scenery === 'concrete_vault'
+          ? 'cube_crushed'
+          : scenery === 'antarctica_ice'
+            ? 'frozen_ice'
+            : undefined;
+    const villainMaterialB3: CharacterMaterialEffect | undefined =
+      isLast && twist.id === 'moon_overshoot_cactus' ? 'potted_cactus' : undefined;
+
+    const beat0ThoughtIcons: EmoteIcon[] = isFirst
+      ? ['sprout', 'heart']
+      : scenery === 'antarctica_ice'
+        ? ['ice', 'fire']
+        : ['key', 'lock'];
+    const beat1ThoughtIcons: EmoteIcon[] =
+      scenery === 'volcano_lava' || scenery === 'furnace_boiler'
+        ? ['idea', 'fire']
+        : ['idea', 'anger'];
+
+    const beat0Held: { hero?: HeldPropSpec; villain?: HeldPropSpec } | undefined = isFirst
+      ? { hero: { propId: 'watering_can', handSide: 'right', state: 0.5 } }
+      : variant === 'underground_cavern' || variant === 'crystal_cavern'
+        ? { hero: { propId: 'flashlight', handSide: 'right', state: 0.85 } }
+        : undefined;
+    const beat1Held: { hero?: HeldPropSpec; villain?: HeldPropSpec } = {
+      villain: { propId: i % 2 === 0 ? 'remote_control' : 'chainsaw', handSide: 'left', state: 0.7 },
+    };
+    const beat2Held: { hero?: HeldPropSpec; villain?: HeldPropSpec } | undefined =
+      counterProp === 'chili_pepper'
+        ? { hero: { propId: 'chili_pepper', handSide: 'right' } }
+        : undefined;
+
+    const beat0Caption =
+      lang === 'vi'
+        ? isFirst
+          ? `${villainName} khiêu khích ${heroName}!`
+          : `${heroName} đặt chân tới ${loc}`
+        : isFirst
+          ? `${villainName} taunts ${heroName}!`
+          : `${heroName} arrives at ${loc}`;
+    const beat1Caption =
+      lang === 'vi'
+        ? isMidGag
+          ? `Bẫy của ${villainName} sắp sập xuống!`
+          : isTwist
+            ? `${villainName} bật chế độ SIÊU NGUY HIỂM!`
+            : `${villainName} kích hoạt bẫy tại ${loc}!`
+        : isMidGag
+          ? `${villainName}'s trap almost catches ${heroName}!`
+          : isTwist
+            ? `${villainName} triggers OVERDRIVE MEGA-TRAP!`
+            : `${villainName} springs a surprise trap!`;
+    const beat2Caption =
+      lang === 'vi'
+        ? isMidGag
+          ? `CÚ LỪA! ${villainName} sốc nặng trên màn hình CCTV!`
+          : isLast
+            ? `${heroName} & Brik tung đòn quyết định!`
+            : `${heroName} phản công siêu thông minh!`
+        : isMidGag
+          ? `PLOT TWIST! ${villainName} panics on CCTV!`
+          : isLast
+            ? `${heroName} & Brik unleash the final counter!`
+            : `${heroName} pulls off a genius counter-move!`;
+    const beat3Caption = isLast
+      ? lang === 'vi'
+        ? twist.finaleCaptionVi(heroName, villainName)
+        : twist.finaleCaptionEn(heroName, villainName)
+      : lang === 'vi'
+        ? isTwist
+          ? `${heroName} thoát hiểm sát nút — tiến vào trận cuối!`
+          : `Vượt ${loc} thành công — ${villainName} cay cú!`
+        : isTwist
+          ? `CLUTCH ESCAPE — ON TO THE FINAL SHOWDOWN!`
+          : `${loc} cleared — ${villainName} rages!`;
+
+    const beat1Sfx: SfxId =
+      scenery === 'antarctica_ice'
+        ? 'ice_crack'
+        : variant === 'underground_shaft'
+          ? 'drill_buzz'
+          : isTwist || isLast
+            ? 'laser_zap'
+            : 'alarm';
+    const beat2Sfx: SfxId = isLast
+      ? 'explosion'
+      : isMidGag
+        ? 'record_scratch'
+        : 'spring_boing';
 
     const beats: T9StoryBeat[] = [
       {
         offsetRatio: 0.0,
-        caption:
-          lang === 'vi'
-            ? isFirst
-              ? `${villainName} khiêu khích ${heroName}!`
-              : `${heroName} đặt chân tới ${loc}`
-            : isFirst
-              ? `${villainName} taunts ${heroName}!`
-              : `${heroName} arrives at ${loc}`,
+        caption: beat0Caption,
         action: bp.openingAction,
-        stageAction: isFirst ? 'enter_left' : seedSpec?.stageAction === 'disguise_scan' ? 'disguise_scan' : 'walk_to_prop',
-        beatSpec: seedSpec,
-        props: specProps,
+        stageAction: beat0Stage,
+        beatSpec: buildDistinctT9BeatSpec({
+          beatIndex: 0,
+          startSec: cursorSec,
+          durationSec: Math.max(1, Number((dur * 0.27).toFixed(2))),
+          phase: isFirst ? 'hook' : 'setup',
+          titleEn: `${actTitle} — Setup`,
+          titleVi: `${actTitle} — Mở đầu`,
+          visualActionEn: beat0Caption,
+          visualActionVi: beat0Caption,
+          scenery,
+          weather: actWeather,
+          camera: 'wide_establishing',
+          transitionIn: actTrans,
+          stageAction: beat0Stage,
+          heroStart: { x: hStartX, y: heroGroundY },
+          heroEnd: { x: hMidX, y: heroGroundY },
+          heroExpression: isTwist ? 'panic' : isFirst ? 'happy' : 'surprised',
+          villainStart: { x: vStartX, y: villainGroundY },
+          villainEnd: { x: vMidX, y: villainGroundY },
+          villainExpression: isMidGag ? 'smug' : 'evil',
+          propId: setupProp,
+          propPos: { x: 0.52, y: 0.72 },
+          propRole: isFirst ? 'goal' : 'obstacle',
+          sfxCue: isFirst ? 'pop' : 'footstep_patter',
+          bgmMood: actBgm,
+        }),
+        props: [{ propId: setupProp, pos: { x: 0.52, y: 0.72 }, role: isFirst ? 'goal' : 'obstacle' }],
+        heldProps: beat0Held,
+        thoughtChain: { actor: 'hero', icons: beat0ThoughtIcons, arrow: true },
+        cameraShot: 'wide_establishing',
+        tetheredCam: 'none',
         heroPos: { x: hStartX, y: heroGroundY },
         villainPos: { x: vStartX, y: villainGroundY },
         memePos: { x: 0.13, y: memeGroundY },
-        heroExpression: isTwist ? 'panic' : isFirst ? 'happy' : seedSpec?.actors.heroExpression ?? 'surprised',
-        villainExpression: isMidGag ? 'smug' : seedSpec?.actors.villainExpression ?? 'evil',
+        heroExpression: isTwist ? 'panic' : isFirst ? 'happy' : 'surprised',
+        villainExpression: isMidGag ? 'smug' : 'evil',
         heroEmote: isTwist ? 'sweat' : isFirst ? 'star_donut' : 'question',
         villainEmote: 'idea',
-        prop: actProp,
-        sfx: seedSpec?.sfxCue ?? 'whoosh',
+        prop: setupProp,
+        sfx: isFirst ? 'pop' : 'footstep_patter',
         voice: 'happy_chirp',
-        cameraZoom: 1.0,
+        cameraZoom: 0.96,
+        screenShake: 0,
       },
       {
         offsetRatio: 0.27,
-        caption:
-          lang === 'vi'
-            ? isMidGag
-              ? `Bẫy của ${villainName} sắp sập xuống!`
-              : isTwist
-                ? `${villainName} bật chế độ SIÊU NGUY HIỂM!`
-                : `${villainName} kích hoạt bẫy tại ${loc}!`
-            : isMidGag
-              ? `${villainName}'s trap almost catches ${heroName}!`
-              : isTwist
-                ? `${villainName} triggers OVERDRIVE MEGA-TRAP!`
-                : `${villainName} springs a surprise trap!`,
+        caption: beat1Caption,
         action: bp.conflictAction,
-        stageAction: seedSpec?.stageAction ?? (bp.conflictAction === 'trap_dodge' ? 'dodge_obstacle' : 'operate_prop'),
-        beatSpec: seedSpec,
-        props: specProps,
+        stageAction: beat1Stage,
+        beatSpec: buildDistinctT9BeatSpec({
+          beatIndex: 1,
+          startSec: Number((cursorSec + dur * 0.27).toFixed(2)),
+          durationSec: Math.max(1, Number((dur * 0.31).toFixed(2))),
+          phase: 'escalation',
+          titleEn: `${actTitle} — Trap`,
+          titleVi: `${actTitle} — Bẫy`,
+          visualActionEn: beat1Caption,
+          visualActionVi: beat1Caption,
+          scenery,
+          weather: actWeather,
+          camera: variant === 'underground_shaft' ? 'vertical_cutaway' : 'medium_action',
+          transitionIn: 'none',
+          stageAction: beat1Stage,
+          heroStart: { x: hMidX, y: heroGroundY },
+          heroEnd: { x: Math.min(0.74, Number((hMidX + 0.12).toFixed(3))), y: conflictHeroY },
+          heroExpression: isMidGag ? 'surprised' : 'panic',
+          villainStart: { x: vMidX, y: villainGroundY },
+          villainEnd: { x: vEndX, y: villainGroundY },
+          villainExpression: 'evil',
+          propId: trapProp,
+          propPos: { x: 0.6, y: 0.7 },
+          propRole: 'weapon',
+          sfxCue: beat1Sfx,
+          bgmMood: actBgm,
+        }),
+        props: [{ propId: trapProp, pos: { x: 0.6, y: 0.7 }, role: 'weapon' }],
+        heldProps: beat1Held,
+        heroMaterial: heroMaterialB1,
+        thoughtChain: { actor: 'villain', icons: beat1ThoughtIcons, arrow: true },
+        cameraShot: beat1Shot,
+        cameraTiltDeg: beat1Tilt,
+        tetheredCam: variant === 'underground_shaft' || isMidGag || isTwist ? 'villain' : i % 2 === 0 ? 'villain' : 'none',
         heroPos: { x: hMidX, y: conflictHeroY },
         villainPos: { x: vMidX, y: villainGroundY },
         memePos: { x: 0.26, y: memeGroundY },
@@ -1598,32 +2219,66 @@ function buildT9StoryParams(
         villainExpression: 'evil',
         heroEmote: 'exclamation',
         villainEmote: isMidGag ? 'money' : 'anger',
-        prop: isLast ? 'mini_sun' : actProp,
-        sfx: isTwist || isLast ? 'laser_zap' : 'alarm',
+        prop: isLast ? 'mini_sun' : trapProp,
+        sfx: beat1Sfx,
         voice: 'panic_gasp',
-        cameraZoom: Number((bp.cameraPeakZoom - 0.05).toFixed(2)),
-        screenShake: Math.max(4, bp.shakeIntensity - 3),
+        cameraZoom: Number(clamp(bp.cameraPeakZoom - 0.04, 1.04, 1.35).toFixed(2)),
+        screenShake: shakeConflict,
       },
       {
         offsetRatio: 0.58,
-        caption:
-          lang === 'vi'
-            ? isMidGag
-              ? `CÚ LỪA! ${villainName} sốc nặng trên màn hình CCTV!`
-              : isLast
-                ? `${heroName} & Brik tung đòn quyết định!`
-                : `${heroName} phản công siêu thông minh!`
-            : isMidGag
-              ? `PLOT TWIST! ${villainName} panics on CCTV!`
-              : isLast
-                ? `${heroName} & Brik unleash the final counter!`
-                : `${heroName} pulls off a genius counter-move!`,
+        caption: beat2Caption,
         action: bp.counterAction,
-        stageAction:
-          seedSpec?.stageAction ??
-          (bp.counterAction === 'disguise' ? 'disguise_scan' : bp.counterAction === 'climax_clash' ? 'karma_backfire' : 'dodge_obstacle'),
-        beatSpec: seedSpec,
-        props: specProps,
+        stageAction: beat2Stage,
+        beatSpec: buildDistinctT9BeatSpec({
+          beatIndex: 2,
+          startSec: Number((cursorSec + dur * 0.58).toFixed(2)),
+          durationSec: Math.max(1, Number((dur * 0.24).toFixed(2))),
+          phase: isMidGag ? 'midpoint_twist' : isLast ? 'climax' : 'escalation',
+          titleEn: `${actTitle} — Counter`,
+          titleVi: `${actTitle} — Phản công`,
+          visualActionEn: beat2Caption,
+          visualActionVi: beat2Caption,
+          scenery,
+          weather: actWeather,
+          camera: isMidGag ? 'pip_villain_cam' : 'closeup_reaction',
+          transitionIn: 'none',
+          stageAction: beat2Stage,
+          heroStart: { x: hMidX, y: heroGroundY },
+          heroEnd: { x: Math.min(0.84, Number(((hMidX + hEndX) * 0.5).toFixed(3))), y: counterHeroY },
+          heroExpression: isMidGag ? 'eating' : 'smug',
+          villainStart: { x: vMidX, y: villainGroundY },
+          villainEnd: { x: vEndX, y: counterVillainY },
+          villainExpression: 'panic',
+          propId: counterProp,
+          propPos: { x: 0.44, y: 0.7 },
+          propRole: bp.counterAction === 'disguise' ? 'disguise' : 'goal',
+          sfxCue: beat2Sfx,
+          bgmMood: actBgm,
+        }),
+        props: [{ propId: counterProp, pos: { x: 0.44, y: 0.7 }, role: bp.counterAction === 'disguise' ? 'disguise' : 'goal' }],
+        heldProps: beat2Held,
+        villainMaterial: villainMaterialB2,
+        polaroidCard:
+          (isTwist && twist.id === 'polaroid_heart_whiplash') || (isMidGag && i % 2 === 1)
+            ? {
+                title: `${heroName.toUpperCase()} & ${villainName.toUpperCase()}`,
+                scenery: 'sunny_village',
+                heroExpr: 'happy',
+                villainExpr: 'happy',
+              }
+            : undefined,
+        comicPopup:
+          isMidGag || isLast || isTwist
+            ? {
+                text: isLast ? 'KARMA!' : isMidGag ? 'WAIT WHAT?!' : 'BONK!',
+                target: 'villain',
+                color: '#FEE364',
+              }
+            : undefined,
+        cameraShot: beat2Shot,
+        cameraTiltDeg: beat2Tilt,
+        tetheredCam: isMidGag ? 'both' : beat2Shot === 'close_up_hero' ? 'villain' : 'hero',
         heroPos: { x: Math.min(0.84, Number(((hMidX + hEndX) * 0.5).toFixed(3))), y: counterHeroY },
         villainPos: { x: vEndX, y: counterVillainY },
         memePos: { x: 0.42, y: memeGroundY },
@@ -1631,33 +2286,47 @@ function buildT9StoryParams(
         villainExpression: 'panic',
         heroEmote: 'idea',
         villainEmote: 'sweat',
-        prop: isLast ? 'star_donut' : isMidGag ? 'security_camera' : 'hammer',
-        sfx: isLast ? 'explosion' : isMidGag ? 'boing' : 'metal_clang',
+        prop: counterProp,
+        sfx: beat2Sfx,
         voice: 'angry_growl',
-        cameraZoom: bp.cameraPeakZoom,
-        screenShake: bp.shakeIntensity,
+        cameraZoom: Number(clamp(bp.cameraPeakZoom + 0.14, 1.15, 1.65).toFixed(2)),
+        screenShake: shakeCounter,
       },
       {
         offsetRatio: 0.82,
-        caption: isLast
-          ? lang === 'vi'
-            ? twist.finaleCaptionVi(heroName, villainName)
-            : twist.finaleCaptionEn(heroName, villainName)
-          : lang === 'vi'
-            ? isTwist
-              ? `${heroName} thoát hiểm sát nút — tiến vào trận cuối!`
-              : `Vượt ${loc} thành công — ${villainName} cay cú!`
-            : isTwist
-              ? `CLUTCH ESCAPE — ON TO THE FINAL SHOWDOWN!`
-              : `${loc} cleared — ${villainName} rages!`,
+        caption: beat3Caption,
         action: bp.payoffAction,
-        stageAction: isLast
-          ? seedSpec?.stageAction === 'karma_backfire' || twist.id === 'moon_overshoot_cactus'
-            ? 'karma_backfire'
-            : 'twist_reveal'
-          : 'chase_across',
-        beatSpec: seedSpec,
-        props: specProps,
+        stageAction: payoffStageAction,
+        beatSpec: buildDistinctT9BeatSpec({
+          beatIndex: 3,
+          startSec: Number((cursorSec + dur * 0.82).toFixed(2)),
+          durationSec: Math.max(1, Number((dur * 0.18).toFixed(2))),
+          phase: isLast ? 'karma_payoff' : 'escalation',
+          titleEn: `${actTitle} — Payoff`,
+          titleVi: `${actTitle} — Kết màn`,
+          visualActionEn: beat3Caption,
+          visualActionVi: beat3Caption,
+          scenery,
+          weather: actWeather,
+          camera: 'wide_establishing',
+          transitionIn: 'none',
+          stageAction: payoffStageAction,
+          heroStart: { x: hMidX, y: heroGroundY },
+          heroEnd: { x: hEndX, y: payoffHeroY },
+          heroExpression: isLast ? 'eating' : 'happy',
+          villainStart: { x: vMidX, y: villainGroundY },
+          villainEnd: { x: Math.max(0.68, vEndX), y: payoffVillainY },
+          villainExpression: isLast ? 'dizzy' : isMidGag ? 'panic' : 'angry',
+          propId: payoffProp,
+          propPos: { x: 0.66, y: 0.72 },
+          propRole: 'goal',
+          sfxCue: isLast ? 'victory_jingle' : 'riser_whoosh',
+          bgmMood: isLast ? 'karma' : actBgm,
+        }),
+        props: [{ propId: payoffProp, pos: { x: 0.66, y: 0.72 }, role: 'goal' }],
+        villainMaterial: villainMaterialB3,
+        cameraShot: isLast ? 'two_shot' : 'wide_establishing',
+        tetheredCam: 'none',
         heroPos: { x: hEndX, y: payoffHeroY },
         villainPos: { x: Math.max(0.68, vEndX), y: payoffVillainY },
         memePos: { x: 0.34, y: memeGroundY },
@@ -1665,23 +2334,46 @@ function buildT9StoryParams(
         villainExpression: isLast ? 'dizzy' : isMidGag ? 'panic' : 'angry',
         heroEmote: isLast ? 'heart' : 'star_donut',
         villainEmote: isLast ? 'skull' : 'anger',
-        prop: isLast ? twist.revealProp : actProp,
-        sfx: isLast ? 'victory_jingle' : 'pop',
+        prop: payoffProp,
+        sfx: isLast ? 'victory_jingle' : 'riser_whoosh',
         voice: 'happy_chirp',
-        cameraZoom: isLast ? 1.12 : 1.0,
+        cameraZoom: isLast ? 1.14 : 1.0,
+        screenShake: isLast ? 0.35 : 0,
       },
     ];
 
+    const depthMax = 6371;
+    const depthStartMeters = isUndergroundDepthPrompt
+      ? isFirst
+        ? 0
+        : isLast
+          ? depthMax
+          : Math.round(((i - 1) / Math.max(1, count - 2)) * depthMax)
+      : undefined;
+    const depthEndMeters = isUndergroundDepthPrompt
+      ? isLast
+        ? 0
+        : Math.round((i / Math.max(1, count - 2)) * depthMax)
+      : undefined;
+
     acts.push({
       actNumber: i + 1,
+      levelNumber: i + 1,
       title: actTitle,
       locationLabel: loc,
       scenery,
-      weather: seedSpec?.weather ?? weatherForScenery(scenery, isLast),
-      transitionIn: isFirst ? 'none' : seedSpec?.transitionIn && seedSpec.transitionIn !== 'none' ? seedSpec.transitionIn : transitions[(i - 1) % transitions.length]!,
+      variant,
+      weather: actWeather,
+      transitionIn: actTrans,
       durationSec: dur,
-      bgmMood: seedSpec?.bgmMood ?? bp.bgmMood,
+      bgmMood: actBgm,
       narrationSubtitle,
+      silentActing: true,
+      levelStencil: scenery === 'concrete_vault' || variant === 'underground_shaft' ? i + 1 : undefined,
+      shaftDirection: variant === 'underground_shaft' ? (isLast ? 'up' : 'down') : undefined,
+      depthStartMeters,
+      depthEndMeters,
+      depthMeters: depthEndMeters,
       beats,
     });
 
@@ -1703,7 +2395,9 @@ function buildT9StoryParams(
           ? `Phim hoạt hình ${count} hồi (mở màn kịch tính, tấu hài CCTV, cú lật kèo & twist ${twist.labelVi}) của ${heroName} vs ${villainName}.`
           : `An epic ${count}-act animated movie (${twist.labelEn}) starring ${heroName} vs ${villainName}.`,
       promptSummary: topic,
-      showCinematicBars: true,
+      showCinematicBars: false,
+      hudStyle,
+      silentActing: true,
       acts,
       endingCardText:
         lang === 'vi'
@@ -2540,6 +3234,7 @@ function buildT6SizeParams(
       bottom: '#090E23',
       mood: 'intense',
       scenery: 'deep_space_glass',
+      variant: 'moon_surface',
       items: [
         { nameVi: 'Mặt Trăng', nameEn: 'The Moon', log10: 6.5, size: '3,474 km', color: '#CBD5E1', gag: 'none' },
         { nameVi: 'Hành Tinh Trái Đất', nameEn: 'Planet Earth', log10: 7.1, size: '12,742 km', color: '#38BDF8', prop: 'earth_globe', gag: 'villain_steal' },
@@ -2552,7 +3247,7 @@ function buildT6SizeParams(
       top: '#2E1065',
       bottom: '#0B0418',
       mood: 'intense',
-      scenery: 'deep_space_glass',
+      scenery: 'gravity_chamber',
       items: [
         { nameVi: 'Hố Đen Siêu Lớn', nameEn: 'Supermassive Black Hole', log10: 13.8, size: '400 AU', color: '#7C3AED', gag: 'none' },
         { nameVi: 'Ngân Hà Milky Way', nameEn: 'Milky Way Galaxy', log10: 21.0, size: '105,700 ly', color: '#818CF8', gag: 'none' },
@@ -2579,12 +3274,20 @@ function buildT6SizeParams(
 
   const chapters: T6SizeChapter[] = [];
   const previews: PromptDirectorChapterPreview[] = [];
+  const cosmicSceneryCycle: readonly SceneryTheme[] = [
+    'deep_space_glass',
+    'gravity_chamber',
+    'neon_cyber_city',
+    'laser_lab',
+  ];
   let cursorSec = 0;
   let globalItemIdx = 0;
   const storyBeats = blueprint?.storyBeats ?? [];
 
   selectedChapters.forEach((ch, idx) => {
-    const chScenery = ch.scenery ?? sceneries[idx % Math.max(1, sceneries.length)] ?? 'deep_space_glass';
+    const prevScenery = chapters[chapters.length - 1]?.scenery;
+    const rawScenery = ch.scenery ?? sceneries[idx % Math.max(1, sceneries.length)] ?? 'deep_space_glass';
+    const chScenery = pickNonRepeatingScenery(rawScenery, prevScenery, cosmicSceneryCycle);
     const title = lang === 'vi' ? ch.titleVi : ch.titleEn;
     previews.push({
       index: idx + 1,
@@ -3061,20 +3764,26 @@ export function compileLongFormPromptWithSummary(req: DirectorCompileRequest): P
           : detectTemplateFromPrompt(effectivePrompt);
   } else if (req.templateId && req.templateId !== 'auto') {
     templateId = req.templateId;
+    const allowFallback = templateId !== 'T9_LongStoryAdventureMovie';
     matchedBlueprint =
-      matchHarvestedBlueprint(effectivePrompt, format, templateId) ??
-      matchHarvestedBlueprint(effectivePrompt, undefined, templateId);
-    if (matchedBlueprint && matchedBlueprint.templateId !== templateId) {
-      matchedBlueprint = matchHarvestedBlueprint(effectivePrompt, undefined, templateId);
-    }
+      matchHarvestedBlueprint(effectivePrompt, format, templateId, undefined, {
+        allowWeakFallbackForSpecializedTemplate: allowFallback,
+      }) ??
+      matchHarvestedBlueprint(effectivePrompt, undefined, templateId, undefined, {
+        allowWeakFallbackForSpecializedTemplate: allowFallback,
+      });
   } else {
     const detected = detectTemplateWithConfidence(effectivePrompt);
     if (detected.score >= 4) {
       templateId = detected.templateId;
-      matchedBlueprint = matchHarvestedBlueprint(effectivePrompt, format, templateId);
-      if (!matchedBlueprint || matchedBlueprint.templateId !== templateId) {
-        matchedBlueprint = matchHarvestedBlueprint(effectivePrompt, undefined, templateId);
-      }
+      const allowFallback = templateId !== 'T9_LongStoryAdventureMovie';
+      matchedBlueprint =
+        matchHarvestedBlueprint(effectivePrompt, format, templateId, undefined, {
+          allowWeakFallbackForSpecializedTemplate: allowFallback,
+        }) ??
+        matchHarvestedBlueprint(effectivePrompt, undefined, templateId, undefined, {
+          allowWeakFallbackForSpecializedTemplate: allowFallback,
+        });
     } else {
       matchedBlueprint = matchHarvestedBlueprint(effectivePrompt, format);
       templateId = matchedBlueprint ? matchedBlueprint.templateId : detected.templateId;
@@ -3346,7 +4055,6 @@ export function compileLongFormPromptWithSummary(req: DirectorCompileRequest): P
     T10_LongVsBossRush: 'soft_synth',
   };
 
-  const chapterLines = chapters.map((ch) => `${ch.timestamp} ${ch.title}`).join('\n');
   const uniqueSceneries: SceneryTheme[] = [];
   for (const s of sceneries) {
     if (!uniqueSceneries.includes(s)) uniqueSceneries.push(s);
@@ -3391,8 +4099,8 @@ export function compileLongFormPromptWithSummary(req: DirectorCompileRequest): P
 
   const description =
     lang === 'vi'
-      ? `${heroName} và đồng đội bước vào hành trình "${topic}" trước loạt bẫy cực gắt từ ${villainName}!\n\nMục lục phân cảnh:\n${chapterLines}`
-      : `${heroName} takes on "${topic}" against ${villainName}'s wildest gauntlet!\n\nEpisode Chapters:\n${chapterLines}`;
+      ? `${heroName} và đồng đội bước vào hành trình "${topic}" trước loạt bẫy cực gắt từ ${villainName}!`
+      : `${heroName} takes on "${topic}" against ${villainName}'s wildest gauntlet!`;
 
   const pinnedComment =
     lang === 'vi'

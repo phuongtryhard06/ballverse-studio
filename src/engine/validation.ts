@@ -338,12 +338,14 @@ export function buildEpisodeMetadata(
           '#Cartoon',
         ];
 
+  const rawBaseDesc =
+    config.youtubeMeta?.description ??
+    `${config.characters.hero.name} takes on ${config.characters.villain.name} in ${config.title}!`;
+  const cleanBaseDesc = rawBaseDesc
+    .replace(/\s*\n+(?:Episode Chapters|Chapters|Mục lục phân cảnh)\s*:[\s\S]*$/i, '')
+    .trim();
   const chapterBlock = normChapters.length > 0 ? `\n\nChapters:\n${formatChaptersTxt(normChapters).trim()}` : '';
-  const description =
-    (config.youtubeMeta?.description ??
-      `${config.characters.hero.name} takes on ${config.characters.villain.name} in ${config.title}!`) +
-    chapterBlock +
-    `\n\n${hashtags.join(' ')}`;
+  const description = cleanBaseDesc + chapterBlock + `\n\n${hashtags.join(' ')}`;
 
   return {
     episodeId: config.id,

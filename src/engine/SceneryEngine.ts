@@ -10,6 +10,7 @@ import { drawHazardStripe, drawPerspectiveFloor } from './scenery/materials';
 import {
   computeStageMetrics,
   drawSparkleStar,
+  drawStenciledLevelNumber,
   drawVerticalGradient,
   isIndustrialScenery,
   SCENERY_THEME_CATALOG,
@@ -53,6 +54,7 @@ export {
   drawFloorReflection,
   drawHazardStripe,
   drawSceneryForeground,
+  drawStenciledLevelNumber,
   isIndustrialScenery,
   SCENERY_THEME_CATALOG,
   SCENERY_THEMES,

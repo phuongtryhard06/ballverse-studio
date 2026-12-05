@@ -52,9 +52,9 @@ export function renderThumbnailToCanvas(
 
     // Left CCTV monitor frame with clipped upgraded concrete_vault interior + foreground framing
     const monX = 44;
-    const monY = 148;
+    const monY = 174;
     const monW = w * 0.43;
-    const monH = h - 196;
+    const monH = h - 220;
 
     ctx.save();
     drawRoundedRect(ctx, monX, monY, monW, monH, 22);
@@ -131,11 +131,11 @@ export function renderThumbnailToCanvas(
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(w * 0.5 - 2, 0, 4, h);
 
-    // Giant Panicked Villain on Right (kept clearly above/left of bottom-right YouTube duration pill!)
+    // Giant Panicked Villain on Right (kept clearly below top headline and away from bottom-right duration pill)
     villainRig.render(ctx, {
       x: w * 0.74,
-      y: h * 0.49,
-      radius: 168,
+      y: h * 0.57,
+      radius: 152,
       overrideExpression: config.thumbnail.villainExpression,
       lookAt: { x: w * 0.25, y: h * 0.52 },
     });
@@ -221,9 +221,15 @@ export function renderThumbnailToCanvas(
     const shadowTint = isTreasure ? '#1E1108' : '#0F172A';
 
     // Massive upgraded 3D metallic vault door / centerpiece + subtle floor bounce reflection
+    const showDualVaultAndAccent = accentProp !== 'vault_door' && /VAULT/.test(headline);
     drawContactShadow(ctx, w * 0.47, floorY, 185, 0, { tintHex: shadowTint, lightDirX: 0 });
     drawFloorReflection(ctx, w * 0.47, floorY, 165, '#F59E0B', { timeSec: 0.5, alpha: 0.2 });
-    drawProp(ctx, accentProp, { x: w * 0.47, y: h * 0.54, size: 424, timeSec: 0.5, state: 0.35 });
+    if (showDualVaultAndAccent) {
+      drawProp(ctx, 'vault_door', { x: w * 0.47, y: h * 0.55, size: 410, timeSec: 0.5, state: 0.38 });
+      drawProp(ctx, accentProp, { x: w * 0.47, y: floorY - 84, size: 176, timeSec: 0.5, state: 0.65 });
+    } else {
+      drawProp(ctx, accentProp, { x: w * 0.47, y: h * 0.54, size: 424, timeSec: 0.5, state: 0.35 });
+    }
 
     // Giant Angry Villain bottom-left + grounded shadow & subtle rim reflection
     drawContactShadow(ctx, w * 0.21, floorY, 172, 8, { tintHex: shadowTint, lightDirX: 0.2 });
@@ -233,26 +239,28 @@ export function renderThumbnailToCanvas(
     });
     villainRig.render(ctx, {
       x: w * 0.21,
-      y: h * 0.61,
-      radius: 170,
+      y: h * 0.62,
+      radius: 166,
       overrideExpression: config.thumbnail.villainExpression,
-      lookAt: { x: w * 0.78, y: h * 0.45 },
+      lookAt: { x: w * 0.78, y: h * 0.52 },
     });
 
-    // Giant Surprised Hero center-right (raised clearly above bottom-right duration pill corner!)
-    const heroAlt = Math.max(0, floorY - h * 0.45 - 148);
-    drawContactShadow(ctx, w * 0.78, floorY, 148, heroAlt, { tintHex: shadowTint, lightDirX: -0.2 });
-    drawFloorReflection(ctx, w * 0.78, floorY, 130, config.characters.hero.palette.bodyMid, {
+    // Giant Surprised Hero center-right (cleared cleanly below top headline & above bottom-right duration pill)
+    const heroY = h * 0.53;
+    const heroR = 136;
+    const heroAlt = Math.max(0, floorY - heroY - heroR);
+    drawContactShadow(ctx, w * 0.78, floorY, heroR, heroAlt, { tintHex: shadowTint, lightDirX: -0.2 });
+    drawFloorReflection(ctx, w * 0.78, floorY, heroR * 0.88, config.characters.hero.palette.bodyMid, {
       timeSec: 0.5,
       altitude: heroAlt,
       alpha: 0.24,
     });
     heroRig.render(ctx, {
       x: w * 0.78,
-      y: h * 0.45,
-      radius: 148,
+      y: heroY,
+      radius: heroR,
       overrideExpression: config.thumbnail.heroExpression,
-      lookAt: { x: w * 0.21, y: h * 0.61 },
+      lookAt: { x: w * 0.21, y: h * 0.62 },
     });
 
     drawSceneryForeground(ctx, w, h, vaultTheme, vaultOpts);

@@ -97,6 +97,8 @@ interface NormalizedT3 {
   partNumber: 1 | 2 | 3;
   partBadge: PartBadge;
   cliffhangerText: string;
+  hudStyle: 'classic' | 'cinema_clean';
+  floorYRatio: number;
   segments: FlatDramaSegment[];
   particleDensity: number;
 }
@@ -112,6 +114,13 @@ function normalizeT3Params(config: EpisodeConfig): NormalizedT3 {
       ? p.cliffhangerText
       : config.ctaText ??
         (partNumber === 3 ? 'THE END — COMMENT NEXT STORY!' : `PART ${partNumber + 1} TOMORROW — SUBSCRIBE!`);
+  const hudStyle: 'classic' | 'cinema_clean' = p.hudStyle === 'cinema_clean' ? 'cinema_clean' : 'classic';
+  const floorYRatio =
+    typeof p.floorYRatio === 'number' && Number.isFinite(p.floorYRatio)
+      ? clamp(p.floorYRatio, 0.48, 0.78)
+      : hudStyle === 'cinema_clean' && config.format === '9:16'
+        ? 0.56
+        : 0.69;
 
   const segments: FlatDramaSegment[] = [];
   const rawScenes = Array.isArray(p.scenes) ? (p.scenes as Array<Record<string, unknown>>) : [];
@@ -256,6 +265,8 @@ function normalizeT3Params(config: EpisodeConfig): NormalizedT3 {
     partNumber,
     partBadge,
     cliffhangerText,
+    hudStyle,
+    floorYRatio,
     segments,
     particleDensity:
       typeof p.particleDensity === 'number'
@@ -290,6 +301,7 @@ export class T3ShortsDrama3PartEngine implements SimulationEngine {
   private heroHiddenInCrate = false;
   private crouchFiredSeg = -1;
   private landFiredSeg = -1;
+  private firedFoleyKeys = new Set<string>();
 
   public init(seed: number, config: EpisodeConfig, designTokens: DesignTokens = DEFAULT_DESIGN_TOKENS): void {
     this.config = config;
@@ -309,6 +321,7 @@ export class T3ShortsDrama3PartEngine implements SimulationEngine {
     this.lastSegmentIdx = -1;
     this.crouchFiredSeg = -1;
     this.landFiredSeg = -1;
+    this.firedFoleyKeys.clear();
     this.heroRot = 0;
     this.villainRot = 0;
     this.propState = 0;
@@ -317,8 +330,8 @@ export class T3ShortsDrama3PartEngine implements SimulationEngine {
     this.heroRig = new CharacterRig(config.characters.hero, hashSeed(seed, 'hero'), designTokens);
     this.villainRig = new CharacterRig(config.characters.villain, hashSeed(seed, 'villain'), designTokens);
 
-    const floorY = this.arenaH * 0.69;
-    const radius = this.config.format === '9:16' ? 74 : 78;
+    const floorY = this.arenaH * this.params.floorYRatio;
+    const radius = this.config.format === '9:16' ? (this.params.hudStyle === 'cinema_clean' ? 80 : 74) : 78;
     const seg0 = this.params.segments[0]!;
     this.heroCur = { x: seg0.heroPos.x * this.arenaW, y: floorY - radius };
     this.villainCur = {
@@ -377,8 +390,8 @@ export class T3ShortsDrama3PartEngine implements SimulationEngine {
       this.camera.triggerPunchZoom(0.06);
     }
 
-    const floorY = this.arenaH * 0.69;
-    const radius = this.config.format === '9:16' ? 74 : 78;
+    const floorY = this.arenaH * this.params.floorYRatio;
+    const radius = this.config.format === '9:16' ? (this.params.hudStyle === 'cinema_clean' ? 80 : 74) : 78;
     const villainR = radius * 1.06;
 
     const toHeroWorld = (v: Vec2): Vec2 => ({
@@ -405,6 +418,34 @@ export class T3ShortsDrama3PartEngine implements SimulationEngine {
           : index === 0
             ? 'enter_left'
             : 'walk_to_prop');
+
+    const fireOnce = (tag: string, sfxId: SfxId, gain = 0.58, pitchMul = 1.0): void => {
+      const key = `${index}:${tag}`;
+      if (this.firedFoleyKeys.has(key)) return;
+      this.firedFoleyKeys.add(key);
+      this.audio.recordSfx(this.frameIndex, sfxId, { gain, pitchMul });
+    };
+    if (action === 'chase_across' || action === 'enter_left' || action === 'walk_to_prop') {
+      if (localT >= 0.3) fireOnce('step1', action === 'chase_across' ? 'roll_tick' : 'footstep_patter', 0.48, 0.96);
+      if (localT >= 0.65) fireOnce('step2', action === 'chase_across' ? 'roll_tick' : 'footstep_patter', 0.5, 1.06);
+    } else if (action === 'disguise_scan') {
+      if (localT >= 0.42) fireOnce('scan_tick', 'countdown_tick', 0.52, 1.0);
+      if (localT >= 0.72) fireOnce('crate_pop', 'pop', 0.56, 1.08);
+    } else if (action === 'dodge_obstacle') {
+      if (localT >= 0.32) fireOnce('dodge_whoosh', 'whoosh', 0.58, 1.05);
+      if (localT >= 0.68) fireOnce('dodge_land', 'comic_splat', 0.52, 1.12);
+    } else if (action === 'operate_prop') {
+      if (localT >= 0.44) fireOnce('prop_clang', 'metal_clang', 0.64, 0.95);
+      if (localT >= 0.76) fireOnce('prop_lock', 'countdown_tick', 0.54, 1.15);
+    } else if (action === 'reaction_cutaway') {
+      if (localT >= 0.36) fireOnce('react_tick', 'countdown_tick', 0.5, 0.94);
+      if (localT >= 0.62 && index === this.params.segments.length - 1) {
+        fireOnce('tail_riser', 'riser_whoosh', 0.62, 1.04);
+      }
+      if (localT >= 0.84 && index === this.params.segments.length - 1) {
+        fireOnce('tail_sting', 'pop', 0.66, 0.88);
+      }
+    }
 
     const propWorld = seg.props[0]
       ? { x: seg.props[0].pos.x * this.arenaW, y: seg.props[0].pos.y * this.arenaH }
@@ -516,17 +557,18 @@ export class T3ShortsDrama3PartEngine implements SimulationEngine {
 
     // 2. Scene Props
     for (const pr of seg.props) {
+      const propSize = 130 * pr.scale;
       drawProp(ctx, pr.propId, {
         x: pr.pos.x * w,
-        y: Math.min(floorY - 46 * pr.scale, pr.pos.y * h),
-        size: 130 * pr.scale,
+        y: Math.min(floorY - propSize * 0.42, pr.pos.y * h),
+        size: propSize,
         timeSec,
         state: this.propState,
       });
     }
 
     // 3. Contact Shadows + Characters
-    const radius = this.config.format === '9:16' ? 74 : 78;
+    const radius = this.config.format === '9:16' ? (this.params.hudStyle === 'cinema_clean' ? 80 : 74) : 78;
     const villainR = radius * 1.06;
     const heroAlt = Math.max(0, floorY - radius - this.heroCur.y);
     const villainAlt = Math.max(0, floorY - villainR - this.villainCur.y);
@@ -575,7 +617,7 @@ export class T3ShortsDrama3PartEngine implements SimulationEngine {
       cameraY: this.camera.y,
       bleedPx,
       variant: activeVariant,
-      floorYRatio: 0.69,
+      floorYRatio: this.params.floorYRatio,
       weather: seg.weather,
       seed: segSeed,
     });
@@ -603,6 +645,7 @@ export class T3ShortsDrama3PartEngine implements SimulationEngine {
         format: this.config.format,
         width: w,
         height: h,
+        hudStyle: this.params.hudStyle,
         hookText: this.config.hookText,
         partBadge: this.params.partBadge,
         ctaText: progress >= 0.72 ? this.params.cliffhangerText : undefined,
@@ -636,7 +679,7 @@ export class T3ShortsDrama3PartEngine implements SimulationEngine {
       cameraY: this.camera.y,
       bleedPx,
       variant,
-      floorYRatio: 0.69,
+      floorYRatio: this.params.floorYRatio,
       weather,
       roomLabel: env === 'prison_cell' ? 'CELL 01' : undefined,
       seed: segSeed,

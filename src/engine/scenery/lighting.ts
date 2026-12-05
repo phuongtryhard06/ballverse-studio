@@ -439,6 +439,41 @@ export function drawSceneryForeground(
     return;
   }
 
+  if (opts.variant === 'underground_shaft') {
+    drawIndustrialCornerFraming(ctx, m, '#18202C', '#F59E0B');
+    drawAtmosphericVignette(ctx, m, '#070B14', 0.34);
+    ctx.restore();
+    return;
+  }
+
+  if (opts.variant === 'crystal_cavern') {
+    drawSunBloom(ctx, m.w * 0.5, m.horizonY * 0.5, m.w * 0.32, '#E879F9', '#38BDF8', 0.14);
+    drawAtmosphericVignette(ctx, m, '#05081A', 0.38);
+    ctx.restore();
+    return;
+  }
+
+  if (opts.variant === 'lava_core') {
+    drawIndustrialCornerFraming(ctx, m, '#241110', '#FB923C');
+    drawAtmosphericVignette(ctx, m, '#1A0505', 0.38);
+    ctx.restore();
+    return;
+  }
+
+  if (opts.variant === 'moon_surface') {
+    drawSunBloom(ctx, m.w * 0.24, m.horizonY * 0.34, m.w * 0.28, '#BAE6FD', '#38BDF8', 0.14);
+    drawAtmosphericVignette(ctx, m, '#02040D', 0.32);
+    ctx.restore();
+    return;
+  }
+
+  if (opts.variant === 'cozy_garden') {
+    drawCornerGrassSilhouette(ctx, m, '#256122', 'rgba(74, 222, 128, 0.22)', 1.5);
+    drawSunBloom(ctx, m.w * 0.78, m.h * 0.14, m.w * 0.32, '#FFFBEB', '#FDE047', 0.18);
+    ctx.restore();
+    return;
+  }
+
   // 2. Canonical 14 SceneryTheme foreground layers
   switch (theme) {
     case 'sunny_village':

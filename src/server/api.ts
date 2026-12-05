@@ -646,13 +646,14 @@ export function createApiServer(): http.Server {
           assetsDir: ASSETS_ROOT,
           signal: abortController.signal,
           onProgress: (p: ExportProgress) => {
-            job.stage = p.stage;
+            const safeStage = p.stage === 'completed' ? 'muxing_mp4' : p.stage;
+            job.stage = safeStage;
             job.currentFrame = p.currentFrame;
             job.totalFrames = p.totalFrames;
-            job.percent = p.percent;
+            job.percent = Math.min(99, p.percent);
             job.etaSec = p.etaSec;
-            if (p.stage !== lastStage) {
-              lastStage = p.stage;
+            if (safeStage !== lastStage) {
+              lastStage = safeStage;
               broadcastSse(job, 'stage', serializeJob(job));
             }
             broadcastSse(job, 'progress', serializeJob(job));
@@ -861,7 +862,76 @@ export function createApiServer(): http.Server {
         return;
       }
 
-      // 12. GET /api/output/:episodeName/:fileName
+      // 11d. GET /api/outputs (list rendered output bundles with metadata summary)
+      if (req.method === 'GET' && pathname === '/api/outputs') {
+        const items: Array<{
+          name: string;
+          hasVideo: boolean;
+          hasThumbnail: boolean;
+          hasMetadata: boolean;
+          hasChapters: boolean;
+          videoUrl?: string;
+          thumbnailUrl?: string;
+          metadataUrl?: string;
+          chaptersUrl?: string;
+          sizeBytes: number;
+          updatedAtMs: number;
+          title?: string;
+          durationSec?: number;
+          format?: VideoFormat;
+        }> = [];
+        if (fs.existsSync(OUTPUT_ROOT)) {
+          for (const entry of fs.readdirSync(OUTPUT_ROOT, { withFileTypes: true })) {
+            if (!entry.isDirectory()) continue;
+            const epDir = path.join(OUTPUT_ROOT, entry.name);
+            const videoPath = path.join(epDir, 'video.mp4');
+            const thumbPath = path.join(epDir, 'thumbnail.png');
+            const metaPath = path.join(epDir, 'metadata.json');
+            const chapPath = path.join(epDir, 'chapters.txt');
+            const hasVideo = fs.existsSync(videoPath) && fs.statSync(videoPath).isFile();
+            const hasThumbnail = fs.existsSync(thumbPath) && fs.statSync(thumbPath).isFile();
+            const hasMetadata = fs.existsSync(metaPath) && fs.statSync(metaPath).isFile();
+            const hasChapters = fs.existsSync(chapPath) && fs.statSync(chapPath).isFile();
+            if (!hasVideo && !hasThumbnail) continue;
+            const statTarget = hasVideo ? fs.statSync(videoPath) : fs.statSync(thumbPath);
+            let title: string | undefined;
+            let durationSec: number | undefined;
+            let format: VideoFormat | undefined;
+            if (hasMetadata) {
+              try {
+                const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8')) as Record<string, unknown>;
+                if (typeof meta.title === 'string') title = meta.title;
+                if (typeof meta.durationSec === 'number') durationSec = meta.durationSec;
+                if (meta.format === '9:16' || meta.format === '16:9') format = meta.format;
+              } catch {
+                // ignore malformed metadata
+              }
+            }
+            const enc = encodeURIComponent(entry.name);
+            items.push({
+              name: entry.name,
+              hasVideo,
+              hasThumbnail,
+              hasMetadata,
+              hasChapters,
+              ...(hasVideo ? { videoUrl: `/api/output/${enc}/video.mp4` } : {}),
+              ...(hasThumbnail ? { thumbnailUrl: `/api/output/${enc}/thumbnail.png` } : {}),
+              ...(hasMetadata ? { metadataUrl: `/api/output/${enc}/metadata.json` } : {}),
+              ...(hasChapters ? { chaptersUrl: `/api/output/${enc}/chapters.txt` } : {}),
+              sizeBytes: hasVideo ? statTarget.size : 0,
+              updatedAtMs: statTarget.mtimeMs,
+              title,
+              durationSec,
+              format,
+            });
+          }
+        }
+        items.sort((a, b) => b.updatedAtMs - a.updatedAtMs);
+        sendJson(res, 200, { outputs: items });
+        return;
+      }
+
+      // 12. GET /api/output/:episodeName/:fileName (with HTTP Range support for video seeking)
       const outputMatch = pathname.match(/^\/api\/output\/([^/]+)\/([^/]+)$/);
       if (req.method === 'GET' && outputMatch) {
         const epName = decodeURIComponent(outputMatch[1]!);
@@ -880,9 +950,30 @@ export function createApiServer(): http.Server {
           return;
         }
         const stat = fs.statSync(resolved);
+        const rangeHeader = req.headers.range;
+        if (rangeHeader && fileName === 'video.mp4') {
+          const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader.trim());
+          if (match) {
+            const start = match[1] ? Number.parseInt(match[1], 10) : 0;
+            const end = match[2] ? Math.min(stat.size - 1, Number.parseInt(match[2], 10)) : stat.size - 1;
+            if (Number.isFinite(start) && Number.isFinite(end) && start <= end && start < stat.size) {
+              res.writeHead(206, {
+                'Content-Type': MIME_BY_FILE[fileName]!,
+                'Content-Range': `bytes ${start}-${end}/${stat.size}`,
+                'Accept-Ranges': 'bytes',
+                'Content-Length': String(end - start + 1),
+                'Cache-Control': 'no-store',
+                'Access-Control-Allow-Origin': '*',
+              });
+              fs.createReadStream(resolved, { start, end }).pipe(res);
+              return;
+            }
+          }
+        }
         res.writeHead(200, {
           'Content-Type': MIME_BY_FILE[fileName]!,
           'Content-Length': String(stat.size),
+          'Accept-Ranges': 'bytes',
           'Cache-Control': 'no-store',
           'Access-Control-Allow-Origin': '*',
         });

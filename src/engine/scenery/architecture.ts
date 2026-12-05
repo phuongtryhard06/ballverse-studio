@@ -279,13 +279,18 @@ export function drawDetailedCottage(
   const ridgeL = left + w * 0.14;
   const ridgeR = right - w * 0.14;
 
+  const roofBottom = wallTop + 3 * scale;
+  const traceRoofPath = (): void => {
+    ctx.beginPath();
+    ctx.moveTo(roofL, roofBottom);
+    ctx.lineTo(ridgeL, roofTop);
+    ctx.lineTo(ridgeR, roofTop);
+    ctx.lineTo(roofR, roofBottom);
+    ctx.closePath();
+  };
+
   ctx.save();
-  ctx.beginPath();
-  ctx.moveTo(roofL, wallTop + 3 * scale);
-  ctx.lineTo(ridgeL, roofTop);
-  ctx.lineTo(ridgeR, roofTop);
-  ctx.lineTo(roofR, wallTop + 3 * scale);
-  ctx.closePath();
+  traceRoofPath();
   ctx.fillStyle = roofBase;
   ctx.fill();
 
@@ -293,7 +298,7 @@ export function drawDetailedCottage(
   ctx.save();
   ctx.clip();
   const shingleRows = 5;
-  const rowH = (wallTop + 3 * scale - roofTop) / shingleRows;
+  const rowH = (roofBottom - roofTop) / shingleRows;
   const tileW = clamp(w * 0.125, 14, 34);
 
   // Shaded alternate shingles (batched)
@@ -320,18 +325,37 @@ export function drawDetailedCottage(
   }
   ctx.fill();
 
-  // Crisp scalloped shingle bottom course lines (batched)
+  // Crisp scalloped shingle bottom course lines (batched, clamped to interpolated trapezoid bounds)
   ctx.strokeStyle = 'rgba(42, 16, 12, 0.34)';
   ctx.lineWidth = Math.max(1, 1.5 * scale);
   ctx.beginPath();
   for (let r = 1; r <= shingleRows; r += 1) {
     const sy = roofTop + r * rowH;
-    ctx.moveTo(roofL, sy);
-    ctx.lineTo(roofR, sy);
+    const rowT = r / shingleRows;
+    const rowLeft = lerp(ridgeL, roofL, rowT);
+    const rowRight = lerp(ridgeR, roofR, rowT);
+    ctx.moveTo(rowLeft, sy);
+    ctx.lineTo(rowRight, sy);
     const stag = (r % 2) * (tileW * 0.5);
     for (let sx = roofL + stag; sx < roofR; sx += tileW) {
-      ctx.moveTo(sx, sy - rowH);
-      ctx.lineTo(sx, sy);
+      if (sx > rowLeft && sx < rowRight) {
+        let topY = sy - rowH;
+        if (sx < ridgeL) {
+          topY = Math.max(
+            topY,
+            lerp(roofTop, roofBottom, (ridgeL - sx) / Math.max(1e-6, ridgeL - roofL)),
+          );
+        } else if (sx > ridgeR) {
+          topY = Math.max(
+            topY,
+            lerp(roofTop, roofBottom, (sx - ridgeR) / Math.max(1e-6, roofR - ridgeR)),
+          );
+        }
+        if (topY < sy) {
+          ctx.moveTo(sx, topY);
+          ctx.lineTo(sx, sy);
+        }
+      }
     }
   }
   ctx.stroke();
@@ -341,7 +365,8 @@ export function drawDetailedCottage(
   ctx.fillRect(roofL, roofTop, roofR - roofL, Math.max(4, 7 * scale));
   ctx.restore();
 
-  // Roof fascia trim & muted outer contour
+  // Roof fascia trim & muted outer contour (re-trace roof trapezoid after clip restore!)
+  traceRoofPath();
   ctx.strokeStyle = nightLit ? DEPTH_INK.nightHouse : DEPTH_INK.brick;
   ctx.lineWidth = ow;
   ctx.stroke();

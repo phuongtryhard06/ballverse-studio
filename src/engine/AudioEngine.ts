@@ -7,12 +7,15 @@ import type {
   NoteInstrument,
   SfxId,
   VoiceId,
+  VoiceTimbre,
 } from './types';
 import { clamp } from './utils/draw';
 
 export const AUDIO_SAMPLE_RATE = 48000;
 export const TARGET_LUFS = -14.0;
 export const TRUE_PEAK_CEILING_LINEAR = Math.pow(10, -1.0 / 20); // -1.0 dBTP (~0.891)
+export const LIMITER_CEILING_LINEAR = Math.pow(10, -3.5 / 20); // -3.5 dBTP (~0.6683)
+export const LIMITER_SAFETY_CEILING_LINEAR = Math.pow(10, -3.4 / 20); // -3.4 dBTP (~0.6761)
 
 // Semitone offsets from root MIDI note
 export const MUSICAL_SCALES: Readonly<Record<MusicalScale, readonly number[]>> = {
@@ -90,7 +93,13 @@ export class AudioEventLedger {
     frameIndex: number,
     voiceId: VoiceId,
     basePitchHz: number,
-    options?: { gain?: number; pan?: number },
+    options?: {
+      gain?: number;
+      pan?: number;
+      timbre?: VoiceTimbre;
+      syllables?: number;
+      phraseSeed?: number;
+    },
   ): void {
     this.record({
       frameIndex,
@@ -98,6 +107,9 @@ export class AudioEventLedger {
       type: 'voice',
       voiceId,
       basePitchHz,
+      timbre: options?.timbre,
+      syllables: options?.syllables,
+      phraseSeed: options?.phraseSeed,
       gain: options?.gain ?? 0.75,
       pan: options?.pan ?? 0,
     });
@@ -278,7 +290,12 @@ export function synthSfxMono(
         const f = (t % 0.14 < 0.07 ? 880 : 660) * p;
         phase += (2 * Math.PI * f) / sampleRate;
         const env = Math.min(1, t / 0.01) * Math.min(1, (0.42 - t) / 0.03);
-        const sq = Math.sin(phase) >= 0 ? 0.55 : -0.55;
+        const sq =
+          0.46 *
+          (Math.sin(phase) +
+            Math.sin(3 * phase) / 3 +
+            Math.sin(5 * phase) / 5 +
+            Math.sin(7 * phase) / 7);
         out[i] = (sq * 0.45 + Math.sin(phase) * 0.55) * env * 0.58;
       }
       return out;
@@ -372,6 +389,209 @@ export function synthSfxMono(
       }
       return out;
     }
+    case 'roll_tick': {
+      const out = alloc(0.05);
+      let phase = 0;
+      for (let i = 0; i < out.length; i += 1) {
+        const t = i / sampleRate;
+        const f = (260 - 150 * (t / 0.05)) * p;
+        phase += (2 * Math.PI * Math.max(65, f)) / sampleRate;
+        const env = Math.min(1, t / 0.0015) * Math.exp(-t * 68);
+        const click = t < 0.005 ? rng.range(-0.35, 0.35) : 0;
+        out[i] = (Math.sin(phase) * 0.7 + click) * env * 0.56;
+      }
+      return out;
+    }
+    case 'footstep_patter': {
+      const out = alloc(0.11);
+      let phase = 0;
+      let lp = 0;
+      for (let i = 0; i < out.length; i += 1) {
+        const t = i / sampleRate;
+        const f = (210 * Math.exp(-t * 28) + 95) * p;
+        phase += (2 * Math.PI * f) / sampleRate;
+        lp += 0.18 * (rng.range(-1, 1) - lp);
+        const tap = Math.min(1, t / 0.002) * Math.exp(-t * 36);
+        out[i] = (Math.sin(phase) * 0.55 + lp * 0.45) * tap * 0.62;
+      }
+      return out;
+    }
+    case 'drill_buzz': {
+      const out = alloc(0.28);
+      let phase = 0;
+      let rattlePhase = 0;
+      for (let i = 0; i < out.length; i += 1) {
+        const t = i / sampleRate;
+        const wobble = 1 + 0.12 * Math.sin(2 * Math.PI * 26 * t);
+        const f = 118 * p * wobble;
+        phase += (2 * Math.PI * f) / sampleRate;
+        rattlePhase += (2 * Math.PI * 690 * p) / sampleRate;
+        const saw =
+          (Math.sin(phase) + 0.5 * Math.sin(phase * 2) + 0.33 * Math.sin(phase * 3)) * 0.55;
+        const buzz = Math.sin(rattlePhase) * 0.25 + rng.range(-0.2, 0.2);
+        const env = Math.min(1, t / 0.015) * Math.min(1, (0.28 - t) / 0.03);
+        out[i] = Math.tanh((saw + buzz) * 1.4) * env * 0.58;
+      }
+      return out;
+    }
+    case 'bubble_bloop': {
+      const out = alloc(0.14);
+      let phase = 0;
+      for (let i = 0; i < out.length; i += 1) {
+        const t = i / sampleRate;
+        const u = t / 0.14;
+        const f = (250 + 760 * Math.pow(u, 1.4)) * p;
+        phase += (2 * Math.PI * f) / sampleRate;
+        const env = Math.min(1, t / 0.006) * Math.exp(-t * 18) * Math.min(1, (0.14 - t) / 0.015);
+        out[i] = (Math.sin(phase) * 0.85 + Math.sin(phase * 2) * 0.15) * env * 0.78;
+      }
+      return out;
+    }
+    case 'ice_crack': {
+      const out = alloc(0.24);
+      let hpPrev = 0;
+      for (let i = 0; i < out.length; i += 1) {
+        const t = i / sampleRate;
+        const raw = rng.range(-1, 1);
+        const hp = raw - hpPrev * 0.9;
+        hpPrev = raw;
+        const snapEnv = t < 0.04 ? Math.exp(-t * 75) : Math.exp(-(t - 0.04) * 26) * 0.45;
+        const shard1 = Math.sin(2 * Math.PI * 2450 * p * t) * Math.exp(-t * 24);
+        const shard2 =
+          t > 0.032 ? Math.sin(2 * Math.PI * 3720 * p * (t - 0.032)) * Math.exp(-(t - 0.032) * 28) : 0;
+        const shard3 =
+          t > 0.07 ? Math.sin(2 * Math.PI * 4980 * p * (t - 0.07)) * Math.exp(-(t - 0.07) * 32) : 0;
+        out[i] = clamp(hp * snapEnv * 0.65 + (shard1 + shard2 + shard3) * 0.25, -0.95, 0.95) * 0.75;
+      }
+      return out;
+    }
+    case 'fire_whoosh': {
+      const out = alloc(0.34);
+      let lp = 0;
+      let hpPrev = 0;
+      for (let i = 0; i < out.length; i += 1) {
+        const t = i / sampleRate;
+        const u = t / 0.34;
+        const env = Math.sin(u * Math.PI) * (0.65 + 0.35 * Math.sin(t * 42));
+        const raw = rng.range(-1, 1);
+        const hp = raw - hpPrev * 0.65;
+        hpPrev = raw;
+        lp += (0.05 + 0.22 * u) * (hp - lp);
+        const roar = Math.sin(2 * Math.PI * (95 + 60 * u) * p * t) * 0.35;
+        const crackle = rng.chance(0.015) ? rng.range(-0.6, 0.6) : 0;
+        out[i] = clamp((lp * 1.15 + roar + crackle * 0.3) * env, -0.95, 0.95) * 0.78;
+      }
+      return out;
+    }
+    case 'spring_boing': {
+      const out = alloc(0.36);
+      let phase = 0;
+      for (let i = 0; i < out.length; i += 1) {
+        const t = i / sampleRate;
+        const u = t / 0.36;
+        const f = (180 + 380 * Math.pow(u, 0.55) + 115 * Math.sin(2 * Math.PI * 16 * t)) * p;
+        phase += (2 * Math.PI * Math.max(80, f)) / sampleRate;
+        const fm = Math.sin(phase + 0.6 * Math.exp(-t * 7) * Math.sin(phase * 2.0));
+        const env = Math.min(1, t / 0.004) * Math.exp(-t * 6.8);
+        out[i] = fm * env * 0.74;
+      }
+      return out;
+    }
+    case 'record_scratch': {
+      const out = alloc(0.24);
+      let phase = 0;
+      for (let i = 0; i < out.length; i += 1) {
+        const t = i / sampleRate;
+        const u = t / 0.24;
+        // Back-and-forth vinyl scrub velocity curve
+        const sweep =
+          u < 0.35
+            ? 520 + 950 * (u / 0.35)
+            : u < 0.68
+              ? 1470 - 1220 * ((u - 0.35) / 0.33)
+              : 250 + 680 * ((u - 0.68) / 0.32);
+        phase += (2 * Math.PI * sweep * p) / sampleRate;
+        const harmonic =
+          Math.sin(phase) * 0.55 + Math.sin(phase * 2.02) * 0.28 + Math.sin(phase * 3.05) * 0.16;
+        const grit = rng.range(-0.18, 0.18);
+        const env = Math.min(1, t / 0.006) * Math.min(1, (0.24 - t) / 0.025);
+        out[i] = Math.tanh((harmonic + grit) * 1.35) * env * 0.68;
+      }
+      return out;
+    }
+    case 'comic_splat': {
+      const out = alloc(0.26);
+      let phase = 0;
+      let lp = 0;
+      for (let i = 0; i < out.length; i += 1) {
+        const t = i / sampleRate;
+        const f = Math.max(65, 390 * Math.exp(-t * 14) * p);
+        phase += (2 * Math.PI * f) / sampleRate;
+        lp += 0.16 * (rng.range(-1, 1) - lp);
+        const squelch = 0.5 + 0.5 * Math.sin(2 * Math.PI * 28 * t);
+        const env = Math.min(1, t / 0.003) * Math.exp(-t * 11);
+        out[i] = Math.tanh((Math.sin(phase) * 0.65 + lp * squelch * 0.9) * 1.4) * env * 0.76;
+      }
+      return out;
+    }
+    case 'riser_whoosh': {
+      const out = alloc(0.48);
+      let phase = 0;
+      let lp = 0;
+      for (let i = 0; i < out.length; i += 1) {
+        const t = i / sampleRate;
+        const u = t / 0.48;
+        const f = (150 + 1250 * Math.pow(u, 2.2)) * p;
+        phase += (2 * Math.PI * f) / sampleRate;
+        lp += (0.04 + 0.24 * u) * (rng.range(-1, 1) - lp);
+        const env = Math.pow(u, 1.35) * Math.min(1, (0.48 - t) / 0.025);
+        out[i] = clamp((Math.sin(phase) * 0.48 + lp * 0.65) * env, -0.95, 0.95) * 0.78;
+      }
+      return out;
+    }
+  }
+}
+
+export interface SynthVoiceOptions {
+  timbre?: VoiceTimbre;
+  syllables?: number;
+  phraseSeed?: number;
+}
+
+function sampleVoiceTimbreWave(timbre: VoiceTimbre, phase: number, modEnv: number): number {
+  const norm = ((phase / (2 * Math.PI)) % 1 + 1) % 1;
+  switch (timbre) {
+    case 'triangle': {
+      const tri = 4 * Math.abs(norm - 0.5) - 1;
+      return tri * 0.78 + Math.sin(phase * 2) * 0.22;
+    }
+    case 'sawtooth': {
+      const bandSaw =
+        (Math.sin(phase) +
+          0.5 * Math.sin(phase * 2) +
+          0.33 * Math.sin(phase * 3) +
+          0.22 * Math.sin(phase * 4) +
+          0.14 * Math.sin(phase * 5)) *
+        0.58;
+      const sub = Math.sin(phase * 0.5) * 0.28;
+      return Math.tanh((bandSaw + sub) * 1.25) * 0.85;
+    }
+    case 'fm_bell': {
+      const modIdx = 1.6 * Math.max(0.2, modEnv);
+      return Math.sin(phase + modIdx * Math.sin(phase * 2.41)) * 0.78 + Math.sin(phase * 2) * 0.2;
+    }
+    case 'square': {
+      return (
+        (Math.sin(phase) +
+          0.33 * Math.sin(phase * 3) +
+          0.2 * Math.sin(phase * 5) +
+          0.12 * Math.sin(phase * 7)) *
+        0.72
+      );
+    }
+    case 'sine':
+    default:
+      return Math.sin(phase) * 0.82 + Math.sin(phase * 2) * 0.18;
   }
 }
 
@@ -379,36 +599,115 @@ export function synthVoiceMono(
   voiceId: VoiceId,
   basePitchHz = 520,
   sampleRate = AUDIO_SAMPLE_RATE,
+  options?: SynthVoiceOptions,
 ): Float32Array {
-  const dur = voiceId === 'sad_whimper' ? 0.34 : 0.22;
-  const out = new Float32Array(Math.floor(dur * sampleRate));
   const base = clamp(basePitchHz, 110, 1200);
+  const timbre: VoiceTimbre =
+    options?.timbre ??
+    (voiceId === 'angry_growl'
+      ? 'sawtooth'
+      : voiceId === 'sad_whimper'
+        ? 'sine'
+        : 'triangle');
+  const sylCount = options?.syllables !== undefined ? clamp(Math.round(options.syllables), 1, 5) : 1;
+
+  if (sylCount <= 1) {
+    const dur = voiceId === 'sad_whimper' ? 0.34 : 0.22;
+    const out = new Float32Array(Math.floor(dur * sampleRate));
+    let phase = 0;
+    for (let i = 0; i < out.length; i += 1) {
+      const t = i / sampleRate;
+      const u = t / dur;
+      let f = base;
+      if (voiceId === 'happy_chirp') {
+        f = base * (0.9 + 0.55 * Math.sin(u * Math.PI));
+      } else if (voiceId === 'panic_gasp') {
+        f = base * (1.0 + 0.7 * u + 0.08 * Math.sin(t * 75));
+      } else if (voiceId === 'angry_growl') {
+        f = base * (0.78 - 0.16 * u) + 18 * Math.sin(t * 58);
+      } else {
+        f = base * (1.05 - 0.45 * u);
+      }
+      phase += (2 * Math.PI * Math.max(70, f)) / sampleRate;
+      const env = Math.min(1, t / 0.015) * Math.min(1, (dur - t) / 0.04);
+      const rawWave = sampleVoiceTimbreWave(timbre, phase, 1 - u);
+      const wave = voiceId === 'angry_growl' && timbre === 'sine' ? Math.tanh(rawWave * 2.3) * 0.72 : rawWave;
+      out[i] = wave * env * 0.56;
+    }
+    return out;
+  }
+
+  // Expressive multi-syllable cartoon phrase (matches 0.14s syllable grid for vocalEnvelope lip-sync)
+  const rng = createSeededRandom((options?.phraseSeed ?? 1337) + voiceId.length * 97);
+  const activeDur = voiceId === 'sad_whimper' ? 0.115 : 0.105;
+  const stepDur = 0.14;
+  const totalDur = sylCount * stepDur;
+  const out = new Float32Array(Math.floor(totalDur * sampleRate));
+
+  const pitchContours: number[] = [];
+  for (let s = 0; s < sylCount; s += 1) {
+    const u = s / Math.max(1, sylCount - 1);
+    if (voiceId === 'happy_chirp') {
+      pitchContours.push((s % 2 === 0 ? 0.96 : 1.18) + u * 0.18 + rng.range(-0.04, 0.05));
+    } else if (voiceId === 'panic_gasp') {
+      pitchContours.push(1.0 + u * 0.42 + rng.range(-0.04, 0.08));
+    } else if (voiceId === 'angry_growl') {
+      pitchContours.push(0.86 - u * 0.16 + rng.range(-0.05, 0.04));
+    } else {
+      pitchContours.push(1.05 - u * 0.34 + rng.range(-0.03, 0.03));
+    }
+  }
+
   let phase = 0;
+  let lp = 0;
   for (let i = 0; i < out.length; i += 1) {
     const t = i / sampleRate;
-    const u = t / dur;
-    let f = base;
+    const sylIdx = Math.min(sylCount - 1, Math.floor(t / stepDur));
+    const localT = t - sylIdx * stepDur;
+    if (localT >= activeDur) {
+      lp *= 0.85;
+      continue;
+    }
+    const u = localT / activeDur;
+    const sylPitchMul = pitchContours[sylIdx]!;
+    let f = base * sylPitchMul;
     if (voiceId === 'happy_chirp') {
-      f = base * (0.9 + 0.55 * Math.sin(u * Math.PI));
+      f *= 0.92 + 0.32 * Math.sin(u * Math.PI);
     } else if (voiceId === 'panic_gasp') {
-      f = base * (1.0 + 0.7 * u + 0.08 * Math.sin(t * 75));
+      f *= 1.0 + 0.38 * u + 0.06 * Math.sin(t * 72);
     } else if (voiceId === 'angry_growl') {
-      f = base * (0.78 - 0.16 * u) + 18 * Math.sin(t * 58);
+      f = f * (0.95 - 0.14 * u) + 16 * Math.sin(t * 54);
     } else {
-      f = base * (1.05 - 0.45 * u);
+      f *= 1.04 - 0.28 * u;
     }
     phase += (2 * Math.PI * Math.max(70, f)) / sampleRate;
-    const env = Math.min(1, t / 0.015) * Math.min(1, (dur - t) / 0.04);
-    const wave =
-      voiceId === 'angry_growl'
-        ? Math.tanh(Math.sin(phase) * 2.5) * 0.65
-        : Math.sin(phase) * 0.7 + Math.sin(phase * 2) * 0.22;
-    out[i] = wave * env * 0.56;
+    const env = Math.min(1, localT / 0.012) * Math.min(1, (activeDur - localT) / 0.022);
+    const raw = sampleVoiceTimbreWave(timbre, phase, 1 - u);
+    // Subtle vowel formant envelope per syllable
+    const formantCut = clamp(0.18 + 0.25 * Math.sin(u * Math.PI), 0.1, 0.55);
+    lp += formantCut * (raw - lp);
+    const shaped = raw * 0.7 + lp * 0.3;
+    out[i] = shaped * env * 0.58;
   }
   return out;
 }
 
-// === 4. Procedural 4-Mood BGM Generator (Tempo-Locked + Smooth Crossfades) ===
+// === 4. Procedural 4-Mood BGM Generator (Mood-Varied BPM, Phase-Continuous + 25ms Comedy Silence Drop) ===
+
+function moodStepDurationSec(mood: BgmMood): number {
+  switch (mood) {
+    case 'playful':
+      return 30 / 128; // 128 BPM 8th-note bouncy pluck
+    case 'scheming':
+      return 30 / 108; // 108 BPM 8th-note staccato pizzicato
+    case 'intense':
+      return 30 / 160; // 160 BPM 8th-note driving synth/snare
+    case 'karma':
+      return 30 / 138; // 138 BPM 8th-note triumphant bells/brass
+    case 'silent':
+      return 30 / 120;
+  }
+}
 
 function renderProceduralBgm(
   left: Float32Array,
@@ -422,9 +721,8 @@ function renderProceduralBgm(
   if (volume <= 0.001) return;
   const sortedChanges = [...moodChanges].sort((a, b) => a.timeSec - b.timeSec);
   const totalSamples = left.length;
-  const beatDur = 0.4; // 150 BPM energetic cartoon pulse
   const chordTable: Record<Exclude<BgmMood, 'silent'>, number[]> = {
-    playful: [261.63, 329.63, 392.0, 329.63, 293.66, 349.23, 440.0, 392.0],
+    playful: [261.63, 329.63, 392.0, 523.25, 293.66, 349.23, 440.0, 392.0],
     scheming: [220.0, 233.08, 261.63, 220.0, 196.0, 233.08, 246.94, 220.0],
     intense: [164.81, 196.0, 220.0, 246.94, 164.81, 220.0, 261.63, 293.66],
     karma: [293.66, 369.99, 440.0, 587.33, 329.63, 415.3, 493.88, 659.25],
@@ -432,29 +730,79 @@ function renderProceduralBgm(
 
   let changeIdx = 0;
   let activeMood: BgmMood = initialMood;
+  let lastNonSilentMood: Exclude<BgmMood, 'silent'> =
+    initialMood === 'silent' ? 'playful' : initialMood;
   let prevMood: BgmMood = initialMood;
   let crossfadeRem = 0;
-  const crossfadeLen = Math.floor(0.25 * sampleRate);
+  const crossfadeLen = Math.floor(0.22 * sampleRate);
 
-  const sampleMood = (mood: BgmMood, t: number): number => {
-    if (mood === 'silent') return 0;
+  // Phase-continuous step + oscillator accumulators
+  let stepIndex = 0;
+  let stepPhase = 0;
+  let melPhase = 0;
+  let bassPhase = 0;
+  let arpPhase = 0;
+  let muteEnv = activeMood === 'silent' ? 0 : 1;
+  const duckStep = 1 / Math.max(1, Math.round(0.025 * sampleRate)); // 25ms smooth comedy silence duck
+  const rng = createSeededRandom(9091);
+
+  const sampleMoodLayer = (
+    mood: Exclude<BgmMood, 'silent'>,
+    step: number,
+    localT: number,
+    mPhase: number,
+    bPhase: number,
+    aPhase: number,
+    noiseSample: number,
+  ): number => {
     const seq = chordTable[mood];
-    const step = Math.floor(t / beatDur);
-    const localT = t - step * beatDur;
     const freq = seq[step % seq.length]!;
-    const bassFreq = freq * 0.5;
-    const pluckEnv = Math.min(1, localT / 0.008) * Math.exp(-localT * 6.5);
-    const bassEnv = Math.min(1, localT / 0.01) * Math.exp(-localT * 4.5);
-    const melody = Math.sin(2 * Math.PI * freq * localT) * pluckEnv * 0.24;
-    const bass = Math.sin(2 * Math.PI * bassFreq * localT) * bassEnv * 0.28;
-    const hat =
-      step % 2 === 1 && localT < 0.03
-        ? Math.sin(2 * Math.PI * 3600 * localT) * Math.exp(-localT * 90) * 0.08
-        : 0;
-    return melody + bass + hat;
+    if (mood === 'playful') {
+      const pluckEnv = Math.min(1, localT / 0.006) * Math.exp(-localT * 10.5);
+      const bassEnv = step % 2 === 0 ? Math.min(1, localT / 0.008) * Math.exp(-localT * 7.5) : 0;
+      const normM = ((mPhase / (2 * Math.PI)) % 1 + 1) % 1;
+      const tri = 4 * Math.abs(normM - 0.5) - 1;
+      const melody = (tri * 0.65 + Math.sin(mPhase) * 0.35) * pluckEnv * 0.25;
+      const bass = Math.sin(bPhase) * bassEnv * 0.28;
+      const shaker = step % 2 === 1 && localT < 0.028 ? noiseSample * Math.exp(-localT * 95) * 0.06 : 0;
+      return melody + bass + shaker;
+    }
+    if (mood === 'scheming') {
+      // Slinky 108 BPM staccato pizzicato bass + sneaking tick
+      const stacEnv = Math.min(1, localT / 0.004) * Math.exp(-localT * 20);
+      const bassEnv = Math.min(1, localT / 0.005) * Math.exp(-localT * 16);
+      const melody = (step % 2 === 0 ? Math.sin(mPhase) * 0.75 + Math.sin(mPhase * 2) * 0.2 : 0) * stacEnv * 0.22;
+      const bass = Math.sin(bPhase) * bassEnv * 0.32;
+      const woodblock =
+        step % 2 === 1 && localT < 0.024
+          ? Math.sin(2 * Math.PI * 1180 * localT) * Math.exp(-localT * 110) * 0.09
+          : 0;
+      return melody + bass + woodblock;
+    }
+    if (mood === 'intense') {
+      // 160 BPM driving synth + snare + hi-hat
+      const driveEnv = Math.min(1, localT / 0.004) * Math.exp(-localT * 11);
+      const bassEnv = Math.min(1, localT / 0.004) * Math.exp(-localT * 9);
+      const synth = Math.tanh((Math.sin(mPhase) + 0.45 * Math.sin(mPhase * 2)) * 1.4) * driveEnv * 0.22;
+      const bass = Math.tanh(Math.sin(bPhase) * 1.5) * bassEnv * 0.28;
+      const snare =
+        step % 4 === 2 && localT < 0.08
+          ? (noiseSample * 0.65 + Math.sin(2 * Math.PI * 190 * localT) * 0.35) * Math.exp(-localT * 42) * 0.18
+          : 0;
+      const hat = localT < 0.022 ? noiseSample * Math.exp(-localT * 120) * 0.07 : 0;
+      return synth + bass + snare + hat;
+    }
+    // 'karma': 138 BPM triumphant FM bells + warm fifths brass pad
+    const bellEnv = Math.min(1, localT / 0.005) * Math.exp(-localT * 7.2);
+    const padEnv = Math.min(1, localT / 0.02) * Math.exp(-localT * 3.5);
+    const bell = Math.sin(mPhase + 1.1 * Math.exp(-localT * 9) * Math.sin(mPhase * 2.0)) * bellEnv * 0.24;
+    const brassFifth = (Math.sin(bPhase) * 0.6 + Math.sin(aPhase) * 0.4) * padEnv * 0.24;
+    const cymbal = step % 4 === 0 && localT < 0.06 ? noiseSample * Math.exp(-localT * 50) * 0.07 : 0;
+    return bell + brassFifth + cymbal;
   };
 
   const maxSamples = Math.min(totalSamples, Math.floor(durationSec * sampleRate));
+  const dt = 1 / sampleRate;
   for (let i = 0; i < maxSamples; i += 1) {
     const t = i / sampleRate;
     while (changeIdx < sortedChanges.length && sortedChanges[changeIdx]!.timeSec <= t) {
@@ -462,88 +810,298 @@ function renderProceduralBgm(
       if (nextMood !== activeMood) {
         prevMood = activeMood;
         activeMood = nextMood;
-        crossfadeRem = crossfadeLen;
+        if (nextMood !== 'silent') {
+          lastNonSilentMood = nextMood;
+        }
+        crossfadeRem = nextMood === 'silent' || prevMood === 'silent' ? 0 : crossfadeLen;
       }
       changeIdx += 1;
     }
 
-    let s: number;
-    if (crossfadeRem > 0) {
-      const alpha = 1 - crossfadeRem / crossfadeLen;
-      s = sampleMood(prevMood, t) * (1 - alpha) + sampleMood(activeMood, t) * alpha;
-      crossfadeRem -= 1;
-    } else {
-      s = sampleMood(activeMood, t);
+    const targetMute = activeMood === 'silent' ? 0 : 1;
+    if (muteEnv > targetMute) {
+      muteEnv = Math.max(targetMute, muteEnv - duckStep);
+    } else if (muteEnv < targetMute) {
+      muteEnv = Math.min(targetMute, muteEnv + duckStep);
     }
 
-    const out = s * volume;
+    const effectiveMood = activeMood === 'silent' ? lastNonSilentMood : activeMood;
+    const stepDur = moodStepDurationSec(effectiveMood);
+    stepPhase += dt / stepDur;
+    if (stepPhase >= 1) {
+      stepPhase -= 1;
+      stepIndex += 1;
+    }
+    const localT = stepPhase * stepDur;
+    const seq = chordTable[effectiveMood];
+    const freq = seq[stepIndex % seq.length]!;
+    melPhase += (2 * Math.PI * freq) / sampleRate;
+    bassPhase += (2 * Math.PI * freq * 0.5) / sampleRate;
+    arpPhase += (2 * Math.PI * freq * 1.5) / sampleRate;
+    if (melPhase > Math.PI * 2048) melPhase %= Math.PI * 2;
+    if (bassPhase > Math.PI * 2048) bassPhase %= Math.PI * 2;
+    if (arpPhase > Math.PI * 2048) arpPhase %= Math.PI * 2;
+
+    if (muteEnv <= 0.0001) {
+      continue;
+    }
+
+    const noiseSample = rng.range(-1, 1);
+    let s: number;
+    if (crossfadeRem > 0 && prevMood !== 'silent') {
+      const alpha = 1 - crossfadeRem / crossfadeLen;
+      s =
+        sampleMoodLayer(prevMood, stepIndex, localT, melPhase, bassPhase, arpPhase, noiseSample) * (1 - alpha) +
+        sampleMoodLayer(effectiveMood, stepIndex, localT, melPhase, bassPhase, arpPhase, noiseSample) * alpha;
+      crossfadeRem -= 1;
+    } else {
+      s = sampleMoodLayer(effectiveMood, stepIndex, localT, melPhase, bassPhase, arpPhase, noiseSample);
+    }
+
+    const out = s * volume * muteEnv;
     left[i] = left[i]! + out;
     right[i] = right[i]! + out;
   }
 }
 
-// === 5. Loudness Normalization (-14 LUFS approx K-weighted RMS + -1.0 dBTP Limiter) ===
+// === 5. ITU-R BS.1770-4 K-Weighted Loudness Normalization (-14 LUFS) & 2-Pass -2.0 dBTP Limiter ===
 
-function computeApproximateLufs(left: Float32Array, right: Float32Array): number {
+interface BiquadCoeffs {
+  b0: number;
+  b1: number;
+  b2: number;
+  a1: number;
+  a2: number;
+}
+
+function computeBs1770Stage1Shelf(sampleRate: number): BiquadCoeffs {
+  // ITU-R BS.1770-4 Stage 1 acoustic head-model high-shelf (+4 dB above ~1.68 kHz)
+  const f0 = 1681.974450955533;
+  const gDb = 3.999843853973347;
+  const q = 0.7071752369554196;
+  const k = Math.tan((Math.PI * f0) / sampleRate);
+  const vh = Math.pow(10, gDb / 20);
+  const vb = Math.pow(vh, 0.4996667741545416);
+  const a0 = 1 + k / q + k * k;
+  return {
+    b0: (vh + (vb * k) / q + k * k) / a0,
+    b1: (2 * (k * k - vh)) / a0,
+    b2: (vh - (vb * k) / q + k * k) / a0,
+    a1: (2 * (k * k - 1)) / a0,
+    a2: (1 - k / q + k * k) / a0,
+  };
+}
+
+function computeBs1770Stage2Rlb(sampleRate: number): BiquadCoeffs {
+  // ITU-R BS.1770-4 Stage 2 Revised Low-frequency B-weighting (~38.1 Hz HPF)
+  const f0 = 38.13547087602444;
+  const q = 0.5003270373238773;
+  const k = Math.tan((Math.PI * f0) / sampleRate);
+  const a0 = 1 + k / q + k * k;
+  return {
+    b0: 1 / a0,
+    b1: -2 / a0,
+    b2: 1 / a0,
+    a1: (2 * (k * k - 1)) / a0,
+    a2: (1 - k / q + k * k) / a0,
+  };
+}
+
+export function computeApproximateLufs(
+  left: Float32Array,
+  right: Float32Array,
+  sampleRate = AUDIO_SAMPLE_RATE,
+): number {
   const n = left.length;
   if (n === 0) return -70;
-  // ITU-R BS.1770 gating approximation using 400ms overlapping blocks
-  const blockSize = Math.floor(AUDIO_SAMPLE_RATE * 0.4);
-  const hop = Math.floor(blockSize / 4);
-  const blockEnergies: number[] = [];
 
-  for (let start = 0; start + blockSize <= n; start += hop) {
-    let sumSq = 0;
-    for (let i = start; i < start + blockSize; i += 1) {
-      const l = left[i]!;
-      const r = right[i]!;
-      sumSq += l * l + r * r;
+  const s1 = computeBs1770Stage1Shelf(sampleRate);
+  const s2 = computeBs1770Stage2Rlb(sampleRate);
+
+  // Transposed Direct Form II biquad states per channel (never mutating output PCM!)
+  let s1L_z1 = 0, s1L_z2 = 0, s1R_z1 = 0, s1R_z2 = 0;
+  let s2L_z1 = 0, s2L_z2 = 0, s2R_z1 = 0, s2R_z2 = 0;
+
+  const subLen = Math.max(1, Math.floor(sampleRate * 0.1)); // 100ms hop sub-blocks
+  const subEnergies: number[] = [];
+  let subSq = 0;
+  let subCount = 0;
+  let totalSq = 0;
+
+  for (let i = 0; i < n; i += 1) {
+    const inL = left[i]!;
+    const inR = right[i]!;
+
+    // Stage 1 (+4 dB high-shelf)
+    const y1L = s1.b0 * inL + s1L_z1;
+    s1L_z1 = s1.b1 * inL - s1.a1 * y1L + s1L_z2;
+    s1L_z2 = s1.b2 * inL - s1.a2 * y1L;
+
+    const y1R = s1.b0 * inR + s1R_z1;
+    s1R_z1 = s1.b1 * inR - s1.a1 * y1R + s1R_z2;
+    s1R_z2 = s1.b2 * inR - s1.a2 * y1R;
+
+    // Stage 2 (38 Hz RLB high-pass)
+    const kwL = s2.b0 * y1L + s2L_z1;
+    s2L_z1 = s2.b1 * y1L - s2.a1 * kwL + s2L_z2;
+    s2L_z2 = s2.b2 * y1L - s2.a2 * kwL;
+
+    const kwR = s2.b0 * y1R + s2R_z1;
+    s2R_z1 = s2.b1 * y1R - s2.a1 * kwR + s2R_z2;
+    s2R_z2 = s2.b2 * y1R - s2.a2 * kwR;
+
+    const e = kwL * kwL + kwR * kwR;
+    totalSq += e;
+    subSq += e;
+    subCount += 1;
+
+    if (subCount === subLen) {
+      subEnergies.push(subSq);
+      subSq = 0;
+      subCount = 0;
     }
-    const meanSq = sumSq / blockSize;
-    if (meanSq > 1e-7) {
+  }
+
+  // Combine 4 consecutive 100ms sub-blocks -> 400ms blocks with 75% overlap
+  const blockSize = subLen * 4;
+  const blockEnergies: number[] = [];
+  const absThreshEnergy = Math.pow(10, (-70 + 0.691) / 10); // -70 LUFS absolute gate
+  for (let j = 0; j + 3 < subEnergies.length; j += 1) {
+    const meanSq =
+      (subEnergies[j]! + subEnergies[j + 1]! + subEnergies[j + 2]! + subEnergies[j + 3]!) / blockSize;
+    if (meanSq > absThreshEnergy) {
       blockEnergies.push(meanSq);
     }
   }
 
   if (blockEnergies.length === 0) {
-    let totalSq = 0;
-    for (let i = 0; i < n; i += 1) {
-      totalSq += left[i]! * left[i]! + right[i]! * right[i]!;
-    }
     const meanSq = totalSq / Math.max(1, n);
     if (meanSq <= 1e-10) return -70;
     return -0.691 + 10 * Math.log10(meanSq);
   }
 
   // Relative gate (-10 LU below ungated average)
-  const ungatedAvg = blockEnergies.reduce((a, b) => a + b, 0) / blockEnergies.length;
+  let ungatedSum = 0;
+  for (let i = 0; i < blockEnergies.length; i += 1) {
+    ungatedSum += blockEnergies[i]!;
+  }
+  const ungatedAvg = ungatedSum / blockEnergies.length;
   const relThresh = ungatedAvg * 0.1;
-  const gated = blockEnergies.filter((e) => e >= relThresh);
-  const finalEnergy =
-    gated.length > 0 ? gated.reduce((a, b) => a + b, 0) / gated.length : ungatedAvg;
+  let gatedSum = 0;
+  let gatedCount = 0;
+  for (let i = 0; i < blockEnergies.length; i += 1) {
+    const e = blockEnergies[i]!;
+    if (e >= relThresh) {
+      gatedSum += e;
+      gatedCount += 1;
+    }
+  }
+  const finalEnergy = gatedCount > 0 ? gatedSum / gatedCount : ungatedAvg;
   return -0.691 + 10 * Math.log10(Math.max(1e-10, finalEnergy));
 }
 
-function normalizeAndLimitStereo(
+function runTwoPassLookaheadLimiter(
+  left: Float32Array,
+  right: Float32Array,
+  ceiling: number,
+  safetyCeiling: number,
+  sampleRate: number,
+): void {
+  const n = left.length;
+  if (n === 0) return;
+
+  const env = new Float32Array(n);
+  const holdSamples = Math.max(1, Math.round(0.0025 * sampleRate)); // 2.5ms lookahead hold
+  const attackCoeff = Math.exp(-1 / Math.max(1, 0.0018 * sampleRate)); // 1.8ms smooth lookahead pre-attack
+  const releaseCoeff = Math.exp(-1 / Math.max(1, 0.065 * sampleRate)); // 65ms smooth release
+
+  // Pass 1 (Backward lookahead peak scan + cubic inter-sample peak check + smooth pre-attack ramp)
+  let heldGain = 1.0;
+  let holdCounter = 0;
+  for (let i = n - 1; i >= 0; i -= 1) {
+    const l1 = left[i]!;
+    const r1 = right[i]!;
+    let peak = Math.max(Math.abs(l1), Math.abs(r1));
+    if (i > 0 && i + 2 < n) {
+      const interpL = (9 * (l1 + left[i + 1]!) - (left[i - 1]! + left[i + 2]!)) * 0.0625;
+      const interpR = (9 * (r1 + right[i + 1]!) - (right[i - 1]! + right[i + 2]!)) * 0.0625;
+      peak = Math.max(peak, Math.abs(interpL), Math.abs(interpR));
+    }
+    const reqGain = peak > ceiling ? ceiling / peak : 1.0;
+
+    if (reqGain <= heldGain) {
+      heldGain = reqGain;
+      holdCounter = holdSamples;
+    } else if (holdCounter > 0) {
+      holdCounter -= 1;
+    } else {
+      heldGain = Math.min(reqGain, 1.0 - (1.0 - heldGain) * attackCoeff);
+    }
+    env[i] = heldGain;
+  }
+
+  // Pass 2 (Forward smooth release + stereo-linked gain application + safety ceiling)
+  let curGain = env[0]!;
+  for (let i = 0; i < n; i += 1) {
+    const targetGain = env[i]!;
+    if (targetGain < curGain) {
+      curGain = targetGain;
+    } else {
+      curGain = targetGain - (targetGain - curGain) * releaseCoeff;
+    }
+    const l = left[i]! * curGain;
+    const r = right[i]! * curGain;
+    left[i] = clamp(l, -safetyCeiling, safetyCeiling);
+    right[i] = clamp(r, -safetyCeiling, safetyCeiling);
+  }
+}
+
+export function normalizeAndLimitStereo(
   left: Float32Array,
   right: Float32Array,
   targetLufs = TARGET_LUFS,
+  sampleRate = AUDIO_SAMPLE_RATE,
 ): void {
-  const currentLufs = computeApproximateLufs(left, right);
+  const currentLufs = computeApproximateLufs(left, right, sampleRate);
   if (currentLufs <= -65) {
     return; // Intentional silent mix (all volumes = 0)
   }
 
   const gainDb = clamp(targetLufs - currentLufs, -18, 24);
   const gainLinear = Math.pow(10, gainDb / 20);
-  const ceiling = TRUE_PEAK_CEILING_LINEAR;
-
   for (let i = 0; i < left.length; i += 1) {
-    const l = left[i]! * gainLinear;
-    const r = right[i]! * gainLinear;
-    // Soft knee true-peak limiter below -1.0 dBTP
-    left[i] = Math.abs(l) > ceiling * 0.85 ? Math.tanh(l / ceiling) * ceiling : l;
-    right[i] = Math.abs(r) > ceiling * 0.85 ? Math.tanh(r / ceiling) * ceiling : r;
+    left[i] = left[i]! * gainLinear;
+    right[i] = right[i]! * gainLinear;
+  }
+
+  runTwoPassLookaheadLimiter(
+    left,
+    right,
+    LIMITER_CEILING_LINEAR,
+    LIMITER_SAFETY_CEILING_LINEAR,
+    sampleRate,
+  );
+
+  // Closed-loop makeup trim (up to 3 passes) if extreme transient limiting pulled LUFS > 0.35 LU below target
+  for (let pass = 0; pass < 3; pass += 1) {
+    const postLufs = computeApproximateLufs(left, right, sampleRate);
+    if (postLufs <= -65 || postLufs >= targetLufs - 0.35) {
+      break;
+    }
+    const makeupDb = clamp(targetLufs - postLufs, 0, 10);
+    if (makeupDb < 0.05) break;
+    const makeupLinear = Math.pow(10, makeupDb / 20);
+    for (let i = 0; i < left.length; i += 1) {
+      left[i] = left[i]! * makeupLinear;
+      right[i] = right[i]! * makeupLinear;
+    }
+    runTwoPassLookaheadLimiter(
+      left,
+      right,
+      LIMITER_CEILING_LINEAR,
+      LIMITER_SAFETY_CEILING_LINEAR,
+      sampleRate,
+    );
   }
 }
 
@@ -614,7 +1172,11 @@ export function renderOfflineAudioPcm(
         );
       }
     } else if (ev.type === 'voice' && ev.voiceId && sfxVol > 0.001) {
-      const mono = synthVoiceMono(ev.voiceId, ev.basePitchHz ?? 540, AUDIO_SAMPLE_RATE);
+      const mono = synthVoiceMono(ev.voiceId, ev.basePitchHz ?? 540, AUDIO_SAMPLE_RATE, {
+        timbre: ev.timbre,
+        syllables: ev.syllables,
+        phraseSeed: ev.phraseSeed,
+      });
       mixMonoIntoStereo(
         fxLeft,
         fxRight,
@@ -770,7 +1332,11 @@ export class LiveWebAudioPlayer {
         mono = synthSfxMono(ev.sfxId, ev.pitchMul ?? 1.0, this.ctx.sampleRate);
         gain *= audioConfig.sfxVolume * (ev.gain ?? 0.8) * 0.55;
       } else if (ev.type === 'voice' && ev.voiceId && audioConfig.sfxVolume > 0.01) {
-        mono = synthVoiceMono(ev.voiceId, ev.basePitchHz ?? 520, this.ctx.sampleRate);
+        mono = synthVoiceMono(ev.voiceId, ev.basePitchHz ?? 520, this.ctx.sampleRate, {
+          timbre: ev.timbre,
+          syllables: ev.syllables,
+          phraseSeed: ev.phraseSeed,
+        });
         gain *= audioConfig.sfxVolume * (ev.gain ?? 0.7) * 0.5;
       }
 

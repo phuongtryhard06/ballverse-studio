@@ -4,12 +4,15 @@ import type {
   AccessoryType,
   Canvas2DLike,
   CharacterConfig,
+  CharacterMaterialEffect,
   DesignTokens,
   ExpressionState,
+  HeldPropSpec,
   SeededRandom,
   Vec2,
 } from './types';
 import { clamp, drawRoundedRect, hexToRgba, lerp } from './utils/draw';
+import { drawProp } from './VectorProps';
 
 export interface TrailPoint {
   x: number;
@@ -37,6 +40,10 @@ export interface CharacterRenderParams {
   overrideExpression?: ExpressionState;
   lookAt?: Vec2 | null;
   crackProgress?: number; // 0..1 optional crack overlay
+  squashOverride?: { sx: number; sy: number; angle?: number };
+  materialEffect?: CharacterMaterialEffect;
+  heldProp?: HeldPropSpec;
+  vocalEnvelope?: number; // 0..1 syllable lip-sync openness
 }
 
 interface ExpressionTarget {
@@ -500,7 +507,21 @@ export class CharacterRig {
   }
 
   public render(ctx: Canvas2DLike, params: CharacterRenderParams): void {
-    const { x, y, radius, rotation = 0, alpha = 1, scale = 1, overrideExpression, lookAt, crackProgress = 0 } = params;
+    const {
+      x,
+      y,
+      radius,
+      rotation = 0,
+      alpha = 1,
+      scale = 1,
+      overrideExpression,
+      lookAt,
+      crackProgress = 0,
+      squashOverride,
+      materialEffect = 'none',
+      heldProp,
+      vocalEnvelope = 0,
+    } = params;
     const r = Math.max(4, radius * scale);
     if (alpha <= 0.001) {
       return;
@@ -540,11 +561,21 @@ export class CharacterRig {
     ctx.globalAlpha = clamp(alpha, 0, 1);
     ctx.translate(x + tx, y + ty);
 
-    // Apply squash-and-stretch along squash axis
-    if (!overrideExpression && (Math.abs(this.scaleX - 1) > 0.002 || Math.abs(this.scaleY - 1) > 0.002)) {
+    // Apply spring squash-and-stretch (decoupled from overrideExpression) + optional squashOverride
+    if (Math.abs(this.scaleX - 1) > 0.002 || Math.abs(this.scaleY - 1) > 0.002) {
       ctx.rotate(this.squashAngle);
       ctx.scale(this.scaleX, this.scaleY);
       ctx.rotate(-this.squashAngle);
+    }
+    if (squashOverride) {
+      const osX = clamp(squashOverride.sx, 0.25, 2.4);
+      const osY = clamp(squashOverride.sy, 0.25, 2.4);
+      const oa = squashOverride.angle ?? 0;
+      if (Math.abs(osX - 1) > 0.002 || Math.abs(osY - 1) > 0.002) {
+        if (oa !== 0) ctx.rotate(oa);
+        ctx.scale(osX, osY);
+        if (oa !== 0) ctx.rotate(-oa);
+      }
     }
 
     if (rotation !== 0) {
@@ -567,7 +598,7 @@ export class CharacterRig {
       ctx.shadowColor = palette.glowColor;
       ctx.shadowBlur = glowBlur;
       ctx.fillStyle = palette.bodyOuter;
-      this.traceBodyPath(ctx, r);
+      this.traceBodyPath(ctx, r, materialEffect);
       ctx.fill();
       ctx.restore();
     }
@@ -579,8 +610,13 @@ export class CharacterRig {
     bodyGrad.addColorStop(1, palette.bodyOuter);
 
     ctx.fillStyle = bodyGrad;
-    this.traceBodyPath(ctx, r);
+    this.traceBodyPath(ctx, r, materialEffect);
     ctx.fill();
+
+    // 3b. Body-interior material morph overlays (spicy tint, soot, chocolate glaze, gold sheen, cactus ribs, crush creases)
+    if (materialEffect !== 'none' && materialEffect !== 'frozen_ice') {
+      this.renderInteriorMaterialEffect(ctx, r, materialEffect);
+    }
 
     // 4. Glossy cartoon specular highlight (top-left pill)
     ctx.save();
@@ -603,7 +639,7 @@ export class CharacterRig {
     if (palette.innerRimColor && (palette.innerRimWidthRatio ?? 0) > 0) {
       const innerRimW = Math.max(1.5, r * (palette.innerRimWidthRatio ?? 0.04));
       ctx.save();
-      this.traceBodyPath(ctx, Math.max(2, r - outlineWidth * 0.55));
+      this.traceBodyPath(ctx, Math.max(2, r - outlineWidth * 0.55), materialEffect);
       ctx.strokeStyle = palette.innerRimColor;
       ctx.lineWidth = innerRimW;
       ctx.stroke();
@@ -612,7 +648,7 @@ export class CharacterRig {
 
     // Main thick dark outline
     ctx.save();
-    this.traceBodyPath(ctx, r);
+    this.traceBodyPath(ctx, r, materialEffect);
     ctx.strokeStyle = palette.outlineColor;
     ctx.lineWidth = outlineWidth;
     ctx.lineJoin = 'round';
@@ -626,7 +662,7 @@ export class CharacterRig {
         ctx.shadowColor = palette.glowColor;
         ctx.shadowBlur = glowBlur * 0.55;
       }
-      this.traceBodyPath(ctx, r + outlineWidth * 0.18);
+      this.traceBodyPath(ctx, r + outlineWidth * 0.18, materialEffect);
       ctx.strokeStyle = palette.glowRimStrokeColor;
       ctx.lineWidth = Math.max(2, outlineWidth * 0.65);
       ctx.stroke();
@@ -634,16 +670,18 @@ export class CharacterRig {
     } else if (this.config.role === 'hero') {
       // Subtle crisp outer light halo ring so Hero pops cleanly off pitch-black cages & dark vaults
       ctx.save();
-      this.traceBodyPath(ctx, r + outlineWidth * 0.52);
+      this.traceBodyPath(ctx, r + outlineWidth * 0.52, materialEffect);
       ctx.strokeStyle = hexToRgba(this.tokens.palette.contrastRimLight, 0.85);
       ctx.lineWidth = Math.max(1.5, outlineWidth * 0.36);
       ctx.stroke();
       ctx.restore();
     }
 
-    // 7. Facial Rig (Cheeks, Eyes, Brows, Mouth, Expression Accents)
+    // 7. Facial Rig (Cheeks, Eyes, Brows, Mouth, Expression Accents) — natural blink decoupled from overrideExpression
+    const suppressBlinkForExpr =
+      expr === 'happy' || expr === 'dizzy' || expr === 'panic' || expr === 'crying';
     const blinkFactor =
-      this.blinkProgress > 0 && !overrideExpression
+      this.blinkProgress > 0 && !suppressBlinkForExpr
         ? 1 - Math.sin(this.blinkProgress * Math.PI)
         : 1;
     const effectiveEyeOpen = eyeOpenBase * blinkFactor;
@@ -655,15 +693,34 @@ export class CharacterRig {
       pupilScale,
       mouthMode: target.mouthMode,
       mouthOpen,
+      vocalEnvelope: clamp(vocalEnvelope, 0, 1),
       gx,
       gy,
     });
 
+    // 8. Exterior Material Effect overlays (ice block, fire/smoke wisps, cactus pot & spines, gold sparkles)
+    if (materialEffect !== 'none' && materialEffect !== 'cube_crushed' && materialEffect !== 'chocolate') {
+      this.renderExteriorMaterialEffect(ctx, r, materialEffect);
+    }
+
+    // 9. Optional Cartoon Stub Hands / Magnetic Mittens + Held Prop
+    if (heldProp) {
+      this.renderHeldProp(ctx, r, heldProp);
+    }
+
     ctx.restore();
   }
 
-  private traceBodyPath(ctx: Canvas2DLike, r: number): void {
-    if (this.config.shape === 'rounded_box') {
+  private traceBodyPath(
+    ctx: Canvas2DLike,
+    r: number,
+    materialEffect: CharacterMaterialEffect = 'none',
+  ): void {
+    if (materialEffect === 'cube_crushed') {
+      const w = r * 1.92;
+      const h = r * 1.84;
+      drawRoundedRect(ctx, -w / 2, -h / 2, w, h, r * 0.14);
+    } else if (this.config.shape === 'rounded_box') {
       const w = r * 1.82;
       const h = r * 2.02;
       drawRoundedRect(ctx, -w / 2, -h / 2, w, h, r * 0.34);
@@ -846,6 +903,7 @@ export class CharacterRig {
       pupilScale: number;
       mouthMode: ExpressionTarget['mouthMode'];
       mouthOpen: number;
+      vocalEnvelope: number;
       gx: number;
       gy: number;
     },
@@ -958,7 +1016,7 @@ export class CharacterRig {
     }
 
     // Mouth
-    this.renderMouth(ctx, 0, mouthY, r, state.mouthMode, state.mouthOpen);
+    this.renderMouth(ctx, 0, mouthY, r, state.mouthMode, state.mouthOpen, state.vocalEnvelope);
 
     ctx.restore();
   }
@@ -1134,9 +1192,11 @@ export class CharacterRig {
     r: number,
     mode: ExpressionTarget['mouthMode'],
     mouthOpen: number,
+    vocalEnvelope = 0,
   ): void {
     const { face } = this.config;
     const strokeW = Math.max(2, r * 0.058);
+    const vocal = clamp(vocalEnvelope, 0, 1);
 
     ctx.save();
     ctx.translate(mx, my);
@@ -1147,21 +1207,37 @@ export class CharacterRig {
     ctx.lineJoin = 'round';
 
     switch (mode) {
-      case 'neutral': {
-        ctx.beginPath();
-        ctx.arc(0, -r * 0.02, r * 0.14, 0.18 * Math.PI, 0.82 * Math.PI);
-        ctx.stroke();
-        break;
-      }
-      case 'smile': {
-        ctx.beginPath();
-        ctx.arc(0, -r * 0.06, r * 0.22, 0.12 * Math.PI, 0.88 * Math.PI);
-        ctx.stroke();
+      case 'neutral':
+      case 'smile':
+      case 'smug': {
+        if (vocal > 0.04) {
+          const openRy = r * (0.055 + vocal * 0.145);
+          const openRx = r * (mode === 'smile' ? 0.21 : 0.17);
+          ctx.fillStyle = this.config.role === 'villain' ? '#FF2A7A' : '#E11D48';
+          ctx.beginPath();
+          ctx.ellipse(0, r * 0.02, openRx, openRy, mode === 'smug' ? -0.14 : 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = face.mouthColor;
+          ctx.stroke();
+        } else if (mode === 'neutral') {
+          ctx.beginPath();
+          ctx.arc(0, -r * 0.02, r * 0.14, 0.18 * Math.PI, 0.82 * Math.PI);
+          ctx.stroke();
+        } else if (mode === 'smile') {
+          ctx.beginPath();
+          ctx.arc(0, -r * 0.06, r * 0.22, 0.12 * Math.PI, 0.88 * Math.PI);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(-r * 0.18, r * 0.03);
+          ctx.quadraticCurveTo(r * 0.04, r * 0.12, r * 0.24, -r * 0.06);
+          ctx.stroke();
+        }
         break;
       }
       case 'open_o': {
         const rx = r * 0.135;
-        const ry = r * (0.14 + mouthOpen * 0.06);
+        const ry = r * (0.14 + Math.max(mouthOpen, vocal) * 0.08);
         ctx.fillStyle = this.config.role === 'villain' ? '#FF2A7A' : face.mouthColor;
         ctx.beginPath();
         ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
@@ -1172,55 +1248,58 @@ export class CharacterRig {
         }
         break;
       }
-      case 'smug': {
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.18, r * 0.03);
-        ctx.quadraticCurveTo(r * 0.04, r * 0.12, r * 0.24, -r * 0.06);
-        ctx.stroke();
-        break;
-      }
       case 'evil_grin': {
+        const grinDepth = r * (0.32 + vocal * 0.16);
         ctx.fillStyle = '#FFFFFF';
         ctx.strokeStyle = this.config.palette.outlineColor;
         ctx.lineWidth = Math.max(1.8, strokeW * 0.8);
         ctx.beginPath();
         ctx.moveTo(-r * 0.34, -r * 0.04);
-        ctx.quadraticCurveTo(0, r * 0.08, r * 0.34, -r * 0.04);
-        ctx.quadraticCurveTo(0, r * 0.32, -r * 0.34, -r * 0.04);
+        ctx.quadraticCurveTo(0, r * (0.08 - vocal * 0.06), r * 0.34, -r * 0.04);
+        ctx.quadraticCurveTo(0, grinDepth, -r * 0.34, -r * 0.04);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
         break;
       }
-      case 'frown': {
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.24, r * 0.1);
-        ctx.quadraticCurveTo(0, -r * 0.12, r * 0.24, r * 0.1);
-        ctx.stroke();
-        break;
-      }
+      case 'frown':
       case 'wavy': {
-        const w = r * 0.34;
-        const amp = r * 0.065;
-        ctx.beginPath();
-        ctx.moveTo(-w, 0);
-        ctx.quadraticCurveTo(-w * 0.65, -amp, -w * 0.33, 0);
-        ctx.quadraticCurveTo(0, amp, w * 0.33, 0);
-        ctx.quadraticCurveTo(w * 0.65, -amp, w, 0);
-        ctx.stroke();
+        if (vocal > 0.04) {
+          const openRy = r * (0.055 + vocal * 0.135);
+          ctx.fillStyle = this.config.role === 'villain' ? '#FF2A7A' : '#9F1239';
+          ctx.beginPath();
+          ctx.ellipse(0, r * 0.04, r * 0.2, openRy, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = face.mouthColor;
+          ctx.stroke();
+        } else if (mode === 'frown') {
+          ctx.beginPath();
+          ctx.moveTo(-r * 0.24, r * 0.1);
+          ctx.quadraticCurveTo(0, -r * 0.12, r * 0.24, r * 0.1);
+          ctx.stroke();
+        } else {
+          const w = r * 0.34;
+          const amp = r * 0.065;
+          ctx.beginPath();
+          ctx.moveTo(-w, 0);
+          ctx.quadraticCurveTo(-w * 0.65, -amp, -w * 0.33, 0);
+          ctx.quadraticCurveTo(0, amp, w * 0.33, 0);
+          ctx.quadraticCurveTo(w * 0.65, -amp, w, 0);
+          ctx.stroke();
+        }
         break;
       }
       case 'crying': {
         ctx.fillStyle = '#E63946';
         ctx.beginPath();
-        ctx.ellipse(0, r * 0.04, r * 0.18, r * 0.14, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, r * 0.04, r * 0.18, r * (0.14 + vocal * 0.09), 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = face.mouthColor;
         ctx.stroke();
         break;
       }
       case 'munch': {
-        const chomp = 0.45 + 0.55 * Math.abs(Math.sin(this.timeSec * 15));
+        const chomp = Math.max(vocal, 0.45 + 0.55 * Math.abs(Math.sin(this.timeSec * 15)));
         ctx.fillStyle = '#FF5D8F';
         ctx.beginPath();
         ctx.ellipse(0, 0, r * 0.22, r * (0.08 + chomp * 0.15), 0, 0, Math.PI * 2);
@@ -1232,12 +1311,344 @@ export class CharacterRig {
       }
       case 'dizzy': {
         ctx.beginPath();
-        ctx.ellipse(0, r * 0.03, r * 0.16, r * 0.09, 0.18, 0, Math.PI * 2);
+        ctx.ellipse(0, r * 0.03, r * 0.16, r * (0.09 + vocal * 0.09), 0.18, 0, Math.PI * 2);
         ctx.stroke();
         break;
       }
     }
 
     ctx.restore();
+  }
+
+  private renderInteriorMaterialEffect(
+    ctx: Canvas2DLike,
+    r: number,
+    effect: CharacterMaterialEffect,
+  ): void {
+    ctx.save();
+    this.traceBodyPath(ctx, r, effect);
+    ctx.clip();
+
+    if (effect === 'cube_crushed') {
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.32)';
+      ctx.lineWidth = Math.max(1.5, r * 0.035);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.72, -r * 0.78);
+      ctx.lineTo(-r * 0.38, -r * 0.54);
+      ctx.moveTo(r * 0.74, -r * 0.76);
+      ctx.lineTo(r * 0.42, -r * 0.52);
+      ctx.moveTo(-r * 0.74, r * 0.74);
+      ctx.lineTo(-r * 0.42, r * 0.52);
+      ctx.moveTo(r * 0.74, r * 0.74);
+      ctx.lineTo(r * 0.42, r * 0.52);
+      ctx.stroke();
+    } else if (effect === 'spicy_fire') {
+      const heat = ctx.createLinearGradient(0, r, 0, -r);
+      heat.addColorStop(0, 'rgba(185, 28, 28, 0.94)');
+      heat.addColorStop(0.38, 'rgba(234, 88, 12, 0.88)');
+      heat.addColorStop(0.72, 'rgba(249, 115, 22, 0.78)');
+      heat.addColorStop(1, 'rgba(250, 204, 21, 0.62)');
+      ctx.fillStyle = heat;
+      ctx.fillRect(-r * 1.1, -r * 1.1, r * 2.2, r * 2.2);
+
+      const ember = ctx.createRadialGradient(-r * 0.12, -r * 0.14, r * 0.06, 0, 0, r * 0.95);
+      ember.addColorStop(0, 'rgba(254, 240, 138, 0.55)');
+      ember.addColorStop(0.5, 'rgba(249, 115, 22, 0.25)');
+      ember.addColorStop(1, 'rgba(249, 115, 22, 0)');
+      ctx.fillStyle = ember;
+      ctx.fillRect(-r * 1.1, -r * 1.1, r * 2.2, r * 2.2);
+    } else if (effect === 'soot_burnt') {
+      const soot = ctx.createRadialGradient(-r * 0.1, r * 0.1, r * 0.1, 0, 0, r);
+      soot.addColorStop(0, 'rgba(39, 39, 42, 0.42)');
+      soot.addColorStop(0.7, 'rgba(24, 24, 27, 0.68)');
+      soot.addColorStop(1, 'rgba(9, 9, 11, 0.82)');
+      ctx.fillStyle = soot;
+      ctx.fillRect(-r * 1.1, -r * 1.1, r * 2.2, r * 2.2);
+      // Soot smudge streaks
+      ctx.fillStyle = 'rgba(12, 12, 16, 0.45)';
+      ctx.beginPath();
+      ctx.ellipse(-r * 0.44, r * 0.32, r * 0.2, r * 0.11, -0.35, 0, Math.PI * 2);
+      ctx.ellipse(r * 0.42, -r * 0.38, r * 0.18, r * 0.09, 0.42, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (effect === 'chocolate') {
+      const choco = ctx.createLinearGradient(0, -r, 0, r * 0.35);
+      choco.addColorStop(0, '#7B3F1D');
+      choco.addColorStop(0.6, '#562910');
+      choco.addColorStop(1, '#3B1A09');
+      ctx.fillStyle = choco;
+      ctx.beginPath();
+      ctx.moveTo(-r * 1.1, -r * 1.1);
+      ctx.lineTo(r * 1.1, -r * 1.1);
+      ctx.lineTo(r * 1.1, -r * 0.08);
+      ctx.quadraticCurveTo(r * 0.65, r * 0.34, r * 0.36, -r * 0.06);
+      ctx.quadraticCurveTo(r * 0.08, r * 0.24, -r * 0.22, -r * 0.08);
+      ctx.quadraticCurveTo(-r * 0.56, r * 0.3, -r * 1.1, -r * 0.06);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(255, 226, 195, 0.42)';
+      ctx.lineWidth = Math.max(2, r * 0.06);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(-r * 0.1, -r * 0.1, r * 0.72, Math.PI * 1.18, Math.PI * 1.56);
+      ctx.stroke();
+    } else if (effect === 'gold_shine') {
+      const gold = ctx.createLinearGradient(-r, -r, r, r);
+      gold.addColorStop(0, 'rgba(254, 249, 195, 0.58)');
+      gold.addColorStop(0.42, 'rgba(250, 204, 21, 0.45)');
+      gold.addColorStop(0.75, 'rgba(217, 119, 6, 0.42)');
+      gold.addColorStop(1, 'rgba(254, 240, 138, 0.52)');
+      ctx.fillStyle = gold;
+      ctx.fillRect(-r * 1.1, -r * 1.1, r * 2.2, r * 2.2);
+
+      // Diagonal polished metallic reflection ribbon
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.36)';
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.55, -r * 1.1);
+      ctx.lineTo(-r * 0.18, -r * 1.1);
+      ctx.lineTo(-r * 0.85, r * 1.1);
+      ctx.lineTo(-r * 1.1, r * 1.1);
+      ctx.closePath();
+      ctx.fill();
+    } else if (effect === 'potted_cactus') {
+      const cac = ctx.createLinearGradient(-r, 0, r, 0);
+      cac.addColorStop(0, 'rgba(74, 222, 128, 0.52)');
+      cac.addColorStop(0.55, 'rgba(34, 197, 94, 0.58)');
+      cac.addColorStop(1, 'rgba(21, 128, 61, 0.68)');
+      ctx.fillStyle = cac;
+      ctx.fillRect(-r * 1.1, -r * 1.1, r * 2.2, r * 2.2);
+      // Curved vertical cactus ribs
+      ctx.strokeStyle = 'rgba(20, 83, 45, 0.45)';
+      ctx.lineWidth = Math.max(1.5, r * 0.036);
+      ctx.beginPath();
+      ctx.arc(-r * 0.3, 0, r * 0.85, -0.9, 0.9);
+      ctx.moveTo(r * 0.3, -r * 0.85);
+      ctx.arc(r * 0.3, 0, r * 0.85, Math.PI - 0.9, Math.PI + 0.9);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  private renderExteriorMaterialEffect(
+    ctx: Canvas2DLike,
+    r: number,
+    effect: CharacterMaterialEffect,
+  ): void {
+    ctx.save();
+    const outlineCol = this.config.palette.outlineColor;
+
+    if (effect === 'frozen_ice') {
+      const w = r * 2.32;
+      const h = r * 2.34;
+      const iceGrad = ctx.createLinearGradient(-w * 0.5, -h * 0.5, w * 0.5, h * 0.5);
+      iceGrad.addColorStop(0, 'rgba(224, 242, 254, 0.52)');
+      iceGrad.addColorStop(0.45, 'rgba(125, 211, 252, 0.36)');
+      iceGrad.addColorStop(1, 'rgba(14, 165, 233, 0.5)');
+      drawRoundedRect(ctx, -w * 0.5, -h * 0.5, w, h, r * 0.16);
+      ctx.fillStyle = iceGrad;
+      ctx.fill();
+
+      // Internal faceted ice planes & diagonal frost streaks
+      ctx.save();
+      ctx.clip();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.32)';
+      ctx.beginPath();
+      ctx.moveTo(-w * 0.45, -h * 0.5);
+      ctx.lineTo(-w * 0.18, -h * 0.5);
+      ctx.lineTo(-w * 0.5, -h * 0.08);
+      ctx.closePath();
+      ctx.moveTo(w * 0.08, -h * 0.5);
+      ctx.lineTo(w * 0.26, -h * 0.5);
+      ctx.lineTo(-w * 0.32, h * 0.5);
+      ctx.lineTo(-w * 0.46, h * 0.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      drawRoundedRect(ctx, -w * 0.5, -h * 0.5, w, h, r * 0.16);
+      ctx.strokeStyle = '#0284C7';
+      ctx.lineWidth = Math.max(3, r * 0.075);
+      ctx.stroke();
+      ctx.strokeStyle = '#E0F2FE';
+      ctx.lineWidth = Math.max(1.5, r * 0.032);
+      ctx.stroke();
+    } else if (effect === 'spicy_fire') {
+      // Rising flame wisps & steam puffs
+      for (const [fx, phase] of [
+        [-r * 0.78, 0],
+        [0, 1.8],
+        [r * 0.78, 3.4],
+      ] as const) {
+        const rise = ((this.timeSec * 1.9 + phase) % 1 + 1) % 1;
+        const wy = -r * 0.7 - rise * r * 0.65;
+        const wx = fx + Math.sin(this.timeSec * 9 + phase) * r * 0.08;
+        const fr = r * 0.18 * (1 - rise * 0.45);
+        ctx.fillStyle = `rgba(249, 115, 22, ${(0.78 * (1 - rise)).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(wx, wy - fr * 1.5);
+        ctx.quadraticCurveTo(wx + fr, wy, wx, wy + fr);
+        ctx.quadraticCurveTo(wx - fr, wy, wx, wy - fr * 1.5);
+        ctx.fill();
+      }
+    } else if (effect === 'soot_burnt') {
+      // Rising curl smoke puffs above dome
+      for (const [sxOff, phase] of [
+        [-r * 0.35, 0],
+        [r * 0.25, 0.5],
+      ] as const) {
+        const rise = ((this.timeSec * 1.1 + phase) % 1 + 1) % 1;
+        const sy = -r * 0.95 - rise * r * 0.75;
+        const sx = sxOff + Math.sin(this.timeSec * 4 + phase * 6) * r * 0.14;
+        const sr = r * (0.14 + rise * 0.14);
+        ctx.fillStyle = `rgba(100, 116, 139, ${(0.55 * (1 - rise)).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (effect === 'gold_shine') {
+      // Sparkle glints around body
+      const spots: Array<[number, number, number]> = [
+        [-r * 0.95, -r * 0.65, 0],
+        [r * 0.98, -r * 0.45, 1.4],
+        [r * 0.65, r * 0.75, 2.7],
+      ];
+      for (const [gx, gy, phase] of spots) {
+        const sr = r * 0.22 * (0.45 + 0.55 * Math.abs(Math.sin(this.timeSec * 4.5 + phase)));
+        ctx.fillStyle = '#FEF08A';
+        ctx.strokeStyle = outlineCol;
+        ctx.lineWidth = Math.max(1.2, r * 0.025);
+        ctx.beginPath();
+        ctx.moveTo(gx, gy - sr);
+        ctx.quadraticCurveTo(gx + sr * 0.18, gy - sr * 0.18, gx + sr, gy);
+        ctx.quadraticCurveTo(gx + sr * 0.18, gy + sr * 0.18, gx, gy + sr);
+        ctx.quadraticCurveTo(gx - sr * 0.18, gy + sr * 0.18, gx - sr, gy);
+        ctx.quadraticCurveTo(gx - sr * 0.18, gy - sr * 0.18, gx, gy - sr);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+    } else if (effect === 'potted_cactus') {
+      // Crisp radial cactus spines around upper dome
+      ctx.strokeStyle = outlineCol;
+      ctx.lineWidth = Math.max(1.5, r * 0.038);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (const ang of [-2.4, -1.9, -1.25, -0.75, -0.25, 0.2]) {
+        const sx = Math.cos(ang) * r * 0.98;
+        const sy = Math.sin(ang) * r * 0.98;
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx + Math.cos(ang - 0.15) * r * 0.16, sy + Math.sin(ang - 0.15) * r * 0.16);
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx + Math.cos(ang + 0.15) * r * 0.16, sy + Math.sin(ang + 0.15) * r * 0.16);
+      }
+      ctx.stroke();
+
+      // Terracotta flower pot wrapping lower third (leaves face completely clear!)
+      const potTop = r * 0.44;
+      const potBot = r * 1.18;
+      const potGrad = ctx.createLinearGradient(-r, potTop, r, potTop);
+      potGrad.addColorStop(0, '#F08A65');
+      potGrad.addColorStop(0.55, '#D4623F');
+      potGrad.addColorStop(1, '#9E3E22');
+      ctx.fillStyle = potGrad;
+      ctx.strokeStyle = outlineCol;
+      ctx.lineWidth = Math.max(2, r * 0.065);
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.9, potTop);
+      ctx.lineTo(r * 0.9, potTop);
+      ctx.lineTo(r * 0.66, potBot);
+      ctx.lineTo(-r * 0.66, potBot);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      drawRoundedRect(ctx, -r * 1.02, potTop - r * 0.08, r * 2.04, r * 0.22, r * 0.06);
+      ctx.fillStyle = '#EA7B56';
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  private renderHeldProp(ctx: Canvas2DLike, r: number, held: HeldPropSpec): void {
+    const propScale = clamp(held.scale ?? 1, 0.3, 2.2);
+    const angleRad = held.angle ?? 0;
+    const propState = held.state ?? 0;
+
+    if (held.handSide === 'head') {
+      drawProp(ctx, held.propId, {
+        x: 0,
+        y: -r * 1.15,
+        size: r * 1.04 * propScale,
+        rotation: angleRad,
+        timeSec: this.timeSec,
+        state: propState,
+      });
+      return;
+    }
+
+    const drawMitten = (mx: number, my: number, thumbDir: -1 | 1): void => {
+      const mr = Math.max(5, r * 0.22);
+      const { palette } = this.config;
+      ctx.save();
+      ctx.translate(mx, my);
+      ctx.fillStyle = palette.bodyInner;
+      ctx.strokeStyle = palette.outlineColor;
+      ctx.lineWidth = Math.max(2, r * 0.055);
+      ctx.beginPath();
+      ctx.arc(0, 0, mr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Cute thumb bump
+      ctx.beginPath();
+      ctx.arc(thumbDir * mr * 0.65, -mr * 0.55, mr * 0.45, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Subtle bodyMid bottom shading crescent
+      ctx.fillStyle = hexToRgba(palette.bodyMid, 0.55);
+      ctx.beginPath();
+      ctx.arc(0, mr * 0.15, mr * 0.68, 0.1 * Math.PI, 0.9 * Math.PI);
+      ctx.fill();
+      ctx.restore();
+    };
+
+    if (held.handSide === 'left') {
+      drawProp(ctx, held.propId, {
+        x: -r * 1.18,
+        y: r * 0.04,
+        size: r * 0.96 * propScale,
+        rotation: angleRad,
+        timeSec: this.timeSec,
+        state: propState,
+      });
+      drawMitten(-r * 1.02, r * 0.14, 1);
+    } else if (held.handSide === 'right') {
+      drawProp(ctx, held.propId, {
+        x: r * 1.18,
+        y: r * 0.04,
+        size: r * 0.96 * propScale,
+        rotation: angleRad,
+        timeSec: this.timeSec,
+        state: propState,
+      });
+      drawMitten(r * 1.02, r * 0.14, -1);
+    } else {
+      // 'both': grip cleanly at side-front without obscuring eyes/mouth
+      drawProp(ctx, held.propId, {
+        x: r * 1.06,
+        y: r * 0.16,
+        size: r * 1.08 * propScale,
+        rotation: angleRad,
+        timeSec: this.timeSec,
+        state: propState,
+      });
+      drawMitten(r * 0.66, r * 0.28, 1);
+      drawMitten(r * 1.24, r * 0.18, -1);
+    }
   }
 }

@@ -54,7 +54,12 @@ export type SceneryVariant =
   | 'party_room'
   | 'prison_cell'
   | 'picnic_meadow'
-  | 'underground_cavern';
+  | 'underground_cavern'
+  | 'underground_shaft'
+  | 'crystal_cavern'
+  | 'lava_core'
+  | 'moon_surface'
+  | 'cozy_garden';
 
 export type SceneTransitionKind = 'none' | 'iris_wipe' | 'slide_pan' | 'flash_cut' | 'curtain_drop';
 
@@ -100,7 +105,17 @@ export type SfxId =
   | 'metal_clang'
   | 'laser_zap'
   | 'slice'
-  | 'countdown_tick';
+  | 'countdown_tick'
+  | 'roll_tick'
+  | 'footstep_patter'
+  | 'drill_buzz'
+  | 'bubble_bloop'
+  | 'ice_crack'
+  | 'fire_whoosh'
+  | 'spring_boing'
+  | 'record_scratch'
+  | 'comic_splat'
+  | 'riser_whoosh';
 
 export type VoiceId = 'happy_chirp' | 'panic_gasp' | 'angry_growl' | 'sad_whimper';
 
@@ -113,6 +128,36 @@ export type VoiceTimbre = 'sine' | 'triangle' | 'sawtooth' | 'square' | 'fm_bell
 export type NoteInstrument = 'marimba' | 'kalimba' | 'soft_synth';
 export type ThumbnailLayout = 'vault_confrontation' | 'split_panic' | 'world_action';
 export type PartBadge = 'PART 1' | 'PART 2' | 'PART 3 (FINAL)';
+
+export type CharacterMaterialEffect =
+  | 'none'
+  | 'frozen_ice'
+  | 'spicy_fire'
+  | 'soot_burnt'
+  | 'chocolate'
+  | 'gold_shine'
+  | 'cube_crushed'
+  | 'potted_cactus';
+
+export type HeldPropHandSide = 'left' | 'right' | 'both' | 'head';
+
+export interface HeldPropSpec {
+  propId: PropId;
+  handSide: HeldPropHandSide;
+  angle?: number;
+  scale?: number;
+  state?: number;
+}
+
+export type HudStyle = 'classic' | 'cinema_clean' | 'level_dots' | 'depth_ruler';
+
+export type CameraShotType =
+  | 'wide_establishing'
+  | 'two_shot'
+  | 'close_up_hero'
+  | 'close_up_villain'
+  | 'vertical_shaft'
+  | 'dutch_tilt';
 
 export type PropId =
   | 'star_donut'
@@ -133,7 +178,17 @@ export type PropId =
   | 'heart'
   | 'padlock'
   | 'alarm_light'
-  | 'security_camera';
+  | 'security_camera'
+  | 'watering_can'
+  | 'sprout_pot'
+  | 'flashlight'
+  | 'chainsaw'
+  | 'remote_control'
+  | 'popcorn_bucket'
+  | 'chili_pepper'
+  | 'cactus_pot'
+  | 'giant_fan'
+  | 'boulder';
 
 export type WeaponId =
   | 'knife'
@@ -156,7 +211,13 @@ export type EmoteIcon =
   | 'money'
   | 'zzz'
   | 'idea'
-  | 'sweat';
+  | 'sweat'
+  | 'sprout'
+  | 'key'
+  | 'lock'
+  | 'fire'
+  | 'ice'
+  | 'arrow_right';
 
 export type DramaEnvironment =
   | 'cozy_house'
@@ -498,6 +559,9 @@ export interface AudioEvent {
   sfxId?: SfxId;
   voiceId?: VoiceId;
   basePitchHz?: number;
+  timbre?: VoiceTimbre;
+  syllables?: number;
+  phraseSeed?: number;
   bgmMood?: BgmMood;
   gain?: number;
   pitchMul?: number;
@@ -812,6 +876,21 @@ export interface T9StoryBeat {
   stageAction?: BeatStageAction;
   beatSpec?: StoryBeatSpec;
   props?: Array<{ propId: PropId; pos: Vec2; role?: string }>;
+  cameraTargetX?: number;
+  cameraTargetY?: number;
+  cameraTiltDeg?: number;
+  cameraShot?: CameraShotType;
+  tetheredCam?: 'none' | 'hero' | 'villain' | 'both';
+  comicCallout?: string;
+  comicPopup?: { text: string; target?: 'hero' | 'villain' | 'center'; color?: string };
+  thoughtChain?: { actor: 'hero' | 'villain'; icons: EmoteIcon[]; arrow?: boolean };
+  polaroidCard?: { title?: string; scenery?: SceneryTheme; heroExpr?: ExpressionState; villainExpr?: ExpressionState };
+  heroSquash?: { sx: number; sy: number; angle?: number };
+  villainSquash?: { sx: number; sy: number; angle?: number };
+  heroMaterial?: CharacterMaterialEffect;
+  villainMaterial?: CharacterMaterialEffect;
+  heldProps?: { hero?: HeldPropSpec; villain?: HeldPropSpec };
+  bgmMood?: BgmMood;
 }
 
 export interface T9StoryAct {
@@ -826,6 +905,14 @@ export interface T9StoryAct {
   bgmMood: BgmMood;
   narrationSubtitle: string;
   beats: T9StoryBeat[];
+  levelNumber?: number;
+  depthMeters?: number;
+  depthStartMeters?: number;
+  depthEndMeters?: number;
+  silentActing?: boolean;
+  hudStyle?: HudStyle;
+  levelStencil?: string | number;
+  shaftDirection?: 'down' | 'up';
 }
 
 export interface T9Params {
@@ -835,6 +922,9 @@ export interface T9Params {
   showCinematicBars: boolean;
   acts: T9StoryAct[];
   endingCardText: string;
+  hudStyle?: HudStyle;
+  silentActing?: boolean;
+  particleDensity?: number;
 }
 
 export interface T10BossSpec {
@@ -878,6 +968,8 @@ export interface SceneryRenderOptions {
   seed?: number;
   variant?: SceneryVariant;
   bleedPx?: number;
+  levelStencil?: string | number;
+  shaftDirection?: 'down' | 'up';
 }
 
 export interface PromptDirectorRequest {

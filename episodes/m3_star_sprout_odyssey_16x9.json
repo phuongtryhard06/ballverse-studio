@@ -1,0 +1,5548 @@
+{
+  "schemaVersion": "1.0",
+  "id": "m3_star_sprout_odyssey_16x9",
+  "title": "Vex Stole Pip's Star-Sprout! 12 Security Vaults to the Core & Back",
+  "slug": "m3_star_sprout_odyssey_16x9",
+  "templateId": "T9_LongStoryAdventureMovie",
+  "format": "16:9",
+  "fps": 30,
+  "durationSec": 495,
+  "seed": 303014,
+  "hookText": "12 SECURITY VAULTS TO THE CORE!",
+  "ctaText": "WHAT SHOULD PIP EXPLORE NEXT? COMMENT BELOW!",
+  "partBadge": null,
+  "characters": {
+    "hero": {
+      "id": "pip_hero",
+      "name": "Pip",
+      "role": "hero",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#D8FFF8",
+        "bodyMid": "#4AE8C6",
+        "bodyOuter": "#169E8E",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.075,
+        "innerRimColor": "#FFFFFF",
+        "innerRimWidthRatio": 0.045,
+        "glowBlurRatio": 0
+      },
+      "face": {
+        "eyeStyle": "dot",
+        "eyeColor": "#11151C",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#11151C",
+        "cheekBlushColor": "#FF8FA3"
+      },
+      "accessory": {
+        "type": "sprout",
+        "primaryColor": "#A3F73B",
+        "secondaryColor": "#52B788",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 780,
+        "timbre": "triangle",
+        "vocalizationGain": 0.75
+      },
+      "favoriteProp": "star_donut",
+      "trail": {
+        "enabled": true,
+        "color": "#4AE8C6",
+        "maxLength": 12,
+        "fadeAlpha": 0.45
+      }
+    },
+    "villain": {
+      "id": "vex_villain",
+      "name": "Vex",
+      "role": "villain",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#421D63",
+        "bodyMid": "#1E0B36",
+        "bodyOuter": "#0D041A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.06,
+        "glowColor": "#FF006E",
+        "glowBlurRatio": 0.38,
+        "glowRimStrokeColor": "#FF2A7A"
+      },
+      "face": {
+        "eyeStyle": "sclera_iris",
+        "eyeColor": "#FF2A7A",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "mini_horns",
+        "primaryColor": "#FF2A7A",
+        "secondaryColor": "#FF9E00",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 165,
+        "timbre": "sawtooth",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "vault_door",
+      "trail": {
+        "enabled": true,
+        "color": "#FF2A7A",
+        "maxLength": 14,
+        "fadeAlpha": 0.5
+      }
+    },
+    "meme": {
+      "id": "brik_meme",
+      "name": "Brik",
+      "role": "meme",
+      "shape": "rounded_box",
+      "palette": {
+        "bodyInner": "#8D99AE",
+        "bodyMid": "#4A5568",
+        "bodyOuter": "#2B303A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.08,
+        "innerRimColor": "#EDF2F4",
+        "innerRimWidthRatio": 0.045,
+        "glowColor": "#00F5D4",
+        "glowBlurRatio": 0.14,
+        "glowRimStrokeColor": "#00F5D4"
+      },
+      "face": {
+        "eyeStyle": "pixel_lcd",
+        "eyeColor": "#00F5D4",
+        "scleraColor": "#0F172A",
+        "browColor": "#00F5D4",
+        "mouthColor": "#00F5D4"
+      },
+      "accessory": {
+        "type": "antenna",
+        "primaryColor": "#4A5568",
+        "secondaryColor": "#00F5D4",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 440,
+        "timbre": "fm_bell",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "padlock",
+      "trail": {
+        "enabled": false,
+        "color": "#00F5D4",
+        "maxLength": 8,
+        "fadeAlpha": 0.35
+      }
+    },
+    "hybrid": {
+      "id": "nova_hybrid",
+      "name": "Nova",
+      "role": "hybrid",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#FFF176",
+        "bodyMid": "#FF2A7A",
+        "bodyOuter": "#3A0CA3",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.07,
+        "innerRimColor": "#FFD166",
+        "innerRimWidthRatio": 0.045,
+        "glowColor": "#FF2A7A",
+        "glowBlurRatio": 0.45,
+        "glowRimStrokeColor": "#FFD166"
+      },
+      "face": {
+        "eyeStyle": "starry",
+        "eyeColor": "#FFE66D",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "crown",
+        "primaryColor": "#FFD166",
+        "secondaryColor": "#FF2A7A",
+        "scale": 1.05,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 520,
+        "timbre": "fm_bell",
+        "vocalizationGain": 0.85
+      },
+      "favoriteProp": "mini_sun",
+      "trail": {
+        "enabled": true,
+        "color": "#FFD166",
+        "maxLength": 18,
+        "fadeAlpha": 0.55
+      }
+    }
+  },
+  "audio": {
+    "masterVolume": 0.92,
+    "noteVolume": 0.76,
+    "sfxVolume": 0.88,
+    "bgmVolume": 0.44,
+    "scale": "pentatonic_major",
+    "instrument": "marimba",
+    "bgmEnabled": true,
+    "bgmMood": "playful"
+  },
+  "thumbnail": {
+    "layout": "vault_confrontation",
+    "headline": "12 VAULT HEIST!",
+    "heroExpression": "panic",
+    "villainExpression": "evil",
+    "accentProp": "sprout_pot"
+  },
+  "simulation": {
+    "speedMultiplier": 1,
+    "particleDensity": 1,
+    "screenShakeIntensity": 1,
+    "hitStopEnabled": true
+  },
+  "youtubeMeta": {
+    "titleSuggestions": [
+      "Vex Stole Pip's Star-Sprout! 12 Security Vaults to the Core & Back",
+      "Pip Breaks Through 12 Security Vaults to Rescue His Star-Sprout!",
+      "What Was Vex Hiding Inside Level 9?! (12 Vaults Rescue)"
+    ],
+    "description": "Vex steals Pip's glowing Star-Sprout into 12 subterranean security vaults down to 3,200 meters! Alongside Brik & Nova, Pip braves laser shafts, crate disguises, zero-G popcorn, cryo turbines, magma jets, and a shocking Polaroid memory secret before rocketing back to the surface!",
+    "hashtags": [
+      "#BallVerse",
+      "#Animation",
+      "#2DAnimation",
+      "#Cartoon",
+      "#PipAndVex"
+    ],
+    "pinnedComment": "Which of the 12 vaults was your favorite?! What should Pip, Brik & Nova explore next? Comment below!",
+    "relatedVideoTitle": "Vex Stole Pip's Star-Sprout In The Rain! (PART 1)"
+  },
+  "params": {
+    "movieTitle": "Vex Stole Pip's Star-Sprout! 12 Security Vaults to the Core & Back",
+    "logline": "Pip & Brik storm 12 subterranean vaults—braving laser shafts, zero-G popcorn, cryo fans, lava jets, and an old Polaroid secret—to save the Star-Sprout!",
+    "showCinematicBars": false,
+    "hudStyle": "level_dots",
+    "silentActing": true,
+    "endingCardText": "WHAT SHOULD PIP EXPLORE NEXT?",
+    "particleDensity": 1,
+    "acts": [
+      {
+        "actNumber": 1,
+        "title": "Moonlit Garden Heist",
+        "locationLabel": "MOONLIT GARDEN",
+        "scenery": "night_yard",
+        "weather": "night_stars",
+        "transitionIn": "iris_wipe",
+        "durationSec": 32,
+        "bgmMood": "playful",
+        "narrationSubtitle": "Under starlight, Vex steals Pip’s precious Star-Sprout and locks it inside 12 vaults!",
+        "hudStyle": "cinema_clean",
+        "silentActing": true,
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip tenderly waters his glowing Star-Sprout under the full moon",
+            "action": "travel",
+            "stageAction": "walk_to_prop",
+            "beatSpec": {
+              "beatIndex": 0,
+              "startSec": 5,
+              "durationSec": 8.07,
+              "phase": "hook",
+              "titleEn": "Ch1.1: Moonlit Garden Heist",
+              "titleVi": "C1.1: Moonlit Garden Heist",
+              "visualActionEn": "Pip tenderly waters his glowing Star-Sprout under the full moon",
+              "visualActionVi": "Pip tenderly waters his glowing Star-Sprout under the full moon",
+              "scenery": "night_yard",
+              "weather": "night_stars",
+              "camera": "wide_establishing",
+              "transitionIn": "iris_wipe",
+              "stageAction": "walk_to_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.34,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.34,
+                  "y": 0.72
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.84,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.84,
+                  "y": 0.72
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "sprout_pot",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.48,
+                    "y": 0.72
+                  },
+                  "stateChange": "1_0_sprout_pot"
+                }
+              ],
+              "sfxCue": "bubble_bloop",
+              "bgmMood": "playful"
+            },
+            "props": [
+              {
+                "propId": "sprout_pot",
+                "pos": {
+                  "x": 0.48,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.34,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.84,
+              "y": 0.72
+            },
+            "heroExpression": "happy",
+            "villainExpression": "evil",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "bubble_bloop",
+            "voice": "happy_chirp",
+            "cameraZoom": 0.94,
+            "screenShake": 0,
+            "cameraShot": "wide_establishing",
+            "tetheredCam": "none",
+            "thoughtChain": {
+              "actor": "hero",
+              "icons": [
+                "sprout",
+                "heart"
+              ],
+              "arrow": false
+            },
+            "heldProps": {
+              "hero": {
+                "propId": "watering_can",
+                "handSide": "right",
+                "state": 0.7
+              }
+            }
+          },
+          {
+            "offsetRatio": 0.26,
+            "caption": "Pip hums musical notes while Vex spies greedily from the shadows",
+            "action": "sneak",
+            "stageAction": "reaction_cutaway",
+            "beatSpec": {
+              "beatIndex": 1,
+              "startSec": 13.07,
+              "durationSec": 8.07,
+              "phase": "hook",
+              "titleEn": "Ch1.2: Moonlit Garden Heist",
+              "titleVi": "C1.2: Moonlit Garden Heist",
+              "visualActionEn": "Pip hums musical notes while Vex spies greedily from the shadows",
+              "visualActionVi": "Pip hums musical notes while Vex spies greedily from the shadows",
+              "scenery": "night_yard",
+              "weather": "night_stars",
+              "camera": "closeup_reaction",
+              "transitionIn": "none",
+              "stageAction": "reaction_cutaway",
+              "actors": {
+                "heroStart": {
+                  "x": 0.34,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.36,
+                  "y": 0.72
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.84,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.76,
+                  "y": 0.72
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "sprout_pot",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.49,
+                    "y": 0.72
+                  },
+                  "stateChange": "1_1_sprout_pot"
+                }
+              ],
+              "sfxCue": "pop",
+              "bgmMood": "playful"
+            },
+            "props": [
+              {
+                "propId": "sprout_pot",
+                "pos": {
+                  "x": 0.49,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.36,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.76,
+              "y": 0.72
+            },
+            "heroExpression": "happy",
+            "villainExpression": "evil",
+            "heroEmote": "music",
+            "villainEmote": "idea",
+            "sfx": "pop",
+            "cameraZoom": 1.48,
+            "screenShake": 0,
+            "cameraShot": "close_up_hero",
+            "tetheredCam": "villain"
+          },
+          {
+            "offsetRatio": 0.52,
+            "caption": "Vex dashes forward and snatches the Star-Sprout pot right off its pedestal",
+            "action": "chase",
+            "stageAction": "chase_across",
+            "beatSpec": {
+              "beatIndex": 2,
+              "startSec": 21.14,
+              "durationSec": 7.45,
+              "phase": "hook",
+              "titleEn": "Ch1.3: Moonlit Garden Heist",
+              "titleVi": "C1.3: Moonlit Garden Heist",
+              "visualActionEn": "Vex dashes forward and snatches the Star-Sprout pot right off its pedestal",
+              "visualActionVi": "Vex dashes forward and snatches the Star-Sprout pot right off its pedestal",
+              "scenery": "night_yard",
+              "weather": "night_stars",
+              "camera": "medium_action",
+              "transitionIn": "none",
+              "stageAction": "chase_across",
+              "actors": {
+                "heroStart": {
+                  "x": 0.36,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.31,
+                  "y": 0.72
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.76,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.68,
+                  "y": 0.72
+                },
+                "villainExpression": "smug",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "sprout_pot",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.52,
+                    "y": 0.72
+                  },
+                  "stateChange": "1_2_sprout_pot"
+                }
+              ],
+              "sfxCue": "whoosh",
+              "bgmMood": "scheming"
+            },
+            "heroPos": {
+              "x": 0.31,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.68,
+              "y": 0.72
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "smug",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "whoosh",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.08,
+            "screenShake": 0,
+            "cameraShot": "two_shot",
+            "tetheredCam": "none",
+            "comicPopup": {
+              "text": "YOINK!",
+              "target": "villain",
+              "color": "#FF2A7A"
+            },
+            "heldProps": {
+              "villain": {
+                "propId": "sprout_pot",
+                "handSide": "left",
+                "state": 0.2
+              }
+            },
+            "bgmMood": "scheming"
+          },
+          {
+            "offsetRatio": 0.76,
+            "caption": "Vex slams the heavy steel bunker door and bolts all 12 locks behind him",
+            "action": "argument",
+            "stageAction": "transform_env",
+            "beatSpec": {
+              "beatIndex": 3,
+              "startSec": 28.58,
+              "durationSec": 7.45,
+              "phase": "hook",
+              "titleEn": "Ch1.4: Moonlit Garden Heist",
+              "titleVi": "C1.4: Moonlit Garden Heist",
+              "visualActionEn": "Vex slams the heavy steel bunker door and bolts all 12 locks behind him",
+              "visualActionVi": "Vex slams the heavy steel bunker door and bolts all 12 locks behind him",
+              "scenery": "night_yard",
+              "weather": "night_stars",
+              "camera": "medium_action",
+              "transitionIn": "none",
+              "stageAction": "transform_env",
+              "actors": {
+                "heroStart": {
+                  "x": 0.31,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.27,
+                  "y": 0.72
+                },
+                "heroExpression": "angry",
+                "villainStart": {
+                  "x": 0.68,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.81,
+                  "y": 0.72
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "vault_door",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.61,
+                    "y": 0.72
+                  },
+                  "stateChange": "1_3_vault_door_0"
+                },
+                {
+                  "propId": "padlock",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.74,
+                    "y": 0.72
+                  },
+                  "stateChange": "1_3_padlock_1"
+                }
+              ],
+              "sfxCue": "metal_clang",
+              "bgmMood": "scheming"
+            },
+            "props": [
+              {
+                "propId": "vault_door",
+                "pos": {
+                  "x": 0.61,
+                  "y": 0.72
+                },
+                "role": "obstacle",
+                "scale": 2.2
+              },
+              {
+                "propId": "padlock",
+                "pos": {
+                  "x": 0.74,
+                  "y": 0.72
+                },
+                "role": "obstacle",
+                "scale": 0.78
+              }
+            ],
+            "heroPos": {
+              "x": 0.27,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.81,
+              "y": 0.72
+            },
+            "heroExpression": "angry",
+            "villainExpression": "evil",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "metal_clang",
+            "cameraZoom": 1.18,
+            "screenShake": 0.36,
+            "cameraTiltDeg": -6,
+            "cameraShot": "dutch_tilt",
+            "tetheredCam": "hero",
+            "comicPopup": {
+              "text": "KEEP OUT!",
+              "target": "villain",
+              "color": "#EF4444"
+            },
+            "bgmMood": "scheming"
+          }
+        ]
+      },
+      {
+        "actNumber": 2,
+        "title": "Level 1: The Outer Vault Dial",
+        "locationLabel": "OUTER VAULT GATE",
+        "scenery": "concrete_vault",
+        "weather": "clear",
+        "transitionIn": "slide_pan",
+        "durationSec": 32,
+        "bgmMood": "scheming",
+        "narrationSubtitle": "Pip & Brik tune into the outer vault frequency to crack Level 1!",
+        "hudStyle": "level_dots",
+        "silentActing": true,
+        "levelNumber": 1,
+        "levelStencil": 1,
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip inspects the reinforced brass dial sealing Level 1",
+            "action": "travel",
+            "stageAction": "enter_left",
+            "beatSpec": {
+              "beatIndex": 4,
+              "startSec": 36.03,
+              "durationSec": 7.76,
+              "phase": "setup",
+              "titleEn": "Ch2.1: Level 1: The Outer Vault Dial",
+              "titleVi": "C2.1: Level 1: The Outer Vault Dial",
+              "visualActionEn": "Pip inspects the reinforced brass dial sealing Level 1",
+              "visualActionVi": "Pip inspects the reinforced brass dial sealing Level 1",
+              "scenery": "concrete_vault",
+              "weather": "clear",
+              "camera": "wide_establishing",
+              "transitionIn": "slide_pan",
+              "stageAction": "enter_left",
+              "actors": {
+                "heroStart": {
+                  "x": 0.29,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.29,
+                  "y": 0.72
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.78,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.78,
+                  "y": 0.72
+                },
+                "villainExpression": "smug",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "vault_door",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.58,
+                    "y": 0.72
+                  },
+                  "stateChange": "2_0_vault_door_0"
+                }
+              ],
+              "sfxCue": "countdown_tick",
+              "bgmMood": "scheming"
+            },
+            "props": [
+              {
+                "propId": "vault_door",
+                "pos": {
+                  "x": 0.58,
+                  "y": 0.72
+                },
+                "role": "obstacle",
+                "scale": 2.3
+              }
+            ],
+            "heroPos": {
+              "x": 0.29,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.78,
+              "y": 0.72
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "smug",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "countdown_tick",
+            "cameraZoom": 0.94,
+            "screenShake": 0,
+            "cameraShot": "wide_establishing",
+            "tetheredCam": "none",
+            "thoughtChain": {
+              "actor": "hero",
+              "icons": [
+                "key",
+                "lock"
+              ],
+              "arrow": true
+            }
+          },
+          {
+            "offsetRatio": 0.25,
+            "caption": "Vex mocks Pip through the reinforced security porthole",
+            "action": "argument",
+            "stageAction": "reaction_cutaway",
+            "beatSpec": {
+              "beatIndex": 5,
+              "startSec": 43.79,
+              "durationSec": 8.07,
+              "phase": "setup",
+              "titleEn": "Ch2.2: Level 1: The Outer Vault Dial",
+              "titleVi": "C2.2: Level 1: The Outer Vault Dial",
+              "visualActionEn": "Vex mocks Pip through the reinforced security porthole",
+              "visualActionVi": "Vex mocks Pip through the reinforced security porthole",
+              "scenery": "concrete_vault",
+              "weather": "clear",
+              "camera": "closeup_reaction",
+              "transitionIn": "none",
+              "stageAction": "reaction_cutaway",
+              "actors": {
+                "heroStart": {
+                  "x": 0.29,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.3,
+                  "y": 0.72
+                },
+                "heroExpression": "idle",
+                "villainStart": {
+                  "x": 0.78,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.75,
+                  "y": 0.72
+                },
+                "villainExpression": "smug",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "padlock",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.65,
+                    "y": 0.72
+                  },
+                  "stateChange": "2_1_padlock_0"
+                }
+              ],
+              "sfxCue": "alarm",
+              "bgmMood": "scheming"
+            },
+            "props": [
+              {
+                "propId": "padlock",
+                "pos": {
+                  "x": 0.65,
+                  "y": 0.72
+                },
+                "role": "obstacle",
+                "scale": 0.78
+              }
+            ],
+            "heroPos": {
+              "x": 0.3,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.75,
+              "y": 0.72
+            },
+            "heroExpression": "idle",
+            "villainExpression": "smug",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "alarm",
+            "voice": "angry_growl",
+            "cameraZoom": 1.5,
+            "screenShake": 0,
+            "cameraShot": "close_up_villain",
+            "tetheredCam": "hero",
+            "comicPopup": {
+              "text": "LOCKED!",
+              "target": "villain",
+              "color": "#A855F7"
+            }
+          },
+          {
+            "offsetRatio": 0.51,
+            "caption": "Brik arrives and syncs his antenna frequency to decode the vault dial",
+            "action": "teamwork",
+            "stageAction": "operate_prop",
+            "beatSpec": {
+              "beatIndex": 6,
+              "startSec": 51.86,
+              "durationSec": 7.76,
+              "phase": "setup",
+              "titleEn": "Ch2.3: Level 1: The Outer Vault Dial",
+              "titleVi": "C2.3: Level 1: The Outer Vault Dial",
+              "visualActionEn": "Brik arrives and syncs his antenna frequency to decode the vault dial",
+              "visualActionVi": "Brik arrives and syncs his antenna frequency to decode the vault dial",
+              "scenery": "concrete_vault",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "none",
+              "stageAction": "operate_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.3,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.42,
+                  "y": 0.72
+                },
+                "heroExpression": "smug",
+                "villainStart": {
+                  "x": 0.75,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.8,
+                  "y": 0.72
+                },
+                "villainExpression": "surprised",
+                "brikRole": "helper"
+              },
+              "props": [
+                {
+                  "propId": "vault_door",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.6,
+                    "y": 0.72
+                  },
+                  "stateChange": "2_2_vault_door_0"
+                }
+              ],
+              "sfxCue": "pop",
+              "bgmMood": "scheming"
+            },
+            "props": [
+              {
+                "propId": "vault_door",
+                "pos": {
+                  "x": 0.6,
+                  "y": 0.72
+                },
+                "role": "obstacle",
+                "scale": 2.3
+              }
+            ],
+            "heroPos": {
+              "x": 0.42,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.8,
+              "y": 0.72
+            },
+            "memePos": {
+              "x": 0.24,
+              "y": 0.72
+            },
+            "heroExpression": "smug",
+            "villainExpression": "surprised",
+            "heroEmote": "idea",
+            "villainEmote": null,
+            "sfx": "pop",
+            "cameraZoom": 1.14,
+            "screenShake": 0,
+            "cameraShot": "two_shot",
+            "tetheredCam": "none",
+            "heldProps": {
+              "hero": {
+                "propId": "remote_control",
+                "handSide": "right",
+                "state": 0.65
+              }
+            }
+          },
+          {
+            "offsetRatio": 0.76,
+            "caption": "The outer vault tumblers snap open in unison while Vex gasps",
+            "action": "travel",
+            "stageAction": "split_multiply",
+            "beatSpec": {
+              "beatIndex": 7,
+              "startSec": 59.61,
+              "durationSec": 7.45,
+              "phase": "setup",
+              "titleEn": "Ch2.4: Level 1: The Outer Vault Dial",
+              "titleVi": "C2.4: Level 1: The Outer Vault Dial",
+              "visualActionEn": "The outer vault tumblers snap open in unison while Vex gasps",
+              "visualActionVi": "The outer vault tumblers snap open in unison while Vex gasps",
+              "scenery": "concrete_vault",
+              "weather": "clear",
+              "camera": "closeup_reaction",
+              "transitionIn": "none",
+              "stageAction": "split_multiply",
+              "actors": {
+                "heroStart": {
+                  "x": 0.42,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.51,
+                  "y": 0.72
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.8,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.84,
+                  "y": 0.72
+                },
+                "villainExpression": "panic",
+                "brikRole": "helper"
+              },
+              "props": [
+                {
+                  "propId": "padlock",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.71,
+                    "y": 0.72
+                  },
+                  "stateChange": "2_3_padlock_0"
+                }
+              ],
+              "sfxCue": "metal_clang",
+              "bgmMood": "scheming"
+            },
+            "props": [
+              {
+                "propId": "padlock",
+                "pos": {
+                  "x": 0.71,
+                  "y": 0.72
+                },
+                "role": "obstacle",
+                "scale": 0.78
+              }
+            ],
+            "heroPos": {
+              "x": 0.51,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.84,
+              "y": 0.72
+            },
+            "memePos": {
+              "x": 0.28,
+              "y": 0.72
+            },
+            "heroExpression": "happy",
+            "villainExpression": "panic",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "metal_clang",
+            "voice": "happy_chirp",
+            "cameraZoom": 1.44,
+            "screenShake": 0.24,
+            "cameraShot": "close_up_hero",
+            "tetheredCam": "villain",
+            "comicPopup": {
+              "text": "CLICK!",
+              "target": "hero",
+              "color": "#4ADE80"
+            }
+          }
+        ]
+      },
+      {
+        "actNumber": 3,
+        "title": "Level 2: Diagonal Laser Shaft",
+        "locationLabel": "LASER DESCENT SHAFT",
+        "scenery": "laser_lab",
+        "variant": "underground_shaft",
+        "weather": "clear",
+        "transitionIn": "slide_pan",
+        "durationSec": 34,
+        "bgmMood": "intense",
+        "narrationSubtitle": "Descending 420m into the diagonal laser shaft, Pip squashes flat under sweeping beams!",
+        "hudStyle": "depth_ruler",
+        "silentActing": true,
+        "levelNumber": 2,
+        "depthStartMeters": 0,
+        "depthEndMeters": 420,
+        "levelStencil": 2,
+        "shaftDirection": "down",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip drops down the subterranean elevator shaft into criss-crossing lasers",
+            "action": "travel",
+            "stageAction": "elevator_transit",
+            "beatSpec": {
+              "beatIndex": 8,
+              "startSec": 67.06,
+              "durationSec": 8.57,
+              "phase": "escalation",
+              "titleEn": "Ch3.1: Level 2: Diagonal Laser Shaft",
+              "titleVi": "C3.1: Level 2: Diagonal Laser Shaft",
+              "visualActionEn": "Pip drops down the subterranean elevator shaft into criss-crossing lasers",
+              "visualActionVi": "Pip drops down the subterranean elevator shaft into criss-crossing lasers",
+              "scenery": "laser_lab",
+              "weather": "clear",
+              "camera": "vertical_cutaway",
+              "transitionIn": "slide_pan",
+              "stageAction": "elevator_transit",
+              "actors": {
+                "heroStart": {
+                  "x": 0.34,
+                  "y": 0.45
+                },
+                "heroEnd": {
+                  "x": 0.34,
+                  "y": 0.45
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.79,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.79,
+                  "y": 0.72
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "laser_beam",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.52,
+                    "y": 0.56
+                  },
+                  "stateChange": "3_0_laser_beam"
+                },
+                {
+                  "propId": "alarm_light",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.66,
+                    "y": 0.72
+                  },
+                  "stateChange": "3_0_alarm_light"
+                }
+              ],
+              "sfxCue": "drill_buzz",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "laser_beam",
+                "pos": {
+                  "x": 0.52,
+                  "y": 0.56
+                },
+                "role": "weapon"
+              },
+              {
+                "propId": "alarm_light",
+                "pos": {
+                  "x": 0.66,
+                  "y": 0.72
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.34,
+              "y": 0.45
+            },
+            "villainPos": {
+              "x": 0.79,
+              "y": 0.72
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "drill_buzz",
+            "cameraZoom": 1.14,
+            "screenShake": 0,
+            "cameraTargetY": -0.15,
+            "cameraShot": "vertical_shaft",
+            "tetheredCam": "villain"
+          },
+          {
+            "offsetRatio": 0.26,
+            "caption": "Pip somersaults cleanly over a high-voltage sweep beam",
+            "action": "trap_dodge",
+            "stageAction": "dodge_obstacle",
+            "beatSpec": {
+              "beatIndex": 9,
+              "startSec": 75.63,
+              "durationSec": 8.57,
+              "phase": "escalation",
+              "titleEn": "Ch3.2: Level 2: Diagonal Laser Shaft",
+              "titleVi": "C3.2: Level 2: Diagonal Laser Shaft",
+              "visualActionEn": "Pip somersaults cleanly over a high-voltage sweep beam",
+              "visualActionVi": "Pip somersaults cleanly over a high-voltage sweep beam",
+              "scenery": "laser_lab",
+              "weather": "clear",
+              "camera": "vertical_cutaway",
+              "transitionIn": "none",
+              "stageAction": "dodge_obstacle",
+              "actors": {
+                "heroStart": {
+                  "x": 0.34,
+                  "y": 0.45
+                },
+                "heroEnd": {
+                  "x": 0.48,
+                  "y": 0.52
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.79,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.81,
+                  "y": 0.72
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "laser_beam",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.44,
+                    "y": 0.68
+                  },
+                  "stateChange": "3_1_laser_beam"
+                }
+              ],
+              "sfxCue": "laser_zap",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "laser_beam",
+                "pos": {
+                  "x": 0.44,
+                  "y": 0.68
+                },
+                "role": "weapon"
+              }
+            ],
+            "heroPos": {
+              "x": 0.48,
+              "y": 0.52
+            },
+            "villainPos": {
+              "x": 0.81,
+              "y": 0.72
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "angry",
+            "heroEmote": "sweat",
+            "villainEmote": null,
+            "sfx": "laser_zap",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.16,
+            "screenShake": 0,
+            "cameraTargetY": -0.02,
+            "cameraShot": "vertical_shaft",
+            "tetheredCam": "none"
+          },
+          {
+            "offsetRatio": 0.52,
+            "caption": "Pip pancake-squashes ultra-flat to slide beneath the twin laser grid",
+            "action": "sneak",
+            "stageAction": "walk_to_prop",
+            "beatSpec": {
+              "beatIndex": 10,
+              "startSec": 84.2,
+              "durationSec": 8.57,
+              "phase": "escalation",
+              "titleEn": "Ch3.3: Level 2: Diagonal Laser Shaft",
+              "titleVi": "C3.3: Level 2: Diagonal Laser Shaft",
+              "visualActionEn": "Pip pancake-squashes ultra-flat to slide beneath the twin laser grid",
+              "visualActionVi": "Pip pancake-squashes ultra-flat to slide beneath the twin laser grid",
+              "scenery": "laser_lab",
+              "weather": "clear",
+              "camera": "vertical_cutaway",
+              "transitionIn": "none",
+              "stageAction": "walk_to_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.48,
+                  "y": 0.52
+                },
+                "heroEnd": {
+                  "x": 0.57,
+                  "y": 0.72
+                },
+                "heroExpression": "smug",
+                "villainStart": {
+                  "x": 0.81,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.82,
+                  "y": 0.72
+                },
+                "villainExpression": "surprised",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "laser_beam",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.57,
+                    "y": 0.55
+                  },
+                  "stateChange": "3_2_laser_beam"
+                }
+              ],
+              "sfxCue": "whoosh",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "laser_beam",
+                "pos": {
+                  "x": 0.57,
+                  "y": 0.55
+                },
+                "role": "weapon"
+              }
+            ],
+            "heroPos": {
+              "x": 0.57,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.82,
+              "y": 0.72
+            },
+            "heroExpression": "smug",
+            "villainExpression": "surprised",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "whoosh",
+            "cameraZoom": 1.28,
+            "screenShake": 0,
+            "cameraTargetY": 0.1,
+            "cameraShot": "vertical_shaft",
+            "tetheredCam": "villain",
+            "comicPopup": {
+              "text": "FLAT!",
+              "target": "hero",
+              "color": "#38BDF8"
+            },
+            "heroSquash": {
+              "sx": 1.55,
+              "sy": 0.42
+            }
+          },
+          {
+            "offsetRatio": 0.78,
+            "caption": "Pip springs off the lower platform and clears the 420-meter hatch",
+            "action": "trap_dodge",
+            "stageAction": "dodge_obstacle",
+            "beatSpec": {
+              "beatIndex": 11,
+              "startSec": 92.78,
+              "durationSec": 7.25,
+              "phase": "escalation",
+              "titleEn": "Ch3.4: Level 2: Diagonal Laser Shaft",
+              "titleVi": "C3.4: Level 2: Diagonal Laser Shaft",
+              "visualActionEn": "Pip springs off the lower platform and clears the 420-meter hatch",
+              "visualActionVi": "Pip springs off the lower platform and clears the 420-meter hatch",
+              "scenery": "laser_lab",
+              "weather": "clear",
+              "camera": "vertical_cutaway",
+              "transitionIn": "none",
+              "stageAction": "dodge_obstacle",
+              "actors": {
+                "heroStart": {
+                  "x": 0.57,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.65,
+                  "y": 0.72
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.82,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.86,
+                  "y": 0.72
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "alarm_light",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.72,
+                    "y": 0.72
+                  },
+                  "stateChange": "3_3_alarm_light"
+                }
+              ],
+              "sfxCue": "spring_boing",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "alarm_light",
+                "pos": {
+                  "x": 0.72,
+                  "y": 0.72
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.65,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.86,
+              "y": 0.72
+            },
+            "heroExpression": "happy",
+            "villainExpression": "angry",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "spring_boing",
+            "cameraZoom": 1.15,
+            "screenShake": 0,
+            "cameraTargetY": 0.17,
+            "cameraShot": "vertical_shaft",
+            "tetheredCam": "none"
+          }
+        ]
+      },
+      {
+        "actNumber": 4,
+        "title": "Level 3: Vex Only Biometric Gate",
+        "locationLabel": "BIOMETRIC SCANNER",
+        "scenery": "concrete_vault",
+        "weather": "clear",
+        "transitionIn": "flash_cut",
+        "durationSec": 34,
+        "bgmMood": "scheming",
+        "narrationSubtitle": "A biometric VEX ONLY scanner rejects Pip until Brik helps pull a sneaky crate decoy!",
+        "hudStyle": "level_dots",
+        "silentActing": true,
+        "levelNumber": 3,
+        "levelStencil": 3,
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Biometric scanner flashes red and rejects Pip at the Level 3 gate",
+            "action": "sneak",
+            "stageAction": "walk_to_prop",
+            "beatSpec": {
+              "beatIndex": 12,
+              "startSec": 100.03,
+              "durationSec": 8.57,
+              "phase": "escalation",
+              "titleEn": "Ch4.1: Level 3: Vex Only Biometric Gate",
+              "titleVi": "C4.1: Level 3: Vex Only Biometric Gate",
+              "visualActionEn": "Biometric scanner flashes red and rejects Pip at the Level 3 gate",
+              "visualActionVi": "Biometric scanner flashes red and rejects Pip at the Level 3 gate",
+              "scenery": "concrete_vault",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "flash_cut",
+              "stageAction": "walk_to_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.35,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.35,
+                  "y": 0.72
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.76,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.76,
+                  "y": 0.72
+                },
+                "villainExpression": "smug",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "security_camera",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.54,
+                    "y": 0.56
+                  },
+                  "stateChange": "4_0_security_camera"
+                },
+                {
+                  "propId": "alarm_light",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.62,
+                    "y": 0.72
+                  },
+                  "stateChange": "4_0_alarm_light"
+                }
+              ],
+              "sfxCue": "alarm",
+              "bgmMood": "scheming"
+            },
+            "props": [
+              {
+                "propId": "security_camera",
+                "pos": {
+                  "x": 0.54,
+                  "y": 0.56
+                },
+                "role": "obstacle"
+              },
+              {
+                "propId": "alarm_light",
+                "pos": {
+                  "x": 0.62,
+                  "y": 0.72
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.35,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.76,
+              "y": 0.72
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "smug",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "alarm",
+            "cameraZoom": 1.12,
+            "screenShake": 0,
+            "cameraShot": "two_shot",
+            "tetheredCam": "none",
+            "comicPopup": {
+              "text": "DENIED!",
+              "target": "hero",
+              "color": "#EF4444"
+            }
+          },
+          {
+            "offsetRatio": 0.26,
+            "caption": "Pip & Brik scheme a cardboard crate decoy right out of camera range",
+            "action": "teamwork",
+            "stageAction": "operate_prop",
+            "beatSpec": {
+              "beatIndex": 13,
+              "startSec": 108.6,
+              "durationSec": 8.57,
+              "phase": "escalation",
+              "titleEn": "Ch4.2: Level 3: Vex Only Biometric Gate",
+              "titleVi": "C4.2: Level 3: Vex Only Biometric Gate",
+              "visualActionEn": "Pip & Brik scheme a cardboard crate decoy right out of camera range",
+              "visualActionVi": "Pip & Brik scheme a cardboard crate decoy right out of camera range",
+              "scenery": "concrete_vault",
+              "weather": "clear",
+              "camera": "closeup_reaction",
+              "transitionIn": "none",
+              "stageAction": "operate_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.35,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.38,
+                  "y": 0.72
+                },
+                "heroExpression": "smug",
+                "villainStart": {
+                  "x": 0.76,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.78,
+                  "y": 0.72
+                },
+                "villainExpression": "evil",
+                "brikRole": "helper"
+              },
+              "props": [
+                {
+                  "propId": "wooden_crate",
+                  "role": "disguise",
+                  "pos": {
+                    "x": 0.59,
+                    "y": 0.72
+                  },
+                  "stateChange": "4_1_wooden_crate_0"
+                },
+                {
+                  "propId": "flashlight",
+                  "role": "disguise",
+                  "pos": {
+                    "x": 0.31,
+                    "y": 0.72
+                  },
+                  "stateChange": "4_1_flashlight_1"
+                }
+              ],
+              "sfxCue": "pop",
+              "bgmMood": "scheming"
+            },
+            "props": [
+              {
+                "propId": "wooden_crate",
+                "pos": {
+                  "x": 0.59,
+                  "y": 0.72
+                },
+                "role": "disguise"
+              },
+              {
+                "propId": "flashlight",
+                "pos": {
+                  "x": 0.31,
+                  "y": 0.72
+                },
+                "role": "disguise"
+              }
+            ],
+            "heroPos": {
+              "x": 0.38,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.78,
+              "y": 0.72
+            },
+            "memePos": {
+              "x": 0.22,
+              "y": 0.72
+            },
+            "heroExpression": "smug",
+            "villainExpression": "evil",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "pop",
+            "cameraZoom": 1.46,
+            "screenShake": 0,
+            "cameraShot": "close_up_hero",
+            "tetheredCam": "villain",
+            "thoughtChain": {
+              "actor": "hero",
+              "icons": [
+                "idea",
+                "arrow_right",
+                "lock"
+              ],
+              "arrow": true
+            }
+          },
+          {
+            "offsetRatio": 0.52,
+            "caption": "Pip freezes inside the wooden crate while Brik projects Vex’s face scan",
+            "action": "disguise",
+            "stageAction": "disguise_scan",
+            "beatSpec": {
+              "beatIndex": 14,
+              "startSec": 117.17,
+              "durationSec": 7.91,
+              "phase": "escalation",
+              "titleEn": "Ch4.3: Level 3: Vex Only Biometric Gate",
+              "titleVi": "C4.3: Level 3: Vex Only Biometric Gate",
+              "visualActionEn": "Pip freezes inside the wooden crate while Brik projects Vex’s face scan",
+              "visualActionVi": "Pip freezes inside the wooden crate while Brik projects Vex’s face scan",
+              "scenery": "concrete_vault",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "none",
+              "stageAction": "disguise_scan",
+              "actors": {
+                "heroStart": {
+                  "x": 0.38,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.49,
+                  "y": 0.72
+                },
+                "heroExpression": "smug",
+                "villainStart": {
+                  "x": 0.78,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.73,
+                  "y": 0.72
+                },
+                "villainExpression": "surprised",
+                "brikRole": "helper"
+              },
+              "props": [
+                {
+                  "propId": "security_camera",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.61,
+                    "y": 0.56
+                  },
+                  "stateChange": "4_2_security_camera"
+                }
+              ],
+              "sfxCue": "laser_zap",
+              "bgmMood": "scheming"
+            },
+            "props": [
+              {
+                "propId": "security_camera",
+                "pos": {
+                  "x": 0.61,
+                  "y": 0.56
+                },
+                "role": "obstacle"
+              }
+            ],
+            "prop": "wooden_crate",
+            "heroPos": {
+              "x": 0.49,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.73,
+              "y": 0.72
+            },
+            "memePos": {
+              "x": 0.25,
+              "y": 0.72
+            },
+            "heroExpression": "smug",
+            "villainExpression": "surprised",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "laser_zap",
+            "cameraZoom": 1.14,
+            "screenShake": 0,
+            "cameraShot": "two_shot",
+            "tetheredCam": "villain"
+          },
+          {
+            "offsetRatio": 0.76,
+            "caption": "The confused scanner glove punches real Vex across the security bay with a BONK",
+            "action": "argument",
+            "stageAction": "karma_backfire",
+            "beatSpec": {
+              "beatIndex": 15,
+              "startSec": 125.09,
+              "durationSec": 7.91,
+              "phase": "escalation",
+              "titleEn": "Ch4.4: Level 3: Vex Only Biometric Gate",
+              "titleVi": "C4.4: Level 3: Vex Only Biometric Gate",
+              "visualActionEn": "The confused scanner glove punches real Vex across the security bay with a BONK",
+              "visualActionVi": "The confused scanner glove punches real Vex across the security bay with a BONK",
+              "scenery": "concrete_vault",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "none",
+              "stageAction": "karma_backfire",
+              "actors": {
+                "heroStart": {
+                  "x": 0.49,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.41,
+                  "y": 0.72
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.73,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.8,
+                  "y": 0.72
+                },
+                "villainExpression": "dizzy",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "security_camera",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.58,
+                    "y": 0.56
+                  },
+                  "stateChange": "4_3_security_camera"
+                }
+              ],
+              "sfxCue": "comic_splat",
+              "bgmMood": "scheming"
+            },
+            "props": [
+              {
+                "propId": "security_camera",
+                "pos": {
+                  "x": 0.58,
+                  "y": 0.56
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.41,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.8,
+              "y": 0.72
+            },
+            "heroExpression": "happy",
+            "villainExpression": "dizzy",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "comic_splat",
+            "voice": "angry_growl",
+            "cameraZoom": 1.24,
+            "screenShake": 0.42,
+            "cameraTiltDeg": 8,
+            "cameraShot": "dutch_tilt",
+            "tetheredCam": "none",
+            "comicPopup": {
+              "text": "BONK!",
+              "target": "villain",
+              "color": "#FEE364"
+            }
+          }
+        ]
+      },
+      {
+        "actNumber": 5,
+        "title": "Level 4: Hyper Conveyor & Crusher",
+        "locationLabel": "BRICK CRUSHER BAY",
+        "scenery": "concrete_vault",
+        "variant": "brick_workshop",
+        "weather": "clear",
+        "transitionIn": "slide_pan",
+        "durationSec": 36,
+        "bgmMood": "intense",
+        "narrationSubtitle": "Squished vertical against the conveyor wall, Pip rebounds off Brik to cube-crush Vex!",
+        "hudStyle": "level_dots",
+        "silentActing": true,
+        "levelNumber": 4,
+        "levelStencil": 4,
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "A runaway conveyor belt hauls Pip rapidly toward spinning crusher teeth",
+            "action": "chase",
+            "stageAction": "chase_across",
+            "beatSpec": {
+              "beatIndex": 16,
+              "startSec": 133,
+              "durationSec": 9.08,
+              "phase": "escalation",
+              "titleEn": "Ch5.1: Level 4: Hyper Conveyor & Crusher",
+              "titleVi": "C5.1: Level 4: Hyper Conveyor & Crusher",
+              "visualActionEn": "A runaway conveyor belt hauls Pip rapidly toward spinning crusher teeth",
+              "visualActionVi": "A runaway conveyor belt hauls Pip rapidly toward spinning crusher teeth",
+              "scenery": "concrete_vault",
+              "weather": "clear",
+              "camera": "wide_establishing",
+              "transitionIn": "slide_pan",
+              "stageAction": "chase_across",
+              "actors": {
+                "heroStart": {
+                  "x": 0.33,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.33,
+                  "y": 0.72
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.77,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.77,
+                  "y": 0.72
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "trap",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.62,
+                    "y": 0.72
+                  },
+                  "stateChange": "5_0_trap"
+                },
+                {
+                  "propId": "hammer",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.52,
+                    "y": 0.56
+                  },
+                  "stateChange": "5_0_hammer"
+                }
+              ],
+              "sfxCue": "alarm",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "trap",
+                "pos": {
+                  "x": 0.62,
+                  "y": 0.72
+                },
+                "role": "weapon"
+              },
+              {
+                "propId": "hammer",
+                "pos": {
+                  "x": 0.52,
+                  "y": 0.56
+                },
+                "role": "weapon"
+              }
+            ],
+            "heroPos": {
+              "x": 0.33,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.77,
+              "y": 0.72
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": null,
+            "sfx": "alarm",
+            "voice": "panic_gasp",
+            "cameraZoom": 0.96,
+            "screenShake": 0,
+            "cameraShot": "wide_establishing",
+            "tetheredCam": "none"
+          },
+          {
+            "offsetRatio": 0.26,
+            "caption": "Pip gets pressed thin and tall against the steel barrier before the jaws shut",
+            "action": "argument",
+            "stageAction": "reaction_cutaway",
+            "beatSpec": {
+              "beatIndex": 17,
+              "startSec": 142.08,
+              "durationSec": 9.08,
+              "phase": "escalation",
+              "titleEn": "Ch5.2: Level 4: Hyper Conveyor & Crusher",
+              "titleVi": "C5.2: Level 4: Hyper Conveyor & Crusher",
+              "visualActionEn": "Pip gets pressed thin and tall against the steel barrier before the jaws shut",
+              "visualActionVi": "Pip gets pressed thin and tall against the steel barrier before the jaws shut",
+              "scenery": "concrete_vault",
+              "weather": "clear",
+              "camera": "closeup_reaction",
+              "transitionIn": "none",
+              "stageAction": "reaction_cutaway",
+              "actors": {
+                "heroStart": {
+                  "x": 0.33,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.45,
+                  "y": 0.72
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.77,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.79,
+                  "y": 0.72
+                },
+                "villainExpression": "smug",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "hammer",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.58,
+                    "y": 0.56
+                  },
+                  "stateChange": "5_1_hammer"
+                }
+              ],
+              "sfxCue": "drill_buzz",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "hammer",
+                "pos": {
+                  "x": 0.58,
+                  "y": 0.56
+                },
+                "role": "weapon"
+              }
+            ],
+            "heroPos": {
+              "x": 0.45,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.79,
+              "y": 0.72
+            },
+            "heroExpression": "panic",
+            "villainExpression": "smug",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "drill_buzz",
+            "cameraZoom": 1.54,
+            "screenShake": 0,
+            "cameraShot": "close_up_hero",
+            "tetheredCam": "villain",
+            "comicPopup": {
+              "text": "SQUEEZE!",
+              "target": "hero",
+              "color": "#F97316"
+            },
+            "heroSquash": {
+              "sx": 0.45,
+              "sy": 1.65
+            }
+          },
+          {
+            "offsetRatio": 0.52,
+            "caption": "Pip ricochets off Brik’s solid corner and flips the conveyor reverse switch",
+            "action": "teamwork",
+            "stageAction": "operate_prop",
+            "beatSpec": {
+              "beatIndex": 18,
+              "startSec": 151.15,
+              "durationSec": 8.38,
+              "phase": "escalation",
+              "titleEn": "Ch5.3: Level 4: Hyper Conveyor & Crusher",
+              "titleVi": "C5.3: Level 4: Hyper Conveyor & Crusher",
+              "visualActionEn": "Pip ricochets off Brik’s solid corner and flips the conveyor reverse switch",
+              "visualActionVi": "Pip ricochets off Brik’s solid corner and flips the conveyor reverse switch",
+              "scenery": "concrete_vault",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "none",
+              "stageAction": "operate_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.45,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.39,
+                  "y": 0.72
+                },
+                "heroExpression": "smug",
+                "villainStart": {
+                  "x": 0.79,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.74,
+                  "y": 0.72
+                },
+                "villainExpression": "surprised",
+                "brikRole": "helper"
+              },
+              "props": [
+                {
+                  "propId": "trap",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.62,
+                    "y": 0.72
+                  },
+                  "stateChange": "5_2_trap"
+                }
+              ],
+              "sfxCue": "spring_boing",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "trap",
+                "pos": {
+                  "x": 0.62,
+                  "y": 0.72
+                },
+                "role": "weapon"
+              }
+            ],
+            "heroPos": {
+              "x": 0.39,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.74,
+              "y": 0.72
+            },
+            "memePos": {
+              "x": 0.26,
+              "y": 0.72
+            },
+            "heroExpression": "smug",
+            "villainExpression": "surprised",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "spring_boing",
+            "cameraZoom": 1.15,
+            "screenShake": 0,
+            "cameraShot": "two_shot",
+            "tetheredCam": "none",
+            "heldProps": {
+              "hero": {
+                "propId": "remote_control",
+                "handSide": "both",
+                "state": 1
+              }
+            }
+          },
+          {
+            "offsetRatio": 0.76,
+            "caption": "The reversed hydraulic press squashes Vex cleanly into a perfect purple cube",
+            "action": "argument",
+            "stageAction": "karma_backfire",
+            "beatSpec": {
+              "beatIndex": 19,
+              "startSec": 159.53,
+              "durationSec": 8.38,
+              "phase": "escalation",
+              "titleEn": "Ch5.4: Level 4: Hyper Conveyor & Crusher",
+              "titleVi": "C5.4: Level 4: Hyper Conveyor & Crusher",
+              "visualActionEn": "The reversed hydraulic press squashes Vex cleanly into a perfect purple cube",
+              "visualActionVi": "The reversed hydraulic press squashes Vex cleanly into a perfect purple cube",
+              "scenery": "concrete_vault",
+              "weather": "clear",
+              "camera": "closeup_reaction",
+              "transitionIn": "none",
+              "stageAction": "karma_backfire",
+              "actors": {
+                "heroStart": {
+                  "x": 0.39,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.32,
+                  "y": 0.72
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.74,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.76,
+                  "y": 0.72
+                },
+                "villainExpression": "dizzy",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "hammer",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.66,
+                    "y": 0.56
+                  },
+                  "stateChange": "5_3_hammer"
+                }
+              ],
+              "sfxCue": "metal_clang",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "hammer",
+                "pos": {
+                  "x": 0.66,
+                  "y": 0.56
+                },
+                "role": "weapon"
+              }
+            ],
+            "heroPos": {
+              "x": 0.32,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.76,
+              "y": 0.72
+            },
+            "heroExpression": "happy",
+            "villainExpression": "dizzy",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "metal_clang",
+            "cameraZoom": 1.48,
+            "screenShake": 0.48,
+            "cameraShot": "close_up_villain",
+            "tetheredCam": "hero",
+            "comicPopup": {
+              "text": "CUBE-CRUSHED!",
+              "target": "villain",
+              "color": "#38BDF8"
+            },
+            "villainMaterial": "cube_crushed"
+          }
+        ]
+      },
+      {
+        "actNumber": 6,
+        "title": "Level 5: Midnight Motion-Scanner Hall",
+        "locationLabel": "SEARCHLIGHT CORRIDOR",
+        "scenery": "laser_lab",
+        "weather": "night_stars",
+        "transitionIn": "slide_pan",
+        "durationSec": 34,
+        "bgmMood": "scheming",
+        "narrationSubtitle": "In the pitch-black scanner corridor, Pip blends into decoy orbs under sweeping searchlights!",
+        "hudStyle": "level_dots",
+        "silentActing": true,
+        "levelNumber": 5,
+        "levelStencil": 5,
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip creeps through the dark Level 5 corridor clutching a tiny pocket flashlight",
+            "action": "sneak",
+            "stageAction": "walk_to_prop",
+            "beatSpec": {
+              "beatIndex": 20,
+              "startSec": 167.91,
+              "durationSec": 8.9,
+              "phase": "escalation",
+              "titleEn": "Ch6.1: Level 5: Midnight Motion-Scanner Hall",
+              "titleVi": "C6.1: Level 5: Midnight Motion-Scanner Hall",
+              "visualActionEn": "Pip creeps through the dark Level 5 corridor clutching a tiny pocket flashlight",
+              "visualActionVi": "Pip creeps through the dark Level 5 corridor clutching a tiny pocket flashlight",
+              "scenery": "laser_lab",
+              "weather": "night_stars",
+              "camera": "wide_establishing",
+              "transitionIn": "slide_pan",
+              "stageAction": "walk_to_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.24,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.24,
+                  "y": 0.72
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.81,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.81,
+                  "y": 0.72
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "security_camera",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.52,
+                    "y": 0.54
+                  },
+                  "stateChange": "6_0_security_camera"
+                },
+                {
+                  "propId": "alarm_light",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.68,
+                    "y": 0.72
+                  },
+                  "stateChange": "6_0_alarm_light"
+                }
+              ],
+              "sfxCue": "countdown_tick",
+              "bgmMood": "scheming"
+            },
+            "props": [
+              {
+                "propId": "security_camera",
+                "pos": {
+                  "x": 0.52,
+                  "y": 0.54
+                },
+                "role": "obstacle"
+              },
+              {
+                "propId": "alarm_light",
+                "pos": {
+                  "x": 0.68,
+                  "y": 0.72
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.24,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.81,
+              "y": 0.72
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "evil",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "countdown_tick",
+            "cameraZoom": 0.94,
+            "screenShake": 0,
+            "cameraShot": "wide_establishing",
+            "tetheredCam": "both",
+            "thoughtChain": {
+              "actor": "hero",
+              "icons": [
+                "sweat"
+              ],
+              "arrow": false
+            },
+            "heldProps": {
+              "hero": {
+                "propId": "flashlight",
+                "handSide": "right",
+                "state": 1
+              }
+            }
+          },
+          {
+            "offsetRatio": 0.27,
+            "caption": "Sweeping spotlight passes right over Pip hiding breathless in the decoy line",
+            "action": "disguise",
+            "stageAction": "disguise_scan",
+            "beatSpec": {
+              "beatIndex": 21,
+              "startSec": 176.81,
+              "durationSec": 8.9,
+              "phase": "escalation",
+              "titleEn": "Ch6.2: Level 5: Midnight Motion-Scanner Hall",
+              "titleVi": "C6.2: Level 5: Midnight Motion-Scanner Hall",
+              "visualActionEn": "Sweeping spotlight passes right over Pip hiding breathless in the decoy line",
+              "visualActionVi": "Sweeping spotlight passes right over Pip hiding breathless in the decoy line",
+              "scenery": "laser_lab",
+              "weather": "night_stars",
+              "camera": "medium_action",
+              "transitionIn": "none",
+              "stageAction": "disguise_scan",
+              "actors": {
+                "heroStart": {
+                  "x": 0.24,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.44,
+                  "y": 0.72
+                },
+                "heroExpression": "idle",
+                "villainStart": {
+                  "x": 0.81,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.77,
+                  "y": 0.72
+                },
+                "villainExpression": "surprised",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "security_camera",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.58,
+                    "y": 0.54
+                  },
+                  "stateChange": "6_1_security_camera"
+                }
+              ],
+              "sfxCue": "laser_zap",
+              "bgmMood": "scheming"
+            },
+            "props": [
+              {
+                "propId": "security_camera",
+                "pos": {
+                  "x": 0.58,
+                  "y": 0.54
+                },
+                "role": "obstacle"
+              }
+            ],
+            "prop": "wooden_crate",
+            "heroPos": {
+              "x": 0.44,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.77,
+              "y": 0.72
+            },
+            "heroExpression": "idle",
+            "villainExpression": "surprised",
+            "heroEmote": null,
+            "villainEmote": "question",
+            "sfx": "laser_zap",
+            "cameraZoom": 1.14,
+            "screenShake": 0,
+            "cameraShot": "two_shot",
+            "tetheredCam": "both"
+          },
+          {
+            "offsetRatio": 0.54,
+            "caption": "Vex squints furiously at his CCTV remote suspecting something moved in frame",
+            "action": "sneak",
+            "stageAction": "reaction_cutaway",
+            "beatSpec": {
+              "beatIndex": 22,
+              "startSec": 185.71,
+              "durationSec": 7.91,
+              "phase": "escalation",
+              "titleEn": "Ch6.3: Level 5: Midnight Motion-Scanner Hall",
+              "titleVi": "C6.3: Level 5: Midnight Motion-Scanner Hall",
+              "visualActionEn": "Vex squints furiously at his CCTV remote suspecting something moved in frame",
+              "visualActionVi": "Vex squints furiously at his CCTV remote suspecting something moved in frame",
+              "scenery": "laser_lab",
+              "weather": "night_stars",
+              "camera": "closeup_reaction",
+              "transitionIn": "none",
+              "stageAction": "reaction_cutaway",
+              "actors": {
+                "heroStart": {
+                  "x": 0.44,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.54,
+                  "y": 0.72
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.77,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.75,
+                  "y": 0.72
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "sprout_pot",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.52,
+                    "y": 0.72
+                  },
+                  "stateChange": "6_2_sprout_pot"
+                }
+              ],
+              "sfxCue": "pop",
+              "bgmMood": "scheming"
+            },
+            "heroPos": {
+              "x": 0.54,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.75,
+              "y": 0.72
+            },
+            "heroExpression": "panic",
+            "villainExpression": "angry",
+            "heroEmote": "sweat",
+            "villainEmote": null,
+            "sfx": "pop",
+            "voice": "angry_growl",
+            "cameraZoom": 1.52,
+            "screenShake": 0,
+            "cameraShot": "close_up_villain",
+            "tetheredCam": "hero",
+            "heldProps": {
+              "villain": {
+                "propId": "remote_control",
+                "handSide": "right",
+                "state": 0.85
+              }
+            }
+          },
+          {
+            "offsetRatio": 0.78,
+            "caption": "Pip tiptoes silently beneath the sleeping turret and slips past Level 5",
+            "action": "travel",
+            "stageAction": "enter_left",
+            "beatSpec": {
+              "beatIndex": 23,
+              "startSec": 193.63,
+              "durationSec": 7.25,
+              "phase": "escalation",
+              "titleEn": "Ch6.4: Level 5: Midnight Motion-Scanner Hall",
+              "titleVi": "C6.4: Level 5: Midnight Motion-Scanner Hall",
+              "visualActionEn": "Pip tiptoes silently beneath the sleeping turret and slips past Level 5",
+              "visualActionVi": "Pip tiptoes silently beneath the sleeping turret and slips past Level 5",
+              "scenery": "laser_lab",
+              "weather": "night_stars",
+              "camera": "medium_action",
+              "transitionIn": "none",
+              "stageAction": "enter_left",
+              "actors": {
+                "heroStart": {
+                  "x": 0.54,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.67,
+                  "y": 0.72
+                },
+                "heroExpression": "smug",
+                "villainStart": {
+                  "x": 0.75,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.85,
+                  "y": 0.72
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "flashlight",
+                  "role": "disguise",
+                  "pos": {
+                    "x": 0.42,
+                    "y": 0.72
+                  },
+                  "stateChange": "6_3_flashlight"
+                }
+              ],
+              "sfxCue": "footstep_patter",
+              "bgmMood": "scheming"
+            },
+            "props": [
+              {
+                "propId": "flashlight",
+                "pos": {
+                  "x": 0.42,
+                  "y": 0.72
+                },
+                "role": "disguise"
+              }
+            ],
+            "heroPos": {
+              "x": 0.67,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.85,
+              "y": 0.72
+            },
+            "heroExpression": "smug",
+            "villainExpression": "angry",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "footstep_patter",
+            "cameraZoom": 1.18,
+            "screenShake": 0,
+            "cameraTiltDeg": -5,
+            "cameraShot": "dutch_tilt",
+            "tetheredCam": "none",
+            "comicPopup": {
+              "text": "SNEAKY!",
+              "target": "hero",
+              "color": "#4AE8C6"
+            }
+          }
+        ]
+      },
+      {
+        "actNumber": 7,
+        "title": "Level 6: Zero-G Popcorn Break",
+        "locationLabel": "ZERO-G CHAMBER",
+        "scenery": "gravity_chamber",
+        "weather": "clear",
+        "transitionIn": "iris_wipe",
+        "durationSec": 36,
+        "bgmMood": "playful",
+        "narrationSubtitle": "Vex flips gravity upside down, accidentally popping floating zero-G popcorn for Pip & Brik!",
+        "hudStyle": "level_dots",
+        "silentActing": true,
+        "levelNumber": 6,
+        "levelStencil": 6,
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Gravity flips suddenly in Level 6 sending Pip drifting toward the ceiling",
+            "action": "travel",
+            "stageAction": "elevator_transit",
+            "beatSpec": {
+              "beatIndex": 24,
+              "startSec": 200.88,
+              "durationSec": 9.77,
+              "phase": "escalation",
+              "titleEn": "Ch7.1: Level 6: Zero-G Popcorn Break",
+              "titleVi": "C7.1: Level 6: Zero-G Popcorn Break",
+              "visualActionEn": "Gravity flips suddenly in Level 6 sending Pip drifting toward the ceiling",
+              "visualActionVi": "Gravity flips suddenly in Level 6 sending Pip drifting toward the ceiling",
+              "scenery": "gravity_chamber",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "iris_wipe",
+              "stageAction": "elevator_transit",
+              "actors": {
+                "heroStart": {
+                  "x": 0.36,
+                  "y": 0.5
+                },
+                "heroEnd": {
+                  "x": 0.36,
+                  "y": 0.5
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.76,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.76,
+                  "y": 0.72
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "sprout_pot",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.52,
+                    "y": 0.72
+                  },
+                  "stateChange": "7_0_sprout_pot"
+                }
+              ],
+              "sfxCue": "whoosh",
+              "bgmMood": "playful"
+            },
+            "heroPos": {
+              "x": 0.36,
+              "y": 0.5
+            },
+            "villainPos": {
+              "x": 0.76,
+              "y": 0.72
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "evil",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "whoosh",
+            "cameraZoom": 1.18,
+            "screenShake": 0,
+            "cameraTiltDeg": 14,
+            "cameraShot": "dutch_tilt",
+            "tetheredCam": "none",
+            "heroSquash": {
+              "sx": 0.9,
+              "sy": 1.16
+            },
+            "heldProps": {
+              "villain": {
+                "propId": "remote_control",
+                "handSide": "left",
+                "state": 1
+              }
+            }
+          },
+          {
+            "offsetRatio": 0.28,
+            "caption": "Vex mashes MAX G on his controller and explodes floating popcorn buckets everywhere",
+            "action": "argument",
+            "stageAction": "transform_env",
+            "beatSpec": {
+              "beatIndex": 25,
+              "startSec": 210.65,
+              "durationSec": 9.43,
+              "phase": "escalation",
+              "titleEn": "Ch7.2: Level 6: Zero-G Popcorn Break",
+              "titleVi": "C7.2: Level 6: Zero-G Popcorn Break",
+              "visualActionEn": "Vex mashes MAX G on his controller and explodes floating popcorn buckets everywhere",
+              "visualActionVi": "Vex mashes MAX G on his controller and explodes floating popcorn buckets everywhere",
+              "scenery": "gravity_chamber",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "none",
+              "stageAction": "transform_env",
+              "actors": {
+                "heroStart": {
+                  "x": 0.36,
+                  "y": 0.5
+                },
+                "heroEnd": {
+                  "x": 0.42,
+                  "y": 0.68
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.76,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.73,
+                  "y": 0.72
+                },
+                "villainExpression": "panic",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "popcorn_bucket",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.52,
+                    "y": 0.46
+                  },
+                  "stateChange": "7_1_popcorn_bucket"
+                },
+                {
+                  "propId": "remote_control",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.69,
+                    "y": 0.72
+                  },
+                  "stateChange": "7_1_remote_control"
+                }
+              ],
+              "sfxCue": "pop",
+              "bgmMood": "playful"
+            },
+            "props": [
+              {
+                "propId": "popcorn_bucket",
+                "pos": {
+                  "x": 0.52,
+                  "y": 0.46
+                },
+                "role": "goal"
+              },
+              {
+                "propId": "remote_control",
+                "pos": {
+                  "x": 0.69,
+                  "y": 0.72
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.42,
+              "y": 0.68
+            },
+            "villainPos": {
+              "x": 0.73,
+              "y": 0.72
+            },
+            "heroExpression": "happy",
+            "villainExpression": "panic",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "pop",
+            "cameraZoom": 1.22,
+            "screenShake": 0,
+            "cameraTiltDeg": -14,
+            "cameraShot": "dutch_tilt",
+            "tetheredCam": "villain"
+          },
+          {
+            "offsetRatio": 0.55,
+            "caption": "Music drops out in zero-G as Pip & Brik calmly munch drifting popcorn",
+            "action": "teamwork",
+            "stageAction": "walk_to_prop",
+            "beatSpec": {
+              "beatIndex": 26,
+              "startSec": 220.08,
+              "durationSec": 8.03,
+              "phase": "escalation",
+              "titleEn": "Ch7.3: Level 6: Zero-G Popcorn Break",
+              "titleVi": "C7.3: Level 6: Zero-G Popcorn Break",
+              "visualActionEn": "Music drops out in zero-G as Pip & Brik calmly munch drifting popcorn",
+              "visualActionVi": "Music drops out in zero-G as Pip & Brik calmly munch drifting popcorn",
+              "scenery": "gravity_chamber",
+              "weather": "clear",
+              "camera": "closeup_reaction",
+              "transitionIn": "none",
+              "stageAction": "walk_to_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.42,
+                  "y": 0.68
+                },
+                "heroEnd": {
+                  "x": 0.47,
+                  "y": 0.72
+                },
+                "heroExpression": "eating",
+                "villainStart": {
+                  "x": 0.73,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.79,
+                  "y": 0.72
+                },
+                "villainExpression": "angry",
+                "brikRole": "helper"
+              },
+              "props": [
+                {
+                  "propId": "sprout_pot",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.52,
+                    "y": 0.72
+                  },
+                  "stateChange": "7_2_sprout_pot"
+                }
+              ],
+              "sfxCue": "munch",
+              "bgmMood": "silent"
+            },
+            "heroPos": {
+              "x": 0.47,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.79,
+              "y": 0.72
+            },
+            "memePos": {
+              "x": 0.27,
+              "y": 0.72
+            },
+            "heroExpression": "eating",
+            "villainExpression": "angry",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "munch",
+            "cameraZoom": 1.46,
+            "screenShake": 0,
+            "cameraShot": "close_up_hero",
+            "tetheredCam": "none",
+            "heldProps": {
+              "hero": {
+                "propId": "popcorn_bucket",
+                "handSide": "both",
+                "state": 1
+              }
+            },
+            "bgmMood": "silent",
+            "voice": "happy_chirp"
+          },
+          {
+            "offsetRatio": 0.78,
+            "caption": "Pip finishes the zero-G snack with a thunderous CHOMP right in front of Vex",
+            "action": "celebrate",
+            "stageAction": "twist_reveal",
+            "beatSpec": {
+              "beatIndex": 27,
+              "startSec": 228.11,
+              "durationSec": 7.68,
+              "phase": "escalation",
+              "titleEn": "Ch7.4: Level 6: Zero-G Popcorn Break",
+              "titleVi": "C7.4: Level 6: Zero-G Popcorn Break",
+              "visualActionEn": "Pip finishes the zero-G snack with a thunderous CHOMP right in front of Vex",
+              "visualActionVi": "Pip finishes the zero-G snack with a thunderous CHOMP right in front of Vex",
+              "scenery": "gravity_chamber",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "none",
+              "stageAction": "twist_reveal",
+              "actors": {
+                "heroStart": {
+                  "x": 0.47,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.49,
+                  "y": 0.72
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.79,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.81,
+                  "y": 0.72
+                },
+                "villainExpression": "angry",
+                "brikRole": "helper"
+              },
+              "props": [
+                {
+                  "propId": "popcorn_bucket",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.56,
+                    "y": 0.72
+                  },
+                  "stateChange": "7_3_popcorn_bucket"
+                }
+              ],
+              "sfxCue": "comic_splat",
+              "bgmMood": "playful"
+            },
+            "props": [
+              {
+                "propId": "popcorn_bucket",
+                "pos": {
+                  "x": 0.56,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.49,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.81,
+              "y": 0.72
+            },
+            "memePos": {
+              "x": 0.29,
+              "y": 0.72
+            },
+            "heroExpression": "happy",
+            "villainExpression": "angry",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "comic_splat",
+            "voice": "happy_chirp",
+            "cameraZoom": 1.15,
+            "screenShake": 0.2,
+            "cameraShot": "two_shot",
+            "tetheredCam": "none",
+            "comicPopup": {
+              "text": "CHOMP!",
+              "target": "hero",
+              "color": "#FEE364"
+            },
+            "bgmMood": "playful"
+          }
+        ]
+      },
+      {
+        "actNumber": 8,
+        "title": "Level 7: Hurricane Fan & Cryo-Lock",
+        "locationLabel": "CRYO WIND TUNNEL",
+        "scenery": "antarctica_ice",
+        "weather": "snow",
+        "transitionIn": "slide_pan",
+        "durationSec": 36,
+        "bgmMood": "intense",
+        "narrationSubtitle": "Blasted frozen by a cryo hurricane fan, Pip thaws and tosses a fiery chili pepper at Vex!",
+        "hudStyle": "level_dots",
+        "silentActing": true,
+        "levelNumber": 7,
+        "levelStencil": 7,
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "A colossal cryo turbine blasts freezing snowstorms down the Level 7 tunnel",
+            "action": "trap_dodge",
+            "stageAction": "operate_prop",
+            "beatSpec": {
+              "beatIndex": 28,
+              "startSec": 235.79,
+              "durationSec": 9.08,
+              "phase": "escalation",
+              "titleEn": "Ch8.1: Level 7: Hurricane Fan & Cryo-Lock",
+              "titleVi": "C8.1: Level 7: Hurricane Fan & Cryo-Lock",
+              "visualActionEn": "A colossal cryo turbine blasts freezing snowstorms down the Level 7 tunnel",
+              "visualActionVi": "A colossal cryo turbine blasts freezing snowstorms down the Level 7 tunnel",
+              "scenery": "antarctica_ice",
+              "weather": "snow",
+              "camera": "wide_establishing",
+              "transitionIn": "slide_pan",
+              "stageAction": "operate_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.38,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.4,
+                  "y": 0.72
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.82,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.82,
+                  "y": 0.72
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "giant_fan",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.14,
+                    "y": 0.72
+                  },
+                  "stateChange": "8_0_giant_fan_0"
+                }
+              ],
+              "sfxCue": "whoosh",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "giant_fan",
+                "pos": {
+                  "x": 0.14,
+                  "y": 0.72
+                },
+                "role": "weapon",
+                "scale": 1.55
+              }
+            ],
+            "heroPos": {
+              "x": 0.4,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.82,
+              "y": 0.72
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "whoosh",
+            "cameraZoom": 0.96,
+            "screenShake": 0,
+            "cameraShot": "wide_establishing",
+            "tetheredCam": "none"
+          },
+          {
+            "offsetRatio": 0.26,
+            "caption": "Sub-zero gusts encase Pip solid inside a sparkling faceted block of ice",
+            "action": "argument",
+            "stageAction": "reaction_cutaway",
+            "beatSpec": {
+              "beatIndex": 29,
+              "startSec": 244.86,
+              "durationSec": 9.08,
+              "phase": "escalation",
+              "titleEn": "Ch8.2: Level 7: Hurricane Fan & Cryo-Lock",
+              "titleVi": "C8.2: Level 7: Hurricane Fan & Cryo-Lock",
+              "visualActionEn": "Sub-zero gusts encase Pip solid inside a sparkling faceted block of ice",
+              "visualActionVi": "Sub-zero gusts encase Pip solid inside a sparkling faceted block of ice",
+              "scenery": "antarctica_ice",
+              "weather": "snow",
+              "camera": "closeup_reaction",
+              "transitionIn": "none",
+              "stageAction": "reaction_cutaway",
+              "actors": {
+                "heroStart": {
+                  "x": 0.38,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.4,
+                  "y": 0.72
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.82,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.8,
+                  "y": 0.72
+                },
+                "villainExpression": "smug",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "giant_fan",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.14,
+                    "y": 0.72
+                  },
+                  "stateChange": "8_1_giant_fan_0"
+                }
+              ],
+              "sfxCue": "ice_crack",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "giant_fan",
+                "pos": {
+                  "x": 0.14,
+                  "y": 0.72
+                },
+                "role": "weapon",
+                "scale": 1.55
+              }
+            ],
+            "heroPos": {
+              "x": 0.4,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.8,
+              "y": 0.72
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "smug",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "ice_crack",
+            "voice": "sad_whimper",
+            "cameraZoom": 1.5,
+            "screenShake": 0,
+            "cameraShot": "close_up_hero",
+            "tetheredCam": "villain",
+            "thoughtChain": {
+              "actor": "hero",
+              "icons": [
+                "ice",
+                "sweat"
+              ],
+              "arrow": false
+            },
+            "heroMaterial": "frozen_ice"
+          },
+          {
+            "offsetRatio": 0.52,
+            "caption": "Pip cracks free near warm vents and hurls a glowing chili pepper toward the fan",
+            "action": "teamwork",
+            "stageAction": "dodge_obstacle",
+            "beatSpec": {
+              "beatIndex": 30,
+              "startSec": 253.94,
+              "durationSec": 8.38,
+              "phase": "escalation",
+              "titleEn": "Ch8.3: Level 7: Hurricane Fan & Cryo-Lock",
+              "titleVi": "C8.3: Level 7: Hurricane Fan & Cryo-Lock",
+              "visualActionEn": "Pip cracks free near warm vents and hurls a glowing chili pepper toward the fan",
+              "visualActionVi": "Pip cracks free near warm vents and hurls a glowing chili pepper toward the fan",
+              "scenery": "antarctica_ice",
+              "weather": "snow",
+              "camera": "medium_action",
+              "transitionIn": "none",
+              "stageAction": "dodge_obstacle",
+              "actors": {
+                "heroStart": {
+                  "x": 0.38,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.53,
+                  "y": 0.72
+                },
+                "heroExpression": "smug",
+                "villainStart": {
+                  "x": 0.8,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.76,
+                  "y": 0.72
+                },
+                "villainExpression": "surprised",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "giant_fan",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.14,
+                    "y": 0.72
+                  },
+                  "stateChange": "8_2_giant_fan_0"
+                }
+              ],
+              "sfxCue": "spring_boing",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "giant_fan",
+                "pos": {
+                  "x": 0.14,
+                  "y": 0.72
+                },
+                "role": "weapon",
+                "scale": 1.55
+              }
+            ],
+            "heroPos": {
+              "x": 0.53,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.76,
+              "y": 0.72
+            },
+            "heroExpression": "smug",
+            "villainExpression": "surprised",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "spring_boing",
+            "cameraZoom": 1.15,
+            "screenShake": 0,
+            "cameraShot": "two_shot",
+            "tetheredCam": "none",
+            "heldProps": {
+              "hero": {
+                "propId": "chili_pepper",
+                "handSide": "right",
+                "state": 1
+              }
+            }
+          },
+          {
+            "offsetRatio": 0.76,
+            "caption": "Chili smoke scorches Vex bright fiery red while Pip breezes past Level 7",
+            "action": "argument",
+            "stageAction": "karma_backfire",
+            "beatSpec": {
+              "beatIndex": 31,
+              "startSec": 262.32,
+              "durationSec": 8.38,
+              "phase": "escalation",
+              "titleEn": "Ch8.4: Level 7: Hurricane Fan & Cryo-Lock",
+              "titleVi": "C8.4: Level 7: Hurricane Fan & Cryo-Lock",
+              "visualActionEn": "Chili smoke scorches Vex bright fiery red while Pip breezes past Level 7",
+              "visualActionVi": "Chili smoke scorches Vex bright fiery red while Pip breezes past Level 7",
+              "scenery": "antarctica_ice",
+              "weather": "snow",
+              "camera": "closeup_reaction",
+              "transitionIn": "none",
+              "stageAction": "karma_backfire",
+              "actors": {
+                "heroStart": {
+                  "x": 0.53,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.44,
+                  "y": 0.72
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.76,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.79,
+                  "y": 0.72
+                },
+                "villainExpression": "panic",
+                "brikRole": "none"
+              },
+              "props": [],
+              "sfxCue": "fire_whoosh",
+              "bgmMood": "intense"
+            },
+            "props": [],
+            "heroPos": {
+              "x": 0.44,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.79,
+              "y": 0.72
+            },
+            "heroExpression": "happy",
+            "villainExpression": "panic",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "fire_whoosh",
+            "voice": "angry_growl",
+            "cameraZoom": 1.52,
+            "screenShake": 0.4,
+            "cameraShot": "close_up_villain",
+            "tetheredCam": "hero",
+            "comicPopup": {
+              "text": "SPICY!!",
+              "target": "villain",
+              "color": "#F97316"
+            },
+            "villainMaterial": "spicy_fire"
+          }
+        ]
+      },
+      {
+        "actNumber": 9,
+        "title": "Level 8: Furnace Jets & Lava Core",
+        "locationLabel": "LAVA PRESSURE CORE",
+        "scenery": "furnace_boiler",
+        "variant": "lava_core",
+        "weather": "clear",
+        "transitionIn": "flash_cut",
+        "durationSec": 38,
+        "bgmMood": "intense",
+        "narrationSubtitle": "At 2,800 meters deep over white-hot magma, Pip vents boiler pressure straight into Vex!",
+        "hudStyle": "depth_ruler",
+        "silentActing": true,
+        "levelNumber": 8,
+        "depthStartMeters": 1600,
+        "depthEndMeters": 2800,
+        "levelStencil": 8,
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Entering the 1,600-meter pressurized magma chamber glowing crimson hot",
+            "action": "travel",
+            "stageAction": "elevator_transit",
+            "beatSpec": {
+              "beatIndex": 32,
+              "startSec": 270.7,
+              "durationSec": 9.58,
+              "phase": "escalation",
+              "titleEn": "Ch9.1: Level 8: Furnace Jets & Lava Core",
+              "titleVi": "C9.1: Level 8: Furnace Jets & Lava Core",
+              "visualActionEn": "Entering the 1,600-meter pressurized magma chamber glowing crimson hot",
+              "visualActionVi": "Entering the 1,600-meter pressurized magma chamber glowing crimson hot",
+              "scenery": "furnace_boiler",
+              "weather": "clear",
+              "camera": "vertical_cutaway",
+              "transitionIn": "flash_cut",
+              "stageAction": "elevator_transit",
+              "actors": {
+                "heroStart": {
+                  "x": 0.33,
+                  "y": 0.54
+                },
+                "heroEnd": {
+                  "x": 0.33,
+                  "y": 0.54
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.78,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.78,
+                  "y": 0.72
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "mini_sun",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.56,
+                    "y": 0.56
+                  },
+                  "stateChange": "9_0_mini_sun"
+                },
+                {
+                  "propId": "alarm_light",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.67,
+                    "y": 0.72
+                  },
+                  "stateChange": "9_0_alarm_light"
+                }
+              ],
+              "sfxCue": "fire_whoosh",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "mini_sun",
+                "pos": {
+                  "x": 0.56,
+                  "y": 0.56
+                },
+                "role": "obstacle"
+              },
+              {
+                "propId": "alarm_light",
+                "pos": {
+                  "x": 0.67,
+                  "y": 0.72
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.33,
+              "y": 0.54
+            },
+            "villainPos": {
+              "x": 0.78,
+              "y": 0.72
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "evil",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "fire_whoosh",
+            "cameraZoom": 1.14,
+            "screenShake": 0,
+            "cameraTargetY": 0.08,
+            "cameraShot": "vertical_shaft",
+            "tetheredCam": "none"
+          },
+          {
+            "offsetRatio": 0.26,
+            "caption": "Pip times crisp acrobatic hops across the iron catwalk between roaring flame jets",
+            "action": "trap_dodge",
+            "stageAction": "dodge_obstacle",
+            "beatSpec": {
+              "beatIndex": 33,
+              "startSec": 280.28,
+              "durationSec": 10.32,
+              "phase": "escalation",
+              "titleEn": "Ch9.2: Level 8: Furnace Jets & Lava Core",
+              "titleVi": "C9.2: Level 8: Furnace Jets & Lava Core",
+              "visualActionEn": "Pip times crisp acrobatic hops across the iron catwalk between roaring flame jets",
+              "visualActionVi": "Pip times crisp acrobatic hops across the iron catwalk between roaring flame jets",
+              "scenery": "furnace_boiler",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "none",
+              "stageAction": "dodge_obstacle",
+              "actors": {
+                "heroStart": {
+                  "x": 0.33,
+                  "y": 0.54
+                },
+                "heroEnd": {
+                  "x": 0.49,
+                  "y": 0.52
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.78,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.79,
+                  "y": 0.72
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "bomb",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.45,
+                    "y": 0.72
+                  },
+                  "stateChange": "9_1_bomb"
+                }
+              ],
+              "sfxCue": "spring_boing",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "bomb",
+                "pos": {
+                  "x": 0.45,
+                  "y": 0.72
+                },
+                "role": "weapon"
+              }
+            ],
+            "heroPos": {
+              "x": 0.49,
+              "y": 0.52
+            },
+            "villainPos": {
+              "x": 0.79,
+              "y": 0.72
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "fire",
+            "villainEmote": null,
+            "sfx": "spring_boing",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.12,
+            "screenShake": 0,
+            "cameraShot": "two_shot",
+            "tetheredCam": "villain"
+          },
+          {
+            "offsetRatio": 0.54,
+            "caption": "Pip swings a heavy wrench to reverse the boiler pressure valve toward Vex",
+            "action": "teamwork",
+            "stageAction": "operate_prop",
+            "beatSpec": {
+              "beatIndex": 34,
+              "startSec": 290.6,
+              "durationSec": 8.84,
+              "phase": "escalation",
+              "titleEn": "Ch9.3: Level 8: Furnace Jets & Lava Core",
+              "titleVi": "C9.3: Level 8: Furnace Jets & Lava Core",
+              "visualActionEn": "Pip swings a heavy wrench to reverse the boiler pressure valve toward Vex",
+              "visualActionVi": "Pip swings a heavy wrench to reverse the boiler pressure valve toward Vex",
+              "scenery": "furnace_boiler",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "none",
+              "stageAction": "operate_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.49,
+                  "y": 0.52
+                },
+                "heroEnd": {
+                  "x": 0.44,
+                  "y": 0.72
+                },
+                "heroExpression": "smug",
+                "villainStart": {
+                  "x": 0.79,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.74,
+                  "y": 0.72
+                },
+                "villainExpression": "surprised",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "bomb",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.58,
+                    "y": 0.72
+                  },
+                  "stateChange": "9_2_bomb"
+                }
+              ],
+              "sfxCue": "riser_whoosh",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "bomb",
+                "pos": {
+                  "x": 0.58,
+                  "y": 0.72
+                },
+                "role": "weapon"
+              }
+            ],
+            "heroPos": {
+              "x": 0.44,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.74,
+              "y": 0.72
+            },
+            "heroExpression": "smug",
+            "villainExpression": "surprised",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "riser_whoosh",
+            "cameraZoom": 1.2,
+            "screenShake": 0,
+            "cameraTiltDeg": -7,
+            "cameraShot": "dutch_tilt",
+            "tetheredCam": "none",
+            "heldProps": {
+              "hero": {
+                "propId": "hammer",
+                "handSide": "right",
+                "state": 0.8
+              }
+            }
+          },
+          {
+            "offsetRatio": 0.78,
+            "caption": "The superheated furnace exhaust blasts Vex soot-black at 2,800 meters deep",
+            "action": "argument",
+            "stageAction": "karma_backfire",
+            "beatSpec": {
+              "beatIndex": 35,
+              "startSec": 299.44,
+              "durationSec": 8.11,
+              "phase": "escalation",
+              "titleEn": "Ch9.4: Level 8: Furnace Jets & Lava Core",
+              "titleVi": "C9.4: Level 8: Furnace Jets & Lava Core",
+              "visualActionEn": "The superheated furnace exhaust blasts Vex soot-black at 2,800 meters deep",
+              "visualActionVi": "The superheated furnace exhaust blasts Vex soot-black at 2,800 meters deep",
+              "scenery": "furnace_boiler",
+              "weather": "clear",
+              "camera": "closeup_reaction",
+              "transitionIn": "none",
+              "stageAction": "karma_backfire",
+              "actors": {
+                "heroStart": {
+                  "x": 0.44,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.37,
+                  "y": 0.72
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.74,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.81,
+                  "y": 0.72
+                },
+                "villainExpression": "dizzy",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "mini_sun",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.65,
+                    "y": 0.58
+                  },
+                  "stateChange": "9_3_mini_sun"
+                }
+              ],
+              "sfxCue": "explosion",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "mini_sun",
+                "pos": {
+                  "x": 0.65,
+                  "y": 0.58
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.37,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.81,
+              "y": 0.72
+            },
+            "heroExpression": "happy",
+            "villainExpression": "dizzy",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "explosion",
+            "cameraZoom": 1.5,
+            "screenShake": 0.5,
+            "cameraShot": "close_up_villain",
+            "tetheredCam": "hero",
+            "comicPopup": {
+              "text": "TOASTED!",
+              "target": "villain",
+              "color": "#EF4444"
+            },
+            "villainMaterial": "soot_burnt"
+          }
+        ]
+      },
+      {
+        "actNumber": 10,
+        "title": "Level 9: Crystal Cavern & Polaroid Secret",
+        "locationLabel": "MEMORY CRYSTAL VAULT",
+        "scenery": "treasure_vault",
+        "variant": "crystal_cavern",
+        "weather": "clear",
+        "transitionIn": "iris_wipe",
+        "durationSec": 40,
+        "bgmMood": "playful",
+        "narrationSubtitle": "At 3,200m inside the glowing crystal vault, Pip uncovers a Polaroid photo of them smiling together!",
+        "hudStyle": "depth_ruler",
+        "silentActing": true,
+        "levelNumber": 9,
+        "depthStartMeters": 2800,
+        "depthEndMeters": 3200,
+        "levelStencil": 9,
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip shines his flashlight across the luminous amethyst crystal chamber at 3,000 meters",
+            "action": "sneak",
+            "stageAction": "enter_left",
+            "beatSpec": {
+              "beatIndex": 36,
+              "startSec": 307.55,
+              "durationSec": 9.7,
+              "phase": "midpoint_twist",
+              "titleEn": "Ch10.1: Level 9: Crystal Cavern & Polaroid Secret",
+              "titleVi": "C10.1: Level 9: Crystal Cavern & Polaroid Secret",
+              "visualActionEn": "Pip shines his flashlight across the luminous amethyst crystal chamber at 3,000 meters",
+              "visualActionVi": "Pip shines his flashlight across the luminous amethyst crystal chamber at 3,000 meters",
+              "scenery": "treasure_vault",
+              "weather": "clear",
+              "camera": "wide_establishing",
+              "transitionIn": "iris_wipe",
+              "stageAction": "enter_left",
+              "actors": {
+                "heroStart": {
+                  "x": 0.26,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.26,
+                  "y": 0.72
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.78,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.78,
+                  "y": 0.72
+                },
+                "villainExpression": "panic",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "sprout_pot",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.52,
+                    "y": 0.72
+                  },
+                  "stateChange": "10_0_sprout_pot"
+                }
+              ],
+              "sfxCue": "pop",
+              "bgmMood": "playful"
+            },
+            "heroPos": {
+              "x": 0.26,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.78,
+              "y": 0.72
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "panic",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "pop",
+            "cameraZoom": 0.94,
+            "screenShake": 0,
+            "cameraShot": "wide_establishing",
+            "tetheredCam": "none",
+            "heldProps": {
+              "hero": {
+                "propId": "flashlight",
+                "handSide": "right",
+                "state": 1
+              }
+            }
+          },
+          {
+            "offsetRatio": 0.25,
+            "caption": "Pip discovers a cherished Polaroid showing Pip, Vex & Brik smiling together years ago",
+            "action": "travel",
+            "stageAction": "twist_reveal",
+            "beatSpec": {
+              "beatIndex": 37,
+              "startSec": 317.24,
+              "durationSec": 11.64,
+              "phase": "midpoint_twist",
+              "titleEn": "Ch10.2: Level 9: Crystal Cavern & Polaroid Secret",
+              "titleVi": "C10.2: Level 9: Crystal Cavern & Polaroid Secret",
+              "visualActionEn": "Pip discovers a cherished Polaroid showing Pip, Vex & Brik smiling together years ago",
+              "visualActionVi": "Pip discovers a cherished Polaroid showing Pip, Vex & Brik smiling together years ago",
+              "scenery": "treasure_vault",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "none",
+              "stageAction": "twist_reveal",
+              "actors": {
+                "heroStart": {
+                  "x": 0.26,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.32,
+                  "y": 0.72
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.78,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.74,
+                  "y": 0.72
+                },
+                "villainExpression": "panic",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "sprout_pot",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.52,
+                    "y": 0.72
+                  },
+                  "stateChange": "10_1_sprout_pot"
+                }
+              ],
+              "sfxCue": "record_scratch",
+              "bgmMood": "playful"
+            },
+            "heroPos": {
+              "x": 0.32,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.74,
+              "y": 0.72
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "panic",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "record_scratch",
+            "cameraZoom": 1.14,
+            "screenShake": 0,
+            "cameraShot": "two_shot",
+            "tetheredCam": "villain",
+            "thoughtChain": {
+              "actor": "hero",
+              "icons": [
+                "heart",
+                "broken_heart",
+                "sprout"
+              ],
+              "arrow": false
+            },
+            "polaroidCard": {
+              "title": "PIP, VEX & BRIK",
+              "scenery": "sunny_village",
+              "heroExpr": "happy",
+              "villainExpr": "happy"
+            }
+          },
+          {
+            "offsetRatio": 0.55,
+            "caption": "Vex blushes and panics on the intercom desperately trying to shield the memory photo",
+            "action": "argument",
+            "stageAction": "reaction_cutaway",
+            "beatSpec": {
+              "beatIndex": 38,
+              "startSec": 328.88,
+              "durationSec": 9.7,
+              "phase": "midpoint_twist",
+              "titleEn": "Ch10.3: Level 9: Crystal Cavern & Polaroid Secret",
+              "titleVi": "C10.3: Level 9: Crystal Cavern & Polaroid Secret",
+              "visualActionEn": "Vex blushes and panics on the intercom desperately trying to shield the memory photo",
+              "visualActionVi": "Vex blushes and panics on the intercom desperately trying to shield the memory photo",
+              "scenery": "treasure_vault",
+              "weather": "clear",
+              "camera": "closeup_reaction",
+              "transitionIn": "none",
+              "stageAction": "reaction_cutaway",
+              "actors": {
+                "heroStart": {
+                  "x": 0.32,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.34,
+                  "y": 0.72
+                },
+                "heroExpression": "idle",
+                "villainStart": {
+                  "x": 0.74,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.73,
+                  "y": 0.72
+                },
+                "villainExpression": "panic",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "sprout_pot",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.52,
+                    "y": 0.72
+                  },
+                  "stateChange": "10_2_sprout_pot"
+                }
+              ],
+              "sfxCue": "alarm",
+              "bgmMood": "playful"
+            },
+            "heroPos": {
+              "x": 0.34,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.73,
+              "y": 0.72
+            },
+            "heroExpression": "idle",
+            "villainExpression": "panic",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "alarm",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.14,
+            "screenShake": 0,
+            "cameraShot": "two_shot",
+            "tetheredCam": "hero",
+            "comicPopup": {
+              "text": "DON'T LOOK!",
+              "target": "villain",
+              "color": "#FF2A7A"
+            },
+            "polaroidCard": {
+              "title": "OLD MEMORIES",
+              "scenery": "sunny_village",
+              "heroExpr": "happy",
+              "villainExpr": "happy"
+            }
+          },
+          {
+            "offsetRatio": 0.8,
+            "caption": "Pip realizes Vex only missed his Star-Sprout and presses onward with empathy",
+            "action": "teamwork",
+            "stageAction": "walk_to_prop",
+            "beatSpec": {
+              "beatIndex": 39,
+              "startSec": 338.58,
+              "durationSec": 7.76,
+              "phase": "midpoint_twist",
+              "titleEn": "Ch10.4: Level 9: Crystal Cavern & Polaroid Secret",
+              "titleVi": "C10.4: Level 9: Crystal Cavern & Polaroid Secret",
+              "visualActionEn": "Pip realizes Vex only missed his Star-Sprout and presses onward with empathy",
+              "visualActionVi": "Pip realizes Vex only missed his Star-Sprout and presses onward with empathy",
+              "scenery": "treasure_vault",
+              "weather": "clear",
+              "camera": "closeup_reaction",
+              "transitionIn": "none",
+              "stageAction": "walk_to_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.34,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.46,
+                  "y": 0.72
+                },
+                "heroExpression": "idle",
+                "villainStart": {
+                  "x": 0.73,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.8,
+                  "y": 0.72
+                },
+                "villainExpression": "crying",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "heart",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.57,
+                    "y": 0.72
+                  },
+                  "stateChange": "10_3_heart"
+                }
+              ],
+              "sfxCue": "bubble_bloop",
+              "bgmMood": "playful"
+            },
+            "props": [
+              {
+                "propId": "heart",
+                "pos": {
+                  "x": 0.57,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.46,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.8,
+              "y": 0.72
+            },
+            "heroExpression": "idle",
+            "villainExpression": "crying",
+            "heroEmote": "heart",
+            "villainEmote": null,
+            "sfx": "bubble_bloop",
+            "voice": "sad_whimper",
+            "cameraZoom": 1.46,
+            "screenShake": 0,
+            "cameraShot": "close_up_hero",
+            "tetheredCam": "villain"
+          }
+        ]
+      },
+      {
+        "actNumber": 11,
+        "title": "Level 10: Giant Rolling Boulder Escape",
+        "locationLabel": "CAVERN BOULDER RAMP",
+        "scenery": "volcano_lava",
+        "variant": "underground_cavern",
+        "weather": "storm",
+        "transitionIn": "flash_cut",
+        "durationSec": 40,
+        "bgmMood": "intense",
+        "narrationSubtitle": "A colossal granite boulder chases Pip & Brik uphill and smashes straight through Level 11!",
+        "hudStyle": "level_dots",
+        "silentActing": true,
+        "levelNumber": 10,
+        "levelStencil": 10,
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Earthquakes shake Level 10 loose as a colossal granite boulder slams onto the ramp",
+            "action": "trap_dodge",
+            "stageAction": "transform_env",
+            "beatSpec": {
+              "beatIndex": 40,
+              "startSec": 346.33,
+              "durationSec": 10.08,
+              "phase": "escalation",
+              "titleEn": "Ch11.1: Level 10: Giant Rolling Boulder Escape",
+              "titleVi": "C11.1: Level 10: Giant Rolling Boulder Escape",
+              "visualActionEn": "Earthquakes shake Level 10 loose as a colossal granite boulder slams onto the ramp",
+              "visualActionVi": "Earthquakes shake Level 10 loose as a colossal granite boulder slams onto the ramp",
+              "scenery": "volcano_lava",
+              "weather": "storm",
+              "camera": "medium_action",
+              "transitionIn": "flash_cut",
+              "stageAction": "transform_env",
+              "actors": {
+                "heroStart": {
+                  "x": 0.42,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.42,
+                  "y": 0.72
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.82,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.82,
+                  "y": 0.72
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "boulder",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.16,
+                    "y": 0.72
+                  },
+                  "stateChange": "11_0_boulder_0"
+                }
+              ],
+              "sfxCue": "explosion",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "boulder",
+                "pos": {
+                  "x": 0.16,
+                  "y": 0.72
+                },
+                "role": "weapon",
+                "scale": 2.35
+              }
+            ],
+            "heroPos": {
+              "x": 0.42,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.82,
+              "y": 0.72
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "explosion",
+            "cameraZoom": 1.18,
+            "screenShake": 0.45,
+            "cameraTiltDeg": -9,
+            "cameraShot": "dutch_tilt",
+            "tetheredCam": "none",
+            "memePos": {
+              "x": 0.6,
+              "y": 0.72
+            }
+          },
+          {
+            "offsetRatio": 0.26,
+            "caption": "Pip and Brik sprint full tilt uphill ahead of the thundering boulder",
+            "action": "chase",
+            "stageAction": "chase_across",
+            "beatSpec": {
+              "beatIndex": 41,
+              "startSec": 356.42,
+              "durationSec": 10.86,
+              "phase": "escalation",
+              "titleEn": "Ch11.2: Level 10: Giant Rolling Boulder Escape",
+              "titleVi": "C11.2: Level 10: Giant Rolling Boulder Escape",
+              "visualActionEn": "Pip and Brik sprint full tilt uphill ahead of the thundering boulder",
+              "visualActionVi": "Pip and Brik sprint full tilt uphill ahead of the thundering boulder",
+              "scenery": "volcano_lava",
+              "weather": "storm",
+              "camera": "medium_action",
+              "transitionIn": "none",
+              "stageAction": "chase_across",
+              "actors": {
+                "heroStart": {
+                  "x": 0.28,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.42,
+                  "y": 0.72
+                },
+                "heroExpression": "panic",
+                "villainStart": {
+                  "x": 0.82,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.85,
+                  "y": 0.72
+                },
+                "villainExpression": "smug",
+                "brikRole": "helper"
+              },
+              "props": [
+                {
+                  "propId": "boulder",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.11,
+                    "y": 0.72
+                  },
+                  "stateChange": "11_1_boulder_0"
+                }
+              ],
+              "sfxCue": "roll_tick",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "boulder",
+                "pos": {
+                  "x": 0.11,
+                  "y": 0.72
+                },
+                "role": "weapon",
+                "scale": 2.35
+              }
+            ],
+            "heroPos": {
+              "x": 0.42,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.85,
+              "y": 0.72
+            },
+            "memePos": {
+              "x": 0.58,
+              "y": 0.72
+            },
+            "heroExpression": "panic",
+            "villainExpression": "smug",
+            "heroEmote": "sweat",
+            "villainEmote": null,
+            "sfx": "roll_tick",
+            "voice": "panic_gasp",
+            "cameraZoom": 1.16,
+            "screenShake": 0.45,
+            "cameraTiltDeg": 9,
+            "cameraShot": "dutch_tilt",
+            "tetheredCam": "villain"
+          },
+          {
+            "offsetRatio": 0.54,
+            "caption": "Pip leaps smoothly onto the upper ledge while the runaway boulder charges ahead",
+            "action": "trap_dodge",
+            "stageAction": "dodge_obstacle",
+            "beatSpec": {
+              "beatIndex": 42,
+              "startSec": 367.28,
+              "durationSec": 9.31,
+              "phase": "escalation",
+              "titleEn": "Ch11.3: Level 10: Giant Rolling Boulder Escape",
+              "titleVi": "C11.3: Level 10: Giant Rolling Boulder Escape",
+              "visualActionEn": "Pip leaps smoothly onto the upper ledge while the runaway boulder charges ahead",
+              "visualActionVi": "Pip leaps smoothly onto the upper ledge while the runaway boulder charges ahead",
+              "scenery": "volcano_lava",
+              "weather": "storm",
+              "camera": "wide_establishing",
+              "transitionIn": "none",
+              "stageAction": "dodge_obstacle",
+              "actors": {
+                "heroStart": {
+                  "x": 0.56,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.62,
+                  "y": 0.5
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.84,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.85,
+                  "y": 0.72
+                },
+                "villainExpression": "surprised",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "boulder",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.13,
+                    "y": 0.72
+                  },
+                  "stateChange": "11_2_boulder_0"
+                },
+                {
+                  "propId": "vault_door",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.76,
+                    "y": 0.72
+                  },
+                  "stateChange": "11_2_vault_door_1"
+                }
+              ],
+              "sfxCue": "spring_boing",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "boulder",
+                "pos": {
+                  "x": 0.13,
+                  "y": 0.72
+                },
+                "role": "weapon",
+                "scale": 2.35
+              },
+              {
+                "propId": "vault_door",
+                "pos": {
+                  "x": 0.76,
+                  "y": 0.72
+                },
+                "role": "obstacle"
+              }
+            ],
+            "heroPos": {
+              "x": 0.62,
+              "y": 0.5
+            },
+            "villainPos": {
+              "x": 0.85,
+              "y": 0.72
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "surprised",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "spring_boing",
+            "cameraZoom": 0.96,
+            "screenShake": 0.35,
+            "cameraShot": "wide_establishing",
+            "tetheredCam": "none"
+          },
+          {
+            "offsetRatio": 0.78,
+            "caption": "The boulder pulverizes Level 11’s steel blast shield wide open in a single smash",
+            "action": "argument",
+            "stageAction": "karma_backfire",
+            "beatSpec": {
+              "beatIndex": 43,
+              "startSec": 376.59,
+              "durationSec": 8.53,
+              "phase": "escalation",
+              "titleEn": "Ch11.4: Level 10: Giant Rolling Boulder Escape",
+              "titleVi": "C11.4: Level 10: Giant Rolling Boulder Escape",
+              "visualActionEn": "The boulder pulverizes Level 11’s steel blast shield wide open in a single smash",
+              "visualActionVi": "The boulder pulverizes Level 11’s steel blast shield wide open in a single smash",
+              "scenery": "volcano_lava",
+              "weather": "storm",
+              "camera": "medium_action",
+              "transitionIn": "none",
+              "stageAction": "karma_backfire",
+              "actors": {
+                "heroStart": {
+                  "x": 0.62,
+                  "y": 0.5
+                },
+                "heroEnd": {
+                  "x": 0.52,
+                  "y": 0.72
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.85,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.84,
+                  "y": 0.72
+                },
+                "villainExpression": "panic",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "boulder",
+                  "role": "weapon",
+                  "pos": {
+                    "x": 0.13,
+                    "y": 0.72
+                  },
+                  "stateChange": "11_3_boulder_0"
+                }
+              ],
+              "sfxCue": "metal_clang",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "boulder",
+                "pos": {
+                  "x": 0.13,
+                  "y": 0.72
+                },
+                "role": "weapon",
+                "scale": 2.35
+              }
+            ],
+            "heroPos": {
+              "x": 0.52,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.84,
+              "y": 0.72
+            },
+            "heroExpression": "happy",
+            "villainExpression": "panic",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "metal_clang",
+            "cameraZoom": 1.18,
+            "screenShake": 0.55,
+            "cameraShot": "two_shot",
+            "tetheredCam": "none",
+            "comicPopup": {
+              "text": "SMASH!!",
+              "target": "center",
+              "color": "#FACC15"
+            }
+          }
+        ]
+      },
+      {
+        "actNumber": 12,
+        "title": "Level 11-12: Master Golden Vault Clash",
+        "locationLabel": "MASTER GOLDEN VAULT",
+        "scenery": "treasure_vault",
+        "weather": "clear",
+        "transitionIn": "flash_cut",
+        "durationSec": 42,
+        "bgmMood": "intense",
+        "narrationSubtitle": "With Nova boosting Pip’s energy shield, Vex overloads his Master Vault and locks himself inside!",
+        "hudStyle": "level_dots",
+        "silentActing": true,
+        "levelNumber": 12,
+        "levelStencil": 12,
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Nova powers up beside Pip in front of the golden Master Vault housing the sprout",
+            "action": "teamwork",
+            "stageAction": "enter_left",
+            "beatSpec": {
+              "beatIndex": 44,
+              "startSec": 385.12,
+              "durationSec": 10.59,
+              "phase": "climax",
+              "titleEn": "Ch12.1: Level 11-12: Master Golden Vault Clash",
+              "titleVi": "C12.1: Level 11-12: Master Golden Vault Clash",
+              "visualActionEn": "Nova powers up beside Pip in front of the golden Master Vault housing the sprout",
+              "visualActionVi": "Nova powers up beside Pip in front of the golden Master Vault housing the sprout",
+              "scenery": "treasure_vault",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "flash_cut",
+              "stageAction": "enter_left",
+              "actors": {
+                "heroStart": {
+                  "x": 0.31,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.31,
+                  "y": 0.72
+                },
+                "heroExpression": "angry",
+                "villainStart": {
+                  "x": 0.74,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.74,
+                  "y": 0.72
+                },
+                "villainExpression": "evil",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "vault_door",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.55,
+                    "y": 0.72
+                  },
+                  "stateChange": "12_0_vault_door_0"
+                },
+                {
+                  "propId": "sprout_pot",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.85,
+                    "y": 0.72
+                  },
+                  "stateChange": "12_0_sprout_pot_1"
+                }
+              ],
+              "sfxCue": "riser_whoosh",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "vault_door",
+                "pos": {
+                  "x": 0.55,
+                  "y": 0.72
+                },
+                "role": "obstacle",
+                "scale": 2.35
+              },
+              {
+                "propId": "sprout_pot",
+                "pos": {
+                  "x": 0.85,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.31,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.74,
+              "y": 0.72
+            },
+            "heroExpression": "angry",
+            "villainExpression": "evil",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "riser_whoosh",
+            "cameraZoom": 1.12,
+            "screenShake": 0,
+            "cameraShot": "two_shot",
+            "tetheredCam": "none",
+            "heldProps": {
+              "villain": {
+                "propId": "laser_beam",
+                "handSide": "left",
+                "state": 1
+              }
+            }
+          },
+          {
+            "offsetRatio": 0.26,
+            "caption": "Twin cyan and magenta beams collide in mid-air shaking the entire treasure chamber",
+            "action": "climax_clash",
+            "stageAction": "split_multiply",
+            "beatSpec": {
+              "beatIndex": 45,
+              "startSec": 395.71,
+              "durationSec": 12.22,
+              "phase": "climax",
+              "titleEn": "Ch12.2: Level 11-12: Master Golden Vault Clash",
+              "titleVi": "C12.2: Level 11-12: Master Golden Vault Clash",
+              "visualActionEn": "Twin cyan and magenta beams collide in mid-air shaking the entire treasure chamber",
+              "visualActionVi": "Twin cyan and magenta beams collide in mid-air shaking the entire treasure chamber",
+              "scenery": "treasure_vault",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "none",
+              "stageAction": "split_multiply",
+              "actors": {
+                "heroStart": {
+                  "x": 0.31,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.34,
+                  "y": 0.72
+                },
+                "heroExpression": "angry",
+                "villainStart": {
+                  "x": 0.74,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.69,
+                  "y": 0.72
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "sprout_pot",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.85,
+                    "y": 0.72
+                  },
+                  "stateChange": "12_1_sprout_pot_0"
+                }
+              ],
+              "sfxCue": "laser_zap",
+              "bgmMood": "intense"
+            },
+            "props": [
+              {
+                "propId": "sprout_pot",
+                "pos": {
+                  "x": 0.85,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.34,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.69,
+              "y": 0.72
+            },
+            "heroExpression": "angry",
+            "villainExpression": "angry",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "laser_zap",
+            "voice": "angry_growl",
+            "cameraZoom": 1.24,
+            "screenShake": 0.5,
+            "cameraTiltDeg": -6,
+            "cameraShot": "dutch_tilt",
+            "tetheredCam": "both"
+          },
+          {
+            "offsetRatio": 0.56,
+            "caption": "Audio cuts silent as Vex’s overloaded console vacuum-pulls him straight into the vault",
+            "action": "argument",
+            "stageAction": "operate_prop",
+            "beatSpec": {
+              "beatIndex": 46,
+              "startSec": 407.93,
+              "durationSec": 8.96,
+              "phase": "climax",
+              "titleEn": "Ch12.3: Level 11-12: Master Golden Vault Clash",
+              "titleVi": "C12.3: Level 11-12: Master Golden Vault Clash",
+              "visualActionEn": "Audio cuts silent as Vex’s overloaded console vacuum-pulls him straight into the vault",
+              "visualActionVi": "Audio cuts silent as Vex’s overloaded console vacuum-pulls him straight into the vault",
+              "scenery": "treasure_vault",
+              "weather": "clear",
+              "camera": "closeup_reaction",
+              "transitionIn": "none",
+              "stageAction": "operate_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.34,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.37,
+                  "y": 0.72
+                },
+                "heroExpression": "surprised",
+                "villainStart": {
+                  "x": 0.69,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.64,
+                  "y": 0.72
+                },
+                "villainExpression": "panic",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "vault_door",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.72,
+                    "y": 0.72
+                  },
+                  "stateChange": "12_2_vault_door_0"
+                }
+              ],
+              "sfxCue": "record_scratch",
+              "bgmMood": "silent"
+            },
+            "props": [
+              {
+                "propId": "vault_door",
+                "pos": {
+                  "x": 0.72,
+                  "y": 0.72
+                },
+                "role": "obstacle",
+                "scale": 2.35
+              }
+            ],
+            "heroPos": {
+              "x": 0.37,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.64,
+              "y": 0.72
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "panic",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "record_scratch",
+            "cameraZoom": 1.54,
+            "screenShake": 0,
+            "cameraShot": "close_up_villain",
+            "tetheredCam": "none",
+            "villainSquash": {
+              "sx": 0.7,
+              "sy": 1.35
+            },
+            "bgmMood": "silent",
+            "voice": "panic_gasp"
+          },
+          {
+            "offsetRatio": 0.78,
+            "caption": "The golden vault door slams shut with a resounding CLANG trapping Vex inside",
+            "action": "argument",
+            "stageAction": "karma_backfire",
+            "beatSpec": {
+              "beatIndex": 47,
+              "startSec": 416.89,
+              "durationSec": 8.96,
+              "phase": "climax",
+              "titleEn": "Ch12.4: Level 11-12: Master Golden Vault Clash",
+              "titleVi": "C12.4: Level 11-12: Master Golden Vault Clash",
+              "visualActionEn": "The golden vault door slams shut with a resounding CLANG trapping Vex inside",
+              "visualActionVi": "The golden vault door slams shut with a resounding CLANG trapping Vex inside",
+              "scenery": "treasure_vault",
+              "weather": "clear",
+              "camera": "medium_action",
+              "transitionIn": "none",
+              "stageAction": "karma_backfire",
+              "actors": {
+                "heroStart": {
+                  "x": 0.37,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.41,
+                  "y": 0.72
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.64,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.78,
+                  "y": 0.72
+                },
+                "villainExpression": "dizzy",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "vault_door",
+                  "role": "obstacle",
+                  "pos": {
+                    "x": 0.72,
+                    "y": 0.72
+                  },
+                  "stateChange": "12_3_vault_door_0"
+                },
+                {
+                  "propId": "sprout_pot",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.52,
+                    "y": 0.72
+                  },
+                  "stateChange": "12_3_sprout_pot_1"
+                }
+              ],
+              "sfxCue": "metal_clang",
+              "bgmMood": "karma"
+            },
+            "props": [
+              {
+                "propId": "vault_door",
+                "pos": {
+                  "x": 0.72,
+                  "y": 0.72
+                },
+                "role": "obstacle",
+                "scale": 2.35
+              },
+              {
+                "propId": "sprout_pot",
+                "pos": {
+                  "x": 0.52,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.41,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.78,
+              "y": 0.72
+            },
+            "heroExpression": "happy",
+            "villainExpression": "dizzy",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "metal_clang",
+            "cameraZoom": 1.15,
+            "screenShake": 0.55,
+            "cameraShot": "two_shot",
+            "tetheredCam": "none",
+            "comicPopup": {
+              "text": "CLANG!",
+              "target": "villain",
+              "color": "#FEE364"
+            },
+            "bgmMood": "karma"
+          }
+        ]
+      },
+      {
+        "actNumber": 13,
+        "title": "The Giant Star-Beanstalk Ascent",
+        "locationLabel": "STAR-BEANSTALK SHAFT",
+        "scenery": "concrete_vault",
+        "variant": "underground_shaft",
+        "weather": "clear",
+        "transitionIn": "iris_wipe",
+        "durationSec": 36,
+        "bgmMood": "karma",
+        "narrationSubtitle": "Pip waters the wilting Star-Sprout — launching a colossal golden beanstalk straight back to the surface!",
+        "hudStyle": "depth_ruler",
+        "silentActing": true,
+        "levelNumber": 13,
+        "depthStartMeters": 3200,
+        "depthEndMeters": 0,
+        "shaftDirection": "up",
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Pip tenderly cradles the wilting Star-Sprout in the quiet vault spotlight",
+            "action": "sneak",
+            "stageAction": "walk_to_prop",
+            "beatSpec": {
+              "beatIndex": 48,
+              "startSec": 425.85,
+              "durationSec": 9.08,
+              "phase": "climax",
+              "titleEn": "Ch13.1: The Giant Star-Beanstalk Ascent",
+              "titleVi": "C13.1: The Giant Star-Beanstalk Ascent",
+              "visualActionEn": "Pip tenderly cradles the wilting Star-Sprout in the quiet vault spotlight",
+              "visualActionVi": "Pip tenderly cradles the wilting Star-Sprout in the quiet vault spotlight",
+              "scenery": "concrete_vault",
+              "weather": "clear",
+              "camera": "closeup_reaction",
+              "transitionIn": "iris_wipe",
+              "stageAction": "walk_to_prop",
+              "actors": {
+                "heroStart": {
+                  "x": 0.41,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.41,
+                  "y": 0.72
+                },
+                "heroExpression": "crying",
+                "villainStart": {
+                  "x": 0.75,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.75,
+                  "y": 0.72
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "sprout_pot",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.52,
+                    "y": 0.72
+                  },
+                  "stateChange": "13_0_sprout_pot"
+                }
+              ],
+              "sfxCue": "bubble_bloop",
+              "bgmMood": "karma"
+            },
+            "props": [
+              {
+                "propId": "sprout_pot",
+                "pos": {
+                  "x": 0.52,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.41,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.75,
+              "y": 0.72
+            },
+            "heroExpression": "crying",
+            "villainExpression": "angry",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "bubble_bloop",
+            "cameraZoom": 1.48,
+            "screenShake": 0,
+            "cameraTargetY": 0.16,
+            "cameraShot": "close_up_hero",
+            "tetheredCam": "none",
+            "thoughtChain": {
+              "actor": "hero",
+              "icons": [
+                "sprout",
+                "heart"
+              ],
+              "arrow": false
+            }
+          },
+          {
+            "offsetRatio": 0.26,
+            "caption": "One drop from Pip’s watering can ignites the Star-Sprout in radiant gold",
+            "action": "teamwork",
+            "stageAction": "transform_env",
+            "beatSpec": {
+              "beatIndex": 49,
+              "startSec": 434.92,
+              "durationSec": 9.77,
+              "phase": "climax",
+              "titleEn": "Ch13.2: The Giant Star-Beanstalk Ascent",
+              "titleVi": "C13.2: The Giant Star-Beanstalk Ascent",
+              "visualActionEn": "One drop from Pip’s watering can ignites the Star-Sprout in radiant gold",
+              "visualActionVi": "One drop from Pip’s watering can ignites the Star-Sprout in radiant gold",
+              "scenery": "concrete_vault",
+              "weather": "clear",
+              "camera": "vertical_cutaway",
+              "transitionIn": "none",
+              "stageAction": "transform_env",
+              "actors": {
+                "heroStart": {
+                  "x": 0.41,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.43,
+                  "y": 0.72
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.81,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.82,
+                  "y": 0.72
+                },
+                "villainExpression": "surprised",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "sprout_pot",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.54,
+                    "y": 0.72
+                  },
+                  "stateChange": "13_1_sprout_pot"
+                }
+              ],
+              "sfxCue": "victory_jingle",
+              "bgmMood": "karma"
+            },
+            "props": [
+              {
+                "propId": "sprout_pot",
+                "pos": {
+                  "x": 0.54,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.43,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.82,
+              "y": 0.72
+            },
+            "heroExpression": "happy",
+            "villainExpression": "surprised",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "victory_jingle",
+            "voice": "happy_chirp",
+            "cameraZoom": 1.24,
+            "screenShake": 0,
+            "cameraTargetY": 0.02,
+            "cameraShot": "vertical_shaft",
+            "tetheredCam": "none",
+            "heroMaterial": "gold_shine",
+            "heldProps": {
+              "hero": {
+                "propId": "watering_can",
+                "handSide": "right",
+                "state": 1
+              }
+            }
+          },
+          {
+            "offsetRatio": 0.54,
+            "caption": "An emerald Star-Beanstalk erupts vertically carrying Pip rapidly toward the surface",
+            "action": "travel",
+            "stageAction": "elevator_transit",
+            "beatSpec": {
+              "beatIndex": 50,
+              "startSec": 444.7,
+              "durationSec": 8.38,
+              "phase": "climax",
+              "titleEn": "Ch13.3: The Giant Star-Beanstalk Ascent",
+              "titleVi": "C13.3: The Giant Star-Beanstalk Ascent",
+              "visualActionEn": "An emerald Star-Beanstalk erupts vertically carrying Pip rapidly toward the surface",
+              "visualActionVi": "An emerald Star-Beanstalk erupts vertically carrying Pip rapidly toward the surface",
+              "scenery": "concrete_vault",
+              "weather": "clear",
+              "camera": "vertical_cutaway",
+              "transitionIn": "none",
+              "stageAction": "elevator_transit",
+              "actors": {
+                "heroStart": {
+                  "x": 0.43,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.48,
+                  "y": 0.42
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.82,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.82,
+                  "y": 0.72
+                },
+                "villainExpression": "panic",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "sprout_pot",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.48,
+                    "y": 0.72
+                  },
+                  "stateChange": "13_2_sprout_pot"
+                }
+              ],
+              "sfxCue": "riser_whoosh",
+              "bgmMood": "karma"
+            },
+            "props": [
+              {
+                "propId": "sprout_pot",
+                "pos": {
+                  "x": 0.48,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.48,
+              "y": 0.42
+            },
+            "villainPos": {
+              "x": 0.82,
+              "y": 0.72
+            },
+            "heroExpression": "happy",
+            "villainExpression": "panic",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "riser_whoosh",
+            "cameraZoom": 1.18,
+            "screenShake": 0.3,
+            "cameraTargetY": -0.14,
+            "cameraShot": "vertical_shaft",
+            "tetheredCam": "none",
+            "comicPopup": {
+              "text": "BLOOM!!",
+              "target": "hero",
+              "color": "#4ADE80"
+            },
+            "heroMaterial": "gold_shine"
+          },
+          {
+            "offsetRatio": 0.78,
+            "caption": "Breaking through all 12 levels straight back into warm daylight at zero meters",
+            "action": "celebrate",
+            "stageAction": "elevator_transit",
+            "beatSpec": {
+              "beatIndex": 51,
+              "startSec": 453.08,
+              "durationSec": 7.68,
+              "phase": "climax",
+              "titleEn": "Ch13.4: The Giant Star-Beanstalk Ascent",
+              "titleVi": "C13.4: The Giant Star-Beanstalk Ascent",
+              "visualActionEn": "Breaking through all 12 levels straight back into warm daylight at zero meters",
+              "visualActionVi": "Breaking through all 12 levels straight back into warm daylight at zero meters",
+              "scenery": "concrete_vault",
+              "weather": "clear",
+              "camera": "vertical_cutaway",
+              "transitionIn": "none",
+              "stageAction": "elevator_transit",
+              "actors": {
+                "heroStart": {
+                  "x": 0.48,
+                  "y": 0.42
+                },
+                "heroEnd": {
+                  "x": 0.5,
+                  "y": 0.32
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.82,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.83,
+                  "y": 0.72
+                },
+                "villainExpression": "panic",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "sprout_pot",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.55,
+                    "y": 0.72
+                  },
+                  "stateChange": "13_3_sprout_pot"
+                }
+              ],
+              "sfxCue": "whoosh",
+              "bgmMood": "karma"
+            },
+            "props": [
+              {
+                "propId": "sprout_pot",
+                "pos": {
+                  "x": 0.55,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.5,
+              "y": 0.32
+            },
+            "villainPos": {
+              "x": 0.83,
+              "y": 0.72
+            },
+            "heroExpression": "happy",
+            "villainExpression": "panic",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "whoosh",
+            "cameraZoom": 1.15,
+            "screenShake": 0,
+            "cameraTargetY": -0.21,
+            "cameraShot": "vertical_shaft",
+            "tetheredCam": "villain"
+          }
+        ]
+      },
+      {
+        "actNumber": 14,
+        "title": "Star-Flower Bloom & Cactus Karma",
+        "locationLabel": "SUNLIT HOME GARDEN",
+        "scenery": "sunny_village",
+        "variant": "cozy_garden",
+        "weather": "confetti",
+        "transitionIn": "iris_wipe",
+        "durationSec": 25,
+        "bgmMood": "karma",
+        "narrationSubtitle": "Back home in confetti sunlight, the Star-Flower blooms while Vex ends up potted as a grumpy cactus!",
+        "hudStyle": "cinema_clean",
+        "silentActing": true,
+        "beats": [
+          {
+            "offsetRatio": 0,
+            "caption": "Back in the sunlit garden, the giant Star-Flower shines amid celebratory confetti",
+            "action": "celebrate",
+            "stageAction": "twist_reveal",
+            "beatSpec": {
+              "beatIndex": 52,
+              "startSec": 460.76,
+              "durationSec": 6.79,
+              "phase": "karma_payoff",
+              "titleEn": "Ch14.1: Star-Flower Bloom & Cactus Karma",
+              "titleVi": "C14.1: Star-Flower Bloom & Cactus Karma",
+              "visualActionEn": "Back in the sunlit garden, the giant Star-Flower shines amid celebratory confetti",
+              "visualActionVi": "Back in the sunlit garden, the giant Star-Flower shines amid celebratory confetti",
+              "scenery": "sunny_village",
+              "weather": "confetti",
+              "camera": "wide_establishing",
+              "transitionIn": "iris_wipe",
+              "stageAction": "twist_reveal",
+              "actors": {
+                "heroStart": {
+                  "x": 0.36,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.36,
+                  "y": 0.72
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.74,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.74,
+                  "y": 0.72
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [
+                {
+                  "propId": "sprout_pot",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.49,
+                    "y": 0.72
+                  },
+                  "stateChange": "14_0_sprout_pot_0"
+                }
+              ],
+              "sfxCue": "victory_jingle",
+              "bgmMood": "karma"
+            },
+            "props": [
+              {
+                "propId": "sprout_pot",
+                "pos": {
+                  "x": 0.49,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.36,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.74,
+              "y": 0.72
+            },
+            "heroExpression": "happy",
+            "villainExpression": "angry",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "victory_jingle",
+            "cameraZoom": 0.94,
+            "screenShake": 0,
+            "cameraShot": "wide_establishing",
+            "tetheredCam": "none"
+          },
+          {
+            "offsetRatio": 0.28,
+            "caption": "Vex pops out of the soil potted inside terracotta as a spiky grumpy cactus",
+            "action": "argument",
+            "stageAction": "karma_backfire",
+            "beatSpec": {
+              "beatIndex": 53,
+              "startSec": 467.55,
+              "durationSec": 6.79,
+              "phase": "karma_payoff",
+              "titleEn": "Ch14.2: Star-Flower Bloom & Cactus Karma",
+              "titleVi": "C14.2: Star-Flower Bloom & Cactus Karma",
+              "visualActionEn": "Vex pops out of the soil potted inside terracotta as a spiky grumpy cactus",
+              "visualActionVi": "Vex pops out of the soil potted inside terracotta as a spiky grumpy cactus",
+              "scenery": "sunny_village",
+              "weather": "confetti",
+              "camera": "closeup_reaction",
+              "transitionIn": "none",
+              "stageAction": "karma_backfire",
+              "actors": {
+                "heroStart": {
+                  "x": 0.36,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.39,
+                  "y": 0.72
+                },
+                "heroExpression": "smug",
+                "villainStart": {
+                  "x": 0.74,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.72,
+                  "y": 0.72
+                },
+                "villainExpression": "angry",
+                "brikRole": "none"
+              },
+              "props": [],
+              "sfxCue": "boing",
+              "bgmMood": "karma"
+            },
+            "props": [],
+            "heroPos": {
+              "x": 0.39,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.72,
+              "y": 0.72
+            },
+            "heroExpression": "smug",
+            "villainExpression": "angry",
+            "heroEmote": null,
+            "villainEmote": null,
+            "sfx": "boing",
+            "voice": "angry_growl",
+            "cameraZoom": 1.48,
+            "screenShake": 0,
+            "cameraShot": "close_up_villain",
+            "tetheredCam": "hero",
+            "comicPopup": {
+              "text": "POKE!",
+              "target": "villain",
+              "color": "#4ADE80"
+            },
+            "villainMaterial": "potted_cactus"
+          },
+          {
+            "offsetRatio": 0.56,
+            "caption": "Pip cheerfully waters Vex-cactus with his watering can while Brik cheers nearby",
+            "action": "teamwork",
+            "stageAction": "reaction_cutaway",
+            "beatSpec": {
+              "beatIndex": 54,
+              "startSec": 474.33,
+              "durationSec": 5.82,
+              "phase": "karma_payoff",
+              "titleEn": "Ch14.3: Star-Flower Bloom & Cactus Karma",
+              "titleVi": "C14.3: Star-Flower Bloom & Cactus Karma",
+              "visualActionEn": "Pip cheerfully waters Vex-cactus with his watering can while Brik cheers nearby",
+              "visualActionVi": "Pip cheerfully waters Vex-cactus with his watering can while Brik cheers nearby",
+              "scenery": "sunny_village",
+              "weather": "confetti",
+              "camera": "medium_action",
+              "transitionIn": "none",
+              "stageAction": "reaction_cutaway",
+              "actors": {
+                "heroStart": {
+                  "x": 0.39,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.58,
+                  "y": 0.72
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.72,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.74,
+                  "y": 0.72
+                },
+                "villainExpression": "angry",
+                "brikRole": "helper"
+              },
+              "props": [
+                {
+                  "propId": "sprout_pot",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.43,
+                    "y": 0.72
+                  },
+                  "stateChange": "14_2_sprout_pot_0"
+                }
+              ],
+              "sfxCue": "bubble_bloop",
+              "bgmMood": "karma"
+            },
+            "props": [
+              {
+                "propId": "sprout_pot",
+                "pos": {
+                  "x": 0.43,
+                  "y": 0.72
+                },
+                "role": "goal"
+              }
+            ],
+            "heroPos": {
+              "x": 0.58,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.74,
+              "y": 0.72
+            },
+            "memePos": {
+              "x": 0.24,
+              "y": 0.72
+            },
+            "heroExpression": "happy",
+            "villainExpression": "angry",
+            "heroEmote": "heart",
+            "villainEmote": "anger",
+            "sfx": "bubble_bloop",
+            "cameraZoom": 1.12,
+            "screenShake": 0,
+            "cameraShot": "two_shot",
+            "tetheredCam": "none",
+            "villainMaterial": "potted_cactus",
+            "heldProps": {
+              "hero": {
+                "propId": "watering_can",
+                "handSide": "right",
+                "state": 1
+              }
+            }
+          },
+          {
+            "offsetRatio": 0.8,
+            "caption": "Pip, Brik and the blooming Star-Sprout wave goodbye for the next odyssey",
+            "action": "celebrate",
+            "stageAction": "twist_reveal",
+            "beatSpec": {
+              "beatIndex": 55,
+              "startSec": 480.15,
+              "durationSec": 4.85,
+              "phase": "karma_payoff",
+              "titleEn": "Ch14.4: Star-Flower Bloom & Cactus Karma",
+              "titleVi": "C14.4: Star-Flower Bloom & Cactus Karma",
+              "visualActionEn": "Pip, Brik and the blooming Star-Sprout wave goodbye for the next odyssey",
+              "visualActionVi": "Pip, Brik and the blooming Star-Sprout wave goodbye for the next odyssey",
+              "scenery": "sunny_village",
+              "weather": "confetti",
+              "camera": "closeup_reaction",
+              "transitionIn": "none",
+              "stageAction": "twist_reveal",
+              "actors": {
+                "heroStart": {
+                  "x": 0.54,
+                  "y": 0.72
+                },
+                "heroEnd": {
+                  "x": 0.44,
+                  "y": 0.72
+                },
+                "heroExpression": "happy",
+                "villainStart": {
+                  "x": 0.71,
+                  "y": 0.72
+                },
+                "villainEnd": {
+                  "x": 0.75,
+                  "y": 0.72
+                },
+                "villainExpression": "crying",
+                "brikRole": "helper"
+              },
+              "props": [
+                {
+                  "propId": "sprout_pot",
+                  "role": "goal",
+                  "pos": {
+                    "x": 0.52,
+                    "y": 0.72
+                  },
+                  "stateChange": "14_3_sprout_pot"
+                }
+              ],
+              "sfxCue": "pop",
+              "bgmMood": "karma"
+            },
+            "heroPos": {
+              "x": 0.44,
+              "y": 0.72
+            },
+            "villainPos": {
+              "x": 0.75,
+              "y": 0.72
+            },
+            "memePos": {
+              "x": 0.22,
+              "y": 0.72
+            },
+            "heroExpression": "happy",
+            "villainExpression": "crying",
+            "heroEmote": null,
+            "villainEmote": null,
+            "voice": "happy_chirp",
+            "cameraZoom": 1.08,
+            "screenShake": 0,
+            "cameraShot": "two_shot",
+            "tetheredCam": "none",
+            "thoughtChain": {
+              "actor": "hero",
+              "icons": [
+                "sprout",
+                "star_donut",
+                "heart"
+              ],
+              "arrow": false
+            },
+            "villainMaterial": "potted_cactus"
+          }
+        ]
+      }
+    ]
+  }
+}

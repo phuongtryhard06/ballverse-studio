@@ -1,0 +1,596 @@
+{
+  "schemaVersion": "1.0",
+  "id": "m3_star_sprout_short_9x16",
+  "title": "Vex Stole Pip's Star-Sprout In The Rain! (PART 1)",
+  "slug": "m3_star_sprout_short_9x16",
+  "templateId": "T3_ShortsDrama3Part",
+  "format": "9:16",
+  "fps": 60,
+  "durationSec": 42,
+  "seed": 303016,
+  "hookText": "",
+  "ctaText": "PART 2 — WATCH FULL 8-MIN RESCUE!",
+  "partBadge": "PART 1",
+  "characters": {
+    "hero": {
+      "id": "pip_hero",
+      "name": "Pip",
+      "role": "hero",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#D8FFF8",
+        "bodyMid": "#4AE8C6",
+        "bodyOuter": "#169E8E",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.075,
+        "innerRimColor": "#FFFFFF",
+        "innerRimWidthRatio": 0.045,
+        "glowBlurRatio": 0
+      },
+      "face": {
+        "eyeStyle": "dot",
+        "eyeColor": "#11151C",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#11151C",
+        "cheekBlushColor": "#FF8FA3"
+      },
+      "accessory": {
+        "type": "sprout",
+        "primaryColor": "#A3F73B",
+        "secondaryColor": "#52B788",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 780,
+        "timbre": "triangle",
+        "vocalizationGain": 0.75
+      },
+      "favoriteProp": "star_donut",
+      "trail": {
+        "enabled": true,
+        "color": "#4AE8C6",
+        "maxLength": 12,
+        "fadeAlpha": 0.45
+      }
+    },
+    "villain": {
+      "id": "vex_villain",
+      "name": "Vex",
+      "role": "villain",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#421D63",
+        "bodyMid": "#1E0B36",
+        "bodyOuter": "#0D041A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.06,
+        "glowColor": "#FF006E",
+        "glowBlurRatio": 0.38,
+        "glowRimStrokeColor": "#FF2A7A"
+      },
+      "face": {
+        "eyeStyle": "sclera_iris",
+        "eyeColor": "#FF2A7A",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "mini_horns",
+        "primaryColor": "#FF2A7A",
+        "secondaryColor": "#FF9E00",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 165,
+        "timbre": "sawtooth",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "vault_door",
+      "trail": {
+        "enabled": true,
+        "color": "#FF2A7A",
+        "maxLength": 14,
+        "fadeAlpha": 0.5
+      }
+    },
+    "meme": {
+      "id": "brik_meme",
+      "name": "Brik",
+      "role": "meme",
+      "shape": "rounded_box",
+      "palette": {
+        "bodyInner": "#8D99AE",
+        "bodyMid": "#4A5568",
+        "bodyOuter": "#2B303A",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.08,
+        "innerRimColor": "#EDF2F4",
+        "innerRimWidthRatio": 0.045,
+        "glowColor": "#00F5D4",
+        "glowBlurRatio": 0.14,
+        "glowRimStrokeColor": "#00F5D4"
+      },
+      "face": {
+        "eyeStyle": "pixel_lcd",
+        "eyeColor": "#00F5D4",
+        "scleraColor": "#0F172A",
+        "browColor": "#00F5D4",
+        "mouthColor": "#00F5D4"
+      },
+      "accessory": {
+        "type": "antenna",
+        "primaryColor": "#4A5568",
+        "secondaryColor": "#00F5D4",
+        "scale": 1,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 440,
+        "timbre": "fm_bell",
+        "vocalizationGain": 0.8
+      },
+      "favoriteProp": "padlock",
+      "trail": {
+        "enabled": false,
+        "color": "#00F5D4",
+        "maxLength": 8,
+        "fadeAlpha": 0.35
+      }
+    },
+    "hybrid": {
+      "id": "nova_hybrid",
+      "name": "Nova",
+      "role": "hybrid",
+      "shape": "circle",
+      "palette": {
+        "bodyInner": "#FFF176",
+        "bodyMid": "#FF2A7A",
+        "bodyOuter": "#3A0CA3",
+        "outlineColor": "#0B0C10",
+        "outlineWidthRatio": 0.07,
+        "innerRimColor": "#FFD166",
+        "innerRimWidthRatio": 0.045,
+        "glowColor": "#FF2A7A",
+        "glowBlurRatio": 0.45,
+        "glowRimStrokeColor": "#FFD166"
+      },
+      "face": {
+        "eyeStyle": "starry",
+        "eyeColor": "#FFE66D",
+        "scleraColor": "#FFFFFF",
+        "browColor": "#0B0C10",
+        "mouthColor": "#FFFFFF"
+      },
+      "accessory": {
+        "type": "crown",
+        "primaryColor": "#FFD166",
+        "secondaryColor": "#FF2A7A",
+        "scale": 1.05,
+        "springBounce": true
+      },
+      "voiceProfile": {
+        "basePitchHz": 520,
+        "timbre": "fm_bell",
+        "vocalizationGain": 0.85
+      },
+      "favoriteProp": "mini_sun",
+      "trail": {
+        "enabled": true,
+        "color": "#FFD166",
+        "maxLength": 18,
+        "fadeAlpha": 0.55
+      }
+    }
+  },
+  "audio": {
+    "masterVolume": 0.92,
+    "noteVolume": 0.72,
+    "sfxVolume": 0.9,
+    "bgmVolume": 0.48,
+    "scale": "minor",
+    "instrument": "kalimba",
+    "bgmEnabled": true,
+    "bgmMood": "playful"
+  },
+  "thumbnail": {
+    "layout": "split_panic",
+    "headline": "STOLEN SPROUT! PART 1",
+    "heroExpression": "crying",
+    "villainExpression": "evil",
+    "accentProp": "sprout_pot"
+  },
+  "youtubeMeta": {
+    "titleSuggestions": [
+      "Vex Stole Pip's Star-Sprout In The Rain! (PART 1) #Shorts",
+      "Pip vs Vex: Can Pip Catch His Stolen Star-Sprout?!"
+    ],
+    "description": "Pip waters his beloved Star-Sprout in the cozy garden until Vex snatches it and locks it behind a giant vault door in the pouring rain! Watch the full 8-minute rescue next!\n\n#BallVerse #Shorts #Animation #Cartoon",
+    "hashtags": [
+      "#BallVerse",
+      "#Shorts",
+      "#2DAnimation",
+      "#Cartoon"
+    ],
+    "pinnedComment": "Should Pip rescue the Star-Sprout in PART 2? Watch the full 8-minute odyssey!"
+  },
+  "params": {
+    "partNumber": 1,
+    "seriesTitle": "THE STAR-SPROUT HEIST",
+    "cliffhangerText": "PART 2 — WATCH FULL 8-MIN RESCUE!",
+    "scenes": [
+      {
+        "id": "scene_1_cozy_garden",
+        "environment": "cozy_house",
+        "scenery": "sunny_village",
+        "variant": "cozy_garden",
+        "weather": "clear",
+        "startSec": 0,
+        "endSec": 14,
+        "beats": [
+          {
+            "timeSec": 0,
+            "durationSec": 4.8,
+            "caption": "",
+            "heroTarget": {
+              "x": 0.34,
+              "y": 0.65
+            },
+            "villainTarget": {
+              "x": 0.74,
+              "y": 0.65
+            },
+            "heroExpression": "happy",
+            "villainExpression": "evil",
+            "heroEmote": "music",
+            "villainEmote": "idea",
+            "cameraZoom": 1.18,
+            "cameraFocus": "hero",
+            "sfx": "bubble_bloop",
+            "bgmMood": "playful",
+            "stageAction": "enter_left",
+            "props": [
+              {
+                "propId": "sprout_pot",
+                "pos": {
+                  "x": 0.48,
+                  "y": 0.66
+                },
+                "scale": 0.95
+              },
+              {
+                "propId": "watering_can",
+                "pos": {
+                  "x": 0.24,
+                  "y": 0.66
+                },
+                "scale": 0.85
+              }
+            ]
+          },
+          {
+            "timeSec": 4.8,
+            "durationSec": 4.7,
+            "caption": "",
+            "heroTarget": {
+              "x": 0.3,
+              "y": 0.65
+            },
+            "villainTarget": {
+              "x": 0.56,
+              "y": 0.65
+            },
+            "heroExpression": "happy",
+            "villainExpression": "smug",
+            "heroEmote": "sprout",
+            "villainEmote": "money",
+            "cameraZoom": 1.18,
+            "cameraFocus": "villain",
+            "sfx": "footstep_patter",
+            "bgmMood": "scheming",
+            "stageAction": "walk_to_prop",
+            "props": [
+              {
+                "propId": "sprout_pot",
+                "pos": {
+                  "x": 0.48,
+                  "y": 0.66
+                },
+                "scale": 0.95
+              }
+            ]
+          },
+          {
+            "timeSec": 9.5,
+            "durationSec": 4.5,
+            "caption": "",
+            "heroTarget": {
+              "x": 0.22,
+              "y": 0.65
+            },
+            "villainTarget": {
+              "x": 0.72,
+              "y": 0.65
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": null,
+            "cameraZoom": 1.18,
+            "cameraFocus": "center",
+            "sfx": "whoosh",
+            "bgmMood": "intense",
+            "stageAction": "chase_across",
+            "props": [
+              {
+                "propId": "sprout_pot",
+                "pos": {
+                  "x": 0.74,
+                  "y": 0.62
+                },
+                "scale": 0.85
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "scene_2_rainy_chase",
+        "environment": "rainy_street",
+        "weather": "rain",
+        "startSec": 14,
+        "endSec": 28,
+        "beats": [
+          {
+            "timeSec": 14,
+            "durationSec": 4.8,
+            "caption": "",
+            "heroTarget": {
+              "x": 0.28,
+              "y": 0.65
+            },
+            "villainTarget": {
+              "x": 0.68,
+              "y": 0.65
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "sweat",
+            "villainEmote": null,
+            "cameraZoom": 1.18,
+            "cameraFocus": "center",
+            "sfx": "roll_tick",
+            "bgmMood": "intense",
+            "stageAction": "chase_across",
+            "props": [
+              {
+                "propId": "sprout_pot",
+                "pos": {
+                  "x": 0.75,
+                  "y": 0.63
+                },
+                "scale": 0.8
+              }
+            ]
+          },
+          {
+            "timeSec": 18.8,
+            "durationSec": 4.7,
+            "caption": "",
+            "heroTarget": {
+              "x": 0.38,
+              "y": 0.65
+            },
+            "villainTarget": {
+              "x": 0.66,
+              "y": 0.65
+            },
+            "heroExpression": "smug",
+            "villainExpression": "surprised",
+            "heroEmote": "sweat",
+            "villainEmote": "question",
+            "cameraZoom": 1.18,
+            "cameraFocus": "hero",
+            "sfx": "pop",
+            "bgmMood": "scheming",
+            "stageAction": "disguise_scan",
+            "props": [
+              {
+                "propId": "flashlight",
+                "pos": {
+                  "x": 0.54,
+                  "y": 0.64
+                },
+                "scale": 0.88
+              }
+            ]
+          },
+          {
+            "timeSec": 23.5,
+            "durationSec": 4.5,
+            "caption": "",
+            "heroTarget": {
+              "x": 0.58,
+              "y": 0.65
+            },
+            "villainTarget": {
+              "x": 0.76,
+              "y": 0.65
+            },
+            "heroExpression": "surprised",
+            "villainExpression": "angry",
+            "heroEmote": "exclamation",
+            "villainEmote": "anger",
+            "cameraZoom": 1.18,
+            "cameraFocus": "center",
+            "sfx": "spring_boing",
+            "bgmMood": "intense",
+            "stageAction": "dodge_obstacle",
+            "props": [
+              {
+                "propId": "trap",
+                "pos": {
+                  "x": 0.44,
+                  "y": 0.67
+                },
+                "scale": 0.9
+              },
+              {
+                "propId": "sprout_pot",
+                "pos": {
+                  "x": 0.78,
+                  "y": 0.63
+                },
+                "scale": 0.8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "scene_3_bunker_lockdown",
+        "environment": "rainy_street",
+        "scenery": "concrete_vault",
+        "weather": "rain",
+        "startSec": 28,
+        "endSec": 42,
+        "beats": [
+          {
+            "timeSec": 28,
+            "durationSec": 4.8,
+            "caption": "",
+            "heroTarget": {
+              "x": 0.28,
+              "y": 0.65
+            },
+            "villainTarget": {
+              "x": 0.68,
+              "y": 0.65
+            },
+            "heroExpression": "panic",
+            "villainExpression": "evil",
+            "heroEmote": "exclamation",
+            "villainEmote": "anger",
+            "cameraZoom": 1.24,
+            "cameraFocus": "villain",
+            "sfx": "metal_clang",
+            "bgmMood": "intense",
+            "stageAction": "operate_prop",
+            "props": [
+              {
+                "propId": "vault_door",
+                "pos": {
+                  "x": 0.58,
+                  "y": 0.52
+                },
+                "scale": 2.15
+              },
+              {
+                "propId": "padlock",
+                "pos": {
+                  "x": 0.7,
+                  "y": 0.49
+                },
+                "scale": 0.72
+              }
+            ]
+          },
+          {
+            "timeSec": 32.8,
+            "durationSec": 4.7,
+            "caption": "",
+            "heroTarget": {
+              "x": 0.34,
+              "y": 0.65
+            },
+            "villainTarget": {
+              "x": 0.74,
+              "y": 0.48
+            },
+            "heroExpression": "crying",
+            "villainExpression": "smug",
+            "heroEmote": "broken_heart",
+            "villainEmote": "money",
+            "cameraZoom": 1.24,
+            "cameraFocus": "hero",
+            "sfx": "heart_break",
+            "bgmMood": "scheming",
+            "stageAction": "reaction_cutaway",
+            "props": [
+              {
+                "propId": "vault_door",
+                "pos": {
+                  "x": 0.58,
+                  "y": 0.52
+                },
+                "scale": 2.15
+              },
+              {
+                "propId": "padlock",
+                "pos": {
+                  "x": 0.7,
+                  "y": 0.49
+                },
+                "scale": 0.72
+              },
+              {
+                "propId": "sprout_pot",
+                "pos": {
+                  "x": 0.78,
+                  "y": 0.64
+                },
+                "scale": 0.78
+              }
+            ]
+          },
+          {
+            "timeSec": 37.5,
+            "durationSec": 4.5,
+            "caption": "",
+            "heroTarget": {
+              "x": 0.38,
+              "y": 0.65
+            },
+            "villainTarget": {
+              "x": 0.76,
+              "y": 0.48
+            },
+            "heroExpression": "crying",
+            "villainExpression": "evil",
+            "heroEmote": "broken_heart",
+            "villainEmote": null,
+            "cameraZoom": 1.32,
+            "cameraFocus": "hero",
+            "sfx": "countdown_tick",
+            "bgmMood": "intense",
+            "stageAction": "reaction_cutaway",
+            "props": [
+              {
+                "propId": "vault_door",
+                "pos": {
+                  "x": 0.58,
+                  "y": 0.52
+                },
+                "scale": 2.15
+              },
+              {
+                "propId": "padlock",
+                "pos": {
+                  "x": 0.7,
+                  "y": 0.49
+                },
+                "scale": 0.72
+              }
+            ],
+            "voice": "sad_whimper"
+          }
+        ]
+      }
+    ],
+    "hudStyle": "cinema_clean",
+    "floorYRatio": 0.56
+  }
+}

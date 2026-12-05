@@ -4,7 +4,7 @@ import type {
   SceneryVariant,
   SeededRandom,
 } from '../types';
-import { clamp, drawRoundedRect, hexToRgba } from '../utils/draw';
+import { clamp, drawRoundedRect, hexToRgba, lerp } from '../utils/draw';
 import {
   drawDetailedCottage,
   drawFarmBarn,
@@ -22,6 +22,8 @@ import {
 import { drawVolumetricBeam } from './lighting';
 import {
   drawBrickWall,
+  drawConcreteWall,
+  drawHazardStripe,
   drawPerspectiveFloor,
   drawWoodWainscotWall,
   STONE_BRICK_PALETTE,
@@ -32,6 +34,7 @@ import {
   drawDiegeticWallPlaque,
   drawRadialGlow,
   drawSparkleStar,
+  drawStenciledLevelNumber,
   drawVerticalGradient,
   type StageMetrics,
   wrapMod,
@@ -65,6 +68,21 @@ export function renderSceneryVariant(
       break;
     case 'underground_cavern':
       renderUndergroundCavern(ctx, m, opts, rng);
+      break;
+    case 'underground_shaft':
+      renderUndergroundShaft(ctx, m, opts);
+      break;
+    case 'crystal_cavern':
+      renderCrystalCavern(ctx, m, opts, rng);
+      break;
+    case 'lava_core':
+      renderLavaCore(ctx, m, opts, rng);
+      break;
+    case 'moon_surface':
+      renderMoonSurface(ctx, m, opts, rng);
+      break;
+    case 'cozy_garden':
+      renderCozyGarden(ctx, m, opts, rng);
       break;
   }
 }
@@ -1220,3 +1238,515 @@ function renderUndergroundCavern(
     drawSparkleStar(ctx, sx, sy, 6.5 * scale * sp, i % 2 === 0 ? '#67E8F9' : '#E9D5FF');
   }
 }
+
+/**
+ * VARIANT 8: UNDERGROUND SHAFT — Vertical bunker elevator / escalator shaft:
+ * Deep subterranean concrete/rock shaft walls, vertical steel guide rails,
+ * diagonal escalator/ladder rails with moving direction chevrons, caution hazard strips,
+ * optional stenciled level number, and 2.5D grated steel elevator catwalk!
+ */
+function renderUndergroundShaft(
+  ctx: Canvas2DLike,
+  m: StageMetrics,
+  opts: SceneryRenderOptions,
+): void {
+  const { x0, y0, fullW, horizonY, scale, t, camX, camY, w } = m;
+  const accent = opts.accentColor ?? '#F59E0B';
+  const dir = opts.shaftDirection === 'up' ? -1 : 1;
+
+  // Subterranean rock-concrete shaft wall
+  drawConcreteWall(ctx, x0, y0, fullW, horizonY - y0 + 14, opts.seed ?? 408, scale, {
+    topHex: '#1B2230',
+    midHex: '#283142',
+    bottomHex: '#151B26',
+    panelW: 190 * scale,
+    panelH: 150 * scale,
+    scrollX: camX * 0.35,
+  });
+
+  // Recessed central vertical elevator shaft channel with moving cable guide
+  const shaftW = clamp(w * 0.48, 220, 920);
+  const shaftX = w * 0.5 - shaftW * 0.5 - camX * 0.18;
+  drawVerticalGradient(ctx, shaftX, y0, shaftW, horizonY - y0 + 10, [
+    [0, '#0D131F'],
+    [0.5, '#162033'],
+    [1, '#0F172A'],
+  ]);
+
+  // Diagonal maintenance escalator / shaft ladder rail running across back wall
+  const railX0 = shaftX + shaftW * 0.1;
+  const railX1 = shaftX + shaftW * 0.9;
+  const railY0 = dir > 0 ? y0 + 18 * scale : horizonY - 22 * scale;
+  const railY1 = dir > 0 ? horizonY - 22 * scale : y0 + 18 * scale;
+
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = Math.max(8, 16 * scale);
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(railX0, railY0);
+  ctx.lineTo(railX1, railY1);
+  ctx.stroke();
+
+  // Animated escalator steps / ladder rungs moving along shaft rail
+  const steps = 10;
+  const stepShift = wrapMod(t * 0.55 * dir + camY * 0.004, 1);
+  ctx.strokeStyle = '#94A3B8';
+  ctx.lineWidth = Math.max(2.5, 4.5 * scale);
+  ctx.beginPath();
+  for (let i = 0; i < steps; i += 1) {
+    const u = wrapMod(i / steps + stepShift, 1);
+    const rx = lerp(railX0, railX1, u);
+    const ry = lerp(railY0, railY1, u);
+    ctx.moveTo(rx - 14 * scale, ry - 4 * scale);
+    ctx.lineTo(rx + 14 * scale, ry - 4 * scale);
+  }
+  ctx.stroke();
+
+  // Glowing directional shaft chevrons on side rails
+  for (const fx of [shaftX + 18 * scale, shaftX + shaftW - 18 * scale]) {
+    ctx.fillStyle = '#1E293B';
+    ctx.fillRect(fx - 10 * scale, y0, 20 * scale, horizonY - y0);
+    ctx.strokeStyle = hexToRgba(accent, 0.72);
+    ctx.lineWidth = Math.max(2, 3 * scale);
+    ctx.beginPath();
+    for (let c = 0; c < 4; c += 1) {
+      const cy = y0 + wrapMod(c * (horizonY * 0.25) + t * 80 * dir + camY * 0.4, Math.max(60, horizonY - y0));
+      ctx.moveTo(fx - 7 * scale, cy - 5 * scale * dir);
+      ctx.lineTo(fx, cy + 5 * scale * dir);
+      ctx.lineTo(fx + 7 * scale, cy - 5 * scale * dir);
+    }
+    ctx.stroke();
+  }
+
+  // Caution warning strips flanking shaft walls + warm amber shaft beacons
+  const stripW = clamp(24 * scale, 10, 30);
+  drawHazardStripe(ctx, shaftX - stripW, y0, stripW, horizonY - y0 + 4, 14 * scale);
+  drawHazardStripe(ctx, shaftX + shaftW, y0, stripW, horizonY - y0 + 4, 14 * scale);
+
+  const pulse = 0.55 + 0.45 * Math.sin(t * 6);
+  for (const bx of [w * 0.14 - camX * 0.22, w * 0.86 - camX * 0.22]) {
+    drawRadialGlow(ctx, bx, horizonY * 0.28, 3, 56 * scale * pulse, '#F59E0B', 0.42, 0.14);
+    ctx.fillStyle = '#FACC15';
+    ctx.beginPath();
+    ctx.arc(bx, horizonY * 0.28, 7 * scale, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  drawStenciledLevelNumber(ctx, m, opts.levelStencil);
+  drawDiegeticWallPlaque(ctx, m, opts.roomLabel, accent);
+
+  drawPerspectiveFloor(ctx, m, 'iron_catwalk', {
+    seed: opts.seed ?? 408,
+    accentColor: accent,
+    baseboardHex: '#1E293B',
+  });
+}
+
+/**
+ * VARIANT 9: CRYSTAL CAVERN — Luminous deep indigo subterranean geode:
+ * Deep midnight-violet crystal walls, sharp amethyst stalactites,
+ * glowing faceted crystal spires with luminous internal bevels, warm lantern pool,
+ * and 2.5D glowing amethyst-veined cavern stone floor!
+ */
+function renderCrystalCavern(
+  ctx: Canvas2DLike,
+  m: StageMetrics,
+  opts: SceneryRenderOptions,
+  rng: SeededRandom,
+): void {
+  const { x0, y0, fullW, horizonY, scale, t, camX, w } = m;
+  const accent = opts.accentColor ?? '#E879F9';
+
+  // Deep luminous royal-indigo cavern backdrop
+  drawVerticalGradient(ctx, x0, y0, fullW, horizonY - y0 + 24, [
+    [0, '#070A1F'],
+    [0.45, '#131842'],
+    [0.82, '#22215E'],
+    [1, '#191947'],
+  ]);
+
+  // Ambient central crystal bloom
+  drawRadialGlow(ctx, w * 0.5, horizonY * 0.58, 12 * scale, Math.min(w, horizonY) * 0.72, '#38BDF8', 0.28, 0.1);
+
+  // Faceted deep-indigo stalactite ceiling silhouette (batched)
+  const ceilShift = wrapMod(camX * 0.28, 160 * scale);
+  ctx.fillStyle = '#0B0E28';
+  ctx.beginPath();
+  ctx.moveTo(x0, y0);
+  ctx.lineTo(m.x1, y0);
+  ctx.lineTo(m.x1, y0 + 54 * scale);
+  for (let sx = m.x1 + 110 * scale - ceilShift; sx >= x0 - 110 * scale; sx -= 76 * scale) {
+    const stH = (44 + ((Math.abs(Math.round(sx)) * 19) % 86)) * scale;
+    ctx.lineTo(sx, y0 + 24 * scale);
+    ctx.lineTo(sx - 18 * scale, y0 + 24 * scale + stH);
+    ctx.lineTo(sx - 40 * scale, y0 + 22 * scale);
+  }
+  ctx.lineTo(x0, y0 + 54 * scale);
+  ctx.closePath();
+  ctx.fill();
+
+  // 2.5D crystal cavern rock floor
+  drawPerspectiveFloor(ctx, m, 'cavern_rock', {
+    seed: opts.seed ?? 409,
+    accentColor: accent,
+  });
+
+  // Glowing faceted crystal spires flanking chamber
+  const drawCrystalSpire = (cx: number, cy: number, sMul: number, mainCol: string, hiCol: string): void => {
+    const h = 155 * scale * sMul;
+    const cw = 42 * scale * sMul;
+    const pulse = 0.86 + 0.14 * Math.sin(t * 2.5 + cx * 0.02);
+    drawRadialGlow(ctx, cx, cy - h * 0.45, 4, h * 0.9 * pulse, mainCol, 0.36, 0.12);
+
+    ctx.fillStyle = mainCol;
+    ctx.strokeStyle = DEPTH_INK.plum;
+    ctx.lineWidth = m.midStroke;
+    ctx.beginPath();
+    ctx.moveTo(cx - cw * 0.5, cy + 4);
+    ctx.lineTo(cx - cw * 0.42, cy - h * 0.7);
+    ctx.lineTo(cx, cy - h);
+    ctx.lineTo(cx + cw * 0.42, cy - h * 0.68);
+    ctx.lineTo(cx + cw * 0.5, cy + 4);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Bright luminous crystal facet
+    ctx.fillStyle = hexToRgba(hiCol, 0.72);
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - h);
+    ctx.lineTo(cx - cw * 0.42, cy - h * 0.7);
+    ctx.lineTo(cx - cw * 0.08, cy + 2);
+    ctx.lineTo(cx, cy + 2);
+    ctx.closePath();
+    ctx.fill();
+  };
+
+  const cShift = camX * 0.36;
+  drawCrystalSpire(w * 0.11 - cShift * 0.4, horizonY + 12 * scale, 1.05, '#06B6D4', '#E0F2FE');
+  drawCrystalSpire(w * 0.17 - cShift * 0.4, horizonY + 14 * scale, 0.76, '#A855F7', '#F3E8FF');
+  drawCrystalSpire(w * 0.84 - cShift * 0.4, horizonY + 14 * scale, 0.82, '#E879F9', '#FAE8FF');
+  drawCrystalSpire(w * 0.9 - cShift * 0.4, horizonY + 12 * scale, 1.12, '#22D3EE', '#ECFEFF');
+  drawCrystalSpire(w * 0.46 - cShift * 0.3, horizonY + 8 * scale, 0.65, '#818CF8', '#E0E7FF');
+
+  // Floating luminescent crystal dust particles (batched)
+  ctx.fillStyle = 'rgba(233, 213, 255, 0.72)';
+  ctx.beginPath();
+  for (let i = 0; i < 18; i += 1) {
+    const px = w * rng.range(0.06, 0.94);
+    const py = horizonY - rng.range(18, horizonY * 0.78) + Math.sin(t * 2 + i) * 10 * scale;
+    const pr = rng.range(1.6, 3.6) * scale;
+    ctx.moveTo(px + pr, py);
+    ctx.arc(px, py, pr, 0, Math.PI * 2);
+  }
+  ctx.fill();
+}
+
+/**
+ * VARIANT 10: LAVA CORE — Pressurized inner-core magma chamber:
+ * Intense crimson-obsidian heat walls, heavy curved titanium pressure bulkheads,
+ * glowing branching molten magma wall veins, pressure vent plumes,
+ * and 2.5D glowing iron catwalk suspended over white-hot planetary core!
+ */
+function renderLavaCore(
+  ctx: Canvas2DLike,
+  m: StageMetrics,
+  opts: SceneryRenderOptions,
+  rng: SeededRandom,
+): void {
+  const { x0, y0, fullW, horizonY, scale, t, camX, w } = m;
+  const accent = opts.accentColor ?? '#FF5500';
+  const flicker = 0.88 + 0.12 * Math.sin(t * 9.5);
+
+  // Superheated inner-core crimson-to-obsidian gradient
+  drawVerticalGradient(ctx, x0, y0, fullW, horizonY - y0 + 24, [
+    [0, '#160608'],
+    [0.42, '#3A0E11'],
+    [0.78, '#6B1C14'],
+    [1, '#A12A14'],
+  ]);
+
+  // Central core pressure glow
+  drawRadialGlow(ctx, w * 0.5, horizonY * 0.76, 18 * scale, Math.min(w, horizonY) * 0.78 * flicker, '#FF6B00', 0.44, 0.16);
+
+  // Branching glowing molten magma veins across back rock wall (3 batched passes)
+  const veins: Array<Array<[number, number]>> = [];
+  for (let v = 0; v < 5; v += 1) {
+    let vx = w * (0.14 + v * 0.18) - camX * 0.25;
+    let vy = y0 + 18 * scale;
+    const pts: Array<[number, number]> = [[vx, vy]];
+    for (let s = 0; s < 4; s += 1) {
+      vx += rng.range(-36, 36) * scale;
+      vy += (horizonY - y0) * 0.22;
+      pts.push([vx, vy]);
+    }
+    veins.push(pts);
+  }
+  const strokeVeins = (col: string, lw: number): void => {
+    ctx.strokeStyle = col;
+    ctx.lineWidth = lw;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    for (const pts of veins) {
+      ctx.moveTo(pts[0]![0], pts[0]![1]);
+      for (let i = 1; i < pts.length; i += 1) {
+        ctx.lineTo(pts[i]![0], pts[i]![1]);
+      }
+    }
+    ctx.stroke();
+  };
+  strokeVeins('rgba(234, 88, 12, 0.52)', Math.max(7, 14 * scale));
+  strokeVeins('#FF7A00', Math.max(3, 6 * scale));
+  strokeVeins('#FEF08A', Math.max(1.4, 2.5 * scale));
+
+  // Heavy curved heat-shield pressure bulkheads on left & right walls
+  const ribW = clamp(64 * scale, 28, 82);
+  for (const side of [-1, 1] as const) {
+    const rx = side < 0 ? x0 : m.x1 - ribW;
+    ctx.fillStyle = '#241416';
+    ctx.strokeStyle = DEPTH_INK.volcano;
+    ctx.lineWidth = m.midStroke;
+    ctx.fillRect(rx, y0, ribW, horizonY - y0 + 10);
+    ctx.strokeRect(rx, y0, ribW, horizonY - y0 + 10);
+    // Glowing pressure slit vents
+    ctx.fillStyle = '#FF7A00';
+    for (let k = 1; k <= 4; k += 1) {
+      const vy = y0 + (k / 5) * (horizonY - y0);
+      ctx.fillRect(rx + ribW * 0.24, vy, ribW * 0.52, 8 * scale);
+    }
+  }
+
+  // Rising glowing core embers (batched)
+  ctx.fillStyle = 'rgba(254, 240, 138, 0.82)';
+  ctx.beginPath();
+  for (let i = 0; i < 16; i += 1) {
+    const ex = x0 + wrapMod(rng.range(0, fullW) + Math.sin(t * 2.4 + i) * 20 * scale, fullW);
+    const ey = horizonY - wrapMod(rng.range(0, horizonY) + t * rng.range(45, 90), horizonY);
+    const er = rng.range(1.5, 3.4) * scale;
+    ctx.moveTo(ex + er, ey);
+    ctx.arc(ex, ey, er, 0, Math.PI * 2);
+  }
+  ctx.fill();
+
+  drawDiegeticWallPlaque(ctx, m, opts.roomLabel, accent);
+
+  drawPerspectiveFloor(ctx, m, 'iron_catwalk', {
+    seed: opts.seed ?? 410,
+    accentColor: '#FF5500',
+    baseboardHex: '#2C0E0A',
+  });
+}
+
+/**
+ * VARIANT 11: MOON SURFACE — Starry deep cosmos, iconic Earthrise horizon disc,
+ * distant lunar crater ridges & 2.5D silver-regolith cratered moon surface!
+ */
+function renderMoonSurface(
+  ctx: Canvas2DLike,
+  m: StageMetrics,
+  _opts: SceneryRenderOptions,
+  rng: SeededRandom,
+): void {
+  const { x0, y0, y1, fullW, horizonY, scale, t, camX, w } = m;
+
+  // Deep velvety starry cosmos sky
+  drawVerticalGradient(ctx, x0, y0, fullW, horizonY - y0 + 18, [
+    [0, '#02040D'],
+    [0.55, '#070E22'],
+    [1, '#0F1A36'],
+  ]);
+
+  // Crisp batched starfield + twinkling hero stars
+  ctx.fillStyle = 'rgba(241, 245, 249, 0.85)';
+  ctx.beginPath();
+  for (let i = 0; i < 54; i += 1) {
+    const sx = wrapMod(rng.range(0, w) - camX * 0.03, w);
+    const sy = rng.range(Math.max(6, y0 + 8), horizonY * 0.82);
+    const sr = rng.range(1, 2.3) * scale;
+    ctx.moveTo(sx + sr, sy);
+    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+  }
+  ctx.fill();
+
+  for (let i = 0; i < 6; i += 1) {
+    const sx = wrapMod(rng.range(0, w) - camX * 0.04, w);
+    const sy = rng.range(horizonY * 0.08, horizonY * 0.56);
+    const pulse = 0.55 + 0.45 * Math.sin(t * 2.5 + i * 1.6);
+    drawSparkleStar(ctx, sx, sy, 6 * scale * pulse, '#E0F2FE');
+  }
+
+  // Iconic Luminous Earthrise Disc in Lunar Sky
+  const ex = w * 0.24 - camX * 0.05;
+  const ey = horizonY * 0.34;
+  const er = clamp(66 * scale, 28, 84);
+  drawRadialGlow(ctx, ex, ey, er * 0.78, er * 1.48, '#38BDF8', 0.42, 0.14);
+
+  const earthGrad = ctx.createRadialGradient(ex - er * 0.28, ey - er * 0.26, er * 0.1, ex, ey, er);
+  earthGrad.addColorStop(0, '#60D5FF');
+  earthGrad.addColorStop(0.55, '#0284C7');
+  earthGrad.addColorStop(1, '#082F49');
+  ctx.fillStyle = earthGrad;
+  ctx.beginPath();
+  ctx.arc(ex, ey, er, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Stylized emerald continents & cloud curl clipped inside Earthrise disc
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(ex, ey, er * 0.98, 0, Math.PI * 2);
+  ctx.clip();
+  ctx.fillStyle = '#4ADE80';
+  ctx.beginPath();
+  ctx.ellipse(ex - er * 0.2, ey - er * 0.14, er * 0.36, er * 0.24, -0.3, 0, Math.PI * 2);
+  ctx.ellipse(ex + er * 0.34, ey + er * 0.16, er * 0.28, er * 0.32, 0.4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.48)';
+  ctx.beginPath();
+  ctx.ellipse(ex - er * 0.08, ey - er * 0.48, er * 0.52, er * 0.12, 0.15, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Distant silver-slate lunar crater ridge silhouettes (0px outline)
+  ctx.fillStyle = '#475569';
+  ctx.beginPath();
+  ctx.moveTo(x0, horizonY + 12);
+  for (let hx = x0; hx <= m.x1 + 80; hx += 80) {
+    const hy = horizonY - (26 + Math.abs(Math.sin((hx + camX * 0.16) * 0.006)) * 42) * scale;
+    ctx.lineTo(hx, hy);
+  }
+  ctx.lineTo(m.x1, horizonY + 12);
+  ctx.closePath();
+  ctx.fill();
+
+  // 2.5D Cratered Silver Lunar Regolith Floor
+  const floorH = Math.max(18, y1 - horizonY);
+  drawVerticalGradient(ctx, x0, horizonY, fullW, floorH, [
+    [0, '#CBD5E1'],
+    [0.36, '#94A3B8'],
+    [1, '#475569'],
+  ]);
+
+  // Foreshortened shaded lunar craters across ground
+  for (let c = 0; c < 6; c += 1) {
+    const cx = wrapMod(rng.range(0, fullW) - camX * 0.85, fullW) + x0;
+    const cy = horizonY + rng.range(16, Math.max(26, floorH * 0.65));
+    const rx = rng.range(38, 84) * scale;
+    const ry = rx * 0.26;
+    ctx.fillStyle = 'rgba(51, 65, 85, 0.55)';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(241, 245, 249, 0.52)';
+    ctx.lineWidth = Math.max(1.5, 2.5 * scale);
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 2 * scale, rx, ry, 0, 0.1 * Math.PI, 0.9 * Math.PI);
+    ctx.stroke();
+  }
+
+  // Crisp bright lunar horizon edge
+  ctx.fillStyle = 'rgba(241, 245, 249, 0.38)';
+  ctx.fillRect(x0, horizonY, fullW, Math.max(2, 3 * scale));
+}
+
+/**
+ * VARIANT 12: COZY GARDEN — Sunlit flowerbed, wooden picket fence, warm garden lantern,
+ * and central stone sprout-pedestal lawn!
+ */
+function renderCozyGarden(
+  ctx: Canvas2DLike,
+  m: StageMetrics,
+  opts: SceneryRenderOptions,
+  rng: SeededRandom,
+): void {
+  const { x0, y0, fullW, horizonY, floorY, scale, t, camX, w } = m;
+
+  // Warm sunlit pastel garden sky
+  drawVerticalGradient(ctx, x0, y0, fullW, horizonY - y0 + 24, [
+    [0, '#4FA8EC'],
+    [0.52, '#99DCFA'],
+    [0.86, '#DDF6E8'],
+    [1, '#FEF6D8'],
+  ]);
+
+  // Fluffy drifting clouds (0px outline)
+  for (let i = 0; i < 4; i += 1) {
+    const cx = wrapMod(rng.range(0, w + 280) + t * (8 + i * 2) - camX * 0.08, w + 320) - 160;
+    const cy = horizonY * rng.range(0.14, 0.42);
+    const cw = rng.range(130, 210) * scale;
+    drawPainterlyCloud(ctx, cx, cy, cw, cw * 0.4, 0.92, '#FFFFFF', '#DDF3FC');
+  }
+
+  // Rolling sage garden hills (0px outline)
+  ctx.fillStyle = '#84CC7B';
+  ctx.beginPath();
+  ctx.moveTo(x0, horizonY + 12);
+  for (let hx = x0; hx <= m.x1 + 80; hx += 80) {
+    ctx.lineTo(hx, horizonY - (34 + Math.sin((hx + camX * 0.2) * 0.005) * 22) * scale);
+  }
+  ctx.lineTo(m.x1, horizonY + 12);
+  ctx.closePath();
+  ctx.fill();
+
+  // Cozy cottage tucked in far left background
+  const midShift = camX * 0.42;
+  drawDetailedCottage(
+    ctx,
+    w * 0.16 - midShift * 0.4,
+    horizonY + 6 * scale,
+    clamp(185 * scale, 82, 224),
+    clamp(176 * scale, 78, 210),
+    scale * 0.85,
+    { timeSec: t },
+  );
+
+  // 2.5D lush meadow garden lawn
+  drawPerspectiveFloor(ctx, m, 'meadow_grass', { seed: opts.seed ?? 412 });
+
+  // White wooden picket fence spanning across garden
+  drawWhitePicketFence(ctx, x0, m.x1, horizonY + 4 * scale, clamp(44 * scale, 18, 52), scale, false);
+
+  // Lush 2-pass flowering garden bushes & shade tree
+  const bushPal = { base: '#3CA340', highlight: '#6AD15B', shadow: '#27772C', outline: DEPTH_INK.foliage };
+  drawLayeredBush(ctx, w * 0.34 - midShift * 0.42, horizonY + 10 * scale, 96 * scale, 54 * scale, scale, bushPal);
+  drawLayeredBush(ctx, w * 0.7 - midShift * 0.42, horizonY + 10 * scale, 108 * scale, 60 * scale, scale, bushPal);
+  drawLayeredCartoonTree(ctx, w * 0.88 - midShift * 0.4, horizonY + 10 * scale, clamp(220 * scale, 90, 260), scale, rng, {
+    withApples: true,
+  });
+
+  // Central flat mossy garden stone pedestal area
+  const pedX = w * 0.5 - midShift * 0.25;
+  const pedY = horizonY + m.stageDepth * 0.42;
+  const pedW = clamp(180 * scale, 78, 220);
+  ctx.fillStyle = '#94A3B8';
+  ctx.strokeStyle = DEPTH_INK.limestone;
+  ctx.lineWidth = m.midStroke;
+  ctx.beginPath();
+  ctx.ellipse(pedX, pedY, pedW * 0.5, 16 * scale, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Warm garden lantern post beside stone pedestal
+  const lanX = w * 0.62 - midShift * 0.4;
+  const lanTop = horizonY - clamp(132 * scale, 56, 158);
+  ctx.fillStyle = '#4B3626';
+  ctx.strokeStyle = DEPTH_INK.wood;
+  ctx.lineWidth = m.fineStroke;
+  ctx.fillRect(lanX - 4 * scale, lanTop, 8 * scale, horizonY + 8 * scale - lanTop);
+  ctx.strokeRect(lanX - 4 * scale, lanTop, 8 * scale, horizonY + 8 * scale - lanTop);
+  drawRadialGlow(ctx, lanX, lanTop, 3, 72 * scale, '#FEF08A', 0.44, 0.14);
+  ctx.fillStyle = '#FEF08A';
+  drawRoundedRect(ctx, lanX - 9 * scale, lanTop - 10 * scale, 18 * scale, 20 * scale, 4 * scale);
+  ctx.fill();
+  ctx.stroke();
+
+  // Vibrant flowerbed tufts & blossoms across meadow
+  const soilStartY = floorY + m.stageDepth * 0.46;
+  drawGrassTuftsAndFlowers(ctx, x0, m.x1, horizonY + 8 * scale, soilStartY, 40, scale, rng, '#2E7D32', [
+    '#F43F5E',
+    '#FACC15',
+    '#A855F7',
+    '#FB923C',
+  ]);
+}
+

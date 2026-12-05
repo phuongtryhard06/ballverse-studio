@@ -33,6 +33,10 @@ export interface SolvedBeatPose {
   heroHiddenInCrate: boolean;
   cameraTargetX: number;
   cameraTargetZoom: number;
+  cameraTargetY?: number;
+  cameraTargetTiltDeg?: number;
+  heroSquash?: { sx: number; sy: number; angle?: number };
+  villainSquash?: { sx: number; sy: number; angle?: number };
   showEmote: boolean;
   heroExpressionHint?: ExpressionState;
   villainExpressionHint?: ExpressionState;
@@ -41,7 +45,13 @@ export interface SolvedBeatPose {
 export function computeCameraBleedPx(camera: DirectorCamera, w: number, h: number): number {
   const z = camera.getEffectiveZoom();
   const zoomBleed = z < 1 ? (1 / z - 1) * Math.max(w, h) * 0.55 : 0;
-  return clamp(Math.ceil(Math.abs(camera.x) + zoomBleed + 64), 64, 240);
+  const hasVerticalOrTilt = Math.abs(camera.y) > 1e-6 || Math.abs(camera.rotation) > 1e-6;
+  if (!hasVerticalOrTilt) {
+    return clamp(Math.ceil(Math.abs(camera.x) + zoomBleed + 64), 64, 240);
+  }
+  const rotBleed = (Math.abs(Math.sin(camera.rotation)) * Math.max(w, h) * 0.5) / Math.max(0.5, z);
+  const raw = Math.ceil(Math.abs(camera.x) + Math.abs(camera.y) + zoomBleed + rotBleed + 64);
+  return clamp(raw, 64, 480);
 }
 
 export function mapT9ActionToBeatStageAction(action: T9StoryBeat['action']): BeatStageAction {
@@ -102,6 +112,10 @@ export function solveBeatActionPose(action: BeatStageAction, opts: SolveBeatActi
   let heroHiddenInCrate = false;
   let cameraTargetX = 0;
   let cameraTargetZoom = 1;
+  let cameraTargetY: number | undefined;
+  let cameraTargetTiltDeg: number | undefined;
+  let heroSquash: { sx: number; sy: number; angle?: number } | undefined;
+  let villainSquash: { sx: number; sy: number; angle?: number } | undefined;
   let showEmote = false;
   let heroExpressionHint: ExpressionState | undefined;
   let villainExpressionHint: ExpressionState | undefined;
@@ -191,10 +205,16 @@ export function solveBeatActionPose(action: BeatStageAction, opts: SolveBeatActi
         const landU = (t - 0.78) / 0.22;
         heroPos = { x: jumpEndX, y: heroGroundY };
         heroLandingSquash = Math.max(0, 1 - landU * 1.6) * 0.28;
+        if (heroLandingSquash > 0.04) {
+          heroSquash = { sx: 1 + heroLandingSquash * 0.7, sy: 1 / (1 + heroLandingSquash * 0.7) };
+        }
       }
       propState = clamp((t - 0.38) / 0.38, 0, 1);
       villainPos = tweenVec2(vStart, vEnd, clamp(t * 1.15, 0, 1), 'easeInOutCubic');
       cameraTargetX = clamp((heroPos.x - arenaW * 0.5) * 0.2, -arenaW * 0.12, arenaW * 0.12);
+      if (heroPos.y < heroGroundY - 20) {
+        cameraTargetY = (heroPos.y - heroGroundY) * 0.25;
+      }
       break;
     }
 
@@ -283,6 +303,11 @@ export function solveBeatActionPose(action: BeatStageAction, opts: SolveBeatActi
       };
       villainPos = tweenVec2(vStart, vEnd, clamp(t * 1.2, 0, 1), 'easeInOutCubic');
       propState = t;
+      cameraTargetY = (heroPos.y - heroGroundY) * 0.45;
+      if (opts.allowAirborne !== false) {
+        const liftPulse = Math.sin(rideU * Math.PI);
+        heroSquash = { sx: 1 - liftPulse * 0.08, sy: 1 + liftPulse * 0.1 };
+      }
       break;
     }
 
@@ -312,11 +337,14 @@ export function solveBeatActionPose(action: BeatStageAction, opts: SolveBeatActi
         villainPos = arcJumpVec2(vStart, knockEnd, launchU, knockH);
         villainRot = launchU * Math.PI * 3;
         villainExpressionHint = 'dizzy';
+        cameraTargetTiltDeg = Math.sin(launchU * Math.PI) * 5.5;
+        villainSquash = { sx: 1.16, sy: 0.86 };
       } else {
         const landEndX = clamp(Math.max(vEnd.x, vStart.x + arenaW * 0.08), arenaW * 0.55, arenaW - villainR);
         villainPos = { x: landEndX, y: villainGroundY };
         villainRot = Math.PI * 3;
         villainExpressionHint = 'dizzy';
+        villainSquash = { sx: 1.24, sy: 0.78 };
       }
       cameraTargetZoom = lerp(1, 1.07, clamp((t - 0.15) * 2, 0, 1));
       showEmote = t > 0.25;
@@ -332,6 +360,11 @@ export function solveBeatActionPose(action: BeatStageAction, opts: SolveBeatActi
       const backAwayX = clamp(Math.max(vEnd.x, vStart.x + villainR * 0.9), arenaW * 0.55, arenaW - villainR);
       villainPos = tweenVec2(vStart, { x: backAwayX, y: villainGroundY }, clamp(t * 1.35, 0, 1), 'easeInOutCubic');
       cameraTargetZoom = lerp(1, 1.08, revealU);
+      if (t < 0.65) {
+        cameraTargetTiltDeg = -3.5 * Math.sin((t / 0.65) * Math.PI);
+      }
+      const startle = Math.sin(revealU * Math.PI);
+      villainSquash = { sx: 1 - startle * 0.12, sy: 1 + startle * 0.16 };
       heroExpressionHint = 'eating';
       villainExpressionHint = 'panic';
       showEmote = t > 0.35;
@@ -352,6 +385,10 @@ export function solveBeatActionPose(action: BeatStageAction, opts: SolveBeatActi
     heroHiddenInCrate,
     cameraTargetX,
     cameraTargetZoom,
+    cameraTargetY,
+    cameraTargetTiltDeg,
+    heroSquash,
+    villainSquash,
     showEmote,
     heroExpressionHint,
     villainExpressionHint,

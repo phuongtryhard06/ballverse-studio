@@ -25,8 +25,11 @@ import {
   FIXED_DT,
   FORMAT_DIMENSIONS,
   type AccessoryType,
+  type CameraShotType,
   type Canvas2DLike,
+  type CharacterMaterialEffect,
   type EpisodeConfig,
+  type HudStyle,
   type MusicalScale,
   type PropId,
   type SceneryTheme,
@@ -37,6 +40,9 @@ import {
 } from '../engine/types';
 import { formatTimestamp, validateEpisodeConfig, type ValidationErrorItem } from '../engine/validation';
 import {
+  ALL_CAMERA_SHOTS,
+  ALL_HUD_STYLES,
+  ALL_MATERIAL_EFFECTS,
   ALL_PROP_IDS,
   ALL_WEAPON_IDS,
   applyBeatPatch,
@@ -49,6 +55,23 @@ interface HealthStatus {
   ffmpegAvailable?: boolean;
   ffprobeAvailable?: boolean;
   version?: string;
+}
+
+interface RenderedOutputItem {
+  name: string;
+  hasVideo: boolean;
+  hasThumbnail: boolean;
+  hasMetadata: boolean;
+  hasChapters: boolean;
+  videoUrl?: string;
+  thumbnailUrl?: string;
+  metadataUrl?: string;
+  chaptersUrl?: string;
+  sizeBytes: number;
+  updatedAtMs: number;
+  title?: string;
+  durationSec?: number;
+  format?: VideoFormat;
 }
 
 interface RenderJobSnapshot {
@@ -218,6 +241,48 @@ export function App(): React.ReactElement {
   // 2-Way Storyboard Beat Inspector state
   const [selectedBeatIdx, setSelectedBeatIdx] = useState<number>(0);
 
+  // Rendered Video Library & QA Player state
+  const [renderedOutputs, setRenderedOutputs] = useState<RenderedOutputItem[]>([]);
+  const [selectedOutput, setSelectedOutput] = useState<RenderedOutputItem | null>(null);
+  const [selectedOutputChapters, setSelectedOutputChapters] = useState<string>('');
+
+  const handleSelectOutputItem = useCallback((item: RenderedOutputItem) => {
+    setSelectedOutput(item);
+    if (item.chaptersUrl) {
+      fetch(item.chaptersUrl)
+        .then((r) => (r.ok ? r.text() : ''))
+        .then((txt) => setSelectedOutputChapters(txt))
+        .catch(() => setSelectedOutputChapters(''));
+    } else {
+      setSelectedOutputChapters('');
+    }
+  }, []);
+
+  const refreshOutputs = useCallback(() => {
+    fetch('/api/outputs')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { outputs?: RenderedOutputItem[] } | null) => {
+        if (data?.outputs) {
+          setRenderedOutputs(data.outputs);
+          setSelectedOutput((prev) => {
+            const next = (prev && data.outputs!.find((o) => o.name === prev.name)) ?? data.outputs![0] ?? null;
+            if (next && next.chaptersUrl) {
+              fetch(next.chaptersUrl)
+                .then((r) => (r.ok ? r.text() : ''))
+                .then((txt) => setSelectedOutputChapters(txt))
+                .catch(() => setSelectedOutputChapters(''));
+            }
+            return next;
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const jumpToSection = useCallback((id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
+
   // AI Episode Generator state (apiKey stays ONLY in memory, never persisted or logged!)
   const [aiTopic, setAiTopic] = useState<string>('Vex hides 12 security lasers to protect his Star-Donuts');
   const [aiPromptOutput, setAiPromptOutput] = useState<string>('');
@@ -385,11 +450,13 @@ export function App(): React.ReactElement {
       })
       .catch(() => {});
 
+    refreshOutputs();
+
     return () => {
       audioPlayerRef.current?.dispose();
       sseRef.current?.close();
     };
-  }, [renderCurrentFrame]);
+  }, [renderCurrentFrame, refreshOutputs]);
 
   // Re-initialize deterministic engine whenever valid config changes (preserving scrubbed frame!)
   useEffect(() => {
@@ -1012,19 +1079,38 @@ export function App(): React.ReactElement {
       const es = new EventSource(`/api/render/${encodeURIComponent(jobId)}/events`);
       sseRef.current = es;
 
+      let terminalReached = false;
+      const applyRenderSnapshot = (snap: RenderJobSnapshot) => {
+        const isTerminal = snap.status === 'completed' || snap.status === 'failed' || snap.status === 'cancelled';
+        if (terminalReached && !isTerminal) return;
+        if (isTerminal) {
+          terminalReached = true;
+          if (pollTimer) {
+            clearInterval(pollTimer);
+            pollTimer = null;
+          }
+          es.close();
+          if (snap.status === 'completed') refreshOutputs();
+        }
+        setRenderJob((prev) => {
+          const prevTerminal =
+            prev.jobId === snap.jobId &&
+            (prev.status === 'completed' || prev.status === 'failed' || prev.status === 'cancelled');
+          if (prevTerminal && !isTerminal) return prev;
+          return {
+            ...snap,
+            outputs: snap.outputs ?? (prev.jobId === snap.jobId ? prev.outputs : undefined),
+          };
+        });
+      };
+
       let pollTimer: ReturnType<typeof setInterval> | null = setInterval(async () => {
+        if (terminalReached) return;
         try {
           const pollRes = await fetch(`/api/render/${encodeURIComponent(jobId)}`);
-          if (!pollRes.ok) return;
+          if (!pollRes.ok || terminalReached) return;
           const snap = (await pollRes.json()) as RenderJobSnapshot;
-          setRenderJob(snap);
-          if (snap.status === 'completed' || snap.status === 'failed' || snap.status === 'cancelled') {
-            if (pollTimer) {
-              clearInterval(pollTimer);
-              pollTimer = null;
-            }
-            es.close();
-          }
+          applyRenderSnapshot(snap);
         } catch {
           // ignore transient poll errors
         }
@@ -1033,14 +1119,7 @@ export function App(): React.ReactElement {
       const handleUpdate = (ev: MessageEvent) => {
         try {
           const snap = JSON.parse(ev.data) as RenderJobSnapshot;
-          setRenderJob(snap);
-          if (snap.status === 'completed' || snap.status === 'failed' || snap.status === 'cancelled') {
-            if (pollTimer) {
-              clearInterval(pollTimer);
-              pollTimer = null;
-            }
-            es.close();
-          }
+          applyRenderSnapshot(snap);
         } catch {
           // ignore
         }
@@ -1372,8 +1451,8 @@ export function App(): React.ReactElement {
                     applyValidConfig({ ...config, fps: nextFps });
                   }}
                 >
-                  <option value={60}>60 fps (Ultra Smooth)</option>
-                  <option value={30}>30 fps (Fast Long-Form)</option>
+                  <option value={60}>60 fps</option>
+                  <option value={30}>30 fps</option>
                 </select>
               </div>
             </div>
@@ -1564,10 +1643,28 @@ export function App(): React.ReactElement {
 
         {/* RIGHT PANEL: Long-Form Prompt Director, Presets, JSON Editor, Thumbnail, AI Generator */}
         <aside className="panel panel-right">
-          <section className="card card-director">
+          <nav className="studio-quick-nav" aria-label="Studio panel jump">
+            <button type="button" className="btn-pill" onClick={() => jumpToSection('studio-sec-director')}>
+              🎬 Director
+            </button>
+            <button type="button" className="btn-pill" onClick={() => jumpToSection('studio-sec-blueprints')}>
+              📚 Blueprints
+            </button>
+            <button type="button" className="btn-pill" onClick={() => jumpToSection('studio-sec-inspector')}>
+              🎞️ Beat/Cam
+            </button>
+            <button type="button" className="btn-pill" onClick={() => jumpToSection('studio-sec-outputs')}>
+              🎥 Outputs ({renderedOutputs.length})
+            </button>
+            <button type="button" className="btn-pill" onClick={() => jumpToSection('studio-sec-presets')}>
+              📦 JSON
+            </button>
+          </nav>
+
+          <section className="card card-director" id="studio-sec-director">
             <div className="director-header">
               <h3 className="card-title" style={{ color: '#4ae8c6' }}>
-                🎬 Long-Form Prompt Director (Video Dài 1–15 Phút)
+                🎬 Prompt Director
               </h3>
               <span className="director-badge">ZERO API KEY</span>
             </div>
@@ -1595,7 +1692,7 @@ export function App(): React.ReactElement {
 
             <div className="field">
               <label htmlFor="director-prompt">
-                <span>Ý tưởng video / Story Prompt (Tiếng Việt hoặc English)</span>
+                <span>Story Prompt (VI / EN)</span>
               </label>
               <textarea
                 id="director-prompt"
@@ -1612,7 +1709,7 @@ export function App(): React.ReactElement {
 
             <div className="field">
               <label>
-                <span>Khoảng thời lượng tự nhiên (Flexible Duration Range)</span>
+                <span>Duration Range</span>
                 <span style={{ color: '#fee364', fontWeight: 700 }}>
                   {directorDurationRange
                     ? `Auto ${formatTimestamp(directorDurationRange.minSec)}–${formatTimestamp(directorDurationRange.maxSec)}`
@@ -1660,7 +1757,7 @@ export function App(): React.ReactElement {
             <div className="field-row">
               <div className="field">
                 <label htmlFor="director-duration">
-                  <span>Exact Seconds (15–900s)</span>
+                  <span>Seconds</span>
                   <span>{formatTimestamp(directorDurationSec)}</span>
                 </label>
                 <input
@@ -1682,29 +1779,29 @@ export function App(): React.ReactElement {
                 />
               </div>
               <div className="field">
-                <label htmlFor="director-fps">FPS &amp; Tốc độ Render</label>
+                <label htmlFor="director-fps">Frame Rate</label>
                 <select
                   id="director-fps"
                   data-testid="director-fps-select"
                   value={directorFps}
                   onChange={(e) => setDirectorFps(Number(e.target.value) === 30 ? 30 : 60)}
                 >
-                  <option value={60}>60fps — Siêu mượt (Smooth)</option>
-                  <option value={30}>30fps — Nhanh gấp đôi (Long-Form)</option>
+                  <option value={60}>60 fps (Smooth)</option>
+                  <option value={30}>30 fps (Fast Long)</option>
                 </select>
               </div>
             </div>
 
             <div className="field-row">
               <div className="field">
-                <label htmlFor="director-template">Kịch bản / Template</label>
+                <label htmlFor="director-template">Template</label>
                 <select
                   id="director-template"
                   data-testid="director-template-select"
                   value={directorTemplateId}
                   onChange={(e) => setDirectorTemplateId(e.target.value as TemplateId | 'auto')}
                 >
-                  <option value="auto">Auto (AI Tự Chọn Từ Prompt)</option>
+                  <option value="auto">Auto (Smart)</option>
                   {(Object.keys(TEMPLATE_LABELS) as TemplateId[]).map((tid) => (
                     <option key={tid} value={tid}>
                       {TEMPLATE_LABELS[tid]}
@@ -1713,14 +1810,14 @@ export function App(): React.ReactElement {
                 </select>
               </div>
               <div className="field">
-                <label htmlFor="director-scenery">Bối cảnh (14 Sceneries)</label>
+                <label htmlFor="director-scenery">Scenery</label>
                 <select
                   id="director-scenery"
                   data-testid="director-scenery-select"
                   value={directorScenery}
                   onChange={(e) => setDirectorScenery(e.target.value as SceneryTheme | 'auto')}
                 >
-                  <option value="auto">Auto (Đa bối cảnh theo cốt truyện)</option>
+                  <option value="auto">Auto (Multi-Biome)</option>
                   {SCENERY_THEME_CATALOG.map((sc) => (
                     <option key={sc.id} value={sc.id}>
                       {sc.labelVi} ({sc.labelEn})
@@ -1731,7 +1828,7 @@ export function App(): React.ReactElement {
             </div>
 
             <div className="field">
-              <label htmlFor="director-format">Khung hình xuất (Format)</label>
+              <label htmlFor="director-format">Export Format</label>
               <select
                 id="director-format"
                 data-testid="director-format-select"
@@ -1832,7 +1929,7 @@ export function App(): React.ReactElement {
             )}
           </section>
 
-          <section className="card card-blueprints" data-testid="blueprint-browser-card">
+          <section className="card card-blueprints" id="studio-sec-blueprints" data-testid="blueprint-browser-card">
             <div className="director-header">
               <h3 className="card-title" style={{ color: '#bae6fd' }}>
                 📚 Blueprint Library ({blueprintCounts.total} Kịch Bản)
@@ -1925,7 +2022,7 @@ export function App(): React.ReactElement {
             </div>
           </section>
 
-          <section className="card card-beat-inspector" data-testid="beat-inspector-card">
+          <section className="card card-beat-inspector" id="studio-sec-inspector" data-testid="beat-inspector-card">
             <div className="director-header">
               <h3 className="card-title" style={{ color: '#fee364' }}>
                 🎞️ Storyboard Beat Inspector ({storyboardBeats.length})
@@ -2053,11 +2150,197 @@ export function App(): React.ReactElement {
                     />
                   </div>
                 </div>
+                {activeBeat.canEditCinema && (
+                  <>
+                    <div className="field-row">
+                      <div className="field">
+                        <label htmlFor="beat-editor-hud">HUD Mode</label>
+                        <select
+                          id="beat-editor-hud"
+                          data-testid="beat-editor-hud"
+                          value={activeBeat.hudStyle ?? 'classic'}
+                          onChange={(e) => handlePatchBeat({ hudStyle: e.target.value as HudStyle })}
+                        >
+                          {ALL_HUD_STYLES.map((hs) => (
+                            <option key={hs} value={hs}>
+                              {hs}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="field">
+                        <label htmlFor="beat-editor-shot">Camera Shot</label>
+                        <select
+                          id="beat-editor-shot"
+                          data-testid="beat-editor-shot"
+                          value={activeBeat.cameraShot ?? ''}
+                          onChange={(e) =>
+                            handlePatchBeat({ cameraShot: e.target.value as CameraShotType | '' })
+                          }
+                        >
+                          <option value="">(Auto)</option>
+                          {ALL_CAMERA_SHOTS.map((cs) => (
+                            <option key={cs} value={cs}>
+                              {cs}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+                    <div className="field-row">
+                      <div className="field">
+                        <label htmlFor="beat-editor-tether">Tethered Zoom Cam</label>
+                        <select
+                          id="beat-editor-tether"
+                          data-testid="beat-editor-tether"
+                          value={activeBeat.tetheredCam ?? ''}
+                          onChange={(e) =>
+                            handlePatchBeat({
+                              tetheredCam: e.target.value as 'none' | 'hero' | 'villain' | 'both' | '',
+                            })
+                          }
+                        >
+                          <option value="">(Auto)</option>
+                          <option value="none">none</option>
+                          <option value="hero">hero (Pip)</option>
+                          <option value="villain">villain (Vex)</option>
+                          <option value="both">both</option>
+                        </select>
+                      </div>
+                      <div className="field">
+                        <label htmlFor="beat-editor-hero-mat">Hero Material</label>
+                        <select
+                          id="beat-editor-hero-mat"
+                          data-testid="beat-editor-hero-mat"
+                          value={activeBeat.heroMaterial ?? 'none'}
+                          onChange={(e) =>
+                            handlePatchBeat({ heroMaterial: e.target.value as CharacterMaterialEffect })
+                          }
+                        >
+                          {ALL_MATERIAL_EFFECTS.map((m) => (
+                            <option key={m} value={m}>
+                              {m}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+                    <div className="field">
+                      <label htmlFor="beat-editor-villain-mat">Villain Material / Karma Morph</label>
+                      <select
+                        id="beat-editor-villain-mat"
+                        data-testid="beat-editor-villain-mat"
+                        value={activeBeat.villainMaterial ?? 'none'}
+                        onChange={(e) =>
+                          handlePatchBeat({ villainMaterial: e.target.value as CharacterMaterialEffect })
+                        }
+                      >
+                        {ALL_MATERIAL_EFFECTS.map((m) => (
+                          <option key={m} value={m}>
+                            {m}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </>
+                )}
               </div>
             )}
           </section>
 
-          <section className="card">
+          <section className="card" id="studio-sec-outputs" data-testid="outputs-gallery-card">
+            <div className="director-header">
+              <h3 className="card-title" style={{ color: '#4ae8c6' }}>
+                🎥 Rendered Video Library ({renderedOutputs.length})
+              </h3>
+              <button
+                type="button"
+                className="btn btn-chip"
+                data-testid="outputs-refresh-btn"
+                onClick={refreshOutputs}
+              >
+                ↻ Refresh
+              </button>
+            </div>
+
+            {renderedOutputs.length === 0 ? (
+              <div className="blueprint-empty">
+                Chưa có video render trong thư mục output/. Bấm Render MP4 bên dưới để tạo video mới.
+              </div>
+            ) : (
+              <div className="outputs-list" data-testid="outputs-list">
+                {renderedOutputs.map((out) => (
+                  <button
+                    key={out.name}
+                    type="button"
+                    className={`output-item ${selectedOutput?.name === out.name ? 'active' : ''}`}
+                    data-testid="output-gallery-item"
+                    onClick={() => handleSelectOutputItem(out)}
+                  >
+                    {out.thumbnailUrl ? (
+                      <img className="output-thumb-mini" src={out.thumbnailUrl} alt={out.name} />
+                    ) : (
+                      <div className="output-thumb-mini" />
+                    )}
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div className="bp-title">{out.title || out.name}</div>
+                      <div className="blueprint-item-meta">
+                        <span>
+                          {out.format ?? 'MP4'} · {out.durationSec ? formatTimestamp(Math.round(out.durationSec)) : '—'}
+                        </span>
+                        <span>{out.sizeBytes > 0 ? `${(out.sizeBytes / (1024 * 1024)).toFixed(1)} MB` : 'thumb'}</span>
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {selectedOutput && (
+              <div className="output-player-box" data-testid="output-player-box">
+                {selectedOutput.videoUrl && (
+                  <video
+                    key={selectedOutput.videoUrl}
+                    className="output-video-el"
+                    data-testid="output-video-player"
+                    controls
+                    preload="metadata"
+                    poster={selectedOutput.thumbnailUrl}
+                    src={selectedOutput.videoUrl}
+                  />
+                )}
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  {presets.some((p) => p.id === selectedOutput.name) && (
+                    <button
+                      type="button"
+                      className="btn btn-chip btn-primary"
+                      data-testid="output-load-preset-btn"
+                      onClick={() => handlePresetSelect(selectedOutput.name)}
+                    >
+                      Load Script to Editor
+                    </button>
+                  )}
+                  {selectedOutput.videoUrl && (
+                    <a className="btn btn-chip" href={selectedOutput.videoUrl} target="_blank" rel="noreferrer">
+                      Open MP4
+                    </a>
+                  )}
+                  {selectedOutput.thumbnailUrl && (
+                    <a className="btn btn-chip" href={selectedOutput.thumbnailUrl} target="_blank" rel="noreferrer">
+                      Thumbnail
+                    </a>
+                  )}
+                </div>
+                {selectedOutputChapters && (
+                  <pre className="chapters-preview" data-testid="output-chapters-preview">
+                    {selectedOutputChapters}
+                  </pre>
+                )}
+              </div>
+            )}
+          </section>
+
+          <section className="card" id="studio-sec-presets">
             <h3 className="card-title">5. Presets & Episode JSON Script</h3>
             <div className="field">
               <label htmlFor="preset-select">Episode Preset Library</label>
@@ -2251,7 +2534,7 @@ export function App(): React.ReactElement {
                     ? `Failed: ${renderJob.error ?? 'Unknown error'}`
                     : renderJob.status === 'cancelled'
                       ? 'Cancelled'
-                      : `Stage: ${renderJob.stage} · frame ${renderJob.currentFrame} / ${renderJob.totalFrames} (${renderJob.percent}% · ETA ${renderJob.etaSec}s)`}
+                      : `Stage: ${renderJob.stage === 'completed' ? 'finalizing' : renderJob.stage} · frame ${renderJob.currentFrame} / ${renderJob.totalFrames} (${renderJob.percent}% · ETA ${renderJob.etaSec}s)`}
             </span>
           </div>
           <div
